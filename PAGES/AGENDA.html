@@ -3,85 +3,211 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agendar Aula · Vini Piratelli</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Agendar Aula · Teacher Vinícius Piratelli</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #070b14;
-            --bg-soft: #0d1424;
-            --card: #111a2e;
-            --border: #1e2a44;
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --purple-bg: #E5D4FF;
+            --pink-bg: #FFD6E0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg);
-            color: #e2e8f0;
-            background-image:
-                radial-gradient(ellipse 60% 40% at 15% 0%, rgba(56,189,248,0.10), transparent 60%),
-                radial-gradient(ellipse 50% 40% at 85% 10%, rgba(139,92,246,0.12), transparent 60%),
-                radial-gradient(ellipse 50% 30% at 50% 100%, rgba(16,185,129,0.06), transparent 60%);
-            background-attachment: fixed;
+            color: var(--ink);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
-
-        .glass {
-            background: rgba(17, 26, 46, 0.75);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(148, 163, 184, 0.12);
+        h1, h2, .brand-text, .dia-titulo {
+            font-family: 'Fredoka', sans-serif;
         }
 
-        .grad-text {
-            background: linear-gradient(120deg, #38bdf8, #8b5cf6 55%, #f472b6);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 40px;
+        }
+
+        .hero-inner {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            font-weight: 800;
+            font-size: 14px;
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-text {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: #FFFFFF;
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-voltar:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 44px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero p {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #2D2A26;
+            max-width: 580px;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 820px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 32px 24px 120px;
+        }
+
+        /* Seletor de tipo de aula */
+        .tipo-aula {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 28px;
         }
 
         .tipo-btn {
             flex: 1;
-            padding: 13px 16px;
-            border: 1px solid rgba(148, 163, 184, 0.15);
-            background: rgba(17, 26, 46, 0.75);
-            color: #94a3b8;
-            border-radius: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 18px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            background-color: #FFFFFF;
+            color: var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
             cursor: pointer;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-        }
-        .tipo-btn:hover {
-            border-color: #38bdf8;
-            color: #f8fafc;
-        }
-        .tipo-btn.ativo {
-            background: linear-gradient(135deg, #38bdf8, #8b5cf6);
-            color: #ffffff;
-            border-color: transparent;
-            box-shadow: 0 8px 25px -8px rgba(139, 92, 246, 0.55);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
         }
 
-        .dia-bloco {
-            margin-bottom: 16px;
-            padding: 20px;
-            background: linear-gradient(160deg, rgba(23,33,55,0.85), rgba(13,20,36,0.92));
-            border: 1px solid rgba(148, 163, 184, 0.10);
-            border-radius: 1rem;
+        .tipo-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
         }
+
+        .tipo-btn.ativo {
+            background-color: var(--coral);
+            color: #FFFFFF;
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* Estado de carregamento / erro */
+        .status-box {
+            background-color: #FFFFFF;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 28px 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* Blocos de dias (alternando as cores do portal) */
+        .dia-bloco {
+            margin-bottom: 18px;
+            padding: 20px;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .dia-bloco:nth-child(4n+1) { background-color: var(--green-bg); }
+        .dia-bloco:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .dia-bloco:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .dia-bloco:nth-child(4n+4) { background-color: var(--pink-bg); }
 
         .dia-titulo {
-            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
             font-weight: 700;
             margin-bottom: 14px;
-            color: #f8fafc;
-            font-size: 1.05rem;
+            color: var(--ink);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+        }
+
+        .dia-titulo i {
+            font-size: 16px;
         }
 
         .slots {
@@ -92,96 +218,179 @@
 
         .slot-btn {
             padding: 9px 16px;
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            border-radius: 0.65rem;
-            background: rgba(15, 23, 42, 0.85);
-            color: #e2e8f0;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            background-color: #FFFFFF;
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
             cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
         }
 
         .slot-btn:hover {
-            border-color: #8b5cf6;
-            color: #ffffff;
-            transform: translateY(-2px);
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
 
         .slot-btn.selecionado {
-            background: linear-gradient(135deg, #38bdf8, #8b5cf6);
-            color: #ffffff;
-            border-color: transparent;
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Barra fixa de confirmação */
+        .barra-confirmar {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            max-width: 788px;
+            margin: 0 auto;
+            background-color: var(--yellow);
+            border: 3px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            z-index: 50;
+        }
+
+        .barra-info {
+            min-width: 0;
+        }
+
+        .barra-titulo {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .barra-sub {
+            font-size: 12px;
             font-weight: 600;
-            box-shadow: 0 4px 15px -4px rgba(139, 92, 246, 0.6);
+            color: #2D2A26;
+        }
+
+        .btn-whats {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            color: #FFFFFF;
+            background-color: var(--green-strong);
+            border: 2.5px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-whats:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 120px; }
+            .tipo-aula { gap: 10px; }
+            .tipo-btn { padding: 12px 10px; font-size: 14px; }
+            .brand-text { display: none; }
         }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body>
 
-    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-10 pb-32">
-        <a href="../index.html" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-sky-300 transition-colors mb-8">
-            <i class="fa-solid fa-arrow-left text-xs"></i>
-            Voltar para o Portal
-        </a>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="brand">
+                    <span class="brand-badge">VP</span>
+                    <span class="brand-text">Teacher Vinícius Piratelli</span>
+                </a>
+                <a href="../index.html" class="btn-voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+            </nav>
 
-        <header class="mb-8">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase glass text-sky-300 mb-4">
-                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                Agenda Online
-            </div>
-            <h1 class="text-3xl md:text-4xl font-bold tracking-tight">
-                <span class="grad-text">Horários Disponíveis</span>
-            </h1>
-            <p id="instrucao-texto" class="mt-3 text-slate-400 text-sm md:text-base leading-relaxed">
+            <h1>Horários Disponíveis</h1>
+            <p id="instrucao-texto">
                 Escolha o melhor horário para sua aula teste e confirme pelo WhatsApp.
             </p>
-        </header>
+        </div>
+    </header>
 
-        <div class="flex gap-3 mb-7">
+    <main class="container">
+        <div class="tipo-aula">
             <button class="tipo-btn ativo" onclick="selecionarTipo('Aula Teste', this)">
-                <i class="fa-solid fa-sparkles mr-2"></i>Aula Teste
+                <i class="fa-solid fa-star"></i>
+                Aula Teste
             </button>
             <button class="tipo-btn" onclick="selecionarTipo('Aula Semanal', this)">
-                <i class="fa-solid fa-repeat mr-2"></i>Aula Semanal
+                <i class="fa-solid fa-repeat"></i>
+                Aula Semanal
             </button>
         </div>
 
-        <div id="agenda-lista" class="text-slate-400 text-sm glass rounded-2xl p-6 text-center">
-            <i class="fa-solid fa-circle-notch fa-spin mr-2 text-sky-400"></i>
+        <div id="agenda-lista" class="status-box">
+            <i class="fa-solid fa-circle-notch fa-spin" style="margin-right: 8px;"></i>
             Carregando horários disponíveis...
         </div>
     </main>
 
     <!-- Barra fixa de confirmação -->
-    <div id="barra-confirmar" class="fixed bottom-4 left-4 right-4 max-w-3xl mx-auto glass rounded-2xl p-4 shadow-2xl shadow-black/60 hidden items-center justify-between gap-4 z-50">
-        <div class="min-w-0">
-            <p id="resumo-selecao" class="text-sm font-semibold text-white truncate"></p>
-            <p class="text-xs text-slate-400">Clique para enviar no WhatsApp</p>
+    <div id="barra-confirmar" class="barra-confirmar hidden">
+        <div class="barra-info">
+            <p id="resumo-selecao" class="barra-titulo"></p>
+            <p class="barra-sub">Clique para enviar no WhatsApp</p>
         </div>
-        <button onclick="enviarWhatsApp()" class="flex-shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 transition-all cursor-pointer">
-            <i class="fa-brands fa-whatsapp text-lg"></i>
+        <button onclick="enviarWhatsApp()" class="btn-whats">
+            <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i>
             Confirmar
         </button>
     </div>
 
-    <footer class="border-t border-slate-800/60">
-        <div class="max-w-7xl mx-auto px-4 py-6 text-center">
-            <p class="text-slate-500 text-sm font-medium tracking-wide">
-                Criação por Vinicius Piratelli &copy; Direitos reservados - 2026
-            </p>
-        </div>
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
     </footer>
 
     <script>
         const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzAr-3mxZCyoWCPxCnrmozApF8-RK_2Dj16N6lgXYHa0LQfBO6iA2Qgn0wQuq6Hq_RX/exec";
         const SEU_WHATSAPP = "5511996270172";
         let tipoSelecionado = "Aula Teste";
-        let horariosSelecionados = []; // Guarda os horários escolhidos
+        let horariosSelecionados = [];
 
         function selecionarTipo(tipo, btn) {
             tipoSelecionado = tipo;
-            horariosSelecionados = []; // Limpa a seleção ao trocar o tipo
+            horariosSelecionados = [];
             document.querySelectorAll(".tipo-btn").forEach(b => b.classList.remove("ativo"));
             btn.classList.add("ativo");
             document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("selecionado"));
@@ -200,7 +409,6 @@
             const chave = `${data} às ${hora}`;
 
             if (tipoSelecionado === "Aula Teste") {
-                // Na Aula Teste, permite apenas 1 horário por vez
                 document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("selecionado"));
                 if (horariosSelecionados[0] === chave) {
                     horariosSelecionados = [];
@@ -209,7 +417,6 @@
                     btn.classList.add("selecionado");
                 }
             } else {
-                // Na Aula Semanal, permite selecionar vários horários
                 const index = horariosSelecionados.indexOf(chave);
                 if (index > -1) {
                     horariosSelecionados.splice(index, 1);
@@ -229,12 +436,10 @@
 
             if (horariosSelecionados.length === 0) {
                 barra.classList.add("hidden");
-                barra.classList.remove("flex");
                 return;
             }
 
             barra.classList.remove("hidden");
-            barra.classList.add("flex");
 
             if (horariosSelecionados.length === 1) {
                 resumo.textContent = `${tipoSelecionado}: ${horariosSelecionados[0]}`;
@@ -272,7 +477,7 @@
                 container.innerHTML = dias.map(dia => `
                     <div class="dia-bloco">
                         <div class="dia-titulo">
-                            <i class="fa-regular fa-calendar text-sky-400 text-sm"></i>
+                            <i class="fa-regular fa-calendar"></i>
                             ${dia.data}
                         </div>
                         <div class="slots">
