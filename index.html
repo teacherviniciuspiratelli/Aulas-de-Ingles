@@ -143,16 +143,82 @@
         }
 
         .hidden-card { display: none !important; }
-        .agenda-box { max-width: 600px; margin: 20px auto; font-family: sans-serif; }
-  .tipo-aula { display: flex; gap: 10px; margin-bottom: 20px; }
-  .tipo-btn { flex: 1; padding: 10px; border: 2px solid #2563eb; background: #fff; color: #2563eb; border-radius: 8px; cursor: pointer; font-weight: bold; }
-  .tipo-btn.ativo { background: #2563eb; color: #fff; }
-  .dia-bloco { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
-  .dia-titulo { font-weight: bold; margin-bottom: 8px; color: #1f2937; }
-  .slots { display: flex; flex-wrap: wrap; gap: 8px; }
-  .slot-btn { padding: 8px 14px; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; cursor: pointer; font-size: 14px; }
-  .slot-btn:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
-    </style>
+        .agenda-box {
+    max-width: 650px;
+    margin: 24px auto;
+    font-family: inherit;
+    color: #f3f4f6;
+  }
+
+  .agenda-box .tipo-aula {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .agenda-box .tipo-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #374151;
+    background: #111827;
+    color: #9ca3af;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.2s ease;
+  }
+
+  .agenda-box .tipo-btn:hover {
+    border-color: #6366f1;
+    color: #ffffff;
+  }
+
+  .agenda-box .tipo-btn.ativo {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .agenda-box .dia-bloco {
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+  }
+
+  .agenda-box .dia-titulo {
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #f9fafb;
+    font-size: 16px;
+  }
+
+  .agenda-box .slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .agenda-box .slot-btn {
+    padding: 8px 16px;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    background: #1f2937;
+    color: #f3f4f6;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .agenda-box .slot-btn:hover {
+    background: #6366f1;
+    color: #ffffff;
+    border-color: #6366f1;
+  }
+  </style>
 </head>
 <body class="antialiased min-h-screen relative">
 
