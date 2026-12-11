@@ -3,334 +3,513 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aprendendo SOME e ANY</title>
+    <title>SOME e ANY · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
-        
+
         body {
-            background-color: #f5f7fa;
-            color: #333;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
             line-height: 1.6;
-            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        
-        .container {
-            max-width: 1000px;
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
             margin: 0 auto;
-            background-color: white;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
             border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
-        
-        header {
-            background: linear-gradient(135deg, #4b6cb7, #182848);
-            color: white;
-            padding: 30px 20px;
-            text-align: center;
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
-        
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-        
-        .content {
-            padding: 30px;
-        }
-        
-        section {
-            margin-bottom: 40px;
-        }
-        
-        h2 {
-            color: #4b6cb7;
-            border-bottom: 2px solid #eaeaea;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-        
-        .rule-card {
-            background-color: #f9f9f9;
-            border-left: 4px solid #4b6cb7;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 0 5px 5px 0;
-        }
-        
-        .example {
-            background-color: #eef5ff;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-        }
-        
-        .example p {
-            margin-bottom: 10px;
-        }
-        
-        .highlight {
-            background-color: #ffeb3b;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-weight: bold;
-        }
-        
-        .exercise {
-            background-color: #f0f8ff;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-        
-        .question {
-            margin-bottom: 15px;
-            padding: 10px;
-            background-color: white;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        
-        input[type="text"] {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 100%;
-            margin-top: 5px;
-        }
-        
-        button {
-            background-color: #4b6cb7;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
             cursor: pointer;
-            font-size: 1rem;
-            transition: background-color 0.3s;
+            outline: none;
         }
-        
-        button:hover {
-            background-color: #3a5795;
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--green-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
         }
-        
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Cards de regras */
+        .rules-stack {
+            display: grid;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+        }
+
+        .rule-card.some-card { background-color: var(--green-bg); }
+        .rule-card.some-alt { background-color: var(--blue-bg); }
+        .rule-card.any-card { background-color: var(--pink-bg); }
+        .rule-card.any-alt { background-color: var(--purple-bg); }
+        .rule-card.any-extra { background-color: var(--orange-bg); }
+
+        .example {
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-top: 12px;
+        }
+
+        .example p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Resumo */
+        .summary-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+        }
+
+        .summary-box .example {
+            margin-top: 0;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Vídeo horizontal */
+        .video-wrap {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+            background-color: var(--ink);
+        }
+
+        .video-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Exercícios */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .question p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .question input[type="text"]:focus {
+            background-color: #FFFDF7;
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 13px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-check:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-check:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
         .result {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 5px;
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
             display: none;
         }
-        
-        .correct {
-            background-color: #e8f5e9;
-            color: #2e7d32;
-            border: 1px solid #c8e6c9;
+
+        .result.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
         }
-        
-        .incorrect {
-            background-color: #ffebee;
-            color: #c62828;
-            border: 1px solid #ffcdd2;
+
+        .result.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
         }
-        
+
+        .result ul {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .result li {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
         footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
             text-align: center;
-            padding: 20px;
-            background-color: #f1f1f1;
-            color: #666;
-            font-size: 0.9rem;
+            font-size: 14px;
+            font-weight: 600;
         }
-        
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .rule-card,
+        body.dark-mode .summary-box,
+        body.dark-mode .question,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn-check,
+        body.dark-mode .result,
+        body.dark-mode .video-wrap,
+        body.dark-mode .example,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .question input[type="text"] {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .question input[type="text"]:focus {
+            background-color: #27272A;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-            
-            .content {
-                padding: 20px;
-            }
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .exercise-grid { grid-template-columns: 1fr; }
         }
     </style>
-    <style>
-        /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        /* Fundos Principais (Ecrã e Secções Maiores) */
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        /* Caixas Internas, Cartões, Listas e Destaques */
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        /* Títulos, Nomes em Destaque e Textos Escuros Antigos */
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        /* Textos Secundários, Traduções e Contextos */
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        /* Campos de Preenchimento, Pesquisa e Botões de Filtro */
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* Tabelas */
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* Destaques de Cor Suave (Highlights) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        
-        /* Rodapé */
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }            </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Aprendendo SOME e ANY</h1>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-seedling"></i>
+                A1 – A2 · Básico
+            </span>
+            <h1>SOME e ANY</h1>
             <p class="subtitle">Guia completo com explicações, exemplos e exercícios</p>
-        </header>
-        
-        <div class="content">
-            <section id="introduction">
-                <h2>Introdução</h2>
-                <p>As palavras <strong>"some"</strong> e <strong>"any"</strong> são quantificadores em inglês que usamos para nos referir a quantidades indefinidas. Elas são frequentemente usadas em frases afirmativas, negativas e interrogativas, mas com regras específicas.</p>
-            </section>
-            
-            <section id="some">
-                <h2>Quando usar SOME</h2>
-                
-                <div class="rule-card">
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Introdução -->
+        <section class="lesson-section" id="introduction">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-scale-balanced"></i></span>
+                Introdução
+            </h2>
+            <p>As palavras <strong>"some"</strong> e <strong>"any"</strong> são quantificadores em inglês que usamos para nos referir a quantidades indefinidas. Elas são frequentemente usadas em frases afirmativas, negativas e interrogativas, mas com regras específicas.</p>
+        </section>
+
+        <!-- Quando usar SOME -->
+        <section class="lesson-section" id="some">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-plus"></i></span>
+                Quando usar SOME
+            </h2>
+
+            <div class="rules-stack">
+                <div class="rule-card some-card">
                     <h3>1. Em frases afirmativas</h3>
                     <p>Usamos "some" em frases afirmativas para nos referir a quantidades indefinidas.</p>
                     <div class="example">
@@ -339,9 +518,9 @@
                         <p>• She bought <span class="highlight">some</span> apples at the market.</p>
                     </div>
                 </div>
-                
-                <div class="rule-card">
-                    <h3>2. Em perguntas quando oferecemos algo, sugerimos ou pedimos algo</h3>
+
+                <div class="rule-card some-alt">
+                    <h3>2. Em perguntas quando oferecemos, sugerimos ou pedimos algo</h3>
                     <p>Usamos "some" em perguntas quando estamos oferecendo algo, sugerindo ou fazendo um pedido educado.</p>
                     <div class="example">
                         <p>• Would you like <span class="highlight">some</span> coffee? (oferta)</p>
@@ -349,12 +528,18 @@
                         <p>• Could you give me <span class="highlight">some</span> information? (pedido)</p>
                     </div>
                 </div>
-            </section>
-            
-            <section id="any">
-                <h2>Quando usar ANY</h2>
-                
-                <div class="rule-card">
+            </div>
+        </section>
+
+        <!-- Quando usar ANY -->
+        <section class="lesson-section" id="any">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-question"></i></span>
+                Quando usar ANY
+            </h2>
+
+            <div class="rules-stack">
+                <div class="rule-card any-card">
                     <h3>1. Em frases negativas</h3>
                     <p>Usamos "any" em frases negativas para nos referir a quantidades indefinidas.</p>
                     <div class="example">
@@ -363,8 +548,8 @@
                         <p>• She doesn't know <span class="highlight">any</span> famous people.</p>
                     </div>
                 </div>
-                
-                <div class="rule-card">
+
+                <div class="rule-card any-alt">
                     <h3>2. Na maioria das perguntas</h3>
                     <p>Usamos "any" na maioria das perguntas, exceto quando oferecemos algo ou fazemos um pedido.</p>
                     <div class="example">
@@ -373,8 +558,8 @@
                         <p>• Did you buy <span class="highlight">any</span> vegetables?</p>
                     </div>
                 </div>
-                
-                <div class="rule-card">
+
+                <div class="rule-card any-extra">
                     <h3>3. Com o significado de "qualquer"</h3>
                     <p>Usamos "any" com o significado de "qualquer" em frases afirmativas.</p>
                     <div class="example">
@@ -383,107 +568,117 @@
                         <p>• <span class="highlight">Any</span> student can participate in the contest.</p>
                     </div>
                 </div>
-            </section>
-            
-            <section id="summary">
-                <h2>Resumo das Regras</h2>
+            </div>
+        </section>
+
+        <!-- Resumo -->
+        <section class="lesson-section" id="summary">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-bolt"></i></span>
+                Resumo das Regras
+            </h2>
+            <div class="summary-box">
                 <div class="example">
-                    <p><strong>AFIRMATIVAS:</strong> Usamos <span class="highlight">SOME</span> ou Usamos <span class="highlight">ANY</span> (somente para QUALQUER)</p>
-                    <p><strong>NEGATIVAS:</strong> Usamos <span class="highlight">ANY</span></p>
+                    <p><strong>AFIRMATIVAS:</strong> Usamos <span class="highlight">SOME</span> ou <span class="highlight">ANY</span> (somente no sentido de "qualquer").</p>
+                    <p><strong>NEGATIVAS:</strong> Usamos <span class="highlight">ANY</span>.</p>
                     <p><strong>PERGUNTAS:</strong> Geralmente usamos <span class="highlight">ANY</span>, exceto quando:</p>
-                    <ul style="margin-left: 20px; margin-top: 10px;">
+                    <ul class="clean-list">
                         <li>Oferecemos, sugerimos ou fazemos um pedido: <span class="highlight">SOME</span></li>
-                                   </ul>
+                    </ul>
                 </div>
-            </section>
-            
-     <!-- SECÇÃO DE VÍDEO / MÚSICA -->
-    <div class="teaching-section">
-        <h2>🎵 Ouça e Pratique</h2>
-        <p class="subtitle" style="margin-bottom: 15px;">Aperte o play para ouvir a música com o vocabulário desta aula.</p>
-        
-        <div class="grammar-box" style="padding: 20px;">
-            <!-- Player configurado para vídeo do YouTube no formato horizontal (16:9) -->
-            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            </div>
+        </section>
+
+        <!-- Vídeo / Música -->
+        <section class="lesson-section" id="video">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-music"></i></span>
+                Ouça e Pratique
+            </h2>
+            <p>Aperte o play para ouvir a música com o vocabulário desta aula.</p>
+
+            <div class="video-wrap">
                 <iframe 
-                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
                     src="https://www.youtube.com/embed/NdIlQOkflck?si=I9iOHgGGQxhMGTog" 
                     title="YouTube video player" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                     allowfullscreen>
                 </iframe>
             </div>
-        </div>
-    </div>
+        </section>
 
-            <section id="practice">
-                <h2>Exercícios Práticos</h2>
-                <p>Complete as frases com "some" ou "any":</p>
-                
-                <div class="exercise">
-                    <div class="question">
-                        <p>1. I need to buy _____ groceries for dinner.</p>
-                        <input type="text" id="q1" placeholder="Digite sua resposta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>2. There aren't _____ students in the classroom.</p>
-                        <input type="text" id="q2" placeholder="Digite sua resposta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>3. Would you like _____ tea?</p>
-                        <input type="text" id="q3" placeholder="Digite sua resposta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>4. Do you have _____ plans for the weekend?</p>
-                        <input type="text" id="q4" placeholder="Digite sua resposta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>5. She doesn't have _____ brothers or sisters.</p>
-                        <input type="text" id="q5" placeholder="Digite sua resposta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>6. Can I have _____ water, please?</p>
-                        <input type="text" id="q6" placeholder="Digite sua resposta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>7. We saw _____ beautiful flowers in the garden.</p>
-                        <input type="text" id="q7" placeholder="Digite sua resposta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>8. Is there _____ milk in the fridge?</p>
-                        <input type="text" id="q8" placeholder="Digite sua resposta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>9. You can choose _____ color you want.</p>
-                        <input type="text" id="q9" placeholder="Digite sua resposta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>10. I have _____ important news to share.</p>
-                        <input type="text" id="q10" placeholder="Digite sua resposta">
-                    </div>
-                    
-                    <button id="checkAnswers">Verificar Respostas</button>
-                    
-                    <div class="result" id="result">
-                        <!-- Resultado será inserido aqui -->
-                    </div>
+        <!-- Exercícios -->
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-to-square"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Complete as frases com <strong>some</strong> ou <strong>any</strong>:</p>
+
+            <div class="exercise-grid">
+                <div class="question">
+                    <p>1. I need to buy _____ groceries for dinner.</p>
+                    <input type="text" id="q1" placeholder="Digite sua resposta">
                 </div>
-            </section>
-        </div>
-        
-        <footer>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
-        </footer>
-    </div>
+
+                <div class="question">
+                    <p>2. There aren't _____ students in the classroom.</p>
+                    <input type="text" id="q2" placeholder="Digite sua resposta">
+                </div>
+
+                <div class="question">
+                    <p>3. Would you like _____ tea?</p>
+                    <input type="text" id="q3" placeholder="Digite sua resposta">
+                </div>
+
+                <div class="question">
+                    <p>4. Do you have _____ plans for the weekend?</p>
+                    <input type="text" id="q4" placeholder="Digite sua resposta">
+                </div>
+
+                <div class="question">
+                    <p>5. She doesn't have _____ brothers or sisters.</p>
+                    <input type="text" id="q5" placeholder="Digite sua resposta">
+                </div>
+
+                <div class="question">
+                    <p>6. Can I have _____ water, please?</p>
+                    <input type="text" id="q6" placeholder="Digite sua resposta">
+                </div>
+
+                <div class="question">
+                    <p>7. We saw _____ beautiful flowers in the garden.</p>
+                    <input type="text" id="q7" placeholder="Digite sua resposta">
+                </div>
+
+                <div class="question">
+                    <p>8. Is there _____ milk in the fridge?</p>
+                    <input type="text" id="q8" placeholder="Digite sua resposta">
+                </div>
+
+                <div class="question">
+                    <p>9. You can choose _____ color you want.</p>
+                    <input type="text" id="q9" placeholder="Digite sua resposta">
+                </div>
+
+                <div class="question">
+                    <p>10. I have _____ important news to share.</p>
+                    <input type="text" id="q10" placeholder="Digite sua resposta">
+                </div>
+            </div>
+
+            <button id="checkAnswers" class="btn-check">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Respostas
+            </button>
+
+            <div class="result" id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
         document.getElementById('checkAnswers').addEventListener('click', function() {
@@ -499,28 +694,27 @@
                 q9: 'any',
                 q10: 'some'
             };
-            
+
             let correctCount = 0;
             let resultHTML = '<h3>Resultado:</h3><ul>';
-            
+
             for (let i = 1; i <= 10; i++) {
                 const questionId = 'q' + i;
                 const userAnswer = document.getElementById(questionId).value.trim().toLowerCase();
                 const correctAnswer = answers[questionId];
-                
+
                 if (userAnswer === correctAnswer) {
                     correctCount++;
-                    resultHTML += `<li>Pergunta ${i}: <span style="color: green;">✓ Correto!</span></li>`;
+                    resultHTML += `<li>Pergunta ${i}: ✓ Correto!</li>`;
                 } else {
-                    resultHTML += `<li>Pergunta ${i}: <span style="color: red;">✗ Incorreto. A resposta correta é "${correctAnswer}".</span></li>`;
+                    resultHTML += `<li>Pergunta ${i}: ✗ Incorreto. A resposta correta é "${correctAnswer}".</li>`;
                 }
             }
-            
+
             resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
-            
+
             const resultDiv = document.getElementById('result');
-            resultDiv.innerHTML = resultHTML;
-            
+
             if (correctCount >= 8) {
                 resultDiv.className = 'result correct';
                 resultHTML += '<p>Parabéns! Você compreendeu bem o uso de SOME e ANY!</p>';
@@ -531,71 +725,19 @@
                 resultDiv.className = 'result incorrect';
                 resultHTML += '<p>Estude mais as regras e tente novamente. Você consegue!</p>';
             }
-            
+
             resultDiv.style.display = 'block';
             resultDiv.innerHTML = resultHTML;
         });
-    </script>
-    <!-- SELETOR DE TEMA -->
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
 
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
             document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
             if (theme !== 'light') {
                 document.body.classList.add(theme + '-mode');
             }
-            
-            // Salva a escolha do aluno no navegador
             localStorage.setItem('preferredEnglishTheme', theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
-            document.getElementById('themeSelect').value = savedTheme;
-            changeTheme(savedTheme);
-        });
-    </script>
-    <!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-
-    <!-- SCRIPT DO TEMA -->
-    <script>
-        function changeTheme(theme) {
-            // Remove as classes antigas
-            document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
-            if (theme !== 'light') {
-                document.body.classList.add(theme + '-mode');
-            }
-            
-            // Salva a escolha do aluno no navegador
-            localStorage.setItem('preferredEnglishTheme', theme);
-        }
-
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
             document.getElementById('themeSelect').value = savedTheme;

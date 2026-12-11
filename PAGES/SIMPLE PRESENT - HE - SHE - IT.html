@@ -3,469 +3,669 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Present - HE/SHE/IT</title>
+    <title>Simple Present - HE/SHE/IT · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
-        
+
         body {
-            background-color: #f5f7fa;
-            color: #333;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
             line-height: 1.6;
-            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        
-        .container {
-            max-width: 1000px;
+
+        h1, h2, h3, .brand-text {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
             margin: 0 auto;
-            background-color: white;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
             border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
-        
-        header {
-            background: linear-gradient(135deg, #e74c3c, #c0392b);
-            color: white;
-            padding: 30px 20px;
-            text-align: center;
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
-        
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-        
-        .content {
-            padding: 30px;
-        }
-        
-        section {
-            margin-bottom: 40px;
-        }
-        
-        h2 {
-            color: #e74c3c;
-            border-bottom: 2px solid #eaeaea;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-        
-        h3 {
-            color: #2c3e50;
-            margin: 15px 0 10px 0;
-        }
-        
-        .rule-card {
-            background-color: #f9f9f9;
-            border-left: 4px solid #e74c3c;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 0 5px 5px 0;
-        }
-        
-        .example {
-            background-color: #fdedec;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-        }
-        
-        .example p {
-            margin-bottom: 10px;
-        }
-        
-        .highlight {
-            background-color: #f9b4b4;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-weight: bold;
-        }
-        
-        .rule-highlight {
-            background-color: #f9e79f;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-weight: bold;
-        }
-        
-        .exercise {
-            background-color: #fdf0ef;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-        
-        .question {
-            margin-bottom: 15px;
-            padding: 10px;
-            background-color: white;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        
-        select {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 100%;
-            margin-top: 5px;
-        }
-        
-        input[type="text"] {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 100%;
-            margin-top: 5px;
-        }
-        
-        button {
-            background-color: #e74c3c;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
             cursor: pointer;
-            font-size: 1rem;
-            transition: background-color 0.3s;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--green-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
             margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
         }
-        
-        button:hover {
-            background-color: #c0392b;
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
         }
-        
-        .result {
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .clean-list {
+            margin: 10px 0 12px 20px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .clean-list li {
+            margin-bottom: 4px;
+        }
+
+        /* Caixas de exemplo e destaques */
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-top: 14px;
+        }
+
+        .example p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight,
+        .rule-highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
             margin-top: 20px;
-            padding: 15px;
-            border-radius: 5px;
-            display: none;
         }
-        
-        .correct {
-            background-color: #e8f5e9;
-            color: #2e7d32;
-            border: 1px solid #c8e6c9;
-        }
-        
-        .incorrect {
-            background-color: #ffebee;
-            color: #c62828;
-            border: 1px solid #ffcdd2;
-        }
-        
+
         .conjugation-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: var(--surface);
         }
-        
+
         .conjugation-table th {
-            background-color: #e74c3c;
-            color: white;
-            padding: 12px;
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
             text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
-        
+
         .conjugation-table td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
         }
-        
-        .conjugation-table tr:nth-child(even) {
-            background-color: #f9f9f9;
+
+        .conjugation-table tbody tr:nth-child(even) {
+            background-color: var(--bg);
         }
-        
-        .conjugation-table tr:hover {
-            background-color: #f1f1f1;
-        }
-        
+
+        /* Regras Especiais (3 colunas) */
         .rules-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 20px;
-            margin-top: 20px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
         }
-        
+
         .rule-card-special {
-            background-color: #f8f9fa;
             padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-            border-top: 4px solid #e74c3c;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
         }
-        
-        .rule-card-special h3 {
-            color: #e74c3c;
-            margin-bottom: 15px;
+
+        .rule-card-special.es-card { background-color: var(--pink-bg); }
+        .rule-card-special.ies-card { background-color: var(--purple-bg); }
+        .rule-card-special.y-card { background-color: var(--green-bg); }
+
+        .rule-card-special .example {
+            background-color: var(--surface);
         }
-        
-        .tip-box {
-            background-color: #e8f6f3;
-            border-left: 4px solid #1abc9c;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
-        }
-        
-        .warning-box {
-            background-color: #fdebd0;
-            border-left: 4px solid #f39c12;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
-        }
-        
-        .pronunciation-box {
-            background-color: #e8f4f8;
-            border-left: 4px solid #3498db;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
-        }
-        
+
+        /* Exemplos detalhados (2 colunas) */
         .examples-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 20px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
         }
-        
+
         .examples-column {
-            background-color: #f8f9fa;
             padding: 20px;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .examples-column.col-es { background-color: var(--blue-bg); }
+        .examples-column.col-ies { background-color: var(--green-bg); }
+
+        .examples-column .example {
+            background-color: var(--surface);
+        }
+
+        /* Cards de regras e pronúncia */
+        .rules-stack {
+            display: grid;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            background-color: var(--green-bg);
+        }
+
+        .rules-stack .rule-card:nth-child(3n+1) { background-color: var(--green-bg); }
+        .rules-stack .rule-card:nth-child(3n+2) { background-color: var(--blue-bg); }
+        .rules-stack .rule-card:nth-child(3n+3) { background-color: var(--purple-bg); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+        }
+
+        /* Dicas e avisos */
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .warning-box {
+            background-color: var(--orange-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child,
+        .warning-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .tip-box .example,
+        .warning-box .example {
+            background-color: var(--surface);
+        }
+
+        /* Vídeo horizontal */
+        .video-wrap {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+            background-color: var(--ink);
+        }
+
+        .video-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Exercícios */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .question p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
             border-radius: 8px;
+            outline: none;
         }
-        
-        .examples-column h3 {
-            text-align: center;
-            color: #e74c3c;
-            margin-bottom: 15px;
+
+        .question input[type="text"]:focus {
+            background-color: #FFFDF7;
+            box-shadow: 2px 2px 0 var(--ink);
         }
-        
-        footer {
-            text-align: center;
+
+        .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 13px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-check:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-check:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .result {
+            margin-top: 22px;
             padding: 20px;
-            background-color: #f1f1f1;
-            color: #666;
-            font-size: 0.9rem;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            display: none;
         }
-        
+
+        .result.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .result.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .result ul {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .result li {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode .conjugation-table th {
+            color: #FFFCF7;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .rule-card-special,
+        body.dark-mode .examples-column,
+        body.dark-mode .rule-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .warning-box,
+        body.dark-mode .question,
+        body.dark-mode .table-wrap,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn-check,
+        body.dark-mode .result,
+        body.dark-mode .video-wrap,
+        body.dark-mode .example,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .rule-highlight,
+        body.dark-mode .question input[type="text"] {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .question input[type="text"]:focus {
+            background-color: #27272A;
+        }
+
+        body.dark-mode .conjugation-table th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode .conjugation-table td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight,
+        body.dark-mode .rule-highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-            
-            .content {
-                padding: 20px;
-            }
-            
-            .rules-grid, .examples-grid {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .rules-grid,
+            .examples-grid,
+            .exercise-grid {
                 grid-template-columns: 1fr;
             }
-            
-            .conjugation-table {
-                font-size: 0.9rem;
-            }
         }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.dark-mode table tr, body.dark-mode tbody tr { background-color: #1e1e1e; }
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) - CORREÇÃO DE CONTRASTE */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        body.dark-mode .negative, body.dark-mode .negative-word { background-color: rgba(255, 82, 82, 0.2); color: #ff5252; }
-        
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.reading-mode table tr, body.reading-mode tbody tr { background-color: #FFFCF5; }
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) */
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        body.reading-mode .negative, body.reading-mode .negative-word { background-color: rgba(192, 57, 43, 0.1); color: #c0392b; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+    </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>SIMPLE PRESENT - HE/SHE/IT</h1>
-            <p class="subtitle">Regras do S, ES e IES para a terceira pessoa do singular</p>
-        </header>
-        
-        <div class="content">
-            <section id="introduction">
-                <h2>Introdução</h2>
-                <p>No <strong>Simple Present</strong> (Presente Simples), a terceira pessoa do singular (HE, SHE, IT) tem uma conjugação especial: adicionamos <strong>-S</strong>, <strong>-ES</strong> ou <strong>-IES</strong> ao final do verbo. Esta é uma das regras mais importantes do inglês!</p>
-                
-                <div class="example">
-                    <p>• I work → <span class="highlight">He works</span></p>
-                    <p>• You study → <span class="highlight">She studies</span></p>
-                    <p>• We watch → <span class="highlight">It watches</span></p>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <div class="topbar-right">
+                    <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                        <option value="light">☀️ Modo Claro</option>
+                        <option value="reading">📖 Modo Leitura</option>
+                        <option value="dark">🌙 Modo Escuro</option>
+                    </select>
                 </div>
-            </section>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-seedling"></i>
+                A1 – A2 · Básico
+            </span>
+            <h1>Simple Present – HE / SHE / IT</h1>
+            <p class="subtitle">Regras do -S, -ES e -IES para a terceira pessoa do singular</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Introdução -->
+        <section class="lesson-section" id="introduction">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-user-check"></i></span>
+                Introdução
+            </h2>
+            <p>No <strong>Simple Present</strong> (Presente Simples), a terceira pessoa do singular (<strong>HE, SHE, IT</strong>) tem uma conjugação especial: adicionamos <strong>-S</strong>, <strong>-ES</strong> ou <strong>-IES</strong> ao final do verbo. Esta é uma das regras mais importantes do inglês!</p>
             
-            <section id="basic-rule">
-                <h2>A Regra Básica: -S</h2>
-                
-                <div class="rule-card">
-                    <h3>Para a maioria dos verbos</h3>
-                    <p>Simplesmente adicionamos <span class="rule-highlight">-S</span> ao final do verbo:</p>
-                    <div class="example">
-                        <p>• work → <span class="highlight">works</span></p>
-                        <p>• play → <span class="highlight">plays</span></p>
-                        <p>• run → <span class="highlight">runs</span></p>
-                        <p>• like → <span class="highlight">likes</span></p>
-                        <p>• eat → <span class="highlight">eats</span></p>
-                    </div>
+            <div class="example">
+                <p>• I work &rarr; <span class="highlight">He works</span></p>
+                <p>• You study &rarr; <span class="highlight">She studies</span></p>
+                <p>• We watch &rarr; <span class="highlight">It watches</span></p>
+            </div>
+        </section>
+
+        <!-- Regra Básica -->
+        <section class="lesson-section" id="basic-rule">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-plus"></i></span>
+                A Regra Básica: -S
+            </h2>
+            
+            <div class="rule-card">
+                <h3>Para a maioria dos verbos</h3>
+                <p>Simplesmente adicionamos <span class="rule-highlight">-S</span> ao final do verbo:</p>
+                <div class="example">
+                    <p>• work &rarr; <span class="highlight">works</span></p>
+                    <p>• play &rarr; <span class="highlight">plays</span></p>
+                    <p>• run &rarr; <span class="highlight">runs</span></p>
+                    <p>• like &rarr; <span class="highlight">likes</span></p>
+                    <p>• eat &rarr; <span class="highlight">eats</span></p>
                 </div>
-                
-                <div class="conjugation-table">
+            </div>
+            
+            <div class="table-wrap">
+                <table class="conjugation-table">
                     <thead>
                         <tr>
                             <th>Pronome</th>
@@ -495,250 +695,267 @@
                             <td>She likes pizza.</td>
                         </tr>
                     </tbody>
-                </div>
-            </section>
+                </table>
+            </div>
+        </section>
+
+        <!-- Regras Especiais -->
+        <section class="lesson-section" id="special-rules">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                Regras Especiais
+            </h2>
             
-            <section id="special-rules">
-                <h2>Regras Especiais</h2>
-                
-                <div class="rules-grid">
-                    <div class="rule-card-special">
-                        <h3>Regra do -ES</h3>
-                        <p>Verbos terminados em:</p>
-                        <ul style="text-align: left; margin-top: 10px;">
-                            <li><strong>-SS</strong></li>
-                            <li><strong>-SH</strong></li>
-                            <li><strong>-CH</strong></li>
-                            <li><strong>-X</strong></li>
-                            <li><strong>-O</strong></li>
-                            <li><strong>-Z</strong></li>
-                        </ul>
-                        <div class="example">
-                            <p>watch → <span class="highlight">watches</span></p>
-                            <p>go → <span class="highlight">goes</span></p>
-                            <p>fix → <span class="highlight">fixes</span></p>
-                        </div>
-                    </div>
-                    
-                    <div class="rule-card-special">
-                        <h3>Regra do -IES</h3>
-                        <p>Verbos terminados em <strong>-Y</strong> precedido de consoante:</p>
-                        <p style="margin: 10px 0;">Removemos o -Y e adicionamos -IES</p>
-                        <div class="example">
-                            <p>study → <span class="highlight">studies</span></p>
-                            <p>try → <span class="highlight">tries</span></p>
-                            <p>fly → <span class="highlight">flies</span></p>
-                        </div>
-                    </div>
-                    
-                    <div class="rule-card-special">
-                        <h3>Exceção do -Y</h3>
-                        <p>Verbos terminados em <strong>-Y</strong> precedido de vogal:</p>
-                        <p style="margin: 10px 0;">Apenas adicionamos -S</p>
-                        <div class="example">
-                            <p>play → <span class="highlight">plays</span></p>
-                            <p>buy → <span class="highlight">buys</span></p>
-                            <p>enjoy → <span class="highlight">enjoys</span></p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="detailed-examples">
-                <h2>Exemplos Detalhados</h2>
-                
-                <div class="examples-grid">
-                    <div class="examples-column">
-                        <h3>Verbos com -ES</h3>
-                        <div class="example">
-                            <p><strong>watch</strong> → He <span class="highlight">watches</span> TV</p>
-                            <p><strong>wash</strong> → She <span class="highlight">washes</span> the car</p>
-                            <p><strong>go</strong> → It <span class="highlight">goes</span> fast</p>
-                            <p><strong>do</strong> → He <span class="highlight">does</span> homework</p>
-                            <p><strong>fix</strong> → She <span class="highlight">fixes</span> computers</p>
-                            <p><strong>kiss</strong> → He <span class="highlight">kisses</span> his mother</p>
-                        </div>
-                    </div>
-                    
-                    <div class="examples-column">
-                        <h3>Verbos com -IES</h3>
-                        <div class="example">
-                            <p><strong>study</strong> → She <span class="highlight">studies</span> English</p>
-                            <p><strong>try</strong> → He <span class="highlight">tries</span> hard</p>
-                            <p><strong>fly</strong> → It <span class="highlight">flies</span> high</p>
-                            <p><strong>cry</strong> → She <span class="highlight">cries</span> every day</p>
-                            <p><strong>carry</strong> → He <span class="highlight">carries</span> the bag</p>
-                            <p><strong>worry</strong> → She <span class="highlight">worries</span> a lot</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="pronunciation">
-                <h2>Pronúncia do -S</h2>
-                
-                <div class="pronunciation-box">
-                    <h3>Três sons diferentes para o -S</h3>
-                    
-                    <div class="rule-card">
-                        <h3>Som /s/ (surdo)</h3>
-                        <p>Após consoantes surdas: <strong>p, t, k, f, θ</strong></p>
-                        <div class="example">
-                            <p>• works → /wɜːr<strong>ks</strong>/</p>
-                            <p>• stops → /stɒ<strong>ps</strong>/</p>
-                            <p>• likes → /laɪ<strong>ks</strong>/</p>
-                            <p>• laughs → /læ<strong>fs</strong>/</p>
-                        </div>
-                    </div>
-                    
-                    <div class="rule-card">
-                        <h3>Som /z/ (sonoro)</h3>
-                        <p>Após vogais e consoantes sonoras: <strong>b, d, g, v, ð, l, m, n, ŋ, r</strong></p>
-                        <div class="example">
-                            <p>• plays → /pleɪ<strong>z</strong>/</p>
-                            <p>• goes → /ɡəʊ<strong>z</strong>/</p>
-                            <p>• lives → /lɪ<strong>vz</strong>/</p>
-                            <p>• runs → /rʌ<strong>nz</strong>/</p>
-                        </div>
-                    </div>
-                    
-                    <div class="rule-card">
-                        <h3>Som /ɪz/</h3>
-                        <p>Após os sons: <strong>s, z, ʃ, ʒ, tʃ, dʒ</strong></p>
-                        <div class="example">
-                            <p>• watches → /ˈwɒtʃ<strong>ɪz</strong>/</p>
-                            <p>• misses → /ˈmɪs<strong>ɪz</strong>/</p>
-                            <p>• fixes → /ˈfɪks<strong>ɪz</strong>/</p>
-                            <p>• washes → /ˈwɒʃ<strong>ɪz</strong>/</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="common-mistakes">
-                <h2>Erros Comuns e Dicas</h2>
-                
-                <div class="warning-box">
-                    <h3>⚠️ Cuidado com os verbos irregulares!</h3>
-                    <p>Alguns verbos são irregulares na terceira pessoa:</p>
-                    <div class="example">
-                        <p>• have → <span class="highlight">has</span></p>
-                        <p>• do → <span class="highlight">does</span></p>
-                        <p>• go → <span class="highlight">goes</span></p>
-                        <p>• be → <span class="highlight">is</span></p>
-                    </div>
-                </div>
-                
-                <div class="tip-box">
-                    <h3>🎯 Dica de Memorização</h3>
-                    <p>Lembre-se da frase: <strong>"She misses the bus that goes to school where she studies"</strong></p>
-                    <p>Esta frase contém 3 verbos com regras diferentes:</p>
-                    <ul style="margin-left: 20px; margin-top: 10px;">
-                        <li><strong>miss</strong> + ES → misses</li>
-                        <li><strong>go</strong> + ES → goes</li>
-                        <li><strong>study</strong> + IES → studies</li>
+            <div class="rules-grid">
+                <div class="rule-card-special es-card">
+                    <h3>Regra do -ES</h3>
+                    <p>Verbos terminados em:</p>
+                    <ul class="clean-list">
+                        <li><strong>-SS</strong></li>
+                        <li><strong>-SH</strong></li>
+                        <li><strong>-CH</strong></li>
+                        <li><strong>-X</strong></li>
+                        <li><strong>-O</strong></li>
+                        <li><strong>-Z</strong></li>
                     </ul>
-                </div>
-                
-                <div class="tip-box">
-                    <h3>💡 Verbos que terminam em -Y</h3>
-                    <p>Para saber se usa -S ou -IES, veja a letra ANTES do -Y:</p>
                     <div class="example">
-                        <p>• Consoante + Y = <strong>IES</strong><br>
-                           study (d = consoante) → studies</p>
-                        <p>• Vogal + Y = <strong>S</strong><br>
-                           play (a = vogal) → plays</p>
+                        <p>watch &rarr; <span class="highlight">watches</span></p>
+                        <p>go &rarr; <span class="highlight">goes</span></p>
+                        <p>fix &rarr; <span class="highlight">fixes</span></p>
                     </div>
                 </div>
-            </section>
+                
+                <div class="rule-card-special ies-card">
+                    <h3>Regra do -IES</h3>
+                    <p>Verbos terminados em <strong>-Y</strong> precedido de consoante:</p>
+                    <p>Removemos o <strong>-Y</strong> e adicionamos <strong>-IES</strong>.</p>
+                    <div class="example">
+                        <p>study &rarr; <span class="highlight">studies</span></p>
+                        <p>try &rarr; <span class="highlight">tries</span></p>
+                        <p>fly &rarr; <span class="highlight">flies</span></p>
+                    </div>
+                </div>
+                
+                <div class="rule-card-special y-card">
+                    <h3>Exceção do -Y</h3>
+                    <p>Verbos terminados em <strong>-Y</strong> precedido de vogal:</p>
+                    <p>Apenas adicionamos <strong>-S</strong>.</p>
+                    <div class="example">
+                        <p>play &rarr; <span class="highlight">plays</span></p>
+                        <p>buy &rarr; <span class="highlight">buys</span></p>
+                        <p>enjoy &rarr; <span class="highlight">enjoys</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exemplos Detalhados -->
+        <section class="lesson-section" id="detailed-examples">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-list-check"></i></span>
+                Exemplos Detalhados
+            </h2>
             
-              <!-- SECÇÃO DE VÍDEO / MÚSICA -->
-    <div class="teaching-section">
-        <h2>🎵 Ouça e Pratique</h2>
-        <p class="subtitle" style="margin-bottom: 15px;">Aperte o play para ouvir a música com o vocabulário desta aula.</p>
-        
-        <div class="grammar-box" style="padding: 20px;">
-            <!-- Player configurado para vídeo do YouTube no formato horizontal (16:9) -->
-            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            <div class="examples-grid">
+                <div class="examples-column col-es">
+                    <h3>Verbos com -ES</h3>
+                    <div class="example">
+                        <p><strong>watch</strong> &rarr; He <span class="highlight">watches</span> TV</p>
+                        <p><strong>wash</strong> &rarr; She <span class="highlight">washes</span> the car</p>
+                        <p><strong>go</strong> &rarr; It <span class="highlight">goes</span> fast</p>
+                        <p><strong>do</strong> &rarr; He <span class="highlight">does</span> homework</p>
+                        <p><strong>fix</strong> &rarr; She <span class="highlight">fixes</span> computers</p>
+                        <p><strong>kiss</strong> &rarr; He <span class="highlight">kisses</span> his mother</p>
+                    </div>
+                </div>
+                
+                <div class="examples-column col-ies">
+                    <h3>Verbos com -IES</h3>
+                    <div class="example">
+                        <p><strong>study</strong> &rarr; She <span class="highlight">studies</span> English</p>
+                        <p><strong>try</strong> &rarr; He <span class="highlight">tries</span> hard</p>
+                        <p><strong>fly</strong> &rarr; It <span class="highlight">flies</span> high</p>
+                        <p><strong>cry</strong> &rarr; She <span class="highlight">cries</span> every day</p>
+                        <p><strong>carry</strong> &rarr; He <span class="highlight">carries</span> the bag</p>
+                        <p><strong>worry</strong> &rarr; She <span class="highlight">worries</span> a lot</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pronúncia do -S -->
+        <section class="lesson-section" id="pronunciation">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-volume-high"></i></span>
+                Pronúncia do -S
+            </h2>
+            <p>Existem três sons diferentes para a terminação <strong>-S</strong> no inglês:</p>
+            
+            <div class="rules-stack">
+                <div class="rule-card">
+                    <h3>Som /s/ (surdo)</h3>
+                    <p>Após consoantes surdas: <strong>p, t, k, f, θ</strong></p>
+                    <div class="example">
+                        <p>• works &rarr; /wɜːr<strong>ks</strong>/</p>
+                        <p>• stops &rarr; /stɒ<strong>ps</strong>/</p>
+                        <p>• likes &rarr; /laɪ<strong>ks</strong>/</p>
+                        <p>• laughs &rarr; /læ<strong>fs</strong>/</p>
+                    </div>
+                </div>
+                
+                <div class="rule-card">
+                    <h3>Som /z/ (sonoro)</h3>
+                    <p>Após vogais e consoantes sonoras: <strong>b, d, g, v, ð, l, m, n, ŋ, r</strong></p>
+                    <div class="example">
+                        <p>• plays &rarr; /pleɪ<strong>z</strong>/</p>
+                        <p>• goes &rarr; /ɡəʊ<strong>z</strong>/</p>
+                        <p>• lives &rarr; /lɪ<strong>vz</strong>/</p>
+                        <p>• runs &rarr; /rʌ<strong>nz</strong>/</p>
+                    </div>
+                </div>
+                
+                <div class="rule-card">
+                    <h3>Som /ɪz/</h3>
+                    <p>Após os sons: <strong>s, z, ʃ, ʒ, tʃ, dʒ</strong></p>
+                    <div class="example">
+                        <p>• watches &rarr; /ˈwɒtʃ<strong>ɪz</strong>/</p>
+                        <p>• misses &rarr; /ˈmɪs<strong>ɪz</strong>/</p>
+                        <p>• fixes &rarr; /ˈfɪks<strong>ɪz</strong>/</p>
+                        <p>• washes &rarr; /ˈwɒʃ<strong>ɪz</strong>/</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Erros Comuns e Dicas -->
+        <section class="lesson-section" id="common-mistakes">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-lightbulb"></i></span>
+                Erros Comuns e Dicas
+            </h2>
+            
+            <div class="warning-box">
+                <h3>⚠️ Cuidado com os verbos irregulares!</h3>
+                <p>Alguns verbos são irregulares na terceira pessoa:</p>
+                <div class="example">
+                    <p>• have &rarr; <span class="highlight">has</span></p>
+                    <p>• do &rarr; <span class="highlight">does</span></p>
+                    <p>• go &rarr; <span class="highlight">goes</span></p>
+                    <p>• be &rarr; <span class="highlight">is</span></p>
+                </div>
+            </div>
+            
+            <div class="tip-box">
+                <h3>🎯 Dica de Memorização</h3>
+                <p>Lembre-se da frase: <strong>"She misses the bus that goes to school where she studies"</strong></p>
+                <p>Esta frase contém 3 verbos com regras diferentes:</p>
+                <ul class="clean-list">
+                    <li><strong>miss</strong> + ES &rarr; misses</li>
+                    <li><strong>go</strong> + ES &rarr; goes</li>
+                    <li><strong>study</strong> + IES &rarr; studies</li>
+                </ul>
+            </div>
+            
+            <div class="tip-box">
+                <h3>💡 Verbos que terminam em -Y</h3>
+                <p>Para saber se usa -S ou -IES, veja a letra <strong>ANTES</strong> do -Y:</p>
+                <div class="example">
+                    <p>• Consoante + Y = <strong>IES</strong> &rarr; study (d = consoante) &rarr; <strong>studies</strong></p>
+                    <p>• Vogal + Y = <strong>S</strong> &rarr; play (a = vogal) &rarr; <strong>plays</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vídeo / Música -->
+        <section class="lesson-section" id="video">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-music"></i></span>
+                Ouça e Pratique
+            </h2>
+            <p>Aperte o play para ouvir a música com o vocabulário desta aula.</p>
+            
+            <div class="video-wrap">
                 <iframe 
-                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
                     src="https://www.youtube.com/embed/Ko79yBrYnPM?si=BaKBooxuBh7pIzJG" 
                     title="YouTube video player" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                     allowfullscreen>
                 </iframe>
             </div>
-        </div>
-    </div>
+        </section>
+
+        <!-- Exercícios -->
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-to-square"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Complete as frases com a forma correta do verbo para <strong>HE</strong>, <strong>SHE</strong> ou <strong>IT</strong>:</p>
             
-            <section id="practice">
-                <h2>Exercícios Práticos</h2>
-                <p>Complete as frases com a forma correta do verbo para HE, SHE ou IT:</p>
-                
-                <div class="exercise">
-                    <div class="question">
-                        <p>1. She __________ (work) in an office.</p>
-                        <input type="text" id="q1" placeholder="Digite a forma correta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>2. He __________ (study) English every day.</p>
-                        <input type="text" id="q2" placeholder="Digite a forma correta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>3. It __________ (watch) TV all night.</p>
-                        <input type="text" id="q3" placeholder="Digite a forma correta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>4. She __________ (go) to school by bus.</p>
-                        <input type="text" id="q4" placeholder="Digite a forma correta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>5. He __________ (play) soccer on weekends.</p>
-                        <input type="text" id="q5" placeholder="Digite a forma correta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>6. She __________ (wash) the dishes.</p>
-                        <input type="text" id="q6" placeholder="Digite a forma correta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>7. He __________ (try) to learn French.</p>
-                        <input type="text" id="q7" placeholder="Digite a forma correta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>8. It __________ (fly) very high.</p>
-                        <input type="text" id="q8" placeholder="Digite a forma correta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>9. She __________ (do) her homework.</p>
-                        <input type="text" id="q9" placeholder="Digite a forma correta">
-                    </div>
-                    
-                    <div class="question">
-                        <p>10. He __________ (have) a big house.</p>
-                        <input type="text" id="q10" placeholder="Digite a forma correta">
-                    </div>
-                    
-                    <button id="checkAnswers">Verificar Respostas</button>
-                    
-                    <div class="result" id="result">
-                        <!-- Resultado será inserido aqui -->
-                    </div>
+            <div class="exercise-grid">
+                <div class="question">
+                    <p>1. She __________ (work) in an office.</p>
+                    <input type="text" id="q1" placeholder="Digite a forma correta">
                 </div>
-            </section>
-        </div>
-        
-        <footer>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
-        </footer>
-    </div>
+                
+                <div class="question">
+                    <p>2. He __________ (study) English every day.</p>
+                    <input type="text" id="q2" placeholder="Digite a forma correta">
+                </div>
+                
+                <div class="question">
+                    <p>3. It __________ (watch) TV all night.</p>
+                    <input type="text" id="q3" placeholder="Digite a forma correta">
+                </div>
+                
+                <div class="question">
+                    <p>4. She __________ (go) to school by bus.</p>
+                    <input type="text" id="q4" placeholder="Digite a forma correta">
+                </div>
+                
+                <div class="question">
+                    <p>5. He __________ (play) soccer on weekends.</p>
+                    <input type="text" id="q5" placeholder="Digite a forma correta">
+                </div>
+                
+                <div class="question">
+                    <p>6. She __________ (wash) the dishes.</p>
+                    <input type="text" id="q6" placeholder="Digite a forma correta">
+                </div>
+                
+                <div class="question">
+                    <p>7. He __________ (try) to learn French.</p>
+                    <input type="text" id="q7" placeholder="Digite a forma correta">
+                </div>
+                
+                <div class="question">
+                    <p>8. It __________ (fly) very high.</p>
+                    <input type="text" id="q8" placeholder="Digite a forma correta">
+                </div>
+                
+                <div class="question">
+                    <p>9. She __________ (do) her homework.</p>
+                    <input type="text" id="q9" placeholder="Digite a forma correta">
+                </div>
+                
+                <div class="question">
+                    <p>10. He __________ (have) a big house.</p>
+                    <input type="text" id="q10" placeholder="Digite a forma correta">
+                </div>
+            </div>
+
+            <button id="checkAnswers" class="btn-check">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Respostas
+            </button>
+            
+            <div class="result" id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
         document.getElementById('checkAnswers').addEventListener('click', function() {
@@ -765,9 +982,9 @@
                 
                 if (userAnswer === correctAnswer) {
                     correctCount++;
-                    resultHTML += `<li>Pergunta ${i}: <span style="color: green;">✓ Correto!</span></li>`;
+                    resultHTML += `<li>Pergunta ${i}: ✓ Correto!</li>`;
                 } else {
-                    resultHTML += `<li>Pergunta ${i}: <span style="color: red;">✗ Incorreto. A resposta correta é "${correctAnswer}".</span></li>`;
+                    resultHTML += `<li>Pergunta ${i}: ✗ Incorreto. A resposta correta é "${correctAnswer}".</li>`;
                 }
             }
             
@@ -789,36 +1006,15 @@
             resultDiv.style.display = 'block';
             resultDiv.innerHTML = resultHTML;
         });
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
 
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
             document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
             if (theme !== 'light') {
                 document.body.classList.add(theme + '-mode');
             }
-            
-            // Salva a escolha do aluno no navegador
             localStorage.setItem('preferredEnglishTheme', theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
             document.getElementById('themeSelect').value = savedTheme;
