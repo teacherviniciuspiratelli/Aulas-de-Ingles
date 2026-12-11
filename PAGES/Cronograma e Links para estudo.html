@@ -3,601 +3,955 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English Study Portal · Dark Edition</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Cronograma e Links de Estudo · Teacher Vinícius Piratelli</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
     <style>
         :root {
-            --bg: #070b14;
-            --bg-soft: #0d1424;
-            --card: #111a2e;
-            --border: #1e2a44;
-            --neon: #38bdf8;
-            --violet: #8b5cf6;
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #F59E0B;
         }
 
-        * { -webkit-tap-highlight-color: transparent; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg);
-            color: #e2e8f0;
-            background-image:
-                radial-gradient(ellipse 60% 40% at 15% 0%, rgba(56,189,248,0.10), transparent 60%),
-                radial-gradient(ellipse 50% 40% at 85% 10%, rgba(139,92,246,0.12), transparent 60%),
-                radial-gradient(ellipse 50% 30% at 50% 100%, rgba(16,185,129,0.06), transparent 60%);
-            background-attachment: fixed;
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        h1, h2, h3, .display { font-family: 'Space Grotesk', sans-serif; }
-
-        ::-webkit-scrollbar { width: 9px; height: 9px; }
-        ::-webkit-scrollbar-track { background: #0a1020; }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #334155, #1e293b);
-            border-radius: 8px;
-            border: 2px solid #0a1020;
-        }
-        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #38bdf8, #8b5cf6); }
-
-        /* ---------- GLASS / CARDS ---------- */
-        .glass {
-            background: rgba(17, 26, 46, 0.65);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(148, 163, 184, 0.10);
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
         }
 
-        .res-card {
-            position: relative;
-            background: linear-gradient(160deg, rgba(23,33,55,0.9), rgba(13,20,36,0.95));
-            border: 1px solid rgba(148,163,184,0.10);
-            border-radius: 1rem;
-            overflow: hidden;
-            transition: transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s, box-shadow .28s;
-        }
-        .res-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 1rem;
-            padding: 1px;
-            background: linear-gradient(135deg, var(--accent, #38bdf8), transparent 45%);
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor;
-                    mask-composite: exclude;
-            opacity: 0;
-            transition: opacity .28s;
-            pointer-events: none;
-        }
-        .res-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(148,163,184,0.18);
-            box-shadow: 0 18px 40px -18px rgba(0,0,0,0.8), 0 0 30px -12px var(--accent, #38bdf8);
-        }
-        .res-card:hover::before { opacity: 1; }
-
-        .res-card .glow-dot {
-            position: absolute;
-            top: -40px; right: -40px;
-            width: 120px; height: 120px;
-            border-radius: 50%;
-            background: var(--accent, #38bdf8);
-            filter: blur(55px);
-            opacity: .10;
-            transition: opacity .3s;
-            pointer-events: none;
-        }
-        .res-card:hover .glow-dot { opacity: .25; }
-
-        /* ---------- TOP PROGRESS BAR ---------- */
+        /* Barra de progresso no topo */
         #scroll-progress {
             position: fixed;
-            top: 0; left: 0;
-            height: 3px;
+            top: 0;
+            left: 0;
+            height: 4px;
             width: 0%;
             z-index: 100;
-            background: linear-gradient(90deg, #38bdf8, #8b5cf6, #f472b6);
-            box-shadow: 0 0 12px rgba(56,189,248,0.7);
+            background-color: var(--coral);
         }
 
-        /* ---------- SCHEDULE ---------- */
-        .day-card {
-            background: linear-gradient(165deg, rgba(23,33,55,0.85), rgba(11,17,31,0.95));
-            border: 1px solid rgba(148,163,184,0.10);
-            border-radius: 1rem;
-            transition: border-color .25s, transform .25s, box-shadow .25s;
-        }
-        .day-card:hover {
-            border-color: rgba(56,189,248,0.35);
-            box-shadow: 0 0 28px -10px rgba(56,189,248,0.35);
-        }
-        .day-card.is-today {
-            border-color: rgba(56,189,248,0.55);
-            box-shadow: 0 0 30px -10px rgba(56,189,248,0.5);
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 44px;
         }
 
-        select.dark-select {
-            background-color: #0b1324;
-            color: #e2e8f0;
-            border: 1px solid rgba(148,163,184,0.18);
-            transition: border-color .2s, box-shadow .2s;
-            appearance: none;
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
         }
-        select.dark-select:focus {
-            outline: none;
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56,189,248,0.15);
-        }
-        select.dark-select option { background: #0b1324; color: #e2e8f0; }
 
-        input[type="checkbox"].dark-check {
-            accent-color: #38bdf8;
-            width: 1.15rem; height: 1.15rem;
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
             cursor: pointer;
-        }
-
-        /* ---------- SEARCH ---------- */
-        .search-input {
-            background: rgba(11,19,36,0.9);
-            border: 1px solid rgba(148,163,184,0.15);
-            transition: border-color .2s, box-shadow .2s;
-        }
-        .search-input:focus {
             outline: none;
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56,189,248,0.12);
-        }
-        .search-input::placeholder { color: #475569; }
-
-        .filter-chip {
-            background: rgba(11,19,36,0.9);
-            border: 1px solid rgba(148,163,184,0.15);
-            color: #94a3b8;
-            transition: all .2s;
-            cursor: pointer;
-            user-select: none;
-        }
-        .filter-chip:hover { border-color: rgba(148,163,184,0.4); color: #e2e8f0; }
-        .filter-chip.active {
-            background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(139,92,246,0.2));
-            border-color: rgba(56,189,248,0.5);
-            color: #7dd3fc;
-            box-shadow: 0 0 18px -6px rgba(56,189,248,0.5);
         }
 
-        /* ---------- SECTION HEADERS ---------- */
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--orange-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 620px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Cabeçalhos de seção */
+        .sec-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
         .sec-head {
             display: flex;
             align-items: center;
-            gap: .85rem;
-            margin-bottom: 1.5rem;
+            gap: 14px;
+            margin-bottom: 22px;
         }
+
+        .sec-header-row .sec-head {
+            margin-bottom: 0;
+        }
+
         .sec-icon {
-            width: 2.75rem; height: 2.75rem;
-            display: grid; place-items: center;
-            border-radius: .85rem;
-            font-size: 1.1rem;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            color: #FFFFFF;
             flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-coral { background-color: var(--coral); }
+
+        .sec-head h2,
+        .sec-head h3 {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--ink);
+        }
+
+        .sec-sub {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4B5563;
+            margin-top: 2px;
+        }
+
+        /* Controles do Cronograma */
+        .schedule-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .name-input {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            width: 200px;
+            outline: none;
+        }
+
+        .name-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-white {
+            background-color: var(--surface);
+            color: var(--ink);
+        }
+
+        .btn-green {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        /* Grade do Cronograma */
+        .schedule-section {
+            margin-bottom: 56px;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .day-card {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .day-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .day-card.is-today {
+            background-color: var(--yellow);
+        }
+
+        .day-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .day-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .day-badge {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            background-color: var(--bg);
+            color: var(--ink);
+        }
+
+        .day-card.is-today .day-badge {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .day-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #4B5563;
+            margin-bottom: 6px;
+        }
+
+        .day-card.is-today .day-label {
+            color: #2D2A26;
+        }
+
+        .day-select {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 9px;
+            cursor: pointer;
+            outline: none;
+            margin-bottom: 16px;
+        }
+
+        .day-card.is-today .day-select {
+            background-color: var(--surface);
+        }
+
+        .duo-row {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 2px dashed var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .duo-check {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .duo-label {
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .duo-pill {
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* Seção de Recursos */
+        .resources-intro {
+            margin-bottom: 24px;
+        }
+
+        .resources-intro h2 {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .resources-intro p {
+            margin-top: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #4B5563;
+        }
+
+        /* Busca e filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 40px;
+        }
+
+        .search-wrap {
             position: relative;
-        }
-        .sec-icon::after {
-            content: '';
-            position: absolute; inset: 0;
-            border-radius: .85rem;
-            background: inherit;
-            filter: blur(14px);
-            opacity: .45;
-            z-index: -1;
-        }
-        .sec-line {
             flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(148,163,184,0.25), transparent);
+            min-width: 260px;
+            max-width: 420px;
         }
 
-        /* ---------- ANIMATIONS ---------- */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
+        .search-wrap i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
         }
-        .fade-up { animation: fadeUp .5s cubic-bezier(.2,.8,.2,1) both; }
 
-        @keyframes float {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 42px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
         }
-        .float { animation: float 6s ease-in-out infinite; }
 
-        @keyframes pulseGlow {
-            0%,100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.4); }
-            50% { box-shadow: 0 0 0 8px rgba(56,189,248,0); }
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
         }
-        .pulse-glow { animation: pulseGlow 2.5s infinite; }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-chip {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-chip:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-chip.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Categorias de recursos */
+        .resource-section {
+            margin-bottom: 48px;
+        }
+
+        [data-cat="reading"]   { --card-bg: var(--green-bg); }
+        [data-cat="listening"] { --card-bg: var(--blue-bg); }
+        [data-cat="watching"]  { --card-bg: var(--purple-bg); }
+        [data-cat="exercises"] { --card-bg: var(--orange-bg); }
+        [data-cat="speaking"]  { --card-bg: var(--pink-bg); }
+
+        .res-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .res-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .res-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0 var(--ink);
+        }
+
+        .res-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .res-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .res-icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .res-card h4 {
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .res-arrow {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+            flex-shrink: 0;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .res-card:hover .res-arrow {
+            background-color: var(--ink);
+            color: #FFFFFF;
+        }
+
+        .res-card p {
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1F2937;
+        }
+
+        .res-meta {
+            margin-top: 16px;
+        }
+
+        .res-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            background-color: var(--surface);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 56px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-bottom: 32px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 90;
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .toast-hide {
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+        }
 
         .toast-show {
             transform: translateY(0);
             opacity: 1;
         }
-        .toast-hide {
-            transform: translateY(20px);
-            opacity: 0;
+
+        .toast-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+            border: 2px solid var(--ink);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
         }
 
-        .hidden-card { display: none !important; }
-
-        /* gradient text */
-        .grad-text {
-            background: linear-gradient(120deg, #38bdf8, #8b5cf6 55%, #f472b6);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-		.fade-exit-active {
-            opacity: 0;
-            transform: translateY(10px);
-            transition: opacity 300ms, transform 300ms;
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
+        .toast h4 {
+            font-size: 14px;
+            font-weight: 800;
         }
 
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        /* Fundos Principais (Ecrã e Secções Maiores) */
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        /* Caixas Internas, Cartões, Listas e Destaques */
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        /* Títulos, Nomes em Destaque e Textos Escuros Antigos */
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        /* Textos Secundários, Traduções e Contextos */
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
+        .toast p {
+            font-size: 12px;
+            font-weight: 600;
         }
 
-        /* Campos de Preenchimento, Pesquisa e Botões de Filtro */
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* Tabelas */
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* Destaques de Cor Suave (Highlights) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        
-        /* Rodapé */
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
         }
 
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
         }
 
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
         }
 
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
         }
 
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .sec-sub,
+        body.dark-mode .resources-intro p,
+        body.dark-mode .day-label,
+        body.dark-mode .res-card p {
+            color: #D4D4D8;
         }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
+
+        body.dark-mode .day-card,
+        body.dark-mode .res-card,
+        body.dark-mode .res-icon-box,
+        body.dark-mode .res-arrow,
+        body.dark-mode .res-tag,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-icon,
+        body.dark-mode .name-input,
+        body.dark-mode .btn,
+        body.dark-mode .day-badge,
+        body.dark-mode .day-select,
+        body.dark-mode .duo-pill,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-chip,
+        body.dark-mode .empty-state,
+        body.dark-mode .toast,
+        body.dark-mode .toast-icon {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
         }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
 
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
+        body.dark-mode .duo-row {
+            border-top-color: #52525B;
+        }
 
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
-	<!-- COLOQUE ESTA LINHA AQUI -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+        body.dark-mode .filter-chip.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .res-card:hover .res-arrow {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .name-input { width: 100%; }
+            .res-grid,
+            .schedule-grid { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
-<body class="antialiased min-h-screen relative">
+<body>
 
-    <!-- Scroll progress -->
     <div id="scroll-progress"></div>
 
     <!-- ================= HEADER ================= -->
-    <header class="relative overflow-hidden">
-        <div class="absolute inset-0 pointer-events-none">
-            <div class="absolute -top-40 -left-40 w-[34rem] h-[34rem] rounded-full bg-sky-500/10 blur-[120px]"></div>
-            <div class="absolute -top-32 right-0 w-[30rem] h-[30rem] rounded-full bg-violet-500/10 blur-[120px]"></div>
-        </div>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16">
-            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
-                <div class="fade-up">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase glass text-sky-300 mb-5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-sky-400 pulse-glow"></span>
-                        Plataforma de estudos
-                    </div>
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
-                        <span class="grad-text">English Study</span><br>
-                        <span class="text-slate-100">Portal</span>
-                    </h1>
-                    <p class="mt-5 text-slate-400 text-base md:text-lg max-w-xl leading-relaxed">
-                        Seu cronograma personalizado e diretório de recursos. Evolua em leitura, escuta, fala e muito mais — todos os dias.
-                    </p>
-                </div>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
 
-                
-            </div>
+            <span class="level-pill">
+                <i class="fa-solid fa-calendar-check"></i>
+                Planejamento Diário
+            </span>
+            <h1>Cronograma e Links de Estudo</h1>
+            <p class="subtitle">
+                Monte sua rotina semanal de estudos, gere a imagem para o WhatsApp e explore os melhores recursos gratuitos separados por habilidade.
+            </p>
         </div>
     </header>
 
     <!-- ================= MAIN ================= -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+    <main class="container">
 
         <!-- ========== SCHEDULE ========== -->
-        <section class="mb-20 fade-up" style="animation-delay:.15s">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                <div class="sec-head !mb-0">
-                    <div class="sec-icon bg-gradient-to-br from-indigo-500 to-violet-600 text-white">
+        <section class="schedule-section">
+            <div class="sec-header-row">
+                <div class="sec-head">
+                    <div class="sec-icon bg-purple">
                         <i class="fa-regular fa-calendar-check"></i>
                     </div>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-100">Weekly Schedule</h2>
-                        <p class="text-sm text-slate-500 mt-0.5">Personalize sua rotina. 15 min de Duolingo todos os dias.</p>
+                        <h2>Weekly Schedule</h2>
+                        <p class="sec-sub">Personalize sua rotina. 15 min de Duolingo todos os dias.</p>
                     </div>
                 </div>
-                <div class="flex flex-col sm:flex-row items-center gap-3 mt-4 sm:mt-0">
-    <!-- Campo do Nome do Aluno -->
-    <input type="text" id="student-name" placeholder="Nome do Aluno" 
-           class="bg-slate-800 border border-slate-700 text-slate-200 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-sky-500 w-full sm:w-48 transition-colors">
-    
-    <!-- Botão de Salvar Local -->
-    <button onclick="saveSchedule()" title="Salvar apenas neste navegador"
-        class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all active:scale-95">
-        <i class="fa-solid fa-floppy-disk text-slate-400"></i>
-        Salvar
-    </button>
 
-    <!-- Botão de Baixar Imagem -->
-    <button onclick="downloadScheduleImage(event)" 
-        class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 transition-all active:scale-95">
-        <i class="fa-brands fa-whatsapp text-lg group-hover:scale-110 transition-transform"></i>
-        Gerar p/ WhatsApp
-    </button>
-</div>
+                <div class="schedule-actions">
+                    <input type="text" id="student-name" class="name-input" placeholder="Nome do Aluno">
+
+                    <button onclick="saveSchedule()" class="btn btn-white" title="Salvar neste navegador">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Salvar
+                    </button>
+
+                    <button onclick="downloadScheduleImage(event)" class="btn btn-green">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 16px;"></i>
+                        Gerar p/ WhatsApp
+                    </button>
+                </div>
             </div>
 
-            <div id="schedule-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+            <div id="schedule-grid" class="schedule-grid"></div>
         </section>
 
         <!-- ========== RESOURCES ========== -->
         <section>
-            <div class="text-center mb-10 fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-100">Study Resources</h2>
-                <p class="text-slate-400 mt-3 max-w-2xl mx-auto">Explore os melhores links separados por habilidades. Use a busca para achar rapidamente.</p>
+            <div class="resources-intro">
+                <h2>Study Resources</h2>
+                <p>Explore os melhores links separados por habilidades. Use a busca ou os filtros para encontrar rapidamente.</p>
             </div>
 
-            <!-- Search + filters -->
-            <div class="sticky top-4 z-30 mb-10 fade-up" style="animation-delay:.1s">
-                <div class="glass rounded-2xl p-4 shadow-2xl shadow-black/40">
-                    <div class="flex flex-col md:flex-row gap-4">
-                        <div class="relative flex-1">
-                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-                            <input id="search-input" type="text" placeholder="Buscar recurso, site ou descrição..."
-                                class="search-input w-full rounded-xl pl-11 pr-4 py-3 text-sm text-slate-200">
-                        </div>
-                        <div id="filters" class="flex flex-wrap items-center gap-2">
-                            <button class="filter-chip active rounded-lg px-4 py-2 text-xs font-semibold" data-filter="all">Todos</button>
-                            <button class="filter-chip rounded-lg px-4 py-2 text-xs font-semibold" data-filter="reading">📖 Reading</button>
-                            <button class="filter-chip rounded-lg px-4 py-2 text-xs font-semibold" data-filter="listening">🎧 Listening</button>
-                            <button class="filter-chip rounded-lg px-4 py-2 text-xs font-semibold" data-filter="watching">🎬 Watching</button>
-                            <button class="filter-chip rounded-lg px-4 py-2 text-xs font-semibold" data-filter="exercises">✏️ Exercises</button>
-                            <button class="filter-chip rounded-lg px-4 py-2 text-xs font-semibold" data-filter="speaking">🗣️ Speaking</button>
-                        </div>
-                    </div>
+            <!-- Busca e filtros -->
+            <div class="controls">
+                <div class="search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="search-input" type="text" class="search-input" placeholder="Buscar recurso, site ou descrição...">
+                </div>
+
+                <div id="filters" class="filters">
+                    <button class="filter-chip active" data-filter="all">Todos</button>
+                    <button class="filter-chip" data-filter="reading">📖 Reading</button>
+                    <button class="filter-chip" data-filter="listening">🎧 Listening</button>
+                    <button class="filter-chip" data-filter="watching">🎬 Watching</button>
+                    <button class="filter-chip" data-filter="exercises">✏️ Exercises</button>
+                    <button class="filter-chip" data-filter="speaking">🗣️ Speaking</button>
                 </div>
             </div>
 
-            <div id="no-results" class="hidden text-center py-16">
-                <i class="fa-regular fa-face-frown text-5xl text-slate-700"></i>
-                <p class="text-slate-500 mt-4">Nenhum recurso encontrado.</p>
+            <div id="no-results" class="empty-state hidden">
+                Nenhum recurso encontrado para essa busca.
             </div>
 
             <!-- READING -->
-            <div class="mb-14 resource-section" data-cat="reading">
+            <div class="resource-section" data-cat="reading">
                 <div class="sec-head">
-                    <div class="sec-icon bg-gradient-to-br from-emerald-500 to-teal-600 text-white"><i class="fa-solid fa-book-open"></i></div>
+                    <div class="sec-icon bg-green"><i class="fa-solid fa-book-open"></i></div>
                     <div>
-                        <h3 class="text-xl font-bold text-slate-100">Reading</h3>
-                        <p class="text-sm text-slate-500">Leitura</p>
+                        <h3>Reading</h3>
+                        <p class="sec-sub">Leitura</p>
                     </div>
-                    <div class="sec-line"></div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="grid-reading"></div>
+                <div class="res-grid" id="grid-reading"></div>
             </div>
 
             <!-- LISTENING -->
-            <div class="mb-14 resource-section" data-cat="listening">
+            <div class="resource-section" data-cat="listening">
                 <div class="sec-head">
-                    <div class="sec-icon bg-gradient-to-br from-sky-500 to-blue-600 text-white"><i class="fa-solid fa-headphones"></i></div>
+                    <div class="sec-icon bg-blue"><i class="fa-solid fa-headphones"></i></div>
                     <div>
-                        <h3 class="text-xl font-bold text-slate-100">Listening</h3>
-                        <p class="text-sm text-slate-500">Escutar</p>
+                        <h3>Listening</h3>
+                        <p class="sec-sub">Escutar</p>
                     </div>
-                    <div class="sec-line"></div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="grid-listening"></div>
+                <div class="res-grid" id="grid-listening"></div>
             </div>
 
             <!-- WATCHING -->
-            <div class="mb-14 resource-section" data-cat="watching">
+            <div class="resource-section" data-cat="watching">
                 <div class="sec-head">
-                    <div class="sec-icon bg-gradient-to-br from-violet-500 to-purple-600 text-white"><i class="fa-solid fa-video"></i></div>
+                    <div class="sec-icon bg-purple"><i class="fa-solid fa-video"></i></div>
                     <div>
-                        <h3 class="text-xl font-bold text-slate-100">Watching</h3>
-                        <p class="text-sm text-slate-500">Assistir</p>
+                        <h3>Watching</h3>
+                        <p class="sec-sub">Assistir</p>
                     </div>
-                    <div class="sec-line"></div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="grid-watching"></div>
+                <div class="res-grid" id="grid-watching"></div>
             </div>
 
             <!-- EXERCISES -->
-            <div class="mb-14 resource-section" data-cat="exercises">
+            <div class="resource-section" data-cat="exercises">
                 <div class="sec-head">
-                    <div class="sec-icon bg-gradient-to-br from-amber-500 to-orange-600 text-white"><i class="fa-solid fa-pencil"></i></div>
+                    <div class="sec-icon bg-orange"><i class="fa-solid fa-pencil"></i></div>
                     <div>
-                        <h3 class="text-xl font-bold text-slate-100">Exercises</h3>
-                        <p class="text-sm text-slate-500">Exercícios</p>
+                        <h3>Exercises</h3>
+                        <p class="sec-sub">Exercícios</p>
                     </div>
-                    <div class="sec-line"></div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="grid-exercises"></div>
+                <div class="res-grid" id="grid-exercises"></div>
             </div>
 
             <!-- SPEAKING -->
-            <div class="mb-6 resource-section" data-cat="speaking">
+            <div class="resource-section" data-cat="speaking">
                 <div class="sec-head">
-                    <div class="sec-icon bg-gradient-to-br from-rose-500 to-pink-600 text-white"><i class="fa-solid fa-comments"></i></div>
+                    <div class="sec-icon bg-pink"><i class="fa-solid fa-comments"></i></div>
                     <div>
-                        <h3 class="text-xl font-bold text-slate-100">Speaking</h3>
-                        <p class="text-sm text-slate-500">Falar</p>
+                        <h3>Speaking</h3>
+                        <p class="sec-sub">Falar</p>
                     </div>
-                    <div class="sec-line"></div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="grid-speaking"></div>
+                <div class="res-grid" id="grid-speaking"></div>
             </div>
         </section>
     </main>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="border-t border-slate-800/60 mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="text-slate-500 text-sm font-medium tracking-wide">
-                Criação por Vinicius Piratelli &copy; Direitos reservados - 2026
-            </p>
-            <div class="flex items-center gap-3 text-slate-600">
-                <i class="fa-brands fa-html5"></i>
-                <i class="fa-brands fa-css3-alt"></i>
-                <i class="fa-brands fa-js"></i>
-                <i class="fa-brands fa-tailwind-css"></i>
-            </div>
-        </div>
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
     </footer>
 
     <!-- ================= TOAST ================= -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 toast-hide transition-all duration-300">
-        <div class="glass rounded-2xl px-5 py-4 flex items-center gap-4 shadow-2xl shadow-black/50 border border-emerald-500/30">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 grid place-items-center">
-                <i class="fa-solid fa-check text-emerald-400"></i>
-            </div>
-            <div>
-                <h4 class="font-bold text-sm text-slate-100">Salvo com sucesso!</h4>
-                <p class="text-xs text-slate-400">Seu cronograma foi atualizado.</p>
-            </div>
+    <div id="toast" class="toast toast-hide">
+        <div class="toast-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <h4>Salvo com sucesso!</h4>
+            <p>Seu cronograma foi atualizado.</p>
         </div>
     </div>
 
     <!-- ================= JS ================= -->
     <script>
-        /* ==========================================================
-           DATA
-        ========================================================== */
         const RESOURCES = {
             reading: [
                 { title: "Breaking News English", url: "https://breakingnewsenglish.com/", desc: "Notícias atuais em até 7 níveis de dificuldade. Ganhe vocabulário gradativamente.", tag: "7 níveis", icon: "fa-newspaper" },
@@ -609,8 +963,8 @@
                 { title: "English e-Reader", url: "https://english-e-reader.net/", desc: "Centenas de livros gratuitos divididos por nível de proficiência.", tag: "Gratuito", icon: "fa-book-reader" },
                 { title: "The Little Prince in Levels", url: "https://www.thelittleprinceinlevels.com/", desc: "O Pequeno Príncipe adaptado de forma progressiva para estudantes.", tag: "Clássico", icon: "fa-star" },
                 { title: "ReadTheory", url: "https://readtheory.org/", desc: "Textos de leitura que se adaptam automaticamente ao nível do aluno, acompanhados de quizzes de compreensão.", tag: "IA Adaptativa", icon: "fa-brain" },
-                { title: "The Times in Plain English", url: "https://www.thetimesinplainenglish.com/", desc: "Notícias reais de jornais famosos (como o NYT) reescritas com vocabulário simples e frases diretas.", tag: "Notícias Simples", icon: "fa-newspaper" },            
-           ],
+                { title: "The Times in Plain English", url: "https://www.thetimesinplainenglish.com/", desc: "Notícias reais de jornais famosos (como o NYT) reescritas com vocabulário simples e frases diretas.", tag: "Notícias Simples", icon: "fa-newspaper" }
+            ],
             listening: [
                 { title: "BBC 6 Minute English", url: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english", desc: "Podcast curto onde dois apresentadores discutem temas curiosos e explicam vocabulário.", tag: "Podcast", icon: "fa-microphone" },
                 { title: "Randall's ESL Cyber Listening Lab", url: "https://www.esl-lab.com/", desc: "Áudios de conversas cotidianas divididos por níveis, com testes de compreensão.", tag: "Fácil–Difícil", icon: "fa-headphones" },
@@ -618,11 +972,11 @@
                 { title: "News in Levels (Audio)", url: "https://www.newsinlevels.com/", desc: "Narração das notícias em diferentes velocidades para treinar o ouvido.", tag: "Áudio", icon: "fa-volume-high" },
                 { title: "AgendaWeb Listening", url: "https://agendaweb.org/listening-exercises.html", desc: "Exercícios de áudio, ditados e podcasts curtos com quizzes.", tag: "Exercícios", icon: "fa-list-check" },
                 { title: "ELLLO Audio Library", url: "https://elllo.org/english/levels/index.htm", desc: "Lições de áudio com pessoas do mundo todo, com transcrições e quizzes.", tag: "Global", icon: "fa-earth-americas" },
-                { title: "Spotify Podcasts", url: "https://open.spotify.com/", desc: "Imersão passiva e ativa com podcasts focados em estudantes de inglês.", tag: "Imersão", icon: "fa-spotify" },
+                { title: "Spotify Podcasts", url: "https://open.spotify.com/", desc: "Imersão passiva e ativa com podcasts focados em estudantes de inglês.", tag: "Imersão", icon: "fa-music" },
                 { title: "LyricsTraining", url: "https://lyricstraining.com/", desc: "Complete as letras das suas músicas favoritas enquanto aprende inglês.", tag: "Música", icon: "fa-music" },
                 { title: "American English Podcast", url: "https://americanenglishpodcast.com/category/5-minute-english/", desc: "Episódios de 5 minutos sobre cultura e língua americana.", tag: "5 min", icon: "fa-clock" },
                 { title: "TED Talks", url: "https://www.ted.com/", desc: "Palestras inspiradoras sobre diversos temas globais. O player possui legendas interativas e transcrição linha a linha.", tag: "B1–C2", icon: "fa-lightbulb" },
-                { title: "Culips ESL Podcast", url: "https://esl.culips.com/", desc: "Podcasts com falantes nativos canadenses focados no inglês do dia a dia, gírias e expressões idiomáticas naturais.", tag: "Inglês Real", icon: "fa-podcast" },
+                { title: "Culips ESL Podcast", url: "https://esl.culips.com/", desc: "Podcasts com falantes nativos canadenses focados no inglês do dia a dia, gírias e expressões idiomáticas naturais.", tag: "Inglês Real", icon: "fa-podcast" }
             ],
             watching: [
                 { title: "EngVid", url: "https://www.engvid.com/", desc: "Centenas de videoaulas gratuitas de professores nativos: gramática, gírias, pronúncia.", tag: "Videoaulas", icon: "fa-chalkboard-user" },
@@ -633,7 +987,7 @@
                 { title: "ELLLO Video", url: "https://elllo.org/video/", desc: "Vídeos curtos de falantes nativos e não-nativos respondendo perguntas do cotidiano.", tag: "Cotidiano", icon: "fa-video" },
                 { title: "Fluente Sem Diploma", url: "https://www.youtube.com/@FluentesemDiploma", desc: "Dicas metodológicas de como estudar sozinho e se tornar fluente.", tag: "Metodologia", icon: "fa-graduation-cap" },
                 { title: "Inglês Animado", url: "https://www.youtube.com/@Inglessanimado", desc: "Aulas, diálogos e histórias curtas animadas. Excelente para treinar o ouvido e reter vocabulário visualmente.", tag: "Animações", icon: "fa-play-circle" },
-                { title: "TED-Ed", url: "https://www.youtube.com/@TEDEd", desc: "Animações de 5 minutos sobre ciência, história, enigmas e curiosidades, perfeitas para expandir o vocabulário.", tag: "Curiosidades", icon: "fa-film" },
+                { title: "TED-Ed", url: "https://www.youtube.com/@TEDEd", desc: "Animações de 5 minutos sobre ciência, história, enigmas e curiosidades, perfeitas para expandir o vocabulário.", tag: "Curiosidades", icon: "fa-film" }
             ],
             exercises: [
                 { title: "Test-English", url: "https://test-english.com/", desc: "Testes e exercícios separados por níveis (A1 ao C1): gramática, vocabulário, leitura e escuta.", tag: "A1–C1", icon: "fa-clipboard-check" },
@@ -646,7 +1000,7 @@
                 { title: "Loecsen", url: "https://www.loecsen.com/pt", desc: "Vocabulário rápido e expressões essenciais úteis para viagens.", tag: "Viagem", icon: "fa-plane" },
                 { title: "Oxford Learner's Dictionary", url: "https://www.oxfordlearnersdictionaries.com/us/", desc: "Dicionário indispensável com significados, exemplos e pronúncia exata.", tag: "Dicionário", icon: "fa-book" },
                 { title: "Cambridge English Activities", url: "https://www.cambridgeenglish.org/learning-english/activities-for-learners/", desc: "Dezenas de atividades gratuitas e oficiais de Cambridge filtradas por nível (A1 ao C2) e habilidade.", tag: "Oficial", icon: "fa-certificate" },
-                { title: "Woodward English", url: "https://www.woodwardenglish.com/", desc: "Artigos e quizzes de gramática/vocabulário altamente visuais, com gráficos e tabelas fáceis de entender.", tag: "Visual", icon: "fa-check-double" },
+                { title: "Woodward English", url: "https://www.woodwardenglish.com/", desc: "Artigos e quizzes de gramática/vocabulário altamente visuais, com gráficos e tabelas fáceis de entender.", tag: "Visual", icon: "fa-check-double" }
             ],
             speaking: [
                 { title: "Speechling", url: "https://speechling.com/", desc: "Ouça um nativo, grave sua voz repetindo e receba feedback (versão gratuita e paga).", tag: "Pronúncia", icon: "fa-microphone-lines" },
@@ -657,16 +1011,8 @@
                 { title: "YouGlish", url: "https://pt.youglish.com/", desc: "Digite uma palavra e veja cortes de vídeos do YouTube onde ela é pronunciada em contexto.", tag: "Contexto real", icon: "fa-magnifying-glass" },
                 { title: "Dica de Pronúncia", url: "https://www.youtube.com/watch?v=topBLaz4zgk", desc: "Técnicas práticas de shadowing e repetição para melhorar o speaking sozinho.", tag: "Shadowing", icon: "fa-lightbulb" },
                 { title: "TalkEnglish", url: "https://www.talkenglish.com/", desc: "Focado inteiramente na fluência, com centenas de diálogos e estruturas prontas para o aluno ouvir e repetir em voz alta.", tag: "Fluência", icon: "fa-comment-medical" },
-                { title: "IA Voice Chat (Apps)", url: "https://gemini.google.com/", desc: "Dica de uso: Utilize o modo de voz no aplicativo do celular (Gemini ou ChatGPT) para treinar conversação livre sem julgamentos.", tag: "Treino IA", icon: "fa-robot" },
+                { title: "IA Voice Chat (Apps)", url: "https://gemini.google.com/", desc: "Dica de uso: Utilize o modo de voz no aplicativo do celular (Gemini ou ChatGPT) para treinar conversação livre sem julgamentos.", tag: "Treino IA", icon: "fa-robot" }
             ]
-        };
-
-        const CAT_META = {
-            reading:   { accent: "#34d399", label: "Reading" },
-            listening: { accent: "#38bdf8", label: "Listening" },
-            watching:  { accent: "#a78bfa", label: "Watching" },
-            exercises: { accent: "#fbbf24", label: "Exercises" },
-            speaking:  { accent: "#fb7185", label: "Speaking" },
         };
 
         const ACTIVITY_OPTIONS = [
@@ -675,13 +1021,13 @@
         ];
 
         const BASE_SCHEDULE = [
-            { day: "Monday/Segunda",   defaultTask: "Class",            hasDuolingo: true },
-            { day: "Tuesday/Terça",     defaultTask: "Watching (15 min)", hasDuolingo: true },
-            { day: "Wednesday/Quarta",    defaultTask: "Listening (15 min)", hasDuolingo: true },
-            { day: "Thursday/Quinta",    defaultTask: "Exercises (15 min)", hasDuolingo: true },
-            { day: "Friday/Sexta",     defaultTask: "Reading (15 min)",   hasDuolingo: true },
-            { day: "Saturday/Sábado",    defaultTask: "Speaking (15 min)",  hasDuolingo: true },
-            { day: "Sunday/Domingo",   defaultTask: "Joker",              hasDuolingo: true },
+            { day: "Monday / Segunda",    defaultTask: "Class",              hasDuolingo: true },
+            { day: "Tuesday / Terça",     defaultTask: "Watching (15 min)",  hasDuolingo: true },
+            { day: "Wednesday / Quarta",  defaultTask: "Listening (15 min)", hasDuolingo: true },
+            { day: "Thursday / Quinta",   defaultTask: "Exercises (15 min)", hasDuolingo: true },
+            { day: "Friday / Sexta",      defaultTask: "Reading (15 min)",   hasDuolingo: true },
+            { day: "Saturday / Sábado",   defaultTask: "Speaking (15 min)",  hasDuolingo: true },
+            { day: "Sunday / Domingo",    defaultTask: "Joker",              hasDuolingo: true }
         ];
 
         const STORAGE_KEY = "esp_schedule_v2";
@@ -689,33 +1035,21 @@
         /* ==========================================================
            RENDER RESOURCES
         ========================================================== */
-        function cardHTML(item, cat) {
-            const meta = CAT_META[cat];
+        function cardHTML(item) {
             return `
-                <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-                   class="res-card p-5 group block"
-                   style="--accent:${meta.accent}">
-                    <div class="glow-dot"></div>
-                    <div class="relative flex items-start gap-4">
-                        <div class="w-11 h-11 rounded-xl grid place-items-center flex-shrink-0 border"
-                             style="background:${meta.accent}1a; border-color:${meta.accent}40;">
-                            <i class="fa-solid ${item.icon}" style="color:${meta.accent}"></i>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-start justify-between gap-2">
-                                <h4 class="text-base font-bold text-slate-100 group-hover:text-white transition-colors leading-snug">
-                                    ${item.title}
-                                </h4>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-600 group-hover:text-slate-300 transition-colors mt-1 flex-shrink-0"></i>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="res-card">
+                    <div>
+                        <div class="res-top">
+                            <div class="res-title-wrap">
+                                <span class="res-icon-box"><i class="fa-solid ${item.icon}"></i></span>
+                                <h4>${item.title}</h4>
                             </div>
-                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">${item.desc}</p>
-                            <div class="mt-3">
-                                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md"
-                                      style="background:${meta.accent}1a; color:${meta.accent}">
-                                    ${item.tag}
-                                </span>
-                            </div>
+                            <span class="res-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                         </div>
+                        <p>${item.desc}</p>
+                    </div>
+                    <div class="res-meta">
+                        <span class="res-tag">${item.tag}</span>
                     </div>
                 </a>`;
         }
@@ -724,7 +1058,7 @@
             Object.entries(RESOURCES).forEach(([cat, items]) => {
                 const grid = document.getElementById(`grid-${cat}`);
                 if (!grid) return;
-                grid.innerHTML = items.map(it => cardHTML(it, cat)).join("");
+                grid.innerHTML = items.map(it => cardHTML(it)).join("");
             });
         }
 
@@ -747,12 +1081,11 @@
                     const text = card.textContent.toLowerCase();
                     const textMatch = !q || text.includes(q);
                     const show = catMatch && textMatch;
-                    card.parentElement.classList.toggle("hidden-card", !show);
+                    card.classList.toggle("hidden", !show);
                     if (show) visibleInSection++;
                 });
 
-                // esconde seção inteira se nenhum card visível
-                section.classList.toggle("hidden-card", !catMatch || visibleInSection === 0);
+                section.classList.toggle("hidden", !catMatch || visibleInSection === 0);
                 if (catMatch && visibleInSection > 0) anyVisible = true;
             });
 
@@ -777,12 +1110,18 @@
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return null;
-                return JSON.parse(raw);
+                const parsed = JSON.parse(raw);
+
+                if (parsed.schedule) {
+                    const nameInput = document.getElementById("student-name");
+                    if (nameInput && parsed.name) nameInput.value = parsed.name;
+                    return parsed.schedule;
+                }
+                return parsed;
             } catch { return null; }
         }
 
         function getTodayIndex() {
-            // 0 = domingo ... 6 = sábado -> nosso array começa na segunda
             return (new Date().getDay() + 6) % 7;
         }
 
@@ -799,36 +1138,23 @@
                 const isToday = i === todayIdx;
 
                 const card = document.createElement("div");
-                card.className = `day-card p-5 flex flex-col ${isToday ? "is-today" : ""}`;
+                card.className = `day-card ${isToday ? "is-today" : ""}`;
 
                 card.innerHTML = `
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500/20 to-violet-500/20 border border-slate-700/60 grid place-items-center">
-                                <i class="fa-regular fa-calendar text-sm ${isToday ? 'text-sky-400' : 'text-slate-400'}"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-slate-100 text-sm">${item.day}</h3>
-                                ${isToday ? '<p class="text-[10px] text-sky-400 font-semibold uppercase tracking-wider">Hoje</p>' : '<p class="text-[10px] text-slate-600 uppercase tracking-wider">Dia</p>'}
-                            </div>
-                        </div>
-                        <span class="w-2 h-2 rounded-full ${isToday ? 'bg-sky-400 pulse-glow' : 'bg-slate-700'}"></span>
+                    <div class="day-top">
+                        <h3 class="day-title">${item.day}</h3>
+                        <span class="day-badge">${isToday ? "Hoje" : "Dia"}</span>
                     </div>
 
-                    <div class="mb-4 flex-grow">
-                        <label class="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Atividade principal</label>
-                        <div class="relative">
-                            <select id="select-${i}" class="dark-select w-full rounded-lg py-2.5 px-3 text-sm cursor-pointer">
-                                ${ACTIVITY_OPTIONS.map(opt => `<option value="${opt}" ${opt === task ? "selected" : ""}>${opt}</option>`).join("")}
-                            </select>
-                            <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-500 pointer-events-none"></i>
-                        </div>
-                    </div>
+                    <label class="day-label" for="select-${i}">Atividade principal</label>
+                    <select id="select-${i}" class="day-select">
+                        ${ACTIVITY_OPTIONS.map(opt => `<option value="${opt}" ${opt === task ? "selected" : ""}>${opt}</option>`).join("")}
+                    </select>
 
-                    <div class="flex items-center mt-auto pt-3 border-t border-slate-800/60">
-                        <input type="checkbox" id="duo-${i}" class="dark-check rounded" ${duo ? "checked" : ""}>
-                        <label for="duo-${i}" class="ml-2.5 text-xs text-slate-400 cursor-pointer flex items-center gap-1.5">
-                            <span class="bg-emerald-500/15 text-emerald-400 px-1.5 py-0.5 rounded text-[10px] font-bold border border-emerald-500/20">Duo</span>
+                    <div class="duo-row">
+                        <input type="checkbox" id="duo-${i}" class="duo-check" ${duo ? "checked" : ""}>
+                        <label for="duo-${i}" class="duo-label">
+                            <span class="duo-pill">Duo</span>
                             + Duolingo 15 min
                         </label>
                     </div>
@@ -836,29 +1162,23 @@
 
                 container.appendChild(card);
             });
-
-            
         }
 
-        
-
-        // Substitui a função saveSchedule antiga
         function saveSchedule() {
             const studentName = document.getElementById("student-name").value;
-            
+
             const data = {
                 name: studentName,
                 schedule: BASE_SCHEDULE.map((_, i) => ({
                     task: document.getElementById(`select-${i}`).value,
-                    duo:  document.getElementById(`duo-${i}`).checked
+                    duo: document.getElementById(`duo-${i}`).checked
                 }))
             };
-            
+
             localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-            showToast();
+            showToast("Salvo com sucesso!", "Seu cronograma foi atualizado.");
         }
 
-        // NOVA FUNÇÃO: Gerar imagem para o WhatsApp
         function downloadScheduleImage(event) {
             const studentName = document.getElementById("student-name").value.trim();
 
@@ -873,94 +1193,84 @@
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gerando...';
             btn.disabled = true;
 
-            // 1. Criamos um iframe invisível (Sandbox)
-            const iframe = document.createElement('iframe');
-            iframe.style.position = 'fixed';
-            iframe.style.top = '0';
-            iframe.style.left = '0';
-            iframe.style.width = '800px';
-            iframe.style.height = '0'; // Altura será ajustada depois
-            iframe.style.opacity = '0';
-            iframe.style.pointerEvents = 'none';
-            iframe.style.zIndex = '-9999';
+            const iframe = document.createElement("iframe");
+            iframe.style.position = "fixed";
+            iframe.style.top = "0";
+            iframe.style.left = "0";
+            iframe.style.width = "820px";
+            iframe.style.height = "0";
+            iframe.style.opacity = "0";
+            iframe.style.pointerEvents = "none";
+            iframe.style.zIndex = "-9999";
             document.body.appendChild(iframe);
 
             const doc = iframe.contentWindow.document;
-            
-            // 2. Montamos o HTML e CSS puro dentro do iframe
-            // Usamos CSS limpo para garantir que a biblioteca não se perca
+            const cardColors = ["#C8F7DC", "#CDE8FF", "#E5D4FF", "#FFE4C4", "#FFD6E0", "#C8F7DC", "#CDE8FF"];
+
             doc.open();
             doc.write(`
                 <!DOCTYPE html>
                 <html>
                 <head>
-                    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+                    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
                     <style>
-                        body { margin: 0; padding: 40px; background-color: #070b14; font-family: 'Inter', sans-serif; width: 800px; box-sizing: border-box; }
-                        .header { text-align: center; margin-bottom: 30px; }
-                        .header h1 { font-family: 'Space Grotesk', sans-serif; color: #f1f5f9; font-size: 36px; margin: 0 0 10px 0; }
-                        .header p { color: #38bdf8; font-size: 22px; font-weight: 600; margin: 0; }
+                        * { box-sizing: border-box; margin: 0; padding: 0; }
+                        body { background-color: #FFF9EB; font-family: 'Plus Jakarta Sans', sans-serif; color: #121212; width: 820px; }
+                        .header { background-color: #FFD23F; border-bottom: 3px solid #121212; padding: 32px 36px; text-align: center; }
+                        .header h1 { font-family: 'Fredoka', sans-serif; font-size: 36px; margin-bottom: 8px; }
+                        .student-pill { display: inline-block; background: #FFFFFF; border: 2.5px solid #121212; box-shadow: 3px 3px 0 #121212; border-radius: 10px; padding: 6px 18px; font-size: 18px; font-weight: 800; }
+                        .grid-wrap { padding: 30px 36px 36px; }
                         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-                        .card { background-color: #111a2e; border: 1px solid #1e2a44; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
-                        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
-                        .card-title { color: #f1f5f9; font-weight: 700; font-size: 16px; margin: 0; }
-                        .card-subtitle { color: #64748b; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
-                        .label { color: #64748b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block; }
-                        .select-box { background-color: #0b1324; color: #e2e8f0; border: 1px solid #1e2a44; border-radius: 8px; padding: 10px 12px; font-size: 14px; width: 100%; box-sizing: border-box; margin-bottom: 15px; }
-                        .checkbox-row { display: flex; align-items: center; border-top: 1px solid #1e2a44; padding-top: 15px; margin-top: auto; }
-                        .checkbox { width: 18px; height: 18px; margin-right: 10px; accent-color: #38bdf8; }
-                        .checkbox-text { color: #94a3b8; font-size: 12px; }
-                        .badge { background-color: rgba(16, 185, 129, 0.15); color: #34d399; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; margin-right: 6px; border: 1px solid rgba(16, 185, 129, 0.2); }
+                        .card { border: 2.5px solid #121212; border-radius: 14px; box-shadow: 4px 4px 0 #121212; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+                        .card-title { font-family: 'Fredoka', sans-serif; font-size: 19px; margin-bottom: 12px; }
+                        .label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #374151; margin-bottom: 6px; display: block; }
+                        .task-box { background-color: #FFFFFF; border: 2px solid #121212; border-radius: 9px; padding: 10px 12px; font-size: 15px; font-weight: 800; margin-bottom: 14px; }
+                        .duo-row { border-top: 2px dashed #121212; padding-top: 10px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+                        .badge { background-color: #FFFFFF; border: 1.5px solid #121212; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+                        .footer { background: #121212; color: #FFF9EB; text-align: center; padding: 14px; font-size: 13px; font-weight: 700; }
                     </style>
                 </head>
                 <body>
                     <div class="header">
                         <h1>Cronograma de Estudos</h1>
-                        <p>Aluno(a): ${studentName}</p>
+                        <div class="student-pill">Aluno(a): ${studentName}</div>
                     </div>
-                    <div class="grid" id="export-grid"></div>
+                    <div class="grid-wrap">
+                        <div class="grid" id="export-grid"></div>
+                    </div>
+                    <div class="footer">Teacher Vinícius Piratelli · English Classes</div>
                 </body>
                 </html>
             `);
             doc.close();
 
-            // 3. Preenchemos os dados copiando do cronograma real
-            const exportGrid = doc.getElementById('export-grid');
-            
+            const exportGrid = doc.getElementById("export-grid");
+
             BASE_SCHEDULE.forEach((item, i) => {
                 const taskValue = document.getElementById(`select-${i}`).value;
-                const duoChecked = document.getElementById(`duo-${i}`).checked ? "checked" : "";
-                const isToday = i === ((new Date().getDay() + 6) % 7);
-                
-                const cardHTML = `
-                    <div class="card" style="${isToday ? 'border-color: rgba(56,189,248,0.5); box-shadow: 0 0 20px -5px rgba(56,189,248,0.3);' : ''}">
+                const duoChecked = document.getElementById(`duo-${i}`).checked;
+                const bg = cardColors[i % cardColors.length];
+
+                exportGrid.innerHTML += `
+                    <div class="card" style="background-color: ${bg};">
                         <div>
-                            <div class="card-header">
-                                <div>
-                                    <h3 class="card-title">${item.day}</h3>
-                                    <div class="card-subtitle">${isToday ? '<span style="color:#38bdf8">HOJE</span>' : 'DIA'}</div>
-                                </div>
-                                <div style="width: 8px; height: 8px; border-radius: 50%; background-color: ${isToday ? '#38bdf8' : '#334155'};"></div>
-                            </div>
+                            <div class="card-title">${item.day}</div>
                             <span class="label">Atividade Principal</span>
-                            <div class="select-box">${taskValue}</div>
+                            <div class="task-box">${taskValue}</div>
                         </div>
-                        <div class="checkbox-row">
-                            <input type="checkbox" class="checkbox" ${duoChecked} disabled>
-                            <span class="checkbox-text"><span class="badge">Duo</span> + Duolingo 15 min</span>
+                        <div class="duo-row">
+                            <span class="badge">${duoChecked ? "✓ Sim" : "—"}</span>
+                            <span>Duolingo 15 min</span>
                         </div>
                     </div>
                 `;
-                exportGrid.innerHTML += cardHTML;
             });
 
-            // 4. Aguardamos um pequeno delay para o iframe renderizar e tiramos a foto
             setTimeout(() => {
-                // Ajusta a altura do iframe para o tamanho exato do conteúdo
-                iframe.style.height = doc.body.scrollHeight + 'px';
+                iframe.style.height = doc.body.scrollHeight + "px";
 
                 htmlToImage.toPng(doc.body, {
-                    backgroundColor: "#070b14",
+                    backgroundColor: "#FFF9EB",
                     pixelRatio: 2
                 })
                 .then(function (dataUrl) {
@@ -969,45 +1279,29 @@
                     link.href = dataUrl;
                     link.click();
 
-                    // Limpa o iframe e restaura o botão
                     document.body.removeChild(iframe);
                     btn.innerHTML = originalText;
                     btn.disabled = false;
-                    showToast();
+                    showToast("Imagem gerada!", "Pronta para enviar no WhatsApp.");
                 })
                 .catch(function (error) {
-                    console.error('Erro ao gerar imagem:', error);
+                    console.error("Erro ao gerar imagem:", error);
                     alert("Ocorreu um erro ao gerar a imagem.");
                     document.body.removeChild(iframe);
                     btn.innerHTML = originalText;
                     btn.disabled = false;
                 });
-            }, 500); // 500ms é tempo suficiente para as fontes carregarem
+            }, 500);
         }
-
-        // Substitui a função loadSavedSchedule antiga
-        function loadSavedSchedule() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return null;
-                const parsed = JSON.parse(raw);
-                
-                if (parsed.schedule) {
-                    const nameInput = document.getElementById("student-name");
-                    if (nameInput && parsed.name) nameInput.value = parsed.name;
-                    return parsed.schedule;
-                }
-                return parsed;
-            } catch { return null; }
-        }
-
 
         /* ==========================================================
-           TOAST
+           TOAST, SCROLL & TEMA
         ========================================================== */
         let toastTimer;
-        function showToast() {
+        function showToast(title = "Salvo com sucesso!", subtitle = "Seu cronograma foi atualizado.") {
             const toast = document.getElementById("toast");
+            toast.querySelector("h4").textContent = title;
+            toast.querySelector("p").textContent = subtitle;
             clearTimeout(toastTimer);
             toast.classList.remove("toast-hide");
             toast.classList.add("toast-show");
@@ -1017,58 +1311,28 @@
             }, 2800);
         }
 
-        /* ==========================================================
-           SCROLL PROGRESS
-        ========================================================== */
         window.addEventListener("scroll", () => {
             const h = document.documentElement;
-            const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+            const max = h.scrollHeight - h.clientHeight;
+            const scrolled = max > 0 ? (h.scrollTop / max) * 100 : 0;
             document.getElementById("scroll-progress").style.width = scrolled + "%";
         }, { passive: true });
 
-        /* ==========================================================
-           INIT
-        ========================================================== */
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             renderResources();
             renderSchedule();
             applyFilters();
 
-            
-        });
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-
-    <!-- SCRIPT DO TEMA -->
-    <script>
-        function changeTheme(theme) {
-            // Remove as classes antigas
-            document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
-            if (theme !== 'light') {
-                document.body.classList.add(theme + '-mode');
-            }
-            
-            // Salva a escolha do aluno no navegador
-            localStorage.setItem('preferredEnglishTheme', theme);
-        }
-
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
-            document.getElementById('themeSelect').value = savedTheme;
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
             changeTheme(savedTheme);
         });
     </script>
