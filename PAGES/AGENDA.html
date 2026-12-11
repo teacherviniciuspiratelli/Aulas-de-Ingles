@@ -29,10 +29,10 @@
         h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
 
         .glass {
-            background: rgba(17, 26, 46, 0.65);
+            background: rgba(17, 26, 46, 0.75);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(148, 163, 184, 0.10);
+            border: 1px solid rgba(148, 163, 184, 0.12);
         }
 
         .grad-text {
@@ -103,17 +103,24 @@
         }
 
         .slot-btn:hover {
-            background: #8b5cf6;
-            color: #ffffff;
             border-color: #8b5cf6;
+            color: #ffffff;
             transform: translateY(-2px);
+        }
+
+        .slot-btn.selecionado {
+            background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+            color: #ffffff;
+            border-color: transparent;
+            font-weight: 600;
+            box-shadow: 0 4px 15px -4px rgba(139, 92, 246, 0.6);
         }
     </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
-    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-10 pb-20">
-        <a href="index.html" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-sky-300 transition-colors mb-8">
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-10 pb-32">
+        <a href="../index.html" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-sky-300 transition-colors mb-8">
             <i class="fa-solid fa-arrow-left text-xs"></i>
             Voltar para o Portal
         </a>
@@ -126,8 +133,8 @@
             <h1 class="text-3xl md:text-4xl font-bold tracking-tight">
                 <span class="grad-text">Horários Disponíveis</span>
             </h1>
-            <p class="mt-3 text-slate-400 text-sm md:text-base leading-relaxed">
-                Selecione o tipo de aula e clique no melhor horário para confirmar pelo WhatsApp.
+            <p id="instrucao-texto" class="mt-3 text-slate-400 text-sm md:text-base leading-relaxed">
+                Escolha o melhor horário para sua aula teste e confirme pelo WhatsApp.
             </p>
         </header>
 
@@ -146,6 +153,18 @@
         </div>
     </main>
 
+    <!-- Barra fixa de confirmação -->
+    <div id="barra-confirmar" class="fixed bottom-4 left-4 right-4 max-w-3xl mx-auto glass rounded-2xl p-4 shadow-2xl shadow-black/60 hidden items-center justify-between gap-4 z-50">
+        <div class="min-w-0">
+            <p id="resumo-selecao" class="text-sm font-semibold text-white truncate"></p>
+            <p class="text-xs text-slate-400">Clique para enviar no WhatsApp</p>
+        </div>
+        <button onclick="enviarWhatsApp()" class="flex-shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 transition-all cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            Confirmar
+        </button>
+    </div>
+
     <footer class="border-t border-slate-800/60">
         <div class="max-w-7xl mx-auto px-4 py-6 text-center">
             <p class="text-slate-500 text-sm font-medium tracking-wide">
@@ -158,11 +177,84 @@
         const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzAr-3mxZCyoWCPxCnrmozApF8-RK_2Dj16N6lgXYHa0LQfBO6iA2Qgn0wQuq6Hq_RX/exec";
         const SEU_WHATSAPP = "5511996270172";
         let tipoSelecionado = "Aula Teste";
+        let horariosSelecionados = []; // Guarda os horários escolhidos
 
         function selecionarTipo(tipo, btn) {
             tipoSelecionado = tipo;
+            horariosSelecionados = []; // Limpa a seleção ao trocar o tipo
             document.querySelectorAll(".tipo-btn").forEach(b => b.classList.remove("ativo"));
             btn.classList.add("ativo");
+            document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("selecionado"));
+
+            const instrucao = document.getElementById("instrucao-texto");
+            if (tipo === "Aula Semanal") {
+                instrucao.textContent = "Selecione 1, 2 ou mais horários por semana e confirme pelo WhatsApp.";
+            } else {
+                instrucao.textContent = "Escolha o melhor horário para sua aula teste e confirme pelo WhatsApp.";
+            }
+
+            atualizarBarra();
+        }
+
+        function alternarHorario(data, hora, btn) {
+            const chave = `${data} às ${hora}`;
+
+            if (tipoSelecionado === "Aula Teste") {
+                // Na Aula Teste, permite apenas 1 horário por vez
+                document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("selecionado"));
+                if (horariosSelecionados[0] === chave) {
+                    horariosSelecionados = [];
+                } else {
+                    horariosSelecionados = [chave];
+                    btn.classList.add("selecionado");
+                }
+            } else {
+                // Na Aula Semanal, permite selecionar vários horários
+                const index = horariosSelecionados.indexOf(chave);
+                if (index > -1) {
+                    horariosSelecionados.splice(index, 1);
+                    btn.classList.remove("selecionado");
+                } else {
+                    horariosSelecionados.push(chave);
+                    btn.classList.add("selecionado");
+                }
+            }
+
+            atualizarBarra();
+        }
+
+        function atualizarBarra() {
+            const barra = document.getElementById("barra-confirmar");
+            const resumo = document.getElementById("resumo-selecao");
+
+            if (horariosSelecionados.length === 0) {
+                barra.classList.add("hidden");
+                barra.classList.remove("flex");
+                return;
+            }
+
+            barra.classList.remove("hidden");
+            barra.classList.add("flex");
+
+            if (horariosSelecionados.length === 1) {
+                resumo.textContent = `${tipoSelecionado}: ${horariosSelecionados[0]}`;
+            } else {
+                resumo.textContent = `${tipoSelecionado} (${horariosSelecionados.length} horários selecionados)`;
+            }
+        }
+
+        function enviarWhatsApp() {
+            if (horariosSelecionados.length === 0) return;
+
+            let msg = "";
+            if (horariosSelecionados.length === 1) {
+                msg = `Olá! Gostaria de agendar uma ${tipoSelecionado} no dia ${horariosSelecionados[0]}.`;
+            } else {
+                const lista = horariosSelecionados.map(h => `• ${h}`).join("\n");
+                msg = `Olá! Gostaria de agendar ${horariosSelecionados.length} aulas semanais nos seguintes horários:\n${lista}`;
+            }
+
+            window.open(`https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
         }
 
         async function carregarAgenda() {
@@ -185,7 +277,7 @@
                         </div>
                         <div class="slots">
                             ${dia.horarios.map(hora => `
-                                <button class="slot-btn" onclick="agendar('${dia.data}', '${hora}')">${hora}</button>
+                                <button class="slot-btn" onclick="alternarHorario('${dia.data}', '${hora}', this)">${hora}</button>
                             `).join("")}
                         </div>
                     </div>
@@ -193,11 +285,6 @@
             } catch (e) {
                 container.innerHTML = "Não foi possível carregar a agenda no momento.";
             }
-        }
-
-        function agendar(data, hora) {
-            const msg = `Olá! Gostaria de agendar uma ${tipoSelecionado} no dia ${data} às ${hora}.`;
-            window.open(`https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
         }
 
         carregarAgenda();
