@@ -143,6 +143,15 @@
         }
 
         .hidden-card { display: none !important; }
+        .agenda-box { max-width: 600px; margin: 20px auto; font-family: sans-serif; }
+  .tipo-aula { display: flex; gap: 10px; margin-bottom: 20px; }
+  .tipo-btn { flex: 1; padding: 10px; border: 2px solid #2563eb; background: #fff; color: #2563eb; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .tipo-btn.ativo { background: #2563eb; color: #fff; }
+  .dia-bloco { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
+  .dia-titulo { font-weight: bold; margin-bottom: 8px; color: #1f2937; }
+  .slots { display: flex; flex-wrap: wrap; gap: 8px; }
+  .slot-btn { padding: 8px 14px; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; cursor: pointer; font-size: 14px; }
+  .slot-btn:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
     </style>
 </head>
 <body class="antialiased min-h-screen relative">
@@ -187,6 +196,59 @@
             <i class="fa-regular fa-face-frown text-5xl text-slate-700"></i>
             <p class="text-slate-500 mt-4">Nenhuma aula encontrada.</p>
         </div>
+        
+        <div class="agenda-box">
+  <div class="tipo-aula">
+    <button class="tipo-btn ativo" onclick="selecionarTipo('Aula Teste', this)">Aula Teste</button>
+    <button class="tipo-btn" onclick="selecionarTipo('Aula Semanal', this)">Aula Semanal</button>
+  </div>
+  <div id="agenda-lista">Carregando horários disponíveis...</div>
+</div>
+
+<script>
+  const URL_APPS_SCRIPT = "COLE_SUA_URL_DO_APPS_SCRIPT_AQUI";
+  const SEU_WHATSAPP = "5511999999999"; // Coloque seu número com DDI e DDD
+  let tipoSelecionado = "Aula Teste";
+
+  function selecionarTipo(tipo, btn) {
+    tipoSelecionado = tipo;
+    document.querySelectorAll(".tipo-btn").forEach(b => b.classList.remove("ativo"));
+    btn.classList.add("ativo");
+  }
+
+  async function carregarAgenda() {
+    const container = document.getElementById("agenda-lista");
+    try {
+      const resp = await fetch(URL_APPS_SCRIPT);
+      const dias = await resp.json();
+
+      if (!dias.length) {
+        container.innerHTML = "Nenhum horário livre encontrado nos próximos dias.";
+        return;
+      }
+
+      container.innerHTML = dias.map(dia => `
+        <div class="dia-bloco">
+          <div class="dia-titulo">${dia.data}</div>
+          <div class="slots">
+            ${dia.horarios.map(hora => `
+              <button class="slot-btn" onclick="agendar('${dia.data}', '${hora}')">${hora}</button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    } catch (e) {
+      container.innerHTML = "Não foi possível carregar a agenda no momento.";
+    }
+  }
+
+  function agendar(data, hora) {
+    const msg = `Olá! Gostaria de agendar uma ${tipoSelecionado} no dia ${data} às ${hora}.`;
+    window.open(`https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  carregarAgenda();
+</script>
 
         <!-- Cronograma de Estudo -->
         <section class="mb-14 resource-section fade-up" style="animation-delay:.2s" data-cat="cronograma">
