@@ -143,82 +143,7 @@
         }
 
         .hidden-card { display: none !important; }
-        .agenda-box {
-    max-width: 650px;
-    margin: 24px auto;
-    font-family: inherit;
-    color: #f3f4f6;
-  }
-
-  .agenda-box .tipo-aula {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-
-  .agenda-box .tipo-btn {
-    flex: 1;
-    padding: 12px;
-    border: 1px solid #374151;
-    background: #111827;
-    color: #9ca3af;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 15px;
-    transition: all 0.2s ease;
-  }
-
-  .agenda-box .tipo-btn:hover {
-    border-color: #6366f1;
-    color: #ffffff;
-  }
-
-  .agenda-box .tipo-btn.ativo {
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
-    color: #ffffff;
-    border-color: transparent;
-  }
-
-  .agenda-box .dia-bloco {
-    margin-bottom: 16px;
-    padding: 16px;
-    background: #111827;
-    border: 1px solid #1f2937;
-    border-radius: 12px;
-  }
-
-  .agenda-box .dia-titulo {
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: #f9fafb;
-    font-size: 16px;
-  }
-
-  .agenda-box .slots {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .agenda-box .slot-btn {
-    padding: 8px 16px;
-    border: 1px solid #374151;
-    border-radius: 8px;
-    background: #1f2937;
-    color: #f3f4f6;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-  }
-
-  .agenda-box .slot-btn:hover {
-    background: #6366f1;
-    color: #ffffff;
-    border-color: #6366f1;
-  }
-  </style>
+          </style>
 </head>
 <body class="antialiased min-h-screen relative">
 
@@ -241,6 +166,13 @@
                 <p class="mt-4 text-slate-400 text-base md:text-lg max-w-xl leading-relaxed">
                     Todas as suas aulas, cronogramas e materiais de estudo organizados por nível de proficiência.
                 </p>
+                <div class="mt-7">
+                    <a href="AGENDA.html" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-sky-500 via-violet-500 to-fuchsia-500 hover:opacity-90 transition-all shadow-lg shadow-violet-500/25">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Agendar Aula Teste ou Semanal
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
             </div>
         </div>
     </header>
@@ -263,60 +195,7 @@
             <p class="text-slate-500 mt-4">Nenhuma aula encontrada.</p>
         </div>
         
-        <div class="agenda-box">
-  <div class="tipo-aula">
-    <button class="tipo-btn ativo" onclick="selecionarTipo('Aula Teste', this)">Aula Teste</button>
-    <button class="tipo-btn" onclick="selecionarTipo('Aula Semanal', this)">Aula Semanal</button>
-  </div>
-  <div id="agenda-lista">Carregando horários disponíveis...</div>
-</div>
-
-<script>
-  const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzAr-3mxZCyoWCPxCnrmozApF8-RK_2Dj16N6lgXYHa0LQfBO6iA2Qgn0wQuq6Hq_RX/exec";
-  const SEU_WHATSAPP = "5511996270172"; // Coloque seu número com DDI e DDD
-  let tipoSelecionado = "Aula Teste";
-
-  function selecionarTipo(tipo, btn) {
-    tipoSelecionado = tipo;
-    document.querySelectorAll(".tipo-btn").forEach(b => b.classList.remove("ativo"));
-    btn.classList.add("ativo");
-  }
-
-  async function carregarAgenda() {
-    const container = document.getElementById("agenda-lista");
-    try {
-      const resp = await fetch(URL_APPS_SCRIPT);
-      const dias = await resp.json();
-
-      if (!dias.length) {
-        container.innerHTML = "Nenhum horário livre encontrado nos próximos dias.";
-        return;
-      }
-
-      container.innerHTML = dias.map(dia => `
-        <div class="dia-bloco">
-          <div class="dia-titulo">${dia.data}</div>
-          <div class="slots">
-            ${dia.horarios.map(hora => `
-              <button class="slot-btn" onclick="agendar('${dia.data}', '${hora}')">${hora}</button>
-            `).join("")}
-          </div>
-        </div>
-      `).join("");
-    } catch (e) {
-      container.innerHTML = "Não foi possível carregar a agenda no momento.";
-    }
-  }
-
-  function agendar(data, hora) {
-    const msg = `Olá! Gostaria de agendar uma ${tipoSelecionado} no dia ${data} às ${hora}.`;
-    window.open(`https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
-  }
-
-  carregarAgenda();
-</script>
-
-        <!-- Cronograma de Estudo -->
+                <!-- Cronograma de Estudo -->
         <section class="mb-14 resource-section fade-up" style="animation-delay:.2s" data-cat="cronograma">
             <div class="sec-head">
                 <div class="sec-icon bg-gradient-to-br from-amber-500 to-orange-600 text-white"><i class="fa-solid fa-calendar-days"></i></div>
