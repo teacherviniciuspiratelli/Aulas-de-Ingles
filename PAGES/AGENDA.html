@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agendar Aula · Teacher Vinícius Piratelli</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://script.google.com/macros/s/AKfycbxk-KuvptbzGOiVZ1jRgRCr0NPTdOGuT6L0nK6DVBXXAUX8m85uNbAMFt7bhN72remw/exec">
     <style>
         :root {
             --ink: #121212;
@@ -17,6 +17,7 @@
             --blue-bg: #CDE8FF;
             --purple-bg: #E5D4FF;
             --pink-bg: #FFD6E0;
+            --orange-bg: #FFE4C4;
         }
 
         * {
@@ -36,7 +37,7 @@
             flex-direction: column;
         }
 
-        h1, h2, .brand-text, .dia-titulo {
+        h1, h2, .brand-text, .dia-titulo, .reposicao-titulo {
             font-family: 'Fredoka', sans-serif;
         }
 
@@ -120,7 +121,7 @@
             font-size: 16px;
             font-weight: 500;
             color: #2D2A26;
-            max-width: 580px;
+            max-width: 600px;
         }
 
         /* Conteúdo principal */
@@ -134,18 +135,18 @@
 
         /* Seletor de tipo de aula */
         .tipo-aula {
-            display: flex;
-            gap: 14px;
-            margin-bottom: 28px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
         .tipo-btn {
-            flex: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 14px 18px;
+            padding: 14px 14px;
             font-family: inherit;
             font-size: 15px;
             font-weight: 800;
@@ -168,6 +169,65 @@
             color: #FFFFFF;
             transform: translate(1px, 1px);
             box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* Card de Reposição */
+        .reposicao-box {
+            background-color: var(--orange-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .reposicao-titulo {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reposicao-sub {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2D2A26;
+            margin-bottom: 14px;
+        }
+
+        .reposicao-campos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .campo-grupo label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 6px;
+        }
+
+        .campo-grupo input {
+            width: 100%;
+            padding: 11px 14px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: #FFFFFF;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            outline: none;
+        }
+
+        .campo-grupo input:focus {
+            background-color: #FFFDF7;
         }
 
         /* Estado de carregamento / erro */
@@ -320,7 +380,8 @@
         @media (max-width: 640px) {
             .hero { padding: 16px 16px 32px; }
             .container { padding: 24px 16px 120px; }
-            .tipo-aula { gap: 10px; }
+            .tipo-aula { grid-template-columns: 1fr; gap: 10px; }
+            .reposicao-campos { grid-template-columns: 1fr; }
             .tipo-btn { padding: 12px 10px; font-size: 14px; }
             .brand-text { display: none; }
         }
@@ -358,6 +419,29 @@
                 <i class="fa-solid fa-repeat"></i>
                 Aula Semanal
             </button>
+            <button class="tipo-btn" onclick="selecionarTipo('Reposição', this)">
+                <i class="fa-solid fa-calendar-day"></i>
+                Reposição
+            </button>
+        </div>
+
+        <!-- Campos extras para Reposição de Aula -->
+        <div id="reposicao-box" class="reposicao-box hidden">
+            <div class="reposicao-titulo">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Qual aula você não conseguirá fazer?
+            </div>
+            <p class="reposicao-sub">Informe a data e o horário da sua aula original e depois escolha abaixo o novo horário para repor:</p>
+            <div class="reposicao-campos">
+                <div class="campo-grupo">
+                    <label for="data-falta">Dia que não poderá fazer</label>
+                    <input type="date" id="data-falta" onchange="atualizarBarra()">
+                </div>
+                <div class="campo-grupo">
+                    <label for="hora-falta">Horário da aula original</label>
+                    <input type="time" id="hora-falta" onchange="atualizarBarra()">
+                </div>
+            </div>
         </div>
 
         <div id="agenda-lista" class="status-box">
@@ -370,7 +454,7 @@
     <div id="barra-confirmar" class="barra-confirmar hidden">
         <div class="barra-info">
             <p id="resumo-selecao" class="barra-titulo"></p>
-            <p class="barra-sub">Clique para enviar no WhatsApp</p>
+            <p id="resumo-sub" class="barra-sub">Clique para enviar no WhatsApp</p>
         </div>
         <button onclick="enviarWhatsApp()" class="btn-whats">
             <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i>
@@ -388,6 +472,12 @@
         let tipoSelecionado = "Aula Teste";
         let horariosSelecionados = [];
 
+        function formatarDataBR(dataISO) {
+            if (!dataISO) return "";
+            const [ano, mes, dia] = dataISO.split("-");
+            return `${dia}/${mes}/${ano}`;
+        }
+
         function selecionarTipo(tipo, btn) {
             tipoSelecionado = tipo;
             horariosSelecionados = [];
@@ -396,10 +486,17 @@
             document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("selecionado"));
 
             const instrucao = document.getElementById("instrucao-texto");
+            const reposicaoBox = document.getElementById("reposicao-box");
+
             if (tipo === "Aula Semanal") {
                 instrucao.textContent = "Selecione 1, 2 ou mais horários por semana e confirme pelo WhatsApp.";
+                reposicaoBox.classList.add("hidden");
+            } else if (tipo === "Reposição") {
+                instrucao.textContent = "Informe o dia e horário da aula que não conseguirá fazer e escolha abaixo o novo horário para repor.";
+                reposicaoBox.classList.remove("hidden");
             } else {
                 instrucao.textContent = "Escolha o melhor horário para sua aula teste e confirme pelo WhatsApp.";
+                reposicaoBox.classList.add("hidden");
             }
 
             atualizarBarra();
@@ -408,7 +505,7 @@
         function alternarHorario(data, hora, btn) {
             const chave = `${data} às ${hora}`;
 
-            if (tipoSelecionado === "Aula Teste") {
+            if (tipoSelecionado === "Aula Teste" || tipoSelecionado === "Reposição") {
                 document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("selecionado"));
                 if (horariosSelecionados[0] === chave) {
                     horariosSelecionados = [];
@@ -433,6 +530,7 @@
         function atualizarBarra() {
             const barra = document.getElementById("barra-confirmar");
             const resumo = document.getElementById("resumo-selecao");
+            const sub = document.getElementById("resumo-sub");
 
             if (horariosSelecionados.length === 0) {
                 barra.classList.add("hidden");
@@ -441,10 +539,21 @@
 
             barra.classList.remove("hidden");
 
-            if (horariosSelecionados.length === 1) {
+            if (tipoSelecionado === "Reposição") {
+                const dataFalta = document.getElementById("data-falta").value;
+                const horaFalta = document.getElementById("hora-falta").value;
+                resumo.textContent = `Repor em: ${horariosSelecionados[0]}`;
+                if (dataFalta && horaFalta) {
+                    sub.textContent = `Substituindo aula de ${formatarDataBR(dataFalta)} às ${horaFalta}`;
+                } else {
+                    sub.textContent = "Preencha acima o dia e horário da aula que não poderá fazer";
+                }
+            } else if (horariosSelecionados.length === 1) {
                 resumo.textContent = `${tipoSelecionado}: ${horariosSelecionados[0]}`;
+                sub.textContent = "Clique para enviar no WhatsApp";
             } else {
                 resumo.textContent = `${tipoSelecionado} (${horariosSelecionados.length} horários selecionados)`;
+                sub.textContent = "Clique para enviar no WhatsApp";
             }
         }
 
@@ -452,7 +561,23 @@
             if (horariosSelecionados.length === 0) return;
 
             let msg = "";
-            if (horariosSelecionados.length === 1) {
+
+            if (tipoSelecionado === "Reposição") {
+                const dataFalta = document.getElementById("data-falta").value;
+                const horaFalta = document.getElementById("hora-falta").value;
+
+                if (!dataFalta || !horaFalta) {
+                    alert("Por favor, informe o dia e o horário da aula que você não conseguirá fazer.");
+                    if (!dataFalta) {
+                        document.getElementById("data-falta").focus();
+                    } else {
+                        document.getElementById("hora-falta").focus();
+                    }
+                    return;
+                }
+
+                msg = `Olá! Preciso fazer uma reposição de aula:\n• Aula que não conseguirei fazer: ${formatarDataBR(dataFalta)} às ${horaFalta}\n• Novo horário para repor: ${horariosSelecionados[0]}`;
+            } else if (horariosSelecionados.length === 1) {
                 msg = `Olá! Gostaria de agendar uma ${tipoSelecionado} no dia ${horariosSelecionados[0]}.`;
             } else {
                 const lista = horariosSelecionados.map(h => `• ${h}`).join("\n");
