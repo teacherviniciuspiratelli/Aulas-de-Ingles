@@ -3,503 +3,705 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aprendendo Comparative and Superlative</title>
+    <title>Comparative &amp; Superlative · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
-        
+
         body {
-            background-color: #f5f7fa;
-            color: #333;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
             line-height: 1.6;
-            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        
-        .container {
-            max-width: 1000px;
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
             margin: 0 auto;
-            background-color: white;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
             border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
-        
-        header {
-            background: linear-gradient(135deg, #8B4513, #D2691E);
-            color: white;
-            padding: 30px 20px;
-            text-align: center;
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
-        
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-        
-        .content {
-            padding: 30px;
-        }
-        
-        section {
-            margin-bottom: 40px;
-        }
-        
-        h2 {
-            color: #8B4513;
-            border-bottom: 2px solid #eaeaea;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-        
-        .rule-card {
-            background-color: #f9f9f9;
-            border-left: 4px solid #8B4513;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 0 5px 5px 0;
-        }
-        
-        .example {
-            background-color: #fef5e7;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-        }
-        
-        .example p {
-            margin-bottom: 10px;
-        }
-        
-        .highlight {
-            background-color: #f0b27a;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-weight: bold;
-        }
-        
-        .warning {
-            background-color: #fff3cd;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-weight: bold;
-        }
-        
-        .exercise {
-            background-color: #fdf2e9;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-        
-        .question {
-            margin-bottom: 15px;
-            padding: 10px;
-            background-color: white;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        
-        input[type="text"] {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 100%;
-            margin-top: 5px;
-        }
-        
-        select {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 100%;
-            margin-top: 5px;
-        }
-        
-        button {
-            background-color: #8B4513;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
             cursor: pointer;
-            font-size: 1rem;
-            transition: background-color 0.3s;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
             margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
         }
-        
-        button:hover {
-            background-color: #654321;
-        }
-        
-        .result {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 5px;
-            display: none;
-        }
-        
-        .correct {
-            background-color: #e8f5e9;
-            color: #2e7d32;
-            border: 1px solid #c8e6c9;
-        }
-        
-        .incorrect {
-            background-color: #ffebee;
-            color: #c62828;
-            border: 1px solid #ffcdd2;
-        }
-        
-        .comparison-table {
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
             width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin: 0 auto;
+            padding: 36px 24px 64px;
         }
-        
-        .comparison-table th {
-            background-color: #8B4513;
-            color: white;
-            padding: 12px;
-            text-align: left;
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
         }
-        
-        .comparison-table td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        
-        .comparison-table tr:nth-child(even) {
-            background-color: #f9f9f9;
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
         }
-        
-        .comparison-table tr:hover {
-            background-color: #f1f1f1;
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
         }
-        
-        .tip-box {
-            background-color: #e8f4f8;
-            border-left: 4px solid #3498db;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
         }
-        
-        .irregular-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
         }
-        
-        .irregular-table th {
-            background-color: #2c3e50;
-            color: white;
-            padding: 12px;
-            text-align: left;
-        }
-        
-        .irregular-table td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-        }
-        
-        footer {
-            text-align: center;
+
+        /* Caixas de conteúdo */
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
             padding: 20px;
-            background-color: #f1f1f1;
-            color: #666;
-            font-size: 0.9rem;
-        }
-        
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-            
-            .content {
-                padding: 20px;
-            }
-            
-            .comparison-table, .irregular-table {
-                font-size: 0.9rem;
-            }
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
+            margin-top: 16px;
         }
 
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
 
-        /* Fundos Principais (Ecrã e Secções Maiores) */
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        /* Caixas Internas, Cartões, Listas e Destaques */
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        /* Títulos, Nomes em Destaque e Textos Escuros Antigos */
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        /* Textos Secundários, Traduções e Contextos */
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
+        .sub-note {
+            margin-top: 14px;
         }
 
-        /* Campos de Preenchimento, Pesquisa e Botões de Filtro */
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
         }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
+
+        .clean-list li {
+            margin-bottom: 8px;
         }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
+
+        .clean-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
 
         /* Tabelas */
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* Destaques de Cor Suave (Highlights) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        
-        /* Rodapé */
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 14px;
         }
 
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
         }
 
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
 
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
         }
 
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
         }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
+
+        /* Vídeo vertical (Suno MP4) */
+        .video-stage {
+            background-color: var(--purple-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 22px;
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
         }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
 
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
+        .video-vertical {
+            width: 100%;
+            max-width: 320px;
+            aspect-ratio: 9 / 16;
+            background-color: #000000;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            display: block;
+        }
 
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }
+        /* Exercícios */
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            width: 280px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line input[type="text"]:focus {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* Feedback */
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+        }
+
+        .feedback:empty {
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.waiting {
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        /* Botões */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 24px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-success {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface);
+            color: var(--ink);
+        }
+
+        /* Resultados */
+        .result-box {
+            margin-top: 16px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .result-box.correct {
+            background-color: var(--green-bg);
+            display: block;
+        }
+
+        .result-box.partial {
+            background-color: var(--yellow);
+            display: block;
+        }
+
+        .result-box.incorrect {
+            background-color: var(--pink-bg);
+            display: block;
+        }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 20px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .video-stage,
+        body.dark-mode .video-vertical,
+        body.dark-mode .exercise-item,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .answer-line input[type="text"] { width: 100%; }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Comparative and Superlative</h1>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-layer-group"></i>
+                B1 – B2 · Intermediário
+            </span>
+            <h1>Comparative &amp; Superlative</h1>
             <p class="subtitle">Graus Comparativo e Superlativo em Inglês</p>
-        </header>
-        
-        <div class="content">
-            <section id="introduction">
-                <h2>Introdução</h2>
-                <p>Os adjetivos em inglês possuem três graus: <strong>positive</strong> (normal), <strong>comparative</strong> (comparativo) e <strong>superlative</strong> (superlativo). Usamos essas formas para comparar pessoas, coisas ou situações.</p>
-                
-                <div class="example">
-                    <p>• <span class="highlight">Positive:</span> My car is <strong>fast</strong>.</p>
-                    <p>• <span class="highlight">Comparative:</span> Your car is <strong>faster</strong> than mine.</p>
-                    <p>• <span class="highlight">Superlative:</span> His car is the <strong>fastest</strong> of all.</p>
-                </div>
-            </section>
-            
-            <section id="comparative">
-                <h2>Comparative Form (Comparativo)</h2>
-                <p>Usamos o comparativo para comparar <strong>duas</strong> pessoas, coisas ou situações.</p>
-                
-                <div class="rule-card">
-                    <h3>1. Adjetivos Curtos (1 sílaba)</h3>
-                    <p>Adicionamos <strong>-er</strong> ao final do adjetivo + <strong>than</strong>.</p>
-                    <div class="example">
-                        <p>• tall → <span class="highlight">taller than</span></p>
-                        <p>• fast → <span class="highlight">faster than</span></p>
-                        <p>• big → <span class="highlight">bigger than</span> (dobra a consoante final)</p>
-                        <p>• nice → <span class="highlight">nicer than</span> (remove o "e" final)</p>
-                    </div>
-                </div>
-                
-				<div class="rule-card">
-                    <h3>2. Adjetivos com 2 sílabas</h3>
-                    <p>Se acabar com Y, tiramos o Y e adicionamos <strong>-ier</strong> ao final do adjetivo + <strong>than</strong>.</p>
-                    <div class="example">
-                        <p>• ugly → <span class="highlight">uglier than</span></p>
-                        <p>• happy → <span class="highlight">happier than</span></p>
-						</div>
-                    <p>Se não acabar com Y, acrescentamos <strong>more</strong> antes do adjetivo + <strong>than</strong>.</p>
-                    <div class="example">
-                        <p>• crowded → <span class="highlight">more crowded than</span></p>
-                        <p>• careful → <span class="highlight">more careful than</span></p>
-					</div>
-                </div>
-				
-                <div class="rule-card">
-                    <h3>3. Adjetivos Longos (3+ sílabas)</h3>
-                    <p>Usamos <strong>more</strong> antes do adjetivo + <strong>than</strong>.</p>
-                    <div class="example">
-                        <p>• beautiful → <span class="highlight">more beautiful than</span></p>
-                        <p>• interesting → <span class="highlight">more interesting than</span></p>
-                        <p>• expensive → <span class="highlight">more expensive than</span></p>
-                    </div>
-                </div>
-                
-                <div class="rule-card">
-                    <h3>4. Adjetivos de Casos Especiais</h3>
-                    <p>Alguns adjetivos podem usar ambas as formas:</p>
-                    <div class="example">
-                        <p>• clever → <span class="highlight">cleverer than</span> ou <span class="highlight">more clever than</span></p>
-                        <p>• quiet → <span class="highlight">quieter than</span> ou <span class="highlight">more quiet than</span></p>
-                        <p>• simple → <span class="highlight">simpler than</span> ou <span class="highlight">more simple than</span></p>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="superlative">
-                <h2>Superlative Form (Superlativo)</h2>
-                <p>Usamos o superlativo para comparar <strong>três ou mais</strong> pessoas, coisas ou situações.</p>
-                
-                <div class="rule-card">
-                    <h3>1. Adjetivos Curtos (1 sílaba)</h3>
-                    <p>Adicionamos <strong>-est</strong> ao final do adjetivo + <strong>the</strong> antes.</p>
-                    <div class="example">
-                        <p>• tall → <span class="highlight">the tallest</span></p>
-                        <p>• fast → <span class="highlight">the fastest</span></p>
-                        <p>• big → <span class="highlight">the biggest</span> (dobra a consoante final)</p>
-                        <p>• nice → <span class="highlight">the nicest</span> (remove o "e" final)</p>
-                    </div>
-                </div>
-                
-				<div class="rule-card">
-                    <h3>2. Adjetivos com 2 sílabas</h3>
-                    <p>Se acabar com Y, usamos <strong>the</strong> antes do adjetivo e tiramos o Y e adicionamos <strong>-iest</strong> ao final do adjetivo.</p>
-                    <div class="example">
-                        <p>• ugly → <span class="highlight">the ugliest</span></p>
-                        <p>• happy → <span class="highlight">the happiest</span></p>
-						</div>
-                    <p>Se não acabar com Y, usamos <strong>the most</strong> antes do adjetivo.</p>
-                    <div class="example">
-                        <p>• crowded → <span class="highlight">the most crowded</span></p>
-                        <p>• careful → <span class="highlight">the most careful</span></p>
-					</div>
-                </div>
-				
-                <div class="rule-card">
-                    <h3>3. Adjetivos Longos (3+ sílabas)</h3>
-                    <p>Usamos <strong>the most</strong> antes do adjetivo.</p>
-                    <div class="example">
-                        <p>• beautiful → <span class="highlight">the most beautiful</span></p>
-                        <p>• interesting → <span class="highlight">the most interesting</span></p>
-                        <p>• expensive → <span class="highlight">the most expensive</span></p>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="rules-table">
-                <h2>Resumo das Regras</h2>
-                
-                <table class="comparison-table">
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Introdução -->
+        <section class="lesson-section" id="introduction">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-scale-balanced"></i></span>
+                Introdução
+            </h2>
+            <p>Os adjetivos em inglês possuem três graus: <strong>positive</strong> (normal), <strong>comparative</strong> (comparativo) e <strong>superlative</strong> (superlativo). Usamos essas formas para comparar pessoas, coisas ou situações.</p>
+
+            <div class="info-card c-blue">
+                <h3>Os 3 graus na prática</h3>
+                <ul class="clean-list">
+                    <li><span class="highlight">Positive:</span> My car is <strong>fast</strong>.</li>
+                    <li><span class="highlight">Comparative:</span> Your car is <strong>faster</strong> than mine.</li>
+                    <li><span class="highlight">Superlative:</span> His car is the <strong>fastest</strong> of all.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Comparative Form -->
+        <section class="lesson-section" id="comparative">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-code-compare"></i></span>
+                Comparative Form (Comparativo)
+            </h2>
+            <p>Usamos o comparativo para comparar <strong>duas</strong> pessoas, coisas ou situações.</p>
+
+            <div class="info-card c-green">
+                <h3>1. Adjetivos Curtos (1 sílaba)</h3>
+                <p>Adicionamos <strong>-er</strong> ao final do adjetivo + <strong>than</strong>.</p>
+                <ul class="clean-list">
+                    <li>tall &rarr; <span class="highlight">taller than</span></li>
+                    <li>fast &rarr; <span class="highlight">faster than</span></li>
+                    <li>big &rarr; <span class="highlight">bigger than</span> (dobra a consoante final)</li>
+                    <li>nice &rarr; <span class="highlight">nicer than</span> (remove o "e" final)</li>
+                </ul>
+            </div>
+
+            <div class="info-card c-blue">
+                <h3>2. Adjetivos com 2 sílabas</h3>
+                <p>Se acabar com <strong>Y</strong>, tiramos o Y e adicionamos <strong>-ier</strong> ao final do adjetivo + <strong>than</strong>.</p>
+                <ul class="clean-list">
+                    <li>ugly &rarr; <span class="highlight">uglier than</span></li>
+                    <li>happy &rarr; <span class="highlight">happier than</span></li>
+                </ul>
+                <p class="sub-note">Se não acabar com <strong>Y</strong>, acrescentamos <strong>more</strong> antes do adjetivo + <strong>than</strong>.</p>
+                <ul class="clean-list">
+                    <li>crowded &rarr; <span class="highlight">more crowded than</span></li>
+                    <li>careful &rarr; <span class="highlight">more careful than</span></li>
+                </ul>
+            </div>
+
+            <div class="info-card c-purple">
+                <h3>3. Adjetivos Longos (3+ sílabas)</h3>
+                <p>Usamos <strong>more</strong> antes do adjetivo + <strong>than</strong>.</p>
+                <ul class="clean-list">
+                    <li>beautiful &rarr; <span class="highlight">more beautiful than</span></li>
+                    <li>interesting &rarr; <span class="highlight">more interesting than</span></li>
+                    <li>expensive &rarr; <span class="highlight">more expensive than</span></li>
+                </ul>
+            </div>
+
+            <div class="info-card c-orange">
+                <h3>4. Adjetivos de Casos Especiais</h3>
+                <p>Alguns adjetivos podem usar ambas as formas:</p>
+                <ul class="clean-list">
+                    <li>clever &rarr; <span class="highlight">cleverer than</span> ou <span class="highlight">more clever than</span></li>
+                    <li>quiet &rarr; <span class="highlight">quieter than</span> ou <span class="highlight">more quiet than</span></li>
+                    <li>simple &rarr; <span class="highlight">simpler than</span> ou <span class="highlight">more simple than</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Superlative Form -->
+        <section class="lesson-section" id="superlative">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-crown"></i></span>
+                Superlative Form (Superlativo)
+            </h2>
+            <p>Usamos o superlativo para comparar <strong>três ou mais</strong> pessoas, coisas ou situações.</p>
+
+            <div class="info-card c-green">
+                <h3>1. Adjetivos Curtos (1 sílaba)</h3>
+                <p>Adicionamos <strong>-est</strong> ao final do adjetivo + <strong>the</strong> antes.</p>
+                <ul class="clean-list">
+                    <li>tall &rarr; <span class="highlight">the tallest</span></li>
+                    <li>fast &rarr; <span class="highlight">the fastest</span></li>
+                    <li>big &rarr; <span class="highlight">the biggest</span> (dobra a consoante final)</li>
+                    <li>nice &rarr; <span class="highlight">the nicest</span> (remove o "e" final)</li>
+                </ul>
+            </div>
+
+            <div class="info-card c-blue">
+                <h3>2. Adjetivos com 2 sílabas</h3>
+                <p>Se acabar com <strong>Y</strong>, usamos <strong>the</strong> antes do adjetivo, tiramos o Y e adicionamos <strong>-iest</strong> ao final do adjetivo.</p>
+                <ul class="clean-list">
+                    <li>ugly &rarr; <span class="highlight">the ugliest</span></li>
+                    <li>happy &rarr; <span class="highlight">the happiest</span></li>
+                </ul>
+                <p class="sub-note">Se não acabar com <strong>Y</strong>, usamos <strong>the most</strong> antes do adjetivo.</p>
+                <ul class="clean-list">
+                    <li>crowded &rarr; <span class="highlight">the most crowded</span></li>
+                    <li>careful &rarr; <span class="highlight">the most careful</span></li>
+                </ul>
+            </div>
+
+            <div class="info-card c-purple">
+                <h3>3. Adjetivos Longos (3+ sílabas)</h3>
+                <p>Usamos <strong>the most</strong> antes do adjetivo.</p>
+                <ul class="clean-list">
+                    <li>beautiful &rarr; <span class="highlight">the most beautiful</span></li>
+                    <li>interesting &rarr; <span class="highlight">the most interesting</span></li>
+                    <li>expensive &rarr; <span class="highlight">the most expensive</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Resumo das Regras -->
+        <section class="lesson-section" id="rules-table">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-table"></i></span>
+                Resumo das Regras
+            </h2>
+
+            <div class="table-wrap">
+                <table>
                     <thead>
                         <tr>
                             <th>Tipo de Adjetivo</th>
@@ -509,39 +711,45 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>1 sílaba<br>(short, tall, big)</td>
-                            <td>short<strong>er</strong> than</td>
-                            <td>the short<strong>est</strong></td>
+                            <td>1 sílaba (short, tall, big)</td>
+                            <td>short<span class="highlight">er</span> than</td>
+                            <td>the short<span class="highlight">est</span></td>
                         </tr>
                         <tr>
-                            <td>1 sílaba terminando em -e<br>(nice, large)</td>
-                            <td>nic<strong>er</strong> than</td>
-                            <td>the nic<strong>est</strong></td>
+                            <td>1 sílaba terminando em -e (nice, large)</td>
+                            <td>nic<span class="highlight">er</span> than</td>
+                            <td>the nic<span class="highlight">est</span></td>
                         </tr>
                         <tr>
-                            <td>1 sílaba: CVC<br>(hot, big, sad)</td>
-                            <td>hot<strong>ter</strong> than</td>
-                            <td>the hot<strong>test</strong></td>
+                            <td>1 sílaba: CVC (hot, big, sad)</td>
+                            <td>hot<span class="highlight">ter</span> than</td>
+                            <td>the hot<span class="highlight">test</span></td>
                         </tr>
                         <tr>
-                            <td>2 sílabas terminando em -y<br>(happy, easy)</td>
-                            <td>happ<strong>ier</strong> than</td>
-                            <td>the happ<strong>iest</strong></td>
+                            <td>2 sílabas terminando em -y (happy, easy)</td>
+                            <td>happ<span class="highlight">ier</span> than</td>
+                            <td>the happ<span class="highlight">iest</span></td>
                         </tr>
                         <tr>
-                            <td>2+ sílabas<br>(beautiful, interesting)</td>
-                            <td><strong>more</strong> beautiful than</td>
-                            <td>the <strong>most</strong> beautiful</td>
+                            <td>2+ sílabas (beautiful, interesting)</td>
+                            <td><span class="highlight">more</span> beautiful than</td>
+                            <td>the <span class="highlight">most</span> beautiful</td>
                         </tr>
                     </tbody>
                 </table>
-            </section>
-            
-            <section id="irregular">
-                <h2>Adjetivos Irregulares</h2>
-                <p>Alguns adjetivos têm formas completamente diferentes no comparativo e superlativo:</p>
-                
-                <table class="irregular-table">
+            </div>
+        </section>
+
+        <!-- Adjetivos Irregulares -->
+        <section class="lesson-section" id="irregular">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-bolt"></i></span>
+                Adjetivos Irregulares
+            </h2>
+            <p>Alguns adjetivos têm formas completamente diferentes no comparativo e superlativo:</p>
+
+            <div class="table-wrap">
+                <table>
                     <thead>
                         <tr>
                             <th>Adjetivo</th>
@@ -551,229 +759,285 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>good (bom)</td>
-                            <td>better (melhor)</td>
-                            <td>the best (o melhor)</td>
+                            <td><strong>good</strong> (bom)</td>
+                            <td><span class="highlight">better</span> (melhor)</td>
+                            <td><span class="highlight">the best</span> (o melhor)</td>
                         </tr>
                         <tr>
-                            <td>bad (ruim)</td>
-                            <td>worse (pior)</td>
-                            <td>the worst (o pior)</td>
+                            <td><strong>bad</strong> (ruim)</td>
+                            <td><span class="highlight">worse</span> (pior)</td>
+                            <td><span class="highlight">the worst</span> (o pior)</td>
                         </tr>
                         <tr>
-                            <td>far (longe)</td>
-                            <td>further/farther (mais longe)</td>
-                            <td>the furthest/farthest (o mais longe)</td>
+                            <td><strong>far</strong> (longe)</td>
+                            <td><span class="highlight">further / farther</span> (mais longe)</td>
+                            <td><span class="highlight">the furthest / farthest</span> (o mais longe)</td>
                         </tr>
                         <tr>
-                            <td>little (pouco)</td>
-                            <td>less (menos)</td>
-                            <td>the least (o mínimo)</td>
+                            <td><strong>little</strong> (pouco)</td>
+                            <td><span class="highlight">less</span> (menos)</td>
+                            <td><span class="highlight">the least</span> (o mínimo)</td>
                         </tr>
                         <tr>
-                            <td>much/many (muito)</td>
-                            <td>more (mais)</td>
-                            <td>the most (o máximo)</td>
+                            <td><strong>much / many</strong> (muito)</td>
+                            <td><span class="highlight">more</span> (mais)</td>
+                            <td><span class="highlight">the most</span> (o máximo)</td>
                         </tr>
                     </tbody>
                 </table>
-            </section>
-            
-            <section id="tips">
-                <h2>Dicas Importantes</h2>
-                
-                <div class="tip-box">
-                    <h3>Uso do "than"</h3>
-                    <p>Sempre usamos <strong>than</strong> após o comparativo quando mencionamos a segunda coisa/pessoa sendo comparada:</p>
-                    <div class="example">
-                        <p>• Maria is <span class="highlight">taller than</span> João.</p>
-                        <p>• This book is <span class="highlight">more interesting than</span> that one.</p>
-                    </div>
+            </div>
+        </section>
+
+        <!-- Dicas Importantes -->
+        <section class="lesson-section" id="tips">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-lightbulb"></i></span>
+                Dicas Importantes
+            </h2>
+
+            <div class="info-card c-blue">
+                <h3>Uso do "than"</h3>
+                <p>Sempre usamos <strong>than</strong> após o comparativo quando mencionamos a segunda coisa ou pessoa sendo comparada:</p>
+                <ul class="clean-list">
+                    <li>Maria is <span class="highlight">taller than</span> João.</li>
+                    <li>This book is <span class="highlight">more interesting than</span> that one.</li>
+                </ul>
+            </div>
+
+            <div class="info-card c-pink">
+                <h3>Uso do "the" no superlativo</h3>
+                <p>Quase sempre usamos <strong>the</strong> antes do superlativo:</p>
+                <ul class="clean-list">
+                    <li>She is <span class="highlight">the</span> smartest student in class.</li>
+                    <li>This is <span class="highlight">the</span> most expensive restaurant in town.</li>
+                </ul>
+            </div>
+
+            <div class="info-card c-orange">
+                <h3>Comparando com "as...as"</h3>
+                <p>Para igualdade, usamos <strong>as + adjective + as</strong>:</p>
+                <ul class="clean-list">
+                    <li>Maria is <span class="highlight">as tall as</span> João. <em>(Maria é tão alta quanto João)</em></li>
+                    <li>This book is <span class="highlight">as interesting as</span> that one.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Vídeo / Música -->
+        <section class="lesson-section" id="video">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-music"></i></span>
+                Ouça e Pratique
+            </h2>
+            <p>Aperte o play para ouvir a música gerada por IA (Suno) com o vocabulário desta aula.</p>
+
+            <div class="video-stage">
+                <video controls class="video-vertical">
+                    <source src="./Rap das Comparações (Teacher Vini).mp4" type="video/mp4">
+                    O seu navegador não suporta a reprodução de vídeos.
+                </video>
+            </div>
+        </section>
+
+        <!-- Exercícios Práticos -->
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Complete as frases com a forma correta do comparativo ou superlativo:</p>
+
+            <div class="exercise-item">
+                <div class="question">1. My brother is __________ (tall) than me.</div>
+                <div class="answer-line">
+                    <input type="text" id="q1" placeholder="Digite a forma comparativa...">
+                    <span class="feedback" id="fb1"></span>
                 </div>
-                
-                <div class="tip-box">
-                    <h3>Uso do "the" no superlativo</h3>
-                    <p>Quase sempre usamos <strong>the</strong> antes do superlativo:</p>
-                    <div class="example">
-                        <p>• She is <span class="highlight">the</span> smartest student in class.</p>
-                        <p>• This is <span class="highlight">the</span> most expensive restaurant in town.</p>
-                    </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">2. This is __________ (good) movie I've ever seen.</div>
+                <div class="answer-line">
+                    <input type="text" id="q2" placeholder="Digite a forma superlativa...">
+                    <span class="feedback" id="fb2"></span>
                 </div>
-                
-                <div class="tip-box">
-                    <h3>Comparando com "as...as"</h3>
-                    <p>Para igualdade, usamos <strong>as + adjective + as</strong>:</p>
-                    <div class="example">
-                        <p>• Maria is <span class="highlight">as tall as</span> João. (Maria é tão alta quanto João)</p>
-                        <p>• This book is <span class="highlight">as interesting as</span> that one.</p>
-                    </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">3. Her dress is __________ (beautiful) than mine.</div>
+                <div class="answer-line">
+                    <input type="text" id="q3" placeholder="Digite a forma comparativa...">
+                    <span class="feedback" id="fb3"></span>
                 </div>
-            </section>
-               <!-- SECÇÃO DE VÍDEO / MÚSICA -->
-    <div class="teaching-section">
-        <h2>🎵 Ouça e Pratique</h2>
-        <p style="color: #666; margin-bottom: 15px;">Aperte o play para ouvir a música gerada por IA (Suno) com o vocabulário desta aula.</p>
-        
-        <div class="grammar-box" style="text-align: center; padding: 20px;">
-            <!-- A tag de vídeo -->
-            <video controls class="rounded-xl shadow-lg border border-slate-300" style="width: 100%; max-width: 320px; aspect-ratio: 9/16; background: #000;">
-                <source src="./Rap das Comparações (Teacher Vini).mp4" type="video/mp4">
-                O seu navegador não suporta a reprodução de vídeos.
-            </video>
-        </div>
-    </div>
-            <section id="practice">
-                <h2>Exercícios Práticos</h2>
-                <p>Complete as frases com a forma correta do comparativo ou superlativo:</p>
-                
-                <div class="exercise">
-                    <div class="question">
-                        <p>1. My brother is __________ (tall) than me.</p>
-                        <input type="text" id="q1" placeholder="Digite a forma comparativa">
-                    </div>
-                    
-                    <div class="question">
-                        <p>2. This is __________ (good) movie I've ever seen.</p>
-                        <input type="text" id="q2" placeholder="Digite a forma superlativa">
-                    </div>
-                    
-                    <div class="question">
-                        <p>3. Her dress is __________ (beautiful) than mine.</p>
-                        <input type="text" id="q3" placeholder="Digite a forma comparativa">
-                    </div>
-                    
-                    <div class="question">
-                        <p>4. Today is __________ (hot) day of the year.</p>
-                        <input type="text" id="q4" placeholder="Digite a forma superlativa">
-                    </div>
-                    
-                    <div class="question">
-                        <p>5. English is __________ (easy) than Chinese.</p>
-                        <input type="text" id="q5" placeholder="Digite a forma comparativa">
-                    </div>
-                    
-                    <div class="question">
-                        <p>6. This is __________ (bad) restaurant in town.</p>
-                        <input type="text" id="q6" placeholder="Digite a forma superlativa">
-                    </div>
-                    
-                    <div class="question">
-                        <p>7. My car is __________ (expensive) than yours.</p>
-                        <input type="text" id="q7" placeholder="Digite a forma comparativa">
-                    </div>
-                    
-                    <div class="question">
-                        <p>8. He is __________ (smart) student in the class.</p>
-                        <input type="text" id="q8" placeholder="Digite a forma superlativa">
-                    </div>
-                    
-                    <div class="question">
-                        <p>9. This problem is __________ (difficult) than I thought.</p>
-                        <input type="text" id="q9" placeholder="Digite a forma comparativa">
-                    </div>
-                    
-                    <div class="question">
-                        <p>10. That was __________ (funny) joke I've ever heard.</p>
-                        <input type="text" id="q10" placeholder="Digite a forma superlativa">
-                    </div>
-                    
-                    <button id="checkAnswers">Verificar Respostas</button>
-                    
-                    <div class="result" id="result">
-                        <!-- Resultado será inserido aqui -->
-                    </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">4. Today is __________ (hot) day of the year.</div>
+                <div class="answer-line">
+                    <input type="text" id="q4" placeholder="Digite a forma superlativa...">
+                    <span class="feedback" id="fb4"></span>
                 </div>
-            </section>
-        </div>
-        
-        <footer>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
-        </footer>
-    </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">5. English is __________ (easy) than Chinese.</div>
+                <div class="answer-line">
+                    <input type="text" id="q5" placeholder="Digite a forma comparativa...">
+                    <span class="feedback" id="fb5"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">6. This is __________ (bad) restaurant in town.</div>
+                <div class="answer-line">
+                    <input type="text" id="q6" placeholder="Digite a forma superlativa...">
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">7. My car is __________ (expensive) than yours.</div>
+                <div class="answer-line">
+                    <input type="text" id="q7" placeholder="Digite a forma comparativa...">
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">8. He is __________ (smart) student in the class.</div>
+                <div class="answer-line">
+                    <input type="text" id="q8" placeholder="Digite a forma superlativa...">
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">9. This problem is __________ (difficult) than I thought.</div>
+                <div class="answer-line">
+                    <input type="text" id="q9" placeholder="Digite a forma comparativa...">
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">10. That was __________ (funny) joke I've ever heard.</div>
+                <div class="answer-line">
+                    <input type="text" id="q10" placeholder="Digite a forma superlativa...">
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+
+            <div class="button-group center">
+                <button class="btn btn-success" onclick="checkAnswers()">
+                    <i class="fa-solid fa-check-double"></i>
+                    Verificar Respostas
+                </button>
+                <button class="btn btn-secondary" onclick="resetExercises()">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Resetar Exercícios
+                </button>
+            </div>
+
+            <div class="score-display" id="globalScore">
+                Total: <span id="scoreCount">0</span> / <span id="totalCount">10</span> corretas
+            </div>
+            <div class="result-box" id="globalResult"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
-        document.getElementById('checkAnswers').addEventListener('click', function() {
-            const answers = {
-                q1: 'taller',
-                q2: 'the best',
-                q3: 'more beautiful',
-                q4: 'the hottest',
-                q5: 'easier',
-                q6: 'the worst',
-                q7: 'more expensive',
-                q8: 'the smartest',
-                q9: 'more difficult',
-                q10: 'the funniest'
-            };
-            
+        const answers = {
+            q1: 'taller',
+            q2: 'the best',
+            q3: 'more beautiful',
+            q4: 'the hottest',
+            q5: 'easier',
+            q6: 'the worst',
+            q7: 'more expensive',
+            q8: 'the smartest',
+            q9: 'more difficult',
+            q10: 'the funniest'
+        };
+
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!]+$/g, '').replace(/\s+/g, ' ');
+        }
+
+        function checkAnswers() {
             let correctCount = 0;
-            let resultHTML = '<h3>Resultado:</h3><ul>';
-            
-            for (let i = 1; i <= 10; i++) {
+            const total = 10;
+
+            for (let i = 1; i <= total; i++) {
                 const questionId = 'q' + i;
-                const userAnswer = document.getElementById(questionId).value.trim().toLowerCase();
-                const correctAnswer = answers[questionId].toLowerCase();
-                
-                // Remove artigos extras para comparação
-                const cleanUserAnswer = userAnswer.replace(/^(a |an |the )/, '');
-                const cleanCorrectAnswer = correctAnswer.replace(/^(a |an |the )/, '');
-                
-                if (cleanUserAnswer === cleanCorrectAnswer) {
+                const input = document.getElementById(questionId);
+                const fb = document.getElementById('fb' + i);
+                const userAnswer = normalize(input.value);
+                const correctAnswer = answers[questionId];
+
+                if (userAnswer === '') {
+                    fb.textContent = '⚠️ Preencha';
+                    fb.className = 'feedback waiting';
+                    continue;
+                }
+
+                // Remove artigos extras para comparação, mantendo a lógica original
+                const cleanUser = userAnswer.replace(/^(a |an |the )/, '');
+                const cleanCorrect = correctAnswer.replace(/^(a |an |the )/, '');
+
+                if (cleanUser === cleanCorrect) {
                     correctCount++;
-                    resultHTML += `<li>Pergunta ${i}: <span style="color: green;">✓ Correto!</span></li>`;
+                    fb.textContent = '✓ Correto';
+                    fb.className = 'feedback correct';
                 } else {
-                    resultHTML += `<li>Pergunta ${i}: <span style="color: red;">✗ Incorreto. A resposta correta é "${answers[questionId]}".</span></li>`;
+                    fb.textContent = `✗ Incorreto (${correctAnswer})`;
+                    fb.className = 'feedback incorrect';
                 }
             }
-            
-            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
-            
-            const resultDiv = document.getElementById('result');
-            
+
+            document.getElementById('scoreCount').textContent = correctCount;
+            document.getElementById('totalCount').textContent = total;
+
+            const resultBox = document.getElementById('globalResult');
+            const pct = Math.round((correctCount / total) * 100);
+
             if (correctCount >= 8) {
-                resultDiv.className = 'result correct';
-                resultHTML += '<p>Parabéns! Você domina os comparativos e superlativos!</p>';
+                resultBox.className = 'result-box correct';
+                resultBox.textContent = `🎯 ${correctCount}/${total} (${pct}%) — Parabéns! Você domina os comparativos e superlativos!`;
             } else if (correctCount >= 5) {
-                resultDiv.className = 'result correct';
-                resultHTML += '<p>Bom trabalho! Revise as regras e tente novamente para melhorar.</p>';
+                resultBox.className = 'result-box partial';
+                resultBox.textContent = `👍 ${correctCount}/${total} (${pct}%) — Bom trabalho! Revise as regras e tente novamente para melhorar.`;
             } else {
-                resultDiv.className = 'result incorrect';
-                resultHTML += '<p>Estude mais as regras e tente novamente. Você consegue!</p>';
+                resultBox.className = 'result-box incorrect';
+                resultBox.textContent = `📚 ${correctCount}/${total} (${pct}%) — Estude mais as regras e tente novamente. Você consegue!`;
             }
-            
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = resultHTML;
-        });
-    </script>
-    <!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
+        }
 
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
+        function resetExercises() {
+            for (let i = 1; i <= 10; i++) {
+                document.getElementById('q' + i).value = '';
+                const fb = document.getElementById('fb' + i);
+                fb.textContent = '';
+                fb.className = 'feedback';
+            }
+            document.getElementById('scoreCount').textContent = '0';
+            document.getElementById('totalCount').textContent = '10';
+            const resultBox = document.getElementById('globalResult');
+            resultBox.textContent = '';
+            resultBox.className = 'result-box';
+        }
 
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
             document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
             if (theme !== 'light') {
                 document.body.classList.add(theme + '-mode');
             }
-            
-            // Salva a escolha do aluno no navegador
             localStorage.setItem('preferredEnglishTheme', theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
             document.getElementById('themeSelect').value = savedTheme;

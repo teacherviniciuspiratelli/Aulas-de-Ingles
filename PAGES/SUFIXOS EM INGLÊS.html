@@ -3,1155 +3,1236 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sufixos em Inglês - Guia Completo</title>
+    <title>Sufixos em Inglês · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: #f5f7fa;
-            color: #333;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
             line-height: 1.6;
-            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        
-        .container {
-            max-width: 1200px;
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
             margin: 0 auto;
-            background-color: white;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
             border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
-        
-        header {
-            background: linear-gradient(135deg, #8e44ad, #9b59b6);
-            color: white;
-            padding: 30px 20px;
-            text-align: center;
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
-        
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
         }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
         }
-        
-        .content {
-            padding: 30px;
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
         }
-        
-        section {
-            margin-bottom: 40px;
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
         }
-        
-        h2 {
-            color: #8e44ad;
-            border-bottom: 2px solid #eaeaea;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
+
+        /* Navegação rápida */
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
         }
-        
-        h3 {
-            color: #2c3e50;
-            margin: 15px 0 10px 0;
+
+        .quick-nav a {
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 7px 13px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
-        
-        .suffix-card {
-            background-color: #f9f9f9;
-            border-left: 4px solid #8e44ad;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 0 8px 8px 0;
-            transition: transform 0.3s;
+
+        .quick-nav a:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
-        
-        .suffix-card:hover {
-            transform: translateX(5px);
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
         }
-        
-        .suffix-header {
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
+            gap: 10px;
         }
-        
-        .suffix-badge {
-            background-color: #8e44ad;
-            color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            margin-right: 15px;
-            font-size: 1.1rem;
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
         }
-        
-        .example {
-            background-color: #f4ecf7;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
         }
-        
-        .example p {
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Caixas de conteúdo */
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+
+        .suffix-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
             margin-bottom: 10px;
         }
-        
+
+        .suffix-badge {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 4px 13px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            letter-spacing: 0.03em;
+        }
+
+        .suffix-header h3 {
+            margin-bottom: 0;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li {
+            margin-bottom: 8px;
+        }
+
+        .clean-list li:last-child {
+            margin-bottom: 0;
+        }
+
         .highlight {
-            background-color: #d7bde2;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-weight: bold;
-        }
-        
-        .word-pair {
-            display: flex;
-            justify-content: space-between;
-            margin: 10px 0;
-            padding: 10px;
-            background-color: #e8daef;
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
             border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
         }
-        
-        .original {
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        
-        .with-suffix {
-            font-weight: bold;
-            color: #8e44ad;
-        }
-        
-        .exercise {
-            background-color: #faf4fb;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-        
-        .question {
-            margin-bottom: 15px;
-            padding: 10px;
-            background-color: white;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        
-        select {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 100%;
-            margin-top: 5px;
-        }
-        
-        input[type="text"] {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 100%;
-            margin-top: 5px;
-        }
-        
-        button {
-            background-color: #8e44ad;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: background-color 0.3s;
-            margin-top: 10px;
-        }
-        
-        button:hover {
-            background-color: #7d3c98;
-        }
-        
-        .result {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 5px;
-            display: none;
-        }
-        
-        .correct {
-            background-color: #e8f5e9;
-            color: #2e7d32;
-            border: 1px solid #c8e6c9;
-        }
-        
-        .incorrect {
-            background-color: #ffebee;
-            color: #c62828;
-            border: 1px solid #ffcdd2;
-        }
-        
-        .suffix-grid {
+
+        /* Grade de pares de palavras */
+        .pair-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
         }
-        
-        .suffix-type-card {
-            background-color: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            border-top: 4px solid #8e44ad;
+
+        .word-pair {
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 9px 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
         }
-        
-        .suffix-type-card h3 {
-            color: #8e44ad;
-            margin-bottom: 15px;
-            text-align: center;
+
+        .word-pair .result-word {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
         }
-        
-        .tip-box {
-            background-color: #e8f4f8;
-            border-left: 4px solid #3498db;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
+
+        .sub-box {
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 14px 16px;
+            margin-top: 14px;
         }
-        
-        .warning-box {
-            background-color: #fdebd0;
-            border-left: 4px solid #f39c12;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
+
+        /* Tabelas */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
         }
-        
-        .rules-table {
+
+        table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: var(--surface);
         }
-        
-        .rules-table th {
-            background-color: #8e44ad;
-            color: white;
-            padding: 12px;
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
             text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
-        
-        .rules-table td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
         }
-        
-        .rules-table tr:nth-child(even) {
-            background-color: #f9f9f9;
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
         }
-        
-        .suffix-category {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 15px;
-            margin-top: 20px;
+
+        /* Exercícios */
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
         }
-        
-        .category-card {
-            background-color: #f0f7f5;
-            padding: 15px;
-            border-radius: 5px;
-            text-align: center;
-        }
-        
-        .category-card h4 {
-            color: #8e44ad;
+
+        .exercise-item .question {
+            font-weight: 700;
+            font-size: 15px;
             margin-bottom: 10px;
         }
-        
-        .visual-guide {
-            background: linear-gradient(135deg, #f4ecf7, #e8daef);
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-        
-        .visual-guide h3 {
-            text-align: center;
-            margin-bottom: 15px;
-        }
-        
-        footer {
-            text-align: center;
-            padding: 20px;
-            background-color: #f1f1f1;
-            color: #666;
-            font-size: 0.9rem;
-        }
-        
-        .suffix-examples {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+
+        .answer-line {
+            display: flex;
+            align-items: center;
             gap: 10px;
-            margin-top: 10px;
+            flex-wrap: wrap;
         }
-        
+
+        .answer-line select {
+            padding: 10px 14px;
+            width: 240px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .answer-line select:focus {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* Feedback */
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+        }
+
+        .feedback:empty {
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.waiting {
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        /* Botões */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 24px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-success {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface);
+            color: var(--ink);
+        }
+
+        /* Resultados */
+        .result-box {
+            margin-top: 16px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .result-box.correct {
+            background-color: var(--green-bg);
+            display: block;
+        }
+
+        .result-box.partial {
+            background-color: var(--yellow);
+            display: block;
+        }
+
+        .result-box.incorrect {
+            background-color: var(--pink-bg);
+            display: block;
+        }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 20px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th,
+        body.reading-mode .suffix-badge {
+            color: #FFFCF7;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .word-pair,
+        body.dark-mode .word-pair .result-word,
+        body.dark-mode .sub-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .quick-nav a,
+        body.dark-mode .btn,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .suffix-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight,
+        body.dark-mode .word-pair .result-word,
+        body.dark-mode .suffix-badge {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-            
-            .content {
-                padding: 20px;
-            }
-            
-            .suffix-grid, .suffix-category, .suffix-examples {
-                grid-template-columns: 1fr;
-            }
-            
-            .rules-table {
-                font-size: 0.9rem;
-            }
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .answer-line select { width: 100%; }
+            .pair-grid { grid-template-columns: 1fr; }
         }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.dark-mode table tr, body.dark-mode tbody tr { background-color: #1e1e1e; }
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) - CORREÇÃO DE CONTRASTE */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        body.dark-mode .negative, body.dark-mode .negative-word { background-color: rgba(255, 82, 82, 0.2); color: #ff5252; }
-        
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.reading-mode table tr, body.reading-mode tbody tr { background-color: #FFFCF5; }
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) */
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        body.reading-mode .negative, body.reading-mode .negative-word { background-color: rgba(192, 57, 43, 0.1); color: #c0392b; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+    </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>SUFIXOS EM INGLÊS</h1>
-            <p class="subtitle">Guia Completo - Formação de Palavras e Seus Significados</p>
-        </header>
-        
-        <div class="content">
-            <section id="introduction">
-                <h2>O que são Sufixos?</h2>
-                <p>Sufixos são grupos de letras adicionados ao <strong>final</strong> de uma palavra para modificar seu significado ou função gramatical. Eles podem transformar verbos em substantivos, adjetivos em advérbios, e muito mais!</p>
-                
-                <div class="example">
-                    <p>• <span class="highlight">happy</span> (feliz) + <strong>ness</strong> = <span class="highlight">happiness</span> (felicidade)</p>
-                    <p>• <span class="highlight">quick</span> (rápido) + <strong>ly</strong> = <span class="highlight">quickly</span> (rapidamente)</p>
-                    <p>• <span class="highlight">care</span> (cuidado) + <strong>ful</strong> = <span class="highlight">careful</span> (cuidadoso)</p>
-                </div>
-            </section>
 
-            <section id="noun-suffixes">
-                <h2>Sufixos que Formam Substantivos</h2>
-                
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-NESS</div>
-                        <h3>Forma substantivos abstratos a partir de adjetivos</h3>
-                    </div>
-                    <p>Indica <strong>estado, qualidade ou condição</strong></p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">happy</span>
-                            <span class="with-suffix">happiness</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">sad</span>
-                            <span class="with-suffix">sadness</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">kind</span>
-                            <span class="with-suffix">kindness</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">dark</span>
-                            <span class="with-suffix">darkness</span>
-                        </div>
-                    </div>
-                </div>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
 
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-MENT</div>
-                        <h3>Forma substantivos a partir de verbos</h3>
-                    </div>
-                    <p>Indica <strong>ação, processo ou resultado</strong></p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">develop</span>
-                            <span class="with-suffix">development</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">govern</span>
-                            <span class="with-suffix">government</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">enjoy</span>
-                            <span class="with-suffix">enjoyment</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">pay</span>
-                            <span class="with-suffix">payment</span>
-                        </div>
-                    </div>
-                </div>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
 
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-ION / -TION</div>
-                        <h3>Forma substantivos a partir de verbos</h3>
-                    </div>
-                    <p>Indica <strong>ação, processo ou estado</strong></p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">act</span>
-                            <span class="with-suffix">action</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">educate</span>
-                            <span class="with-suffix">education</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">inform</span>
-                            <span class="with-suffix">information</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">celebrate</span>
-                            <span class="with-suffix">celebration</span>
-                        </div>
-                    </div>
-                </div>
+            <span class="level-pill">
+                <i class="fa-solid fa-layer-group"></i>
+                B1 – B2 · Intermediário
+            </span>
+            <h1>Sufixos em Inglês</h1>
+            <p class="subtitle">Guia completo de formação de palavras e seus significados</p>
 
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-ER / -OR</div>
-                        <h3>Indica pessoa que faz algo</h3>
-                    </div>
-                    <p>Forma substantivos que significam <strong>"aquele que faz"</strong></p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">teach</span>
-                            <span class="with-suffix">teacher</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">work</span>
-                            <span class="with-suffix">worker</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">act</span>
-                            <span class="with-suffix">actor</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">direct</span>
-                            <span class="with-suffix">director</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-SHIP</div>
-                        <h3>Indica estado, condição ou habilidade</h3>
-                    </div>
-                    <p>Forma substantivos abstratos</p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">friend</span>
-                            <span class="with-suffix">friendship</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">leader</span>
-                            <span class="with-suffix">leadership</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">member</span>
-                            <span class="with-suffix">membership</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">citizen</span>
-                            <span class="with-suffix">citizenship</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="adjective-suffixes">
-                <h2>Sufixos que Formam Adjetivos</h2>
-                
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-FUL</div>
-                        <h3>Indica "cheio de" ou "com"</h3>
-                    </div>
-                    <p>Significa <strong>possuir a qualidade</strong> do substantivo original</p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">care</span>
-                            <span class="with-suffix">careful</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">beauty</span>
-                            <span class="with-suffix">beautiful</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">help</span>
-                            <span class="with-suffix">helpful</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">wonder</span>
-                            <span class="with-suffix">wonderful</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-LESS</div>
-                        <h3>Indica "sem" ou "falta de"</h3>
-                    </div>
-                    <p>Significa <strong>não possuir</strong> a qualidade do substantivo original</p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">care</span>
-                            <span class="with-suffix">careless</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">home</span>
-                            <span class="with-suffix">homeless</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">hope</span>
-                            <span class="with-suffix">hopeless</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">fear</span>
-                            <span class="with-suffix">fearless</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-ABLE / -IBLE</div>
-                        <h3>Indica "que pode ser"</h3>
-                    </div>
-                    <p>Significa <strong>capaz de</strong> ou <strong>passível de</strong></p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">read</span>
-                            <span class="with-suffix">readable</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">comfort</span>
-                            <span class="with-suffix">comfortable</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">response</span>
-                            <span class="with-suffix">responsible</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">access</span>
-                            <span class="with-suffix">accessible</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-IVE</div>
-                        <h3>Indica tendência ou qualidade</h3>
-                    </div>
-                    <p>Forma adjetivos a partir de verbos</p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">act</span>
-                            <span class="with-suffix">active</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">create</span>
-                            <span class="with-suffix">creative</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">effect</span>
-                            <span class="with-suffix">effective</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">impress</span>
-                            <span class="with-suffix">impressive</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-OUS</div>
-                        <h3>Indica "cheio de" ou "caracterizado por"</h3>
-                    </div>
-                    <p>Forma adjetivos a partir de substantivos</p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">danger</span>
-                            <span class="with-suffix">dangerous</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">fame</span>
-                            <span class="with-suffix">famous</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">mystery</span>
-                            <span class="with-suffix">mysterious</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">nerve</span>
-                            <span class="with-suffix">nervous</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="adverb-suffixes">
-                <h2>Sufixos que Formam Advérbios</h2>
-                
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-LY</div>
-                        <h3>O sufixo mais comum para advérbios</h3>
-                    </div>
-                    <p>Transforma adjetivos em advérbios de <strong>modo</strong></p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">quick</span>
-                            <span class="with-suffix">quickly</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">happy</span>
-                            <span class="with-suffix">happily</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">careful</span>
-                            <span class="with-suffix">carefully</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">beautiful</span>
-                            <span class="with-suffix">beautifully</span>
-                        </div>
-                    </div>
-                    
-                    <div class="tip-box">
-                        <h3>🎯 Regra do -Y para -ILY</h3>
-                        <p>Quando o adjetivo termina em <strong>-Y</strong>, trocamos por <strong>-ILY</strong>:</p>
-                        <div class="example">
-                            <p>• easy → easily<br>
-                            • happy → happily<br>
-                            • angry → angrily</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="verb-suffixes">
-                <h2>Sufixos que Formam Verbos</h2>
-                
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-IZE / -ISE</div>
-                        <h3>Torna em verbo, "fazer tornar-se"</h3>
-                    </div>
-                    <p>Forma verbos que significam <strong>"tornar"</strong> ou <strong>"fazer com que"</strong></p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">modern</span>
-                            <span class="with-suffix">modernize</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">special</span>
-                            <span class="with-suffix">specialize</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">real</span>
-                            <span class="with-suffix">realize</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">organ</span>
-                            <span class="with-suffix">organize</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="suffix-card">
-                    <div class="suffix-header">
-                        <div class="suffix-badge">-EN</div>
-                        <h3>Indica "tornar" ou "fazer"</h3>
-                    </div>
-                    <p>Forma verbos a partir de adjetivos</p>
-                    
-                    <div class="suffix-examples">
-                        <div class="word-pair">
-                            <span class="original">wide</span>
-                            <span class="with-suffix">widen</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">sharp</span>
-                            <span class="with-suffix">sharpen</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">soft</span>
-                            <span class="with-suffix">soften</span>
-                        </div>
-                        <div class="word-pair">
-                            <span class="original">strength</span>
-                            <span class="with-suffix">strengthen</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="special-cases">
-                <h2>Casos Especiais e Regras</h2>
-                
-                <div class="warning-box">
-                    <h3>⚠️ Mudanças Ortográficas</h3>
-                    <p>Algumas palavras mudam sua grafia ao receber sufixos:</p>
-                    <div class="example">
-                        <p>• <strong>happy → happiness</strong> (o Y vira I)<br>
-                        • <strong>big → bigger</strong> (duplica a consoante)<br>
-                        • <strong>nice → nicest</strong> (remove o E final)<br>
-                        • <strong>study → studies</strong> (Y vira IES)</p>
-                    </div>
-                </div>
-                
-                <div class="tip-box">
-                    <h3>🎯 Sufixos com Significados Opostos</h3>
-                    <p>Alguns sufixos criam palavras com significados opostos:</p>
-                    <div class="example">
-                        <p>• <strong>careful</strong> (cuidadoso) vs <strong>careless</strong> (descuidado)<br>
-                        • <strong>hopeful</strong> (esperançoso) vs <strong>hopeless</strong> (desesperançado)<br>
-                        • <strong>powerful</strong> (poderoso) vs <strong>powerless</strong> (impotente)</p>
-                    </div>
-                </div>
-
-                <div class="visual-guide">
-                    <h3>📚 Resumo dos Sufixos Mais Comuns</h3>
-                    <table class="rules-table">
-                        <thead>
-                            <tr>
-                                <th>Sufixo</th>
-                                <th>Função</th>
-                                <th>Exemplo</th>
-                                <th>Significado</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>-NESS</strong></td>
-                                <td>Substantivo (qualidade)</td>
-                                <td>happy → happiness</td>
-                                <td>felicidade</td>
-                            </tr>
-                            <tr>
-                                <td><strong>-MENT</strong></td>
-                                <td>Substantivo (ação)</td>
-                                <td>develop → development</td>
-                                <td>desenvolvimento</td>
-                            </tr>
-                            <tr>
-                                <td><strong>-FUL</strong></td>
-                                <td>Adjetivo (com)</td>
-                                <td>care → careful</td>
-                                <td>cuidadoso</td>
-                            </tr>
-                            <tr>
-                                <td><strong>-LESS</strong></td>
-                                <td>Adjetivo (sem)</td>
-                                <td>care → careless</td>
-                                <td>descuidado</td>
-                            </tr>
-                            <tr>
-                                <td><strong>-LY</strong></td>
-                                <td>Advérbio (modo)</td>
-                                <td>quick → quickly</td>
-                                <td>rapidamente</td>
-                            </tr>
-                            <tr>
-                                <td><strong>-ER</strong></td>
-                                <td>Substantivo (pessoa)</td>
-                                <td>teach → teacher</td>
-                                <td>professor</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section id="practice">
-                <h2>Exercícios Práticos</h2>
-                <p>Complete as palavras com o sufixo correto:</p>
-                
-                <div class="exercise">
-                    <div class="question">
-                        <p>1. happy + __________ = happiness</p>
-                        <select id="q1">
-                            <option value="">Selecione</option>
-                            <option value="ness">ness</option>
-                            <option value="ful">ful</option>
-                            <option value="less">less</option>
-                            <option value="ly">ly</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>2. care + __________ = careful</p>
-                        <select id="q2">
-                            <option value="">Selecione</option>
-                            <option value="ness">ness</option>
-                            <option value="ful">ful</option>
-                            <option value="less">less</option>
-                            <option value="ly">ly</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>3. quick + __________ = quickly</p>
-                        <select id="q3">
-                            <option value="">Selecione</option>
-                            <option value="ness">ness</option>
-                            <option value="ful">ful</option>
-                            <option value="less">less</option>
-                            <option value="ly">ly</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>4. teach + __________ = teacher</p>
-                        <select id="q4">
-                            <option value="">Selecione</option>
-                            <option value="er">er</option>
-                            <option value="or">or</option>
-                            <option value="ment">ment</option>
-                            <option value="ion">ion</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>5. develop + __________ = development</p>
-                        <select id="q5">
-                            <option value="">Selecione</option>
-                            <option value="er">er</option>
-                            <option value="or">or</option>
-                            <option value="ment">ment</option>
-                            <option value="ion">ion</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>6. care + __________ = careless</p>
-                        <select id="q6">
-                            <option value="">Selecione</option>
-                            <option value="ness">ness</option>
-                            <option value="ful">ful</option>
-                            <option value="less">less</option>
-                            <option value="ly">ly</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>7. friend + __________ = friendship</p>
-                        <select id="q7">
-                            <option value="">Selecione</option>
-                            <option value="ness">ness</option>
-                            <option value="ship">ship</option>
-                            <option value="ful">ful</option>
-                            <option value="less">less</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>8. beauty + __________ = beautiful</p>
-                        <select id="q8">
-                            <option value="">Selecione</option>
-                            <option value="ness">ness</option>
-                            <option value="ful">ful</option>
-                            <option value="less">less</option>
-                            <option value="ly">ly</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>9. act + __________ = action</p>
-                        <select id="q9">
-                            <option value="">Selecione</option>
-                            <option value="er">er</option>
-                            <option value="or">or</option>
-                            <option value="ment">ment</option>
-                            <option value="ion">ion</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>10. home + __________ = homeless</p>
-                        <select id="q10">
-                            <option value="">Selecione</option>
-                            <option value="ness">ness</option>
-                            <option value="ful">ful</option>
-                            <option value="less">less</option>
-                            <option value="ly">ly</option>
-                        </select>
-                    </div>
-                    
-                    <button id="checkAnswers">Verificar Respostas</button>
-                    
-                    <div class="result" id="result">
-                        <!-- Resultado será inserido aqui -->
-                    </div>
-                </div>
-            </section>
+            <div class="quick-nav">
+                <a href="#introduction">Introdução</a>
+                <a href="#noun-suffixes">Substantivos</a>
+                <a href="#adjective-suffixes">Adjetivos</a>
+                <a href="#adverb-suffixes">Advérbios</a>
+                <a href="#verb-suffixes">Verbos</a>
+                <a href="#special-cases">Regras &amp; Resumo</a>
+                <a href="#practice">Exercícios</a>
+            </div>
         </div>
-        
-        <footer>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
-        </footer>
-    </div>
+    </header>
+
+    <main class="container">
+        <!-- Introdução -->
+        <section class="lesson-section" id="introduction">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-puzzle-piece"></i></span>
+                O que são Sufixos?
+            </h2>
+            <p>Sufixos são grupos de letras adicionados ao <strong>final</strong> de uma palavra para modificar seu significado ou função gramatical. Eles podem transformar verbos em substantivos, adjetivos em advérbios, e muito mais!</p>
+
+            <div class="info-card c-purple">
+                <h3>Exemplos rápidos</h3>
+                <ul class="clean-list">
+                    <li><span class="highlight">happy</span> (feliz) + <strong>-ness</strong> = <span class="highlight">happiness</span> (felicidade)</li>
+                    <li><span class="highlight">quick</span> (rápido) + <strong>-ly</strong> = <span class="highlight">quickly</span> (rapidamente)</li>
+                    <li><span class="highlight">care</span> (cuidado) + <strong>-ful</strong> = <span class="highlight">careful</span> (cuidadoso)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Sufixos que Formam Substantivos -->
+        <section class="lesson-section" id="noun-suffixes">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-cube"></i></span>
+                Sufixos que Formam Substantivos
+            </h2>
+
+            <div class="info-card c-blue">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-NESS</span>
+                    <h3>Forma substantivos abstratos a partir de adjetivos</h3>
+                </div>
+                <p>Indica <strong>estado, qualidade ou condição</strong>.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>happy</span> <span class="result-word">happiness</span></div>
+                    <div class="word-pair"><span>sad</span> <span class="result-word">sadness</span></div>
+                    <div class="word-pair"><span>kind</span> <span class="result-word">kindness</span></div>
+                    <div class="word-pair"><span>dark</span> <span class="result-word">darkness</span></div>
+                </div>
+            </div>
+
+            <div class="info-card c-green">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-MENT</span>
+                    <h3>Forma substantivos a partir de verbos</h3>
+                </div>
+                <p>Indica <strong>ação, processo ou resultado</strong>.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>develop</span> <span class="result-word">development</span></div>
+                    <div class="word-pair"><span>govern</span> <span class="result-word">government</span></div>
+                    <div class="word-pair"><span>enjoy</span> <span class="result-word">enjoyment</span></div>
+                    <div class="word-pair"><span>pay</span> <span class="result-word">payment</span></div>
+                </div>
+            </div>
+
+            <div class="info-card c-purple">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-ION / -TION</span>
+                    <h3>Forma substantivos a partir de verbos</h3>
+                </div>
+                <p>Indica <strong>ação, processo ou estado</strong>.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>act</span> <span class="result-word">action</span></div>
+                    <div class="word-pair"><span>educate</span> <span class="result-word">education</span></div>
+                    <div class="word-pair"><span>inform</span> <span class="result-word">information</span></div>
+                    <div class="word-pair"><span>celebrate</span> <span class="result-word">celebration</span></div>
+                </div>
+            </div>
+
+            <div class="info-card c-orange">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-ER / -OR</span>
+                    <h3>Indica a pessoa que faz algo</h3>
+                </div>
+                <p>Forma substantivos que significam <strong>"aquele que faz"</strong>.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>teach</span> <span class="result-word">teacher</span></div>
+                    <div class="word-pair"><span>work</span> <span class="result-word">worker</span></div>
+                    <div class="word-pair"><span>act</span> <span class="result-word">actor</span></div>
+                    <div class="word-pair"><span>direct</span> <span class="result-word">director</span></div>
+                </div>
+            </div>
+
+            <div class="info-card c-pink">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-SHIP</span>
+                    <h3>Indica estado, condição ou habilidade</h3>
+                </div>
+                <p>Forma substantivos abstratos ligados a papéis e relações.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>friend</span> <span class="result-word">friendship</span></div>
+                    <div class="word-pair"><span>leader</span> <span class="result-word">leadership</span></div>
+                    <div class="word-pair"><span>member</span> <span class="result-word">membership</span></div>
+                    <div class="word-pair"><span>citizen</span> <span class="result-word">citizenship</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sufixos que Formam Adjetivos -->
+        <section class="lesson-section" id="adjective-suffixes">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-palette"></i></span>
+                Sufixos que Formam Adjetivos
+            </h2>
+
+            <div class="info-card c-green">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-FUL</span>
+                    <h3>Indica "cheio de" ou "com"</h3>
+                </div>
+                <p>Significa <strong>possuir a qualidade</strong> do substantivo original.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>care</span> <span class="result-word">careful</span></div>
+                    <div class="word-pair"><span>beauty</span> <span class="result-word">beautiful</span></div>
+                    <div class="word-pair"><span>help</span> <span class="result-word">helpful</span></div>
+                    <div class="word-pair"><span>wonder</span> <span class="result-word">wonderful</span></div>
+                </div>
+            </div>
+
+            <div class="info-card c-pink">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-LESS</span>
+                    <h3>Indica "sem" ou "falta de"</h3>
+                </div>
+                <p>Significa <strong>não possuir</strong> a qualidade do substantivo original.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>care</span> <span class="result-word">careless</span></div>
+                    <div class="word-pair"><span>home</span> <span class="result-word">homeless</span></div>
+                    <div class="word-pair"><span>hope</span> <span class="result-word">hopeless</span></div>
+                    <div class="word-pair"><span>fear</span> <span class="result-word">fearless</span></div>
+                </div>
+            </div>
+
+            <div class="info-card c-blue">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-ABLE / -IBLE</span>
+                    <h3>Indica "que pode ser"</h3>
+                </div>
+                <p>Significa <strong>capaz de</strong> ou <strong>passível de</strong>.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>read</span> <span class="result-word">readable</span></div>
+                    <div class="word-pair"><span>comfort</span> <span class="result-word">comfortable</span></div>
+                    <div class="word-pair"><span>response</span> <span class="result-word">responsible</span></div>
+                    <div class="word-pair"><span>access</span> <span class="result-word">accessible</span></div>
+                </div>
+            </div>
+
+            <div class="info-card c-purple">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-IVE</span>
+                    <h3>Indica tendência ou qualidade</h3>
+                </div>
+                <p>Forma adjetivos a partir de verbos.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>act</span> <span class="result-word">active</span></div>
+                    <div class="word-pair"><span>create</span> <span class="result-word">creative</span></div>
+                    <div class="word-pair"><span>effect</span> <span class="result-word">effective</span></div>
+                    <div class="word-pair"><span>impress</span> <span class="result-word">impressive</span></div>
+                </div>
+            </div>
+
+            <div class="info-card c-orange">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-OUS</span>
+                    <h3>Indica "cheio de" ou "caracterizado por"</h3>
+                </div>
+                <p>Forma adjetivos a partir de substantivos.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>danger</span> <span class="result-word">dangerous</span></div>
+                    <div class="word-pair"><span>fame</span> <span class="result-word">famous</span></div>
+                    <div class="word-pair"><span>mystery</span> <span class="result-word">mysterious</span></div>
+                    <div class="word-pair"><span>nerve</span> <span class="result-word">nervous</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sufixos que Formam Advérbios -->
+        <section class="lesson-section" id="adverb-suffixes">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-gauge-high"></i></span>
+                Sufixos que Formam Advérbios
+            </h2>
+
+            <div class="info-card c-orange">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-LY</span>
+                    <h3>O sufixo mais comum para advérbios</h3>
+                </div>
+                <p>Transforma adjetivos em advérbios de <strong>modo</strong>.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>quick</span> <span class="result-word">quickly</span></div>
+                    <div class="word-pair"><span>happy</span> <span class="result-word">happily</span></div>
+                    <div class="word-pair"><span>careful</span> <span class="result-word">carefully</span></div>
+                    <div class="word-pair"><span>beautiful</span> <span class="result-word">beautifully</span></div>
+                </div>
+
+                <div class="sub-box">
+                    <h3>Regra do -Y para -ILY</h3>
+                    <p>Quando o adjetivo termina em <strong>-Y</strong>, trocamos por <strong>-ILY</strong>:</p>
+                    <ul class="clean-list">
+                        <li>easy &rarr; <span class="highlight">easily</span></li>
+                        <li>happy &rarr; <span class="highlight">happily</span></li>
+                        <li>angry &rarr; <span class="highlight">angrily</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sufixos que Formam Verbos -->
+        <section class="lesson-section" id="verb-suffixes">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-bolt"></i></span>
+                Sufixos que Formam Verbos
+            </h2>
+
+            <div class="info-card c-purple">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-IZE / -ISE</span>
+                    <h3>Torna em verbo: "fazer tornar-se"</h3>
+                </div>
+                <p>Forma verbos que significam <strong>"tornar"</strong> ou <strong>"fazer com que"</strong>.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>modern</span> <span class="result-word">modernize</span></div>
+                    <div class="word-pair"><span>special</span> <span class="result-word">specialize</span></div>
+                    <div class="word-pair"><span>real</span> <span class="result-word">realize</span></div>
+                    <div class="word-pair"><span>organ</span> <span class="result-word">organize</span></div>
+                </div>
+            </div>
+
+            <div class="info-card c-blue">
+                <div class="suffix-header">
+                    <span class="suffix-badge">-EN</span>
+                    <h3>Indica "tornar" ou "fazer"</h3>
+                </div>
+                <p>Forma verbos a partir de adjetivos ou substantivos.</p>
+                <div class="pair-grid">
+                    <div class="word-pair"><span>wide</span> <span class="result-word">widen</span></div>
+                    <div class="word-pair"><span>sharp</span> <span class="result-word">sharpen</span></div>
+                    <div class="word-pair"><span>soft</span> <span class="result-word">soften</span></div>
+                    <div class="word-pair"><span>strength</span> <span class="result-word">strengthen</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Casos Especiais e Resumo -->
+        <section class="lesson-section" id="special-cases">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-table"></i></span>
+                Casos Especiais e Resumo
+            </h2>
+
+            <div class="info-card c-orange">
+                <h3>⚠️ Mudanças Ortográficas</h3>
+                <p>Algumas palavras mudam sua grafia ao receber sufixos:</p>
+                <ul class="clean-list">
+                    <li><strong>happy &rarr; happiness</strong> (o Y vira I)</li>
+                    <li><strong>big &rarr; bigger</strong> (duplica a consoante)</li>
+                    <li><strong>nice &rarr; nicest</strong> (remove o E final)</li>
+                    <li><strong>study &rarr; studies</strong> (Y vira IES)</li>
+                </ul>
+            </div>
+
+            <div class="info-card c-green">
+                <h3>Sufixos com Significados Opostos</h3>
+                <p>Alguns pares de sufixos criam palavras com significados contrários:</p>
+                <ul class="clean-list">
+                    <li><span class="highlight">careful</span> (cuidadoso) vs. <span class="highlight">careless</span> (descuidado)</li>
+                    <li><span class="highlight">hopeful</span> (esperançoso) vs. <span class="highlight">hopeless</span> (desesperançado)</li>
+                    <li><span class="highlight">powerful</span> (poderoso) vs. <span class="highlight">powerless</span> (impotente)</li>
+                </ul>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sufixo</th>
+                            <th>Função</th>
+                            <th>Exemplo</th>
+                            <th>Significado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>-NESS</strong></td>
+                            <td>Substantivo (qualidade)</td>
+                            <td>happy &rarr; <span class="highlight">happiness</span></td>
+                            <td>felicidade</td>
+                        </tr>
+                        <tr>
+                            <td><strong>-MENT</strong></td>
+                            <td>Substantivo (ação)</td>
+                            <td>develop &rarr; <span class="highlight">development</span></td>
+                            <td>desenvolvimento</td>
+                        </tr>
+                        <tr>
+                            <td><strong>-FUL</strong></td>
+                            <td>Adjetivo (com)</td>
+                            <td>care &rarr; <span class="highlight">careful</span></td>
+                            <td>cuidadoso</td>
+                        </tr>
+                        <tr>
+                            <td><strong>-LESS</strong></td>
+                            <td>Adjetivo (sem)</td>
+                            <td>care &rarr; <span class="highlight">careless</span></td>
+                            <td>descuidado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>-LY</strong></td>
+                            <td>Advérbio (modo)</td>
+                            <td>quick &rarr; <span class="highlight">quickly</span></td>
+                            <td>rapidamente</td>
+                        </tr>
+                        <tr>
+                            <td><strong>-ER</strong></td>
+                            <td>Substantivo (pessoa)</td>
+                            <td>teach &rarr; <span class="highlight">teacher</span></td>
+                            <td>professor</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Exercícios Práticos -->
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Complete as palavras selecionando o sufixo correto:</p>
+
+            <div class="exercise-item">
+                <div class="question">1. happy + __________ = happiness</div>
+                <div class="answer-line">
+                    <select id="q1">
+                        <option value="">Selecione...</option>
+                        <option value="ness">-ness</option>
+                        <option value="ful">-ful</option>
+                        <option value="less">-less</option>
+                        <option value="ly">-ly</option>
+                    </select>
+                    <span class="feedback" id="fb1"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">2. care + __________ = careful</div>
+                <div class="answer-line">
+                    <select id="q2">
+                        <option value="">Selecione...</option>
+                        <option value="ness">-ness</option>
+                        <option value="ful">-ful</option>
+                        <option value="less">-less</option>
+                        <option value="ly">-ly</option>
+                    </select>
+                    <span class="feedback" id="fb2"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">3. quick + __________ = quickly</div>
+                <div class="answer-line">
+                    <select id="q3">
+                        <option value="">Selecione...</option>
+                        <option value="ness">-ness</option>
+                        <option value="ful">-ful</option>
+                        <option value="less">-less</option>
+                        <option value="ly">-ly</option>
+                    </select>
+                    <span class="feedback" id="fb3"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">4. teach + __________ = teacher</div>
+                <div class="answer-line">
+                    <select id="q4">
+                        <option value="">Selecione...</option>
+                        <option value="er">-er</option>
+                        <option value="or">-or</option>
+                        <option value="ment">-ment</option>
+                        <option value="ion">-ion</option>
+                    </select>
+                    <span class="feedback" id="fb4"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">5. develop + __________ = development</div>
+                <div class="answer-line">
+                    <select id="q5">
+                        <option value="">Selecione...</option>
+                        <option value="er">-er</option>
+                        <option value="or">-or</option>
+                        <option value="ment">-ment</option>
+                        <option value="ion">-ion</option>
+                    </select>
+                    <span class="feedback" id="fb5"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">6. care + __________ = careless</div>
+                <div class="answer-line">
+                    <select id="q6">
+                        <option value="">Selecione...</option>
+                        <option value="ness">-ness</option>
+                        <option value="ful">-ful</option>
+                        <option value="less">-less</option>
+                        <option value="ly">-ly</option>
+                    </select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">7. friend + __________ = friendship</div>
+                <div class="answer-line">
+                    <select id="q7">
+                        <option value="">Selecione...</option>
+                        <option value="ness">-ness</option>
+                        <option value="ship">-ship</option>
+                        <option value="ful">-ful</option>
+                        <option value="less">-less</option>
+                    </select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">8. beauty + __________ = beautiful</div>
+                <div class="answer-line">
+                    <select id="q8">
+                        <option value="">Selecione...</option>
+                        <option value="ness">-ness</option>
+                        <option value="ful">-ful</option>
+                        <option value="less">-less</option>
+                        <option value="ly">-ly</option>
+                    </select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">9. act + __________ = action</div>
+                <div class="answer-line">
+                    <select id="q9">
+                        <option value="">Selecione...</option>
+                        <option value="er">-er</option>
+                        <option value="or">-or</option>
+                        <option value="ment">-ment</option>
+                        <option value="ion">-ion</option>
+                    </select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">10. home + __________ = homeless</div>
+                <div class="answer-line">
+                    <select id="q10">
+                        <option value="">Selecione...</option>
+                        <option value="ness">-ness</option>
+                        <option value="ful">-ful</option>
+                        <option value="less">-less</option>
+                        <option value="ly">-ly</option>
+                    </select>
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+
+            <div class="button-group center">
+                <button class="btn btn-success" onclick="checkAnswers()">
+                    <i class="fa-solid fa-check-double"></i>
+                    Verificar Respostas
+                </button>
+                <button class="btn btn-secondary" onclick="resetExercises()">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Resetar Exercícios
+                </button>
+            </div>
+
+            <div class="score-display" id="globalScore">
+                Total: <span id="scoreCount">0</span> / <span id="totalCount">10</span> corretas
+            </div>
+            <div class="result-box" id="globalResult"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
-        document.getElementById('checkAnswers').addEventListener('click', function() {
-            const answers = {
-                q1: 'ness',
-                q2: 'ful',
-                q3: 'ly',
-                q4: 'er',
-                q5: 'ment',
-                q6: 'less',
-                q7: 'ship',
-                q8: 'ful',
-                q9: 'ion',
-                q10: 'less'
-            };
-            
+        const answers = {
+            q1: 'ness',
+            q2: 'ful',
+            q3: 'ly',
+            q4: 'er',
+            q5: 'ment',
+            q6: 'less',
+            q7: 'ship',
+            q8: 'ful',
+            q9: 'ion',
+            q10: 'less'
+        };
+
+        function checkAnswers() {
             let correctCount = 0;
-            let resultHTML = '<h3>Resultado:</h3><ul>';
-            
-            for (let i = 1; i <= 10; i++) {
+            const total = 10;
+
+            for (let i = 1; i <= total; i++) {
                 const questionId = 'q' + i;
                 const userAnswer = document.getElementById(questionId).value;
                 const correctAnswer = answers[questionId];
-                
-                if (userAnswer === correctAnswer) {
+                const fb = document.getElementById('fb' + i);
+
+                if (userAnswer === '') {
+                    fb.textContent = '⚠️ Selecione uma opção';
+                    fb.className = 'feedback waiting';
+                } else if (userAnswer === correctAnswer) {
                     correctCount++;
-                    resultHTML += `<li>Pergunta ${i}: <span style="color: green;">✓ Correto!</span></li>`;
+                    fb.textContent = '✓ Correto';
+                    fb.className = 'feedback correct';
                 } else {
-                    resultHTML += `<li>Pergunta ${i}: <span style="color: red;">✗ Incorreto. A resposta correta é "${correctAnswer}".</span></li>`;
+                    fb.textContent = `✗ Incorreto (-${correctAnswer})`;
+                    fb.className = 'feedback incorrect';
                 }
             }
-            
-            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
-            
-            const resultDiv = document.getElementById('result');
-            
+
+            document.getElementById('scoreCount').textContent = correctCount;
+            document.getElementById('totalCount').textContent = total;
+
+            const resultBox = document.getElementById('globalResult');
+            const pct = Math.round((correctCount / total) * 100);
+
             if (correctCount >= 8) {
-                resultDiv.className = 'result correct';
-                resultHTML += '<p>Parabéns! Você domina os sufixos em inglês!</p>';
+                resultBox.className = 'result-box correct';
+                resultBox.textContent = `🎯 ${correctCount}/${total} (${pct}%) — Parabéns! Você domina os sufixos em inglês!`;
             } else if (correctCount >= 5) {
-                resultDiv.className = 'result correct';
-                resultHTML += '<p>Bom trabalho! Revise os sufixos e tente novamente.</p>';
+                resultBox.className = 'result-box partial';
+                resultBox.textContent = `👍 ${correctCount}/${total} (${pct}%) — Bom trabalho! Revise os sufixos e tente novamente.`;
             } else {
-                resultDiv.className = 'result incorrect';
-                resultHTML += '<p>Estude mais os sufixos e tente novamente. Você consegue!</p>';
+                resultBox.className = 'result-box incorrect';
+                resultBox.textContent = `📚 ${correctCount}/${total} (${pct}%) — Estude mais os sufixos e tente novamente. Você consegue!`;
             }
-            
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = resultHTML;
-        });
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
+        }
 
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
+        function resetExercises() {
+            for (let i = 1; i <= 10; i++) {
+                document.getElementById('q' + i).value = '';
+                const fb = document.getElementById('fb' + i);
+                fb.textContent = '';
+                fb.className = 'feedback';
+            }
+            document.getElementById('scoreCount').textContent = '0';
+            document.getElementById('totalCount').textContent = '10';
+            const resultBox = document.getElementById('globalResult');
+            resultBox.textContent = '';
+            resultBox.className = 'result-box';
+        }
 
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
             document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
             if (theme !== 'light') {
                 document.body.classList.add(theme + '-mode');
             }
-            
-            // Salva a escolha do aluno no navegador
             localStorage.setItem('preferredEnglishTheme', theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
             document.getElementById('themeSelect').value = savedTheme;

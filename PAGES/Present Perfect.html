@@ -3,870 +3,1426 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aula de Present Perfect</title>
+    <title>Present Perfect · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #3498db;
-            --secondary-color: #2980b9;
-            --accent-color: #e74c3c;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
-            --success-color: #2ecc71;
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
         }
-        
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
             line-height: 1.6;
-            color: #333;
-            background-color: #f9f9f9;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            overflow: hidden;
-        }
-        
-        header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-        
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-        
-        nav {
-            background-color: var(--dark-color);
-            padding: 15px;
-        }
-        
-        nav ul {
+            min-height: 100vh;
             display: flex;
-            justify-content: center;
-            list-style: none;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
             flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
         }
-        
-        nav li {
-            margin: 0 15px;
-        }
-        
-        nav a {
-            color: white;
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             text-decoration: none;
-            font-weight: bold;
-            transition: color 0.3s;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
-        
-        nav a:hover {
-            color: var(--light-color);
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
-        
-        section {
-            padding: 30px;
-            border-bottom: 1px solid #eee;
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
         }
-        
-        h2 {
-            color: var(--secondary-color);
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--light-color);
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
         }
-        
-        h3 {
-            color: var(--primary-color);
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        /* Navegação rápida */
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .quick-nav a {
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 7px 13px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .quick-nav a:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
             margin: 20px 0 10px;
         }
-        
-        p {
-            margin-bottom: 15px;
+
+        .lesson-section h3:first-child,
+        .info-card h3 {
+            margin-top: 0;
         }
-        
-        .example {
-            background-color: var(--light-color);
-            padding: 15px;
-            border-left: 5px solid var(--primary-color);
-            margin: 15px 0;
-            border-radius: 0 5px 5px 0;
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
         }
-        
-        .highlight {
-            color: var(--accent-color);
-            font-weight: bold;
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
         }
-        
-        .formula {
-            background-color: #f8f9fa;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-            font-family: 'Courier New', monospace;
-            font-size: 1.1rem;
+
+        /* Caixas de conteúdo */
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+
+        .formula-box {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 13px 18px;
             text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 12px 0 18px;
         }
-        
+
+        .formula-box span {
+            color: #FFD23F;
+            font-weight: 800;
+        }
+
+        .example-box {
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 12px 15px;
+            margin-top: 10px;
+        }
+
+        .example-en {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .example-pt {
+            font-size: 14px;
+            font-style: italic;
+            font-weight: 500;
+            color: #4B5563;
+            margin-top: 3px;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Grade de contrações */
+        .contraction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .contraction-item {
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 9px 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .contraction-item .short {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Chips de expressões */
+        .time-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .time-chip {
+            background-color: var(--surface);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            padding: 6px 13px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .time-chip strong {
+            font-weight: 800;
+        }
+
+        /* Tabelas */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 10px;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
+            background-color: var(--surface);
         }
-        
-        th, td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
-        
+
         th {
-            background-color: var(--primary-color);
-            color: white;
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
-        
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
         }
-        
-        .exercise {
-            background-color: #f5f5f5;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
         }
-        
-        .question {
-            margin-bottom: 15px;
+
+        /* Vídeo vertical (Suno MP4) */
+        .video-stage {
+            background-color: var(--purple-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 22px;
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
         }
-        
-        input[type="text"] {
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+
+        .video-vertical {
             width: 100%;
-            max-width: 300px;
+            max-width: 320px;
+            aspect-ratio: 9 / 16;
+            background-color: #000000;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            display: block;
         }
-        
-        button {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: background-color 0.3s;
+
+        /* Exercícios */
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
         }
-        
-        button:hover {
-            background-color: var(--secondary-color);
-        }
-        
-        .result {
-            margin-top: 10px;
-            font-weight: bold;
-        }
-        
-        .correct {
-            color: var(--success-color);
-        }
-        
-        .incorrect {
-            color: var(--accent-color);
-        }
-        
-        .verbs-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .verb-card {
-            background-color: white;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            padding: 15px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        
-        .verb-card h4 {
-            color: var(--dark-color);
+
+        .exercise-item .question {
+            font-weight: 700;
+            font-size: 15px;
             margin-bottom: 10px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 5px;
         }
-        
-        footer {
-            background-color: var(--dark-color);
-            color: white;
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            width: 280px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line input[type="text"]:focus {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* Feedback */
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+        }
+
+        .feedback:empty {
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.waiting {
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        /* Botões */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-success {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .btn-danger {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface);
+            color: var(--ink);
+        }
+
+        /* Resultados */
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
             text-align: center;
-            padding: 20px;
-            margin-top: 30px;
+            display: none;
         }
-        
+
+        .section-result.correct,
+        .result-box.correct {
+            background-color: var(--green-bg);
+            display: block;
+        }
+
+        .section-result.partial,
+        .result-box.partial {
+            background-color: var(--yellow);
+            display: block;
+        }
+
+        .section-result.incorrect,
+        .result-box.incorrect {
+            background-color: var(--pink-bg);
+            display: block;
+        }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        /* Grade de Verbos Irregulares */
+        .verbs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .verb-card {
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 14px 16px;
+        }
+
+        .verb-card:nth-child(4n+1) { background-color: var(--green-bg); }
+        .verb-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .verb-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .verb-card:nth-child(4n+4) { background-color: var(--pink-bg); }
+
+        .verb-card h4 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        .verb-forms {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .verb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .verb-pill {
+            background-color: var(--surface);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-weight: 800;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        body.reading-mode .formula-box {
+            background-color: #2C2621;
+            color: #FFFCF7;
+        }
+
+        body.reading-mode .example-pt {
+            color: #6B5E53;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-pt {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .formula-box,
+        body.dark-mode .example-box,
+        body.dark-mode .contraction-item,
+        body.dark-mode .contraction-item .short,
+        body.dark-mode .time-chip,
+        body.dark-mode .table-wrap,
+        body.dark-mode .video-stage,
+        body.dark-mode .video-vertical,
+        body.dark-mode .exercise-item,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .quick-nav a,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .verb-card,
+        body.dark-mode .verb-pill,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .verb-card h4 {
+            border-bottom-color: #52525B;
+        }
+
+        body.dark-mode .formula-box {
+            background-color: #27272A;
+            color: #F3F4F6;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight,
+        body.dark-mode .contraction-item .short {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
         @media (max-width: 768px) {
-            nav ul {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            nav li {
-                margin: 5px 0;
-            }
-            
-            .verbs-container {
-                grid-template-columns: 1fr;
-            }
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .answer-line input[type="text"] { width: 100%; }
+            .contraction-grid,
+            .verbs-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
+        @media (max-width: 480px) {
+            .contraction-grid,
+            .verbs-grid { grid-template-columns: 1fr; }
         }
-        
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.dark-mode table tr, body.dark-mode tbody tr { background-color: #1e1e1e; }
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) - CORREÇÃO DE CONTRASTE */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        body.dark-mode .negative, body.dark-mode .negative-word { background-color: rgba(255, 82, 82, 0.2); color: #ff5252; }
-        
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.reading-mode table tr, body.reading-mode tbody tr { background-color: #FFFCF5; }
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) */
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        body.reading-mode .negative, body.reading-mode .negative-word { background-color: rgba(192, 57, 43, 0.1); color: #c0392b; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+    </style>
 </head>
 <body>
-    <div class="container">
-        <header>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-layer-group"></i>
+                B1 – B2 · Intermediário
+            </span>
             <h1>Present Perfect</h1>
             <p class="subtitle">Aprenda a usar corretamente o tempo verbal que conecta passado e presente</p>
-        </header>
-        
-        <nav>
-            <ul>
-                <li><a href="#introducao">Introdução</a></li>
-                <li><a href="#formacao">Formação</a></li>
-                <li><a href="#usos">Usos</a></li>
-                <li><a href="#exercicios">Exercícios</a></li>
-                <li><a href="#verbos">Verbos Irregulares</a></li>
-            </ul>
-        </nav>
-        
-        <section id="introducao">
-            <h2>Introdução ao Present Perfect</h2>
-            <p>O <span class="highlight">Present Perfect</span> (Presente Perfeito) é um tempo verbal que expressa ações que aconteceram em um tempo não específico no passado e que têm relevância no presente.</p>
-            
-            <p>Diferente do Simple Past (Passado Simples), que se refere a ações concluídas em um momento específico do passado, o Present Perfect conecta o passado com o presente.</p>
-            
-            <div class="example">
-                <p><strong>Exemplo com Simple Past:</strong> I <span class="highlight">visited</span> London last year. (Eu visitei Londres no ano passado.)</p>
-                <p><strong>Exemplo com Present Perfect:</strong> I <span class="highlight">have visited</span> London. (Eu já visitei Londres.)</p>
+
+            <div class="quick-nav">
+                <a href="#introducao">Introdução</a>
+                <a href="#formacao">Formação</a>
+                <a href="#usos">Usos</a>
+                <a href="#video">Música</a>
+                <a href="#exercicios">Exercícios</a>
+                <a href="#verbos">Verbos Irregulares</a>
             </div>
-            
-            <p>No primeiro exemplo, sabemos exatamente quando a ação aconteceu (last year). No segundo, não sabemos quando, apenas que aconteceu em algum momento no passado e essa experiência é relevante agora.</p>
-        </section>
-        
-        <section id="formacao">
-            <h2>Formação do Present Perfect</h2>
-            
-            <h3>Estrutura Básica</h3>
-            <div class="formula">
-                Sujeito + have/has + verbo no particípio passado + complemento
-            </div>
-            
-            <h3>Forma Afirmativa</h3>
-            <table>
-                <tr>
-                    <th>Pronome</th>
-                    <th>Estrutura</th>
-                    <th>Exemplo</th>
-                </tr>
-                <tr>
-                    <td>I, You, We, They</td>
-                    <td>have + past participle</td>
-                    <td>I <span class="highlight">have finished</span> my homework.</td>
-                </tr>
-                <tr>
-                    <td>He, She, It</td>
-                    <td>has + past participle</td>
-                    <td>She <span class="highlight">has visited</span> Paris.</td>
-                </tr>
-            </table>
-            
-            <h3>Forma Negativa</h3>
-            <table>
-                <tr>
-                    <th>Pronome</th>
-                    <th>Estrutura</th>
-                    <th>Exemplo</th>
-                </tr>
-                <tr>
-                    <td>I, You, We, They</td>
-                    <td>have not + past participle</td>
-                    <td>We <span class="highlight">have not seen</span> that movie.</td>
-                </tr>
-                <tr>
-                    <td>He, She, It</td>
-                    <td>has not + past participle</td>
-                    <td>He <span class="highlight">has not finished</span> his work.</td>
-                </tr>
-            </table>
-            
-            <h3>Forma Interrogativa</h3>
-            <table>
-                <tr>
-                    <th>Estrutura</th>
-                    <th>Exemplo</th>
-                    <th>Resposta Curta</th>
-                </tr>
-                <tr>
-                    <td>Have/Has + sujeito + past participle</td>
-                    <td><span class="highlight">Have you eaten</span> lunch?</td>
-                    <td>Yes, I have. / No, I haven't.</td>
-                </tr>
-                <tr>
-                    <td>Have/Has + sujeito + past participle</td>
-                    <td><span class="highlight">Has she arrived</span> yet?</td>
-                    <td>Yes, she has. / No, she hasn't.</td>
-                </tr>
-            </table>
-            
-            <h3>Contrações</h3>
-            <p>No inglês falado e informal, é comum usar contrações:</p>
-            <ul>
-                <li>I have → I've</li>
-                <li>You have → You've</li>
-                <li>We have → We've</li>
-                <li>They have → They've</li>
-                <li>He has → He's</li>
-                <li>She has → She's</li>
-                <li>It has → It's</li>
-                <li>Have not → Haven't</li>
-                <li>Has not → Hasn't</li>
-            </ul>
-        </section>
-        
-        <section id="usos">
-            <h2>Usos do Present Perfect</h2>
-            
-            <h3>1. Ações que aconteceram em um tempo não específico no passado</h3>
-            <p>Usamos o Present Perfect quando não mencionamos ou não sabemos exatamente quando a ação aconteceu.</p>
-            <div class="example">
-                <p>I <span class="highlight">have read</span> that book. (Eu já li aquele livro.)</p>
-                <p>She <span class="highlight">has traveled</span> to Japan. (Ela já viajou para o Japão.)</p>
-            </div>
-            
-            <h3>2. Ações que começaram no passado e continuam no presente</h3>
-            <p>Usamos o Present Perfect para ações que começaram em algum momento no passado e ainda estão acontecendo.</p>
-            <div class="example">
-                <p>I <span class="highlight">have lived</span> in this city for five years. (Eu moro nesta cidade há cinco anos.)</p>
-                <p>He <span class="highlight">has worked</span> here since 2010. (Ele trabalha aqui desde 2010.)</p>
-            </div>
-            
-            <h3>3. Experiências de vida</h3>
-            <p>Usamos o Present Perfect para falar sobre experiências que tivemos (ou não) ao longo da vida.</p>
-            <div class="example">
-                <p>I <span class="highlight">have never eaten</span> sushi. (Eu nunca comi sushi.)</p>
-                <p><span class="highlight">Have you ever been</span> to New York? (Você já esteve em Nova York?)</p>
-            </div>
-            
-            <h3>4. Ações recentes com resultados no presente</h3>
-            <p>Usamos o Present Perfect para ações que aconteceram recentemente e têm consequências ou resultados visíveis no presente.</p>
-            <div class="example">
-                <p>I <span class="highlight">have lost</span> my keys. (Eu perdi minhas chaves.) → Resultado: Não posso entrar em casa.</p>
-                <p>She <span class="highlight">has finished</span> her report. (Ela terminou seu relatório.) → Resultado: Agora ela pode descansar.</p>
-            </div>
-            
-            <h3>Palavras e Expressões Comuns</h3>
-            <p>Algumas palavras e expressões são frequentemente usadas com o Present Perfect:</p>
-            <ul>
-                <li>Already (já)</li>
-                <li>Yet (ainda)</li>
-                <li>Just (acabar de)</li>
-                <li>Ever (alguma vez)</li>
-                <li>Never (nunca)</li>
-                <li>For (por/durante)</li>
-                <li>Since (desde)</li>
-                <li>So far (até agora)</li>
-                <li>Recently (recentemente)</li>
-                <li>Lately (ultimamente)</li>
-            </ul>
-        </section>
-           <!-- SECÇÃO DE VÍDEO / MÚSICA -->
-    <div class="teaching-section">
-        <h2>🎵 Ouça e Pratique</h2>
-        <p style="color: #666; margin-bottom: 15px;">Aperte o play para ouvir a música gerada por IA (Suno) com o vocabulário desta aula.</p>
-        
-        <div class="grammar-box" style="text-align: center; padding: 20px;">
-            <!-- A tag de vídeo -->
-            <video controls class="rounded-xl shadow-lg border border-slate-300" style="width: 100%; max-width: 320px; aspect-ratio: 9/16; background: #000;">
-                <source src="./Rap do Present Perfect (Teacher Vini).mp4" type="video/mp4">
-                O seu navegador não suporta a reprodução de vídeos.
-            </video>
         </div>
-    </div>
-        <section id="exercicios">
-            <h2>Exercícios de Prática</h2>
-            
-            <div class="exercise">
-                <h3>Exercício 1: Complete as frases com a forma correta do Present Perfect</h3>
-                
-                <div class="question">
-                    <p>1. I __________ (finish) my homework.</p>
-                    <input type="text" id="q1" placeholder="Digite sua resposta">
-                    <button onclick="checkAnswer(1)">Verificar</button>
-                    <div id="result1" class="result"></div>
+    </header>
+
+    <main class="container">
+        <!-- Introdução -->
+        <section class="lesson-section" id="introducao">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-clock-rotate-left"></i></span>
+                Introdução ao Present Perfect
+            </h2>
+            <p>O <span class="highlight">Present Perfect</span> (Presente Perfeito) é um tempo verbal que expressa ações que aconteceram em um tempo não específico no passado e que têm relevância no presente.</p>
+            <p>Diferente do Simple Past (Passado Simples), que se refere a ações concluídas em um momento específico do passado, o Present Perfect conecta o passado com o presente.</p>
+
+            <div class="info-card c-blue">
+                <h3>Compare Simple Past vs. Present Perfect</h3>
+                <div class="example-box">
+                    <div class="example-en"><strong>Simple Past:</strong> I <span class="highlight">visited</span> London last year.</div>
+                    <div class="example-pt">Eu visitei Londres no ano passado. (Sabemos exatamente quando: last year.)</div>
                 </div>
-                
-                <div class="question">
-                    <p>2. She __________ (not eat) lunch yet.</p>
-                    <input type="text" id="q2" placeholder="Digite sua resposta">
-                    <button onclick="checkAnswer(2)">Verificar</button>
-                    <div id="result2" class="result"></div>
-                </div>
-                
-                <div class="question">
-                    <p>3. __________ you __________ (see) that movie?</p>
-                    <input type="text" id="q3" placeholder="Digite sua resposta">
-                    <button onclick="checkAnswer(3)">Verificar</button>
-                    <div id="result3" class="result"></div>
-                </div>
-                
-                <div class="question">
-                    <p>4. They __________ (live) here for ten years.</p>
-                    <input type="text" id="q4" placeholder="Digite sua resposta">
-                    <button onclick="checkAnswer(4)">Verificar</button>
-                    <div id="result4" class="result"></div>
-                </div>
-                
-                <div class="question">
-                    <p>5. He __________ (just arrive) from work.</p>
-                    <input type="text" id="q5" placeholder="Digite sua resposta">
-                    <button onclick="checkAnswer(5)">Verificar</button>
-                    <div id="result5" class="result"></div>
+                <div class="example-box">
+                    <div class="example-en"><strong>Present Perfect:</strong> I <span class="highlight">have visited</span> London.</div>
+                    <div class="example-pt">Eu já visitei Londres. (Não importa quando — a experiência é relevante agora.)</div>
                 </div>
             </div>
-            
-            <div class="exercise">
-                <h3>Exercício 2: Escolha entre Present Perfect e Simple Past</h3>
-                
-                <div class="question">
-                    <p>1. I __________ (visit) Paris last summer.</p>
-                    <input type="text" id="q6" placeholder="Digite sua resposta">
-                    <button onclick="checkAnswer(6)">Verificar</button>
-                    <div id="result6" class="result"></div>
-                </div>
-                
-                <div class="question">
-                    <p>2. She __________ (live) in London since 2015.</p>
-                    <input type="text" id="q7" placeholder="Digite sua resposta">
-                    <button onclick="checkAnswer(7)">Verificar</button>
-                    <div id="result7" class="result"></div>
-                </div>
-                
-                <div class="question">
-                    <p>3. __________ you ever __________ (be) to Japan?</p>
-                    <input type="text" id="q8" placeholder="Digite sua resposta">
-                    <button onclick="checkAnswer(8)">Verificar</button>
-                    <div id="result8" class="result"></div>
-                </div>
-                
-                <div class="question">
-                    <p>4. They __________ (not finish) their project yet.</p>
-                    <input type="text" id="q9" placeholder="Digite sua resposta">
-                    <button onclick="checkAnswer(9)">Verificar</button>
-                    <div id="result9" class="result"></div>
-                </div>
-                
-                <div class="question">
-                    <p>5. We __________ (watch) a great movie yesterday.</p>
-                    <input type="text" id="q10" placeholder="Digite sua resposta">
-                    <button onclick="checkAnswer(10)">Verificar</button>
-                    <div id="result10" class="result"></div>
-                </div>
-            </div>
-            
-            <button onclick="checkAllAnswers()" style="margin-top: 20px;">Verificar Todas as Respostas</button>
-            <button onclick="resetExercises()" style="margin-top: 10px; background-color: #95a5a6;">Limpar Respostas</button>
         </section>
-        
-        <section id="verbos">
-            <h2>Lista de Verbos Irregulares</h2>
-            <p>Aqui está uma lista dos verbos irregulares mais comuns com suas formas de passado e particípio:</p>
-            
-            <div class="verbs-container">
-                <div class="verb-card">
-                    <h4>be (ser/estar)</h4>
-                    <p>Simple Past: was/were</p>
-                    <p>Past Participle: been</p>
+
+        <!-- Formação -->
+        <section class="lesson-section" id="formacao">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-table"></i></span>
+                Formação do Present Perfect
+            </h2>
+
+            <div class="formula-box">
+                <span>Sujeito</span> + <span>have / has</span> + <span>verbo no particípio passado</span> + complemento
+            </div>
+
+            <h3>Forma Afirmativa</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pronome</th>
+                            <th>Estrutura</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>I, You, We, They</strong></td>
+                            <td>have + past participle</td>
+                            <td>I <span class="highlight">have finished</span> my homework.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>He, She, It</strong></td>
+                            <td>has + past participle</td>
+                            <td>She <span class="highlight">has visited</span> Paris.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Forma Negativa</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pronome</th>
+                            <th>Estrutura</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>I, You, We, They</strong></td>
+                            <td>have not + past participle</td>
+                            <td>We <span class="highlight">have not seen</span> that movie.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>He, She, It</strong></td>
+                            <td>has not + past participle</td>
+                            <td>He <span class="highlight">has not finished</span> his work.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Forma Interrogativa</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Estrutura</th>
+                            <th>Exemplo</th>
+                            <th>Resposta Curta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Have / Has + sujeito + past participle</td>
+                            <td><span class="highlight">Have you eaten</span> lunch?</td>
+                            <td>Yes, I have. / No, I haven't.</td>
+                        </tr>
+                        <tr>
+                            <td>Have / Has + sujeito + past participle</td>
+                            <td><span class="highlight">Has she arrived</span> yet?</td>
+                            <td>Yes, she has. / No, she hasn't.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-card c-purple">
+                <h3>Contrações</h3>
+                <p>No inglês falado e informal, é muito comum usar contrações:</p>
+                <div class="contraction-grid">
+                    <div class="contraction-item"><span>I have</span> <span class="short">I've</span></div>
+                    <div class="contraction-item"><span>You have</span> <span class="short">You've</span></div>
+                    <div class="contraction-item"><span>We have</span> <span class="short">We've</span></div>
+                    <div class="contraction-item"><span>They have</span> <span class="short">They've</span></div>
+                    <div class="contraction-item"><span>He has</span> <span class="short">He's</span></div>
+                    <div class="contraction-item"><span>She has</span> <span class="short">She's</span></div>
+                    <div class="contraction-item"><span>It has</span> <span class="short">It's</span></div>
+                    <div class="contraction-item"><span>Have not</span> <span class="short">Haven't</span></div>
+                    <div class="contraction-item"><span>Has not</span> <span class="short">Hasn't</span></div>
                 </div>
-                
+            </div>
+        </section>
+
+        <!-- Usos -->
+        <section class="lesson-section" id="usos">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-compass"></i></span>
+                Usos do Present Perfect
+            </h2>
+
+            <div class="info-card c-green">
+                <h3>1. Ações em um tempo não específico no passado</h3>
+                <p>Usamos o Present Perfect quando não mencionamos ou não sabemos exatamente quando a ação aconteceu.</p>
+                <div class="example-box">
+                    <div class="example-en">I <span class="highlight">have read</span> that book.</div>
+                    <div class="example-pt">Eu já li aquele livro.</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-en">She <span class="highlight">has traveled</span> to Japan.</div>
+                    <div class="example-pt">Ela já viajou para o Japão.</div>
+                </div>
+            </div>
+
+            <div class="info-card c-blue">
+                <h3>2. Ações que começaram no passado e continuam no presente</h3>
+                <p>Usamos o Present Perfect para ações que começaram em algum momento no passado e ainda estão acontecendo.</p>
+                <div class="example-box">
+                    <div class="example-en">I <span class="highlight">have lived</span> in this city for five years.</div>
+                    <div class="example-pt">Eu moro nesta cidade há cinco anos.</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-en">He <span class="highlight">has worked</span> here since 2010.</div>
+                    <div class="example-pt">Ele trabalha aqui desde 2010.</div>
+                </div>
+            </div>
+
+            <div class="info-card c-purple">
+                <h3>3. Experiências de vida</h3>
+                <p>Usamos o Present Perfect para falar sobre experiências que tivemos (ou não) ao longo da vida.</p>
+                <div class="example-box">
+                    <div class="example-en">I <span class="highlight">have never eaten</span> sushi.</div>
+                    <div class="example-pt">Eu nunca comi sushi.</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-en"><span class="highlight">Have you ever been</span> to New York?</div>
+                    <div class="example-pt">Você já esteve em Nova York?</div>
+                </div>
+            </div>
+
+            <div class="info-card c-pink">
+                <h3>4. Ações recentes com resultados no presente</h3>
+                <p>Usamos o Present Perfect para ações que aconteceram recentemente e têm consequências ou resultados visíveis no presente.</p>
+                <div class="example-box">
+                    <div class="example-en">I <span class="highlight">have lost</span> my keys.</div>
+                    <div class="example-pt">Eu perdi minhas chaves. &rarr; Resultado: Não posso entrar em casa.</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-en">She <span class="highlight">has finished</span> her report.</div>
+                    <div class="example-pt">Ela terminou seu relatório. &rarr; Resultado: Agora ela pode descansar.</div>
+                </div>
+            </div>
+
+            <div class="info-card c-orange">
+                <h3>Palavras e Expressões Comuns</h3>
+                <p>Frequentemente aparecem acompanhando o Present Perfect:</p>
+                <div class="time-chips">
+                    <span class="time-chip"><strong>Already</strong> (já)</span>
+                    <span class="time-chip"><strong>Yet</strong> (ainda)</span>
+                    <span class="time-chip"><strong>Just</strong> (acabar de)</span>
+                    <span class="time-chip"><strong>Ever</strong> (alguma vez)</span>
+                    <span class="time-chip"><strong>Never</strong> (nunca)</span>
+                    <span class="time-chip"><strong>For</strong> (por / durante)</span>
+                    <span class="time-chip"><strong>Since</strong> (desde)</span>
+                    <span class="time-chip"><strong>So far</strong> (até agora)</span>
+                    <span class="time-chip"><strong>Recently</strong> (recentemente)</span>
+                    <span class="time-chip"><strong>Lately</strong> (ultimamente)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vídeo / Música -->
+        <section class="lesson-section" id="video">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-music"></i></span>
+                Ouça e Pratique
+            </h2>
+            <p>Aperte o play para ouvir a música gerada por IA (Suno) com o vocabulário desta aula.</p>
+
+            <div class="video-stage">
+                <video controls class="video-vertical">
+                    <source src="./Rap do Present Perfect (Teacher Vini).mp4" type="video/mp4">
+                    O seu navegador não suporta a reprodução de vídeos.
+                </video>
+            </div>
+        </section>
+
+        <!-- EXERCÍCIO 1 -->
+        <section class="lesson-section" id="exercicios">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen"></i></span>
+                Exercício 1: Complete com o Present Perfect
+            </h2>
+            <p>Complete as frases com a forma correta do Present Perfect:</p>
+
+            <div class="exercise-item">
+                <div class="question">1. I __________ (finish) my homework.</div>
+                <div class="answer-line">
+                    <input type="text" id="q1" placeholder="Digite sua resposta...">
+                    <span class="feedback" id="fb1"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">2. She __________ (not eat) lunch yet.</div>
+                <div class="answer-line">
+                    <input type="text" id="q2" placeholder="Digite sua resposta...">
+                    <span class="feedback" id="fb2"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">3. __________ you __________ (see) that movie?</div>
+                <div class="answer-line">
+                    <input type="text" id="q3" placeholder="Ex: Have seen">
+                    <span class="feedback" id="fb3"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">4. They __________ (live) here for ten years.</div>
+                <div class="answer-line">
+                    <input type="text" id="q4" placeholder="Digite sua resposta...">
+                    <span class="feedback" id="fb4"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">5. He __________ (just arrive) from work.</div>
+                <div class="answer-line">
+                    <input type="text" id="q5" placeholder="Digite sua resposta...">
+                    <span class="feedback" id="fb5"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkExercise1()">Verificar Respostas</button>
+            </div>
+            <div class="section-result" id="resultEx1"></div>
+        </section>
+
+        <!-- EXERCÍCIO 2 -->
+        <section class="lesson-section" id="sec2">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-scale-balanced"></i></span>
+                Exercício 2: Present Perfect ou Simple Past?
+            </h2>
+            <p>Complete cada frase escolhendo entre Present Perfect e Simple Past:</p>
+
+            <div class="exercise-item">
+                <div class="question">6. I __________ (visit) Paris last summer.</div>
+                <div class="answer-line">
+                    <input type="text" id="q6" placeholder="Digite sua resposta...">
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">7. She __________ (live) in London since 2015.</div>
+                <div class="answer-line">
+                    <input type="text" id="q7" placeholder="Digite sua resposta...">
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">8. __________ you ever __________ (be) to Japan?</div>
+                <div class="answer-line">
+                    <input type="text" id="q8" placeholder="Ex: Have been">
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">9. They __________ (not finish) their project yet.</div>
+                <div class="answer-line">
+                    <input type="text" id="q9" placeholder="Digite sua resposta...">
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">10. We __________ (watch) a great movie yesterday.</div>
+                <div class="answer-line">
+                    <input type="text" id="q10" placeholder="Digite sua resposta...">
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkExercise2()">Verificar Respostas</button>
+            </div>
+            <div class="section-result" id="resultEx2"></div>
+        </section>
+
+        <!-- Controles Globais -->
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Todos os Exercícios
+            </button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()">
+                <i class="fa-solid fa-rotate-left"></i>
+                Resetar Todos
+            </button>
+        </div>
+
+        <div class="score-display" id="globalScore">
+            Total: <span id="scoreCount">0</span> / <span id="totalCount">0</span> corretas
+        </div>
+        <div class="result-box" id="globalResult" style="margin-bottom: 28px;"></div>
+
+        <!-- Lista de Verbos Irregulares -->
+        <section class="lesson-section" id="verbos">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-bolt"></i></span>
+                Lista de Verbos Irregulares
+            </h2>
+            <p>Aqui estão os verbos irregulares mais comuns com suas formas de Simple Past e Past Participle:</p>
+
+            <div class="verbs-grid">
+                <div class="verb-card">
+                    <h4>be (ser / estar)</h4>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">was / were</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">been</span></div>
+                    </div>
+                </div>
                 <div class="verb-card">
                     <h4>begin (começar)</h4>
-                    <p>Simple Past: began</p>
-                    <p>Past Participle: begun</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">began</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">begun</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>break (quebrar)</h4>
-                    <p>Simple Past: broke</p>
-                    <p>Past Participle: broken</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">broke</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">broken</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>bring (trazer)</h4>
-                    <p>Simple Past: brought</p>
-                    <p>Past Participle: brought</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">brought</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">brought</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>build (construir)</h4>
-                    <p>Simple Past: built</p>
-                    <p>Past Participle: built</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">built</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">built</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>buy (comprar)</h4>
-                    <p>Simple Past: bought</p>
-                    <p>Past Participle: bought</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">bought</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">bought</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>come (vir)</h4>
-                    <p>Simple Past: came</p>
-                    <p>Past Participle: come</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">came</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">come</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>do (fazer)</h4>
-                    <p>Simple Past: did</p>
-                    <p>Past Participle: done</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">did</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">done</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>drink (beber)</h4>
-                    <p>Simple Past: drank</p>
-                    <p>Past Participle: drunk</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">drank</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">drunk</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>eat (comer)</h4>
-                    <p>Simple Past: ate</p>
-                    <p>Past Participle: eaten</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">ate</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">eaten</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>find (encontrar)</h4>
-                    <p>Simple Past: found</p>
-                    <p>Past Participle: found</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">found</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">found</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>get (obter)</h4>
-                    <p>Simple Past: got</p>
-                    <p>Past Participle: got/gotten</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">got</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">got / gotten</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>give (dar)</h4>
-                    <p>Simple Past: gave</p>
-                    <p>Past Participle: given</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">gave</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">given</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>go (ir)</h4>
-                    <p>Simple Past: went</p>
-                    <p>Past Participle: gone</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">went</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">gone</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>have (ter)</h4>
-                    <p>Simple Past: had</p>
-                    <p>Past Participle: had</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">had</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">had</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>know (saber)</h4>
-                    <p>Simple Past: knew</p>
-                    <p>Past Participle: known</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">knew</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">known</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>make (fazer)</h4>
-                    <p>Simple Past: made</p>
-                    <p>Past Participle: made</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">made</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">made</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>read (ler)</h4>
-                    <p>Simple Past: read</p>
-                    <p>Past Participle: read</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">read</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">read</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>see (ver)</h4>
-                    <p>Simple Past: saw</p>
-                    <p>Past Participle: seen</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">saw</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">seen</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>speak (falar)</h4>
-                    <p>Simple Past: spoke</p>
-                    <p>Past Participle: spoken</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">spoke</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">spoken</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>take (tomar)</h4>
-                    <p>Simple Past: took</p>
-                    <p>Past Participle: taken</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">took</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">taken</span></div>
+                    </div>
                 </div>
-                
                 <div class="verb-card">
                     <h4>write (escrever)</h4>
-                    <p>Simple Past: wrote</p>
-                    <p>Past Participle: written</p>
+                    <div class="verb-forms">
+                        <div class="verb-row"><span>Simple Past:</span> <span class="verb-pill">wrote</span></div>
+                        <div class="verb-row"><span>Participle:</span> <span class="verb-pill">written</span></div>
+                    </div>
                 </div>
             </div>
         </section>
-        
-        <footer>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
-        </footer>
-    </div>
-    
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
     <script>
-        // Respostas corretas
         const answers = {
-            1: "have finished",
-            2: "hasn't eaten",
-            3: "Have seen",
-            4: "have lived",
-            5: "has just arrived",
-            6: "visited",
-            7: "has lived",
-            8: "Have been",
-            9: "haven't finished",
-            10: "watched"
+            1: { display: 'have finished', valid: ['have finished', 've finished'] },
+            2: { display: "hasn't eaten", valid: ['hasnt eaten', 'has not eaten'] },
+            3: { display: 'Have seen', valid: ['have seen', 'have / seen', 'have you seen'] },
+            4: { display: 'have lived', valid: ['have lived', 've lived'] },
+            5: { display: 'has just arrived', valid: ['has just arrived', 's just arrived'] },
+            6: { display: 'visited', valid: ['visited'] },
+            7: { display: 'has lived', valid: ['has lived', 's lived'] },
+            8: { display: 'Have been', valid: ['have been', 'have / been', 'have you ever been'] },
+            9: { display: "haven't finished", valid: ['havent finished', 'have not finished'] },
+            10: { display: 'watched', valid: ['watched'] }
         };
-        
-        // Função para verificar uma resposta individual
-        function checkAnswer(questionNumber) {
-            const userAnswer = document.getElementById(`q${questionNumber}`).value.trim().toLowerCase();
-            const correctAnswer = answers[questionNumber].toLowerCase();
-            const resultElement = document.getElementById(`result${questionNumber}`);
-            
-            if (userAnswer === correctAnswer) {
-                resultElement.textContent = "Correto!";
-                resultElement.className = "result correct";
-            } else {
-                resultElement.textContent = `Incorreto. A resposta correta é: ${answers[questionNumber]}`;
-                resultElement.className = "result incorrect";
-            }
-        }
-        
-        // Função para verificar todas as respostas
-        function checkAllAnswers() {
-            for (let i = 1; i <= 10; i++) {
-                checkAnswer(i);
-            }
-        }
-        
-        // Função para limpar todas as respostas
-        function resetExercises() {
-            for (let i = 1; i <= 10; i++) {
-                document.getElementById(`q${i}`).value = "";
-                document.getElementById(`result${i}`).textContent = "";
-                document.getElementById(`result${i}`).className = "result";
-            }
-        }
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
 
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[.,!?;:'"]/g, '').replace(/\s*\/\s*/g, ' / ').replace(/\s+/g, ' ');
+        }
 
-    <!-- SCRIPT DO TEMA -->
-    <script>
+        function checkRange(start, end, resultId) {
+            let correct = 0;
+            const total = end - start + 1;
+
+            for (let i = start; i <= end; i++) {
+                const input = document.getElementById(`q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const userAnswer = normalize(input.value);
+                const expected = answers[i];
+
+                if (userAnswer === '') {
+                    fb.textContent = '⚠️ Preencha';
+                    fb.className = 'feedback waiting';
+                } else if (expected.valid.includes(userAnswer)) {
+                    fb.textContent = '✓ Correto';
+                    fb.className = 'feedback correct';
+                    correct++;
+                } else {
+                    fb.textContent = `✗ Incorreto (${expected.display})`;
+                    fb.className = 'feedback incorrect';
+                }
+            }
+
+            showSectionResult(resultId, correct, total);
+        }
+
+        function checkExercise1() {
+            checkRange(1, 5, 'resultEx1');
+        }
+
+        function checkExercise2() {
+            checkRange(6, 10, 'resultEx2');
+        }
+
+        function showSectionResult(elementId, correct, total) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = `Você acertou ${correct} de ${total} (${Math.round(correct / total * 100)}%)`;
+                element.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            }
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            let correct = 0;
+            let total = 0;
+            document.querySelectorAll('.feedback').forEach(fb => {
+                if (fb.textContent.includes('✓')) {
+                    correct++;
+                    total++;
+                } else if (fb.textContent.includes('✗') || fb.textContent.includes('⚠️')) {
+                    total++;
+                }
+            });
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkExercise1();
+            checkExercise2();
+
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const result = document.getElementById('globalResult');
+            result.textContent = `🎯 Você acertou ${correct} de ${total} questões (${Math.round(correct / total * 100)}%)`;
+            result.className = `result-box ${correct === total ? 'correct' : (correct > total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('.feedback').forEach(el => {
+                el.textContent = '';
+                el.className = 'feedback';
+            });
+            document.querySelectorAll('.section-result').forEach(el => {
+                el.textContent = '';
+                el.className = 'section-result';
+            });
+            const result = document.getElementById('globalResult');
+            result.textContent = '';
+            result.className = 'result-box';
+            updateGlobalScore();
+        }
+
         function changeTheme(theme) {
-            // Remove as classes antigas
             document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
             if (theme !== 'light') {
                 document.body.classList.add(theme + '-mode');
             }
-            
-            // Salva a escolha do aluno no navegador
             localStorage.setItem('preferredEnglishTheme', theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
             document.getElementById('themeSelect').value = savedTheme;
             changeTheme(savedTheme);
+            updateGlobalScore();
         });
     </script>
 </body>

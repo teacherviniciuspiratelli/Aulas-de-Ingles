@@ -1,770 +1,1484 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aula Completa: Verbo GET em Inglês</title>
+    <title>Verbo GET · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        .container {
-            max-width: 1000px;
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            overflow: hidden;
         }
 
-        .header {
-            background: linear-gradient(135deg, #6B73FF 0%, #000DFF 100%);
-            color: white;
-            padding: 40px;
-            text-align: center;
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
         }
 
-        .header h1 {
-            font-size: 3em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .header p {
-            font-size: 1.2em;
-            opacity: 0.9;
-        }
-
-        .content {
-            padding: 40px;
-        }
-
-        .section {
-            margin-bottom: 40px;
-            background: white;
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
             border-radius: 10px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
-        .section h2 {
-            color: #000DFF;
-            border-bottom: 3px solid #6B73FF;
-            padding-bottom: 10px;
-            margin-bottom: 25px;
-            font-size: 1.8em;
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
 
-        .section h3 {
-            color: #764ba2;
-            margin: 20px 0 10px;
-        }
-
-        .meaning-box {
-            background: #f8f9fa;
-            border-left: 5px solid #6B73FF;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 0 10px 10px 0;
-        }
-
-        .example {
-            background: #e3f2fd;
-            padding: 12px;
-            margin: 8px 0;
-            border-radius: 8px;
-            font-size: 1.1em;
-        }
-
-        .example strong {
-            color: #000DFF;
-        }
-
-        .phrase-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .phrase-list li {
-            background: white;
-            margin: 10px 0;
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid #e0e0e0;
-            transition: all 0.3s ease;
-        }
-
-        .phrase-list li:hover {
-            transform: translateX(10px);
-            border-color: #6B73FF;
-            box-shadow: 0 5px 15px rgba(107,115,255,0.2);
-        }
-
-        .portuguese {
-            color: #666;
-            font-style: italic;
-            margin-top: 5px;
-            font-size: 0.95em;
-        }
-
-        .exercise-box {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            padding: 25px;
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
             border-radius: 10px;
-            color: white;
-        }
-
-        .exercise {
-            background: rgba(255,255,255,0.9);
-            padding: 20px;
-            border-radius: 8px;
-            margin: 15px 0;
-            color: #333;
-        }
-
-        .exercise h4 {
-            color: #f5576c;
-            margin-bottom: 15px;
-            font-size: 1.3em;
-        }
-
-        .btn {
-            background: #000DFF;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 25px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
             cursor: pointer;
-            font-size: 1em;
-            transition: all 0.3s;
-            margin: 10px 0;
+            outline: none;
         }
 
-        .btn:hover {
-            background: #6B73FF;
-            transform: scale(1.05);
-        }
-
-        .answer {
-            display: none;
-            background: #d4edda;
-            color: #155724;
-            padding: 15px;
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
             border-radius: 8px;
-            margin-top: 15px;
-            border: 1px solid #c3e6cb;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
         }
 
-        .answer.show {
-            display: block;
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
         }
 
-        .tips {
-            background: #fff3cd;
-            border: 1px solid #ffeeba;
-            color: #856404;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 20px;
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Caixas de conteúdo */
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li {
+            margin-bottom: 8px;
+        }
+
+        .clean-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Grade de Phrasal Verbs e Expressões */
+        .phrase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .phrase-card {
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .phrase-card:nth-child(4n+1) { background-color: var(--blue-bg); }
+        .phrase-card:nth-child(4n+2) { background-color: var(--green-bg); }
+        .phrase-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .phrase-card:nth-child(4n+4) { background-color: var(--pink-bg); }
+
+        .phrase-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .phrase-badge {
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 7px;
+            letter-spacing: 0.02em;
+        }
+
+        .phrase-meaning {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .phrase-ex {
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 9px;
+            padding: 9px 12px;
+        }
+
+        .phrase-en {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .phrase-pt {
+            font-size: 13px;
+            font-style: italic;
+            font-weight: 500;
+            color: #4B5563;
+            margin-top: 2px;
+        }
+
+        /* Tabelas */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 14px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
-        }
-
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
+            background-color: var(--surface);
         }
 
         th {
-            background: #6B73FF;
-            color: white;
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
 
-        tr:hover {
-            background: #f5f5f5;
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        /* Vídeo horizontal (YouTube 16:9) */
+        .video-wrap {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+            background-color: var(--ink);
+        }
+
+        .video-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Exercícios */
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line,
+        .translation-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line input[type="text"],
+        .translation-box input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line input[type="text"] {
+            width: 260px;
+        }
+
+        .translation-box input[type="text"] {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .answer-line input[type="text"]:focus,
+        .translation-box input[type="text"]:focus {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* Feedback */
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty {
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.waiting {
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        /* Botões */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-success {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .btn-danger {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface);
+            color: var(--ink);
+        }
+
+        /* Resultados */
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct,
+        .result-box.correct {
+            background-color: var(--green-bg);
+            display: block;
+        }
+
+        .section-result.partial,
+        .result-box.partial {
+            background-color: var(--yellow);
+            display: block;
+        }
+
+        .section-result.incorrect,
+        .result-box.incorrect {
+            background-color: var(--pink-bg);
+            display: block;
+        }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th,
+        body.reading-mode .phrase-badge {
+            color: #FFFCF7;
+        }
+
+        body.reading-mode .phrase-pt {
+            color: #6B5E53;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .phrase-pt {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .phrase-card,
+        body.dark-mode .phrase-ex,
+        body.dark-mode .table-wrap,
+        body.dark-mode .video-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .translation-box input[type="text"],
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight,
+        body.dark-mode .phrase-badge {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .options label:hover {
+            background-color: #27272A;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
         }
 
         @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2em;
-            }
-            .content {
-                padding: 20px;
-            }
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .answer-line input[type="text"] { width: 100%; }
+            .phrase-grid { grid-template-columns: 1fr; }
         }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.dark-mode table tr, body.dark-mode tbody tr { background-color: #1e1e1e; }
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        body.dark-mode .negative, body.dark-mode .negative-word { background-color: rgba(255, 82, 82, 0.2); color: #ff5252; }
-        
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-        /* CORREÇÕES ESPECÍFICAS (GET, Phrasal Verbs, Tip-boxes) */
-        body.dark-mode .tip, body.dark-mode .tips, body.dark-mode .tip-box,
-        body.dark-mode .meaning-box, body.dark-mode .phrase-list li,
-        body.dark-mode .exercise-box {
-            background-color: #2d2d2d; border-color: #bb86fc; color: #e0e0e0;
-        }
-        body.dark-mode p { color: #e0e0e0; }
-        body.dark-mode .tips strong, body.dark-mode .tip strong, body.dark-mode .tip-box strong { color: #bb86fc; }
-        body.dark-mode .portuguese { color: #aaaaaa; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.reading-mode table tr, body.reading-mode tbody tr { background-color: #FFFCF5; }
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) */
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        body.reading-mode .negative, body.reading-mode .negative-word { background-color: rgba(192, 57, 43, 0.1); color: #c0392b; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }
-
-        /* CORREÇÕES ESPECÍFICAS (GET, Phrasal Verbs, Tip-boxes) */
-        body.reading-mode .tip, body.reading-mode .tips, body.reading-mode .tip-box,
-        body.reading-mode .meaning-box, body.reading-mode .phrase-list li,
-        body.reading-mode .exercise-box {
-            background-color: #F4F1EA; border-color: #5D4037; color: #2A2A2A;
-        }
-        body.reading-mode p { color: #2A2A2A; }
-        body.reading-mode .tips strong, body.reading-mode .tip strong, body.reading-mode .tip-box strong { color: #5D4037; }
-        body.reading-mode .portuguese { color: #6D4C41; }    </style>
+    </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>📚 Verbo GET</h1>
-            <p>O verbo mais versátil da língua inglesa - Domine todas as suas variações!</p>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-layer-group"></i>
+                B1 – B2 · Intermediário
+            </span>
+            <h1>Verbo GET</h1>
+            <p class="subtitle">O verbo mais versátil da língua inglesa — domine todas as suas variações</p>
         </div>
+    </header>
 
-        <div class="content">
-            <!-- INTRODUÇÃO -->
-            <div class="section">
-                <h2>🎯 Por que o verbo GET é tão especial?</h2>
-                <div class="meaning-box">
-                    <p style="font-size: 1.2em;">O verbo <strong>"GET"</strong> é um dos verbos mais usados em inglês porque pode ter <strong style="color: #000DFF;">MAIS DE 50 SIGNIFICADOS DIFERENTES!</strong></p>
+    <main class="container">
+        <!-- Introdução -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-bullseye"></i></span>
+                Por que o verbo GET é tão especial?
+            </h2>
+            <p>O verbo <span class="highlight">GET</span> é um dos verbos mais usados em inglês porque pode ter <strong>mais de 50 significados diferentes</strong>. Ele funciona como um "coringa" — substitui vários verbos e torna seu inglês muito mais natural.</p>
+
+            <div class="info-card c-orange">
+                <h3>💡 Dica de Ouro</h3>
+                <p>O segredo para dominar o <strong>GET</strong> é entender que ele sempre transmite a ideia de <strong>MUDANÇA</strong>, <strong>OBTENÇÃO</strong> ou <strong>MOVIMENTO</strong>.</p>
+            </div>
+        </section>
+
+        <!-- Significados Principais -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-table"></i></span>
+                Significados Principais (Sem Preposição)
+            </h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Significado</th>
+                            <th>Exemplo</th>
+                            <th>Tradução</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Receber</strong></td>
+                            <td>I <span class="highlight">got</span> a gift.</td>
+                            <td>Eu recebi um presente.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Comprar</strong></td>
+                            <td>I need to <span class="highlight">get</span> milk.</td>
+                            <td>Preciso comprar leite.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Buscar / Pegar</strong></td>
+                            <td><span class="highlight">Get</span> the book on the table.</td>
+                            <td>Pegue o livro na mesa.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Entender</strong></td>
+                            <td>I don't <span class="highlight">get</span> it.</td>
+                            <td>Não entendi.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chegar</strong></td>
+                            <td>What time did you <span class="highlight">get</span> here?</td>
+                            <td>Que horas você chegou aqui?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ficar (mudança de estado)</strong></td>
+                            <td>I'm <span class="highlight">getting</span> tired.</td>
+                            <td>Estou ficando cansado.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Phrasal Verbs com GET -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-arrows-spin"></i></span>
+                Phrasal Verbs com GET
+            </h2>
+            <p>Quando adicionamos preposições, o <strong>GET</strong> forma alguns dos <em>phrasal verbs</em> mais usados no dia a dia:</p>
+
+            <div class="phrase-grid">
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET UP</span>
+                        <span class="phrase-meaning">Levantar-se</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">I get up at 7 AM every day.</div>
+                        <div class="phrase-pt">Eu levanto às 7h todos os dias.</div>
+                    </div>
                 </div>
-                <p>Ele funciona como um "coringa" - substitui vários verbos e torna seu inglês muito mais natural. Vamos aprender todos os usos principais!</p>
-                
-                <div class="tips">
-                    <strong>💡 DICA DE OURO:</strong> O segredo para dominar o GET é entender que ele sempre transmite a ideia de <strong>MUDANÇA, OBTENÇÃO ou MOVIMENTO</strong>.
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET ALONG / ON</span>
+                        <span class="phrase-meaning">Dar-se bem</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">I get along with my coworkers.</div>
+                        <div class="phrase-pt">Eu me dou bem com meus colegas.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET OVER</span>
+                        <span class="phrase-meaning">Superar</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">It took months to get over the breakup.</div>
+                        <div class="phrase-pt">Levei meses para superar o término.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET THROUGH</span>
+                        <span class="phrase-meaning">Conseguir / Superar</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">I don't know how I got through that day.</div>
+                        <div class="phrase-pt">Não sei como consegui superar aquele dia.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET AWAY</span>
+                        <span class="phrase-meaning">Escapar / Fugir</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">The thieves got away.</div>
+                        <div class="phrase-pt">Os ladrões escaparam.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET BACK</span>
+                        <span class="phrase-meaning">Voltar / Retornar</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">I need to get back home.</div>
+                        <div class="phrase-pt">Preciso voltar para casa.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET INTO</span>
+                        <span class="phrase-meaning">Entrar / Envolver-se</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">He got into trouble.</div>
+                        <div class="phrase-pt">Ele se meteu em problemas.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET OUT</span>
+                        <span class="phrase-meaning">Sair</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">Get out of here!</div>
+                        <div class="phrase-pt">Saia daqui!</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET TOGETHER</span>
+                        <span class="phrase-meaning">Reunir-se</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">Let's get together this weekend.</div>
+                        <div class="phrase-pt">Vamos nos reunir neste fim de semana.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET RID OF</span>
+                        <span class="phrase-meaning">Livrar-se de</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">I need to get rid of old clothes.</div>
+                        <div class="phrase-pt">Preciso me livrar de roupas velhas.</div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <!-- SIGNIFICADOS PRINCIPAIS -->
-            <div class="section">
-                <h2>📌 Significados Principais (Sem Preposição)</h2>
-                
+        <!-- Expressões Idiomáticas com GET -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-comments"></i></span>
+                Expressões Idiomáticas com GET
+            </h2>
+
+            <div class="phrase-grid">
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET IT</span>
+                        <span class="phrase-meaning">Entender</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">Now I get it!</div>
+                        <div class="phrase-pt">Agora entendi!</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET A JOB</span>
+                        <span class="phrase-meaning">Arranjar emprego</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">She got a job at Google.</div>
+                        <div class="phrase-pt">Ela arrumou um emprego no Google.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET MARRIED</span>
+                        <span class="phrase-meaning">Casar</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">They got married last year.</div>
+                        <div class="phrase-pt">Eles casaram ano passado.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET DRESSED</span>
+                        <span class="phrase-meaning">Vestir-se</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">I need to get dressed.</div>
+                        <div class="phrase-pt">Preciso me vestir.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET READY</span>
+                        <span class="phrase-meaning">Preparar-se</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">Get ready for the test.</div>
+                        <div class="phrase-pt">Prepare-se para a prova.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET LOST</span>
+                        <span class="phrase-meaning">Perder-se</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">We got lost in the city.</div>
+                        <div class="phrase-pt">Nós nos perdemos na cidade.</div>
+                    </div>
+                </div>
+
+                <div class="phrase-card">
+                    <div class="phrase-top">
+                        <span class="phrase-badge">GET BETTER</span>
+                        <span class="phrase-meaning">Melhorar</span>
+                    </div>
+                    <div class="phrase-ex">
+                        <div class="phrase-en">Your English is getting better.</div>
+                        <div class="phrase-pt">Seu inglês está melhorando.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conjugação do Verbo GET -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-clock"></i></span>
+                Conjugação do Verbo GET
+            </h2>
+
+            <div class="table-wrap">
                 <table>
-                    <tr>
-                        <th>Significado</th>
-                        <th>Exemplo</th>
-                        <th>Tradução</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Receber</strong></td>
-                        <td>I got a gift</td>
-                        <td>Eu recebi um presente</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Comprar</strong></td>
-                        <td>I need to get milk</td>
-                        <td>Preciso comprar leite</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Buscar/Pegar</strong></td>
-                        <td>Get the book on the table</td>
-                        <td>Pegue o livro na mesa</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Entender</strong></td>
-                        <td>I don't get it</td>
-                        <td>Não entendi</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Chegar</strong></td>
-                        <td>What time did you get here?</td>
-                        <td>Que horas você chegou aqui?</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Ficar (mudança de estado)</strong></td>
-                        <td>I'm getting tired</td>
-                        <td>Estou ficando cansado</td>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th>Tempo Verbal</th>
+                            <th>Forma</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Presente</strong></td>
+                            <td><span class="highlight">Get / Gets</span></td>
+                            <td>She gets up early.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Passado</strong></td>
+                            <td><span class="highlight">Got</span></td>
+                            <td>I got a present yesterday.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Particípio (EUA)</strong></td>
+                            <td><span class="highlight">Gotten</span></td>
+                            <td>I've gotten better.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Particípio (UK)</strong></td>
+                            <td><span class="highlight">Got</span></td>
+                            <td>I've got a car.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gerúndio</strong></td>
+                            <td><span class="highlight">Getting</span></td>
+                            <td>I'm getting tired.</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
 
-            <!-- PHRASAL VERBS COM GET -->
-            <div class="section">
-                <h2>🔄 Phrasal Verbs com GET</h2>
-                <p style="margin-bottom: 20px;">Quando adicionamos preposições, o GET forma os famosos PHRASAL VERBS:</p>
-                
-                <ul class="phrase-list">
-                    <li>
-                        <strong>🔹 GET UP</strong> - Levantar-se
-                        <div class="example">I get up at 7 AM every day</div>
-                        <div class="portuguese">Eu levanto às 7h todos os dias</div>
-                    </li>
-                    <li>
-                        <strong>🔹 GET ALONG / GET ON</strong> - Dar-se bem
-                        <div class="example">I get along with my coworkers</div>
-                        <div class="portuguese">Eu me dou bem com meus colegas</div>
-                    </li>
-                    <li>
-                        <strong>🔹 GET OVER</strong> - Superar
-                        <div class="example">It took months to get over the breakup</div>
-                        <div class="portuguese">Levei meses para superar o término</div>
-                    </li>
-                    <li>
-                        <strong>🔹 GET THROUGH</strong> - Conseguir, superar dificuldade
-                        <div class="example">I don't know how I got through that day</div>
-                        <div class="portuguese">Não sei como consegui superar aquele dia</div>
-                    </li>
-                    <li>
-                        <strong>🔹 GET AWAY</strong> - Escapar, fugir
-                        <div class="example">The thieves got away</div>
-                        <div class="portuguese">Os ladrões escaparam</div>
-                    </li>
-                    <li>
-                        <strong>🔹 GET BACK</strong> - Voltar, retornar
-                        <div class="example">I need to get back home</div>
-                        <div class="portuguese">Preciso voltar para casa</div>
-                    </li>
-                    <li>
-                        <strong>🔹 GET INTO</strong> - Entrar, envolver-se
-                        <div class="example">He got into trouble</div>
-                        <div class="portuguese">Ele se meteu em problemas</div>
-                    </li>
-                    <li>
-                        <strong>🔹 GET OUT</strong> - Sair
-                        <div class="example">Get out of here!</div>
-                        <div class="portuguese">Saia daqui!</div>
-                    </li>
-                    <li>
-                        <strong>🔹 GET TOGETHER</strong> - Reunir-se
-                        <div class="example">Let's get together this weekend</div>
-                        <div class="portuguese">Vamos nos reunir neste fim de semana</div>
-                    </li>
-                    <li>
-                        <strong>🔹 GET RID OF</strong> - Livrar-se de
-                        <div class="example">I need to get rid of old clothes</div>
-                        <div class="portuguese">Preciso me livrar de roupas velhas</div>
-                    </li>
-                </ul>
+            <div class="info-card c-blue">
+                <h3>🇺🇸 Diferença EUA × UK</h3>
+                <p>Americanos usam <span class="highlight">gotten</span> como particípio; britânicos usam <span class="highlight">got</span>. Exemplo: <em>"I've gotten fat"</em> (EUA) / <em>"I've got fat"</em> (UK).</p>
             </div>
+        </section>
 
-            <!-- EXPRESSÕES COM GET -->
-            <div class="section">
-                <h2>💬 Expressões Idiomáticas com GET</h2>
-                
-                <ul class="phrase-list">
-                    <li>
-                        <strong>🎯 GET IT</strong> - Entender
-                        <div class="example">Now I get it!</div>
-                        <div class="portuguese">Agora entendi!</div>
-                    </li>
-                    <li>
-                        <strong>🎯 GET A JOB</strong> - Arranjar emprego
-                        <div class="example">She got a job at Google</div>
-                        <div class="portuguese">Ela arrumou um emprego no Google</div>
-                    </li>
-                    <li>
-                        <strong>🎯 GET MARRIED</strong> - Casar
-                        <div class="example">They got married last year</div>
-                        <div class="portuguese">Eles casaram ano passado</div>
-                    </li>
-                    <li>
-                        <strong>🎯 GET DRESSED</strong> - Vestir-se
-                        <div class="example">I need to get dressed</div>
-                        <div class="portuguese">Preciso me vestir</div>
-                    </li>
-                    <li>
-                        <strong>🎯 GET READY</strong> - Preparar-se
-                        <div class="example">Get ready for the test</div>
-                        <div class="portuguese">Prepare-se para a prova</div>
-                    </li>
-                    <li>
-                        <strong>🎯 GET LOST</strong> - Perder-se
-                        <div class="example">We got lost in the city</div>
-                        <div class="portuguese">Nós nos perdemos na cidade</div>
-                    </li>
-                    <li>
-                        <strong>🎯 GET BETTER</strong> - Melhorar
-                        <div class="example">Your English is getting better</div>
-                        <div class="portuguese">Seu inglês está melhorando</div>
-                    </li>
-                </ul>
-            </div>
+        <!-- Vídeo / Música -->
+        <section class="lesson-section" id="video">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-music"></i></span>
+                Ouça e Pratique
+            </h2>
+            <p>Aperte o play para ouvir a música com o vocabulário desta aula.</p>
 
-            <!-- TEMPOS VERBAIS -->
-            <div class="section">
-                <h2>⏰ Conjugação do Verbo GET</h2>
-                
-                <table>
-                    <tr>
-                        <th>Tempo Verbal</th>
-                        <th>Forma</th>
-                        <th>Exemplo</th>
-                    </tr>
-                    <tr>
-                        <td>Presente</td>
-                        <td>Get / Gets</td>
-                        <td>She gets up early</td>
-                    </tr>
-                    <tr>
-                        <td>Passado</td>
-                        <td>Got</td>
-                        <td>I got a present yesterday</td>
-                    </tr>
-                    <tr>
-                        <td>Particípio (EUA)</td>
-                        <td>Gotten</td>
-                        <td>I've gotten better</td>
-                    </tr>
-                    <tr>
-                        <td>Particípio (UK)</td>
-                        <td>Got</td>
-                        <td>I've got a car</td>
-                    </tr>
-                    <tr>
-                        <td>Gerúndio</td>
-                        <td>Getting</td>
-                        <td>I'm getting tired</td>
-                    </tr>
-                </table>
-                
-                <div class="tips">
-                    <strong>🇺🇸 Diferença EUA x UK:</strong> Americanos usam "gotten" como particípio. Britânicos usam "got". Ex: "I've gotten fat" (EUA) / "I've got fat" (UK)
-                </div>
-            </div>
-    <!-- SECÇÃO DE VÍDEO / MÚSICA -->
-    <div class="teaching-section">
-        <h2>🎵 Ouça e Pratique</h2>
-        <p class="subtitle" style="margin-bottom: 15px;">Aperte o play para ouvir a música com o vocabulário desta aula.</p>
-        
-        <div class="grammar-box" style="padding: 20px;">
-            <!-- Player configurado para vídeo do YouTube no formato horizontal (16:9) -->
-            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            <div class="video-wrap">
                 <iframe 
-                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
                     src="https://www.youtube.com/embed/wWhuxNARD6g?si=U-7mAR2XgLZT-9Pd" 
                     title="YouTube video player" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                     allowfullscreen>
                 </iframe>
             </div>
-        </div>
-    </div>
-                       <!-- EXERCÍCIOS -->
-            <div class="section exercise-box">
-                <h2 style="color: white; border-bottom-color: white;">📝 EXERCÍCIOS - Teste seu conhecimento!</h2>
-                
-                <!-- Exercício 1 -->
-                <div class="exercise">
-                    <h4>Exercício 1: Complete com a expressão correta</h4>
-                    <p style="margin-bottom: 15px;">1. I need to _______ (me livrar de) these old magazines.</p>
-                    <p>2. What time do you usually _______ (levantar)?</p>
-                    <p>3. She _______ (casou) last summer.</p>
-                    <p>4. I don't _______ (entender) this math problem.</p>
-                    <p>5. He needs to _______ (superar) his fear of flying.</p>
-                    
-                    <button class="btn" onclick="toggleAnswer('answer1')">Ver Respostas</button>
-                    <div id="answer1" class="answer">
-                        <strong>Respostas:</strong><br>
-                        1. get rid of<br>
-                        2. get up<br>
-                        3. got married<br>
-                        4. get<br>
-                        5. get over
-                    </div>
-                </div>
+        </section>
 
-                <!-- Exercício 2 -->
-                <div class="exercise">
-                    <h4>Exercício 2: Escolha a opção correta</h4>
-                    <p>1. I need to _____ milk on my way home.</p>
-                    <p style="margin-left: 20px;">a) get b) get over c) get up</p>
-                    
-                    <p>2. She _____ a promotion at work.</p>
-                    <p style="margin-left: 20px;">a) got b) gotten c) getting</p>
-                    
-                    <p>3. We _____ along very well with our neighbors.</p>
-                    <p style="margin-left: 20px;">a) get b) gets c) got</p>
-                    
-                    <p>4. It's _____ dark. Let's go home.</p>
-                    <p style="margin-left: 20px;">a) get b) got c) getting</p>
-                    
-                    <p>5. He _____ lost in the new city.</p>
-                    <p style="margin-left: 20px;">a) get b) got c) gotten</p>
-                    
-                    <button class="btn" onclick="toggleAnswer('answer2')">Ver Respostas</button>
-                    <div id="answer2" class="answer">
-                        <strong>Respostas:</strong><br>
-                        1. a) get<br>
-                        2. a) got<br>
-                        3. a) get<br>
-                        4. c) getting<br>
-                        5. b) got
-                    </div>
-                </div>
+        <!-- EXERCÍCIO 1 -->
+        <section class="lesson-section" id="sec1">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen"></i></span>
+                Exercício 1: Complete com a expressão correta
+            </h2>
+            <p>Escreva a expressão com <strong>GET</strong> que corresponde à dica em português:</p>
 
-                <!-- Exercício 3 -->
-                <div class="exercise">
-                    <h4>Exercício 3: Traduza as frases para inglês usando GET</h4>
-                    <p>1. Preciso comprar um novo computador.</p>
-                    <p>2. Eles se dão muito bem.</p>
-                    <p>3. Estou ficando preocupado.</p>
-                    <p>4. Você entendeu a piada?</p>
-                    <p>5. Vamos nos encontrar amanhã?</p>
-                    
-                    <button class="btn" onclick="toggleAnswer('answer3')">Ver Respostas</button>
-                    <div id="answer3" class="answer">
-                        <strong>Respostas:</strong><br>
-                        1. I need to get a new computer.<br>
-                        2. They get along very well.<br>
-                        3. I'm getting worried.<br>
-                        4. Did you get the joke?<br>
-                        5. Shall we get together tomorrow?
-                    </div>
-                </div>
-
-                <!-- Exercício 4 - Desafio -->
-                <div class="exercise">
-                    <h4>🌟 DESAFIO: Complete o diálogo com phrasal verbs de GET</h4>
-                    <p>Maria: "What time do you usually ______ (1) in the morning?"</p>
-                    <p>João: "At 6 AM. Then I ______ (2) ready for work."</p>
-                    <p>Maria: "Do you ______ (3) well with your boss?"</p>
-                    <p>João: "Yes! He's great. I ______ (4) a raise last month!"</p>
-                    <p>Maria: "Congratulations! You really ______ (5) that difficult situation."</p>
-                    
-                    <button class="btn" onclick="toggleAnswer('answer4')">Ver Respostas</button>
-                    <div id="answer4" class="answer">
-                        <strong>Respostas:</strong><br>
-                        1. get up<br>
-                        2. get<br>
-                        3. get along<br>
-                        4. got<br>
-                        5. got over
-                    </div>
+            <div class="exercise-item">
+                <div class="question">1. I need to __________ (me livrar de) these old magazines.</div>
+                <div class="answer-line">
+                    <input type="text" class="q1" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb1"></span>
                 </div>
             </div>
 
-            <!-- RESUMO FINAL -->
-            <div class="section">
-                <h2>🎓 Resumo da Aula</h2>
-                <div class="meaning-box">
-                    <ul style="list-style-position: inside;">
-                        <li style="margin-bottom: 10px;"><strong>GET sozinho</strong> = receber, comprar, buscar, entender, chegar, ficar</li>
-                        <li style="margin-bottom: 10px;"><strong>GET + preposição</strong> = phrasal verbs com significados específicos</li>
-                        <li style="margin-bottom: 10px;"><strong>GET + adjetivo</strong> = mudança de estado (ficar + adjetivo)</li>
-                        <li style="margin-bottom: 10px;"><strong>Passado:</strong> GOT / <strong>Particípio EUA:</strong> GOTTEN / <strong>Particípio UK:</strong> GOT</li>
-                        <li style="margin-bottom: 10px;"><strong>GET é informal</strong> - em situações muito formais, prefira: receive, purchase, understand, become</li>
-                    </ul>
-                </div>
-                
-                <div class="tips" style="margin-top: 20px;">
-                    <strong>📱 DICA FINAL:</strong> Crie frases com GET sobre sua própria vida! Quanto mais pessoal, mais fácil de memorizar. Ex: "I need to get a new phone" / "I got tired of studying" / "I get along with my sister"
+            <div class="exercise-item">
+                <div class="question">2. What time do you usually __________ (levantar)?</div>
+                <div class="answer-line">
+                    <input type="text" class="q2" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb2"></span>
                 </div>
             </div>
+
+            <div class="exercise-item">
+                <div class="question">3. She __________ (casou) last summer.</div>
+                <div class="answer-line">
+                    <input type="text" class="q3" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb3"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">4. I don't __________ (entender) this math problem.</div>
+                <div class="answer-line">
+                    <input type="text" class="q4" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb4"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">5. He needs to __________ (superar) his fear of flying.</div>
+                <div class="answer-line">
+                    <input type="text" class="q5" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb5"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkEx1()">Verificar Respostas</button>
+            </div>
+            <div class="section-result" id="resultEx1"></div>
+        </section>
+
+        <!-- EXERCÍCIO 2 -->
+        <section class="lesson-section" id="sec2">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-list-check"></i></span>
+                Exercício 2: Escolha a opção correta
+            </h2>
+            <p>Selecione a forma correta de <strong>GET</strong> para cada frase:</p>
+
+            <div class="exercise-item">
+                <div class="question">6. I need to _____ milk on my way home.</div>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="get"> get</label>
+                    <label><input type="radio" name="q6" value="get over"> get over</label>
+                    <label><input type="radio" name="q6" value="get up"> get up</label>
+                </div>
+                <span class="feedback" id="fb6"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">7. She _____ a promotion at work.</div>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="got"> got</label>
+                    <label><input type="radio" name="q7" value="gotten"> gotten</label>
+                    <label><input type="radio" name="q7" value="getting"> getting</label>
+                </div>
+                <span class="feedback" id="fb7"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">8. We _____ along very well with our neighbors.</div>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="get"> get</label>
+                    <label><input type="radio" name="q8" value="gets"> gets</label>
+                    <label><input type="radio" name="q8" value="got"> got</label>
+                </div>
+                <span class="feedback" id="fb8"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">9. It's _____ dark. Let's go home.</div>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="get"> get</label>
+                    <label><input type="radio" name="q9" value="got"> got</label>
+                    <label><input type="radio" name="q9" value="getting"> getting</label>
+                </div>
+                <span class="feedback" id="fb9"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">10. He _____ lost in the new city.</div>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="get"> get</label>
+                    <label><input type="radio" name="q10" value="got"> got</label>
+                    <label><input type="radio" name="q10" value="gotten"> gotten</label>
+                </div>
+                <span class="feedback" id="fb10"></span>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkEx2()">Verificar Respostas</button>
+            </div>
+            <div class="section-result" id="resultEx2"></div>
+        </section>
+
+        <!-- EXERCÍCIO 3 -->
+        <section class="lesson-section" id="sec3">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-earth-americas"></i></span>
+                Exercício 3: Tradução usando GET
+            </h2>
+            <p>Traduza as frases para o inglês usando o verbo <strong>GET</strong>:</p>
+
+            <div class="exercise-item">
+                <div class="context">11. 🇧🇷 Preciso comprar um novo computador.</div>
+                <div class="translation-box">
+                    <input type="text" class="q11" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb11"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">12. 🇧🇷 Eles se dão muito bem.</div>
+                <div class="translation-box">
+                    <input type="text" class="q12" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb12"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">13. 🇧🇷 Estou ficando preocupado.</div>
+                <div class="translation-box">
+                    <input type="text" class="q13" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb13"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">14. 🇧🇷 Você entendeu a piada?</div>
+                <div class="translation-box">
+                    <input type="text" class="q14" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb14"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">15. 🇧🇷 Vamos nos encontrar amanhã?</div>
+                <div class="translation-box">
+                    <input type="text" class="q15" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb15"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkEx3()">Verificar Traduções</button>
+            </div>
+            <div class="section-result" id="resultEx3"></div>
+        </section>
+
+        <!-- EXERCÍCIO 4: DESAFIO -->
+        <section class="lesson-section" id="sec4">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-star"></i></span>
+                Exercício 4 (Desafio): Complete o diálogo
+            </h2>
+            <p>Complete as lacunas do diálogo com expressões e <em>phrasal verbs</em> de <strong>GET</strong>:</p>
+
+            <div class="exercise-item">
+                <div class="question">16. Maria: "What time do you usually __________ in the morning?"</div>
+                <div class="answer-line">
+                    <input type="text" class="q16" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb16"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">17. João: "At 6 AM. Then I __________ ready for work."</div>
+                <div class="answer-line">
+                    <input type="text" class="q17" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb17"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">18. Maria: "Do you __________ well with your boss?"</div>
+                <div class="answer-line">
+                    <input type="text" class="q18" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb18"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">19. João: "Yes! He's great. I __________ a raise last month!"</div>
+                <div class="answer-line">
+                    <input type="text" class="q19" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb19"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">20. Maria: "Congratulations! You really __________ that difficult situation."</div>
+                <div class="answer-line">
+                    <input type="text" class="q20" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb20"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkEx4()">Verificar Respostas</button>
+            </div>
+            <div class="section-result" id="resultEx4"></div>
+        </section>
+
+        <!-- Controles Globais -->
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Todos os Exercícios
+            </button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()">
+                <i class="fa-solid fa-rotate-left"></i>
+                Resetar Todos
+            </button>
         </div>
-    </div>
+
+        <div class="score-display" id="globalScore">
+            Total: <span id="scoreCount">0</span> / <span id="totalCount">0</span> corretas
+        </div>
+        <div class="result-box" id="globalResult" style="margin-bottom: 28px;"></div>
+
+        <!-- Resumo Final -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-graduation-cap"></i></span>
+                Resumo da Aula
+            </h2>
+
+            <div class="info-card c-green">
+                <h3>Pontos essenciais para lembrar</h3>
+                <ul class="clean-list">
+                    <li><strong>GET sozinho</strong> = receber, comprar, buscar, entender, chegar, ficar.</li>
+                    <li><strong>GET + preposição</strong> = <em>phrasal verbs</em> com significados específicos.</li>
+                    <li><strong>GET + adjetivo</strong> = mudança de estado (ficar + adjetivo).</li>
+                    <li><strong>Passado:</strong> <span class="highlight">got</span> · <strong>Particípio EUA:</strong> <span class="highlight">gotten</span> · <strong>Particípio UK:</strong> <span class="highlight">got</span>.</li>
+                    <li><strong>GET é informal</strong> — em situações muito formais, prefira: <em>receive, purchase, understand, become</em>.</li>
+                </ul>
+            </div>
+
+            <div class="info-card c-orange">
+                <h3>📱 Dica Final</h3>
+                <p>Crie frases com <strong>GET</strong> sobre sua própria vida! Quanto mais pessoal, mais fácil de memorizar. Ex.: <em>"I need to get a new phone"</em> · <em>"I got tired of studying"</em> · <em>"I get along with my sister"</em>.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
-        function toggleAnswer(id) {
-            var answer = document.getElementById(id);
-            if (answer.classList.contains('show')) {
-                answer.classList.remove('show');
-            } else {
-                answer.classList.add('show');
-            }
+        const answers = {
+            ex1: [
+                { display: 'get rid of', valid: ['get rid of'] },
+                { display: 'get up', valid: ['get up'] },
+                { display: 'got married', valid: ['got married'] },
+                { display: 'get', valid: ['get'] },
+                { display: 'get over', valid: ['get over'] }
+            ],
+            ex2: ['get', 'got', 'get', 'getting', 'got'],
+            ex3: [
+                { display: 'I need to get a new computer', valid: ['i need to get a new computer'] },
+                { display: 'They get along very well', valid: ['they get along very well', 'they get on very well'] },
+                { display: "I'm getting worried", valid: ['im getting worried', 'i am getting worried'] },
+                { display: 'Did you get the joke?', valid: ['did you get the joke'] },
+                { display: 'Shall we get together tomorrow?', valid: ['shall we get together tomorrow', 'lets get together tomorrow', 'should we get together tomorrow', 'can we get together tomorrow'] }
+            ],
+            ex4: [
+                { display: 'get up', valid: ['get up'] },
+                { display: 'get', valid: ['get'] },
+                { display: 'get along', valid: ['get along', 'get on'] },
+                { display: 'got', valid: ['got'] },
+                { display: 'got over', valid: ['got over', 'got through'] }
+            ]
+        };
+
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[.,!?;:'"]/g, '').replace(/\s+/g, ' ');
         }
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
 
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-<!-- ================= FOOTER ================= -->
-    <div class="footer">
-        <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
-    </div>
-    <!-- SCRIPT DO TEMA -->
-    <script>
+        function checkTextGroup(start, list, resultId) {
+            let correct = 0;
+            const total = list.length;
+
+            list.forEach((item, idx) => {
+                const qNum = start + idx;
+                const input = document.querySelector(`.q${qNum}`);
+                const fb = document.getElementById(`fb${qNum}`);
+                const userAnswer = normalize(input.value);
+
+                if (userAnswer === '') {
+                    fb.textContent = '⚠️ Preencha';
+                    fb.className = 'feedback waiting';
+                } else if (item.valid.includes(userAnswer)) {
+                    fb.textContent = '✓ Correto';
+                    fb.className = 'feedback correct';
+                    correct++;
+                } else {
+                    fb.textContent = `✗ Incorreto (${item.display})`;
+                    fb.className = 'feedback incorrect';
+                }
+            });
+
+            showSectionResult(resultId, correct, total);
+        }
+
+        function checkEx1() {
+            checkTextGroup(1, answers.ex1, 'resultEx1');
+        }
+
+        function checkEx2() {
+            let correct = 0;
+            const total = 5;
+            for (let i = 6; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const isCorrect = selected.value === answers.ex2[i - 6];
+                    fb.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
+                    fb.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+                    if (isCorrect) correct++;
+                } else {
+                    fb.textContent = '⚠️ Selecione uma opção';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('resultEx2', correct, total);
+        }
+
+        function checkEx3() {
+            checkTextGroup(11, answers.ex3, 'resultEx3');
+        }
+
+        function checkEx4() {
+            checkTextGroup(16, answers.ex4, 'resultEx4');
+        }
+
+        function showSectionResult(elementId, correct, total) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = `Você acertou ${correct} de ${total} (${Math.round(correct / total * 100)}%)`;
+                element.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            }
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            let correct = 0;
+            let total = 0;
+            document.querySelectorAll('.feedback').forEach(fb => {
+                if (fb.textContent.includes('✓')) {
+                    correct++;
+                    total++;
+                } else if (fb.textContent.includes('✗') || fb.textContent.includes('⚠️')) {
+                    total++;
+                }
+            });
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkEx1();
+            checkEx2();
+            checkEx3();
+            checkEx4();
+
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const result = document.getElementById('globalResult');
+            result.textContent = `🎯 Você acertou ${correct} de ${total} questões (${Math.round(correct / total * 100)}%)`;
+            result.className = `result-box ${correct === total ? 'correct' : (correct > total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('.feedback').forEach(el => {
+                el.textContent = '';
+                el.className = 'feedback';
+            });
+            document.querySelectorAll('.section-result').forEach(el => {
+                el.textContent = '';
+                el.className = 'section-result';
+            });
+            const result = document.getElementById('globalResult');
+            result.textContent = '';
+            result.className = 'result-box';
+            updateGlobalScore();
+        }
+
         function changeTheme(theme) {
-            // Remove as classes antigas
             document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
             if (theme !== 'light') {
                 document.body.classList.add(theme + '-mode');
             }
-            
-            // Salva a escolha do aluno no navegador
             localStorage.setItem('preferredEnglishTheme', theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
             document.getElementById('themeSelect').value = savedTheme;
             changeTheme(savedTheme);
+            updateGlobalScore();
         });
     </script>
 </body>

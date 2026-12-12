@@ -3,856 +3,1133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 Passive Voice - Voz Passiva em Inglês</title>
+    <title>Passive Voice · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 1000px;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
             margin: 0 auto;
-            padding: 20px;
-            background: #f0f4f8;
         }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 10px;
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
         }
-        .subtitle {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 30px;
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
-        
-        /* Teaching Section */
-        .teaching-section {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 40px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
-        .teaching-section h2 {
-            color: #2c3e50;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
         }
-        .grammar-box {
-            background: #ecf0f1;
-            padding: 15px 20px;
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
             border-radius: 8px;
-            margin: 15px 0;
-            border-left: 5px solid #3498db;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
         }
-        .grammar-box h3 {
-            color: #2c3e50;
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
             margin-bottom: 10px;
         }
-        .grammar-box table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 10px 0;
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
         }
-        .grammar-box table td {
-            padding: 8px 12px;
-            border: 1px solid #bdc3c7;
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
         }
-        .grammar-box table th {
-            background: #3498db;
-            color: white;
-            padding: 8px 12px;
-            border: 1px solid #3498db;
-            text-align: left;
+
+        /* Caixas de conteúdo */
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
         }
-        .example {
-            background: #f8f9fa;
-            padding: 10px 15px;
-            border-radius: 5px;
-            margin: 8px 0;
-            border-left: 4px solid #2ecc71;
+
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+
+        .formula-box {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 13px 18px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 12px 0 18px;
         }
-        .example .en {
-            color: #2c3e50;
+
+        .formula-box span {
+            color: #FFD23F;
+            font-weight: 800;
+        }
+
+        .transform-diagram {
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .transform-arrow {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 6px 0;
+            color: var(--ink);
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
             font-weight: 500;
         }
-        .example .pt {
-            color: #7f8c8d;
-            font-style: italic;
-        }
-        .highlight {
-            color: #e74c3c;
-            font-weight: bold;
-        }
-        .highlight-blue {
-            color: #2980b9;
-            font-weight: bold;
-        }
-        .formula {
-            background: #2c3e50;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 1.2em;
-            margin: 15px 0;
-        }
-        .formula span {
-            color: #f1c40f;
-        }
 
-        /* Exercise Sections */
-        .exercise-section {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .exercise-section h2 {
-            color: #2c3e50;
-            border-bottom: 3px solid #e67e22;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-        .exercise-item {
-            background: #f8f9fa;
-            padding: 15px 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #3498db;
-        }
-        .exercise-item .question {
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-        .exercise-item .context {
-            color: #666;
-            font-style: italic;
-            font-size: 0.95em;
+        .clean-list li {
             margin-bottom: 8px;
         }
+
+        .clean-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .example-box {
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 12px 15px;
+            margin-top: 10px;
+        }
+
+        .example-en {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .example-en + .example-en {
+            margin-top: 5px;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .highlight-alt {
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Tabelas */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        /* Exercícios */
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 14px;
+            color: #4B5563;
+            margin-bottom: 6px;
+        }
+
+        .exercise-item .context.prompt {
+            font-size: 15px;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
         .options {
             display: flex;
-            gap: 15px;
             flex-wrap: wrap;
-            margin: 8px 0;
-        }
-        .options label {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-            padding: 5px 10px;
-            border-radius: 5px;
-            transition: background 0.2s;
-        }
-        .options label:hover {
-            background: #e8f4f8;
-        }
-        .options input[type="radio"] {
-            cursor: pointer;
-        }
-        .answer-line {
-            display: flex;
-            align-items: center;
             gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 8px;
+            margin-bottom: 8px;
         }
-        .answer-line input[type="text"] {
-            padding: 8px 12px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-size: 15px;
-            width: 250px;
-            transition: border-color 0.3s;
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
         }
-        .answer-line input[type="text"]:focus {
-            outline: none;
-            border-color: #3498db;
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
         }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line,
         .translation-box {
             display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
             align-items: center;
-        }
-        .translation-box input {
-            flex: 1;
-            min-width: 200px;
-        }
-        
-        /* Feedback */
-        .feedback {
-            font-size: 0.9em;
-            margin-left: 10px;
-            padding: 3px 12px;
-            border-radius: 4px;
-            display: inline-block;
-        }
-        .feedback.correct {
-            background: #d4edda;
-            color: #155724;
-        }
-        .feedback.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-        }
-        .feedback.waiting {
-            background: #e9ecef;
-            color: #6c757d;
-        }
-        
-        /* Buttons */
-        .btn {
-            padding: 10px 25px;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 600;
-            margin: 5px;
-        }
-        .btn-primary {
-            background: #3498db;
-            color: white;
-        }
-        .btn-primary:hover {
-            background: #2980b9;
-            transform: translateY(-2px);
-        }
-        .btn-success {
-            background: #2ecc71;
-            color: white;
-        }
-        .btn-success:hover {
-            background: #27ae60;
-            transform: translateY(-2px);
-        }
-        .btn-danger {
-            background: #e74c3c;
-            color: white;
-        }
-        .btn-danger:hover {
-            background: #c0392b;
-            transform: translateY(-2px);
-        }
-        .btn-secondary {
-            background: #95a5a6;
-            color: white;
-        }
-        .btn-secondary:hover {
-            background: #7f8c8d;
-            transform: translateY(-2px);
-        }
-        .button-group {
-            display: flex;
             gap: 10px;
             flex-wrap: wrap;
-            justify-content: center;
-            margin: 20px 0;
         }
-        .result-box {
-            padding: 15px;
+
+        .answer-line input[type="text"],
+        .translation-box input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
             border-radius: 8px;
-            margin-top: 15px;
+            outline: none;
+        }
+
+        .answer-line input[type="text"] {
+            width: 280px;
+        }
+
+        .translation-box input[type="text"] {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .answer-line input[type="text"]:focus,
+        .translation-box input[type="text"]:focus {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* Feedback */
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty {
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.waiting {
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        /* Botões */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-success {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .btn-danger {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface);
+            color: var(--ink);
+        }
+
+        /* Resultados */
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
             text-align: center;
             display: none;
-            font-weight: 600;
-            font-size: 1.1em;
         }
+
+        .section-result.correct,
         .result-box.correct {
-            background: #d4edda;
-            color: #155724;
-            display: block;
-        }
-        .result-box.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-            display: block;
-        }
-        .result-box.partial {
-            background: #fff3cd;
-            color: #856404;
+            background-color: var(--green-bg);
             display: block;
         }
 
-        .section-result {
-            margin-top: 15px;
-            padding: 10px;
-            border-radius: 6px;
-            text-align: center;
-            font-weight: 600;
-            display: none;
-        }
-        .section-result.correct {
-            background: #d4edda;
-            color: #155724;
+        .section-result.partial,
+        .result-box.partial {
+            background-color: var(--yellow);
             display: block;
         }
-        .section-result.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-            display: block;
-        }
-        .section-result.partial {
-            background: #fff3cd;
-            color: #856404;
+
+        .section-result.incorrect,
+        .result-box.incorrect {
+            background-color: var(--pink-bg);
             display: block;
         }
 
         .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
             text-align: center;
-            font-size: 1.2em;
-            padding: 10px;
-            background: #ecf0f1;
-            border-radius: 8px;
-            margin: 10px 0;
-        }
-        .score-display span {
-            font-weight: bold;
-            color: #2c3e50;
+            font-size: 18px;
+            font-weight: 800;
         }
 
-        @media (max-width: 600px) {
-            .options {
-                flex-direction: column;
-                gap: 5px;
-            }
-            .answer-line input[type="text"] {
-                width: 100%;
-            }
-            .translation-box {
-                flex-direction: column;
-            }
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
         }
 
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
         }
 
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.dark-mode table tr, body.dark-mode tbody tr { background-color: #1e1e1e; }
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) - CORREÇÃO DE CONTRASTE */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        body.dark-mode .negative, body.dark-mode .negative-word { background-color: rgba(255, 82, 82, 0.2); color: #ff5252; }
-        
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+        body.reading-mode th {
+            color: #FFFCF7;
         }
 
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
+        body.reading-mode .formula-box {
+            background-color: #2C2621;
+            color: #FFFCF7;
         }
 
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
+        body.reading-mode .exercise-item .context {
+            color: #6B5E53;
         }
 
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
+        body.reading-mode .exercise-item .context.prompt {
+            color: var(--ink);
         }
 
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
         }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
         }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
 
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.reading-mode table tr, body.reading-mode tbody tr { background-color: #FFFCF5; }
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .exercise-item .context {
+            color: #D4D4D8;
+        }
 
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) */
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        body.reading-mode .negative, body.reading-mode .negative-word { background-color: rgba(192, 57, 43, 0.1); color: #c0392b; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+        body.dark-mode .exercise-item .context.prompt {
+            color: var(--ink);
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .formula-box,
+        body.dark-mode .transform-diagram,
+        body.dark-mode .example-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .translation-box input[type="text"],
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .highlight-alt,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .formula-box {
+            background-color: #27272A;
+            color: #F3F4F6;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .highlight-alt {
+            background-color: #93C5FD;
+            color: #121212;
+        }
+
+        body.dark-mode .options label:hover {
+            background-color: #27272A;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .answer-line input[type="text"] { width: 100%; }
+        }
+    </style>
 </head>
 <body>
 
-    <h1>📚 Passive Voice</h1>
-    <p class="subtitle">Aprenda a usar a voz passiva em inglês</p>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
 
-    <!-- ==================== ENSINO ==================== -->
-    <div class="teaching-section">
-        <h2>📖 O que é a Voz Passiva?</h2>
-        
-        <div class="grammar-box">
-            <h3>🔹 Quando usar a Voz Passiva</h3>
-            <ul style="margin-left: 20px; line-height: 1.8;">
-                <li><strong>Quando o agente não é importante:</strong> <em><span class="highlight">The car was stolen</span> last night.</em> (Quem roubou não importa)</li>
-                <li><strong>Quando queremos enfatizar a ação:</strong> <em><span class="highlight">The Mona Lisa was painted</span> by Da Vinci.</em></li>
-                <li><strong>Em textos formais e científicos:</strong> <em><span class="highlight">The experiment was conducted</span> in 2020.</em></li>
-                <li><strong>Quando o agente é desconhecido:</strong> <em>My wallet <span class="highlight">was taken</span>.</em></li>
-            </ul>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-layer-group"></i>
+                B1 – B2 · Intermediário
+            </span>
+            <h1>Passive Voice</h1>
+            <p class="subtitle">Aprenda a usar a voz passiva em inglês</p>
         </div>
+    </header>
 
-        <div class="grammar-box">
-            <h3>🔹 Estrutura da Voz Passiva</h3>
-            <div class="formula">
+    <main class="container">
+        <!-- O que é a Voz Passiva -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-arrows-left-right"></i></span>
+                O que é a Voz Passiva?
+            </h2>
+
+            <div class="info-card c-blue">
+                <h3>Quando usar a Voz Passiva</h3>
+                <ul class="clean-list">
+                    <li><strong>Quando o agente não é importante:</strong> <em><span class="highlight">The car was stolen</span> last night.</em> (Quem roubou não importa)</li>
+                    <li><strong>Quando queremos enfatizar a ação:</strong> <em><span class="highlight">The Mona Lisa was painted</span> by Da Vinci.</em></li>
+                    <li><strong>Em textos formais e científicos:</strong> <em><span class="highlight">The experiment was conducted</span> in 2020.</em></li>
+                    <li><strong>Quando o agente é desconhecido:</strong> <em>My wallet <span class="highlight">was taken</span>.</em></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Estrutura da Voz Passiva -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-table"></i></span>
+                Estrutura da Voz Passiva
+            </h2>
+
+            <div class="formula-box">
                 <span>Sujeito</span> + <span>to be</span> (no tempo) + <span>Past Participle (V3)</span>
             </div>
-            
-            <table>
-                <tr>
-                    <th>Tempo Verbal</th>
-                    <th>Estrutura Passiva</th>
-                    <th>Exemplo</th>
-                </tr>
-                <tr>
-                    <td><strong>Present Simple</strong></td>
-                    <td>am/is/are + V3</td>
-                    <td>The house <span class="highlight">is cleaned</span> every day.</td>
-                </tr>
-                <tr>
-                    <td><strong>Past Simple</strong></td>
-                    <td>was/were + V3</td>
-                    <td>The house <span class="highlight">was cleaned</span> yesterday.</td>
-                </tr>
-                <tr>
-                    <td><strong>Future (will)</strong></td>
-                    <td>will be + V3</td>
-                    <td>The house <span class="highlight">will be cleaned</span> tomorrow.</td>
-                </tr>
-                <tr>
-                    <td><strong>Present Continuous</strong></td>
-                    <td>am/is/are being + V3</td>
-                    <td>The house <span class="highlight">is being cleaned</span> right now.</td>
-                </tr>
-                <tr>
-                    <td><strong>Past Continuous</strong></td>
-                    <td>was/were being + V3</td>
-                    <td>The house <span class="highlight">was being cleaned</span> when I arrived.</td>
-                </tr>
-                <tr>
-                    <td><strong>Present Perfect</strong></td>
-                    <td>have/has been + V3</td>
-                    <td>The house <span class="highlight">has been cleaned</span>.</td>
-                </tr>
-                <tr>
-                    <td><strong>Modal Verbs</strong></td>
-                    <td>modal + be + V3</td>
-                    <td>The house <span class="highlight">must be cleaned</span>.</td>
-                </tr>
-            </table>
-        </div>
 
-        <div class="grammar-box">
-            <h3>🔹 Como transformar da Ativa para a Passiva</h3>
-            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
-                <p><strong>Ativa:</strong> <span class="highlight">Sujeito</span> + verbo + <span class="highlight-blue">Objeto</span></p>
-                <p style="margin: 10px 0;">↓</p>
-                <p><strong>Passiva:</strong> <span class="highlight-blue">Objeto</span> + to be + V3 + (by + <span class="highlight">Sujeito</span>)</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tempo Verbal</th>
+                            <th>Estrutura Passiva</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Present Simple</strong></td>
+                            <td>am / is / are + V3</td>
+                            <td>The house <span class="highlight">is cleaned</span> every day.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Past Simple</strong></td>
+                            <td>was / were + V3</td>
+                            <td>The house <span class="highlight">was cleaned</span> yesterday.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Future (will)</strong></td>
+                            <td>will be + V3</td>
+                            <td>The house <span class="highlight">will be cleaned</span> tomorrow.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Present Continuous</strong></td>
+                            <td>am / is / are being + V3</td>
+                            <td>The house <span class="highlight">is being cleaned</span> right now.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Past Continuous</strong></td>
+                            <td>was / were being + V3</td>
+                            <td>The house <span class="highlight">was being cleaned</span> when I arrived.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Present Perfect</strong></td>
+                            <td>have / has been + V3</td>
+                            <td>The house <span class="highlight">has been cleaned</span>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Modal Verbs</strong></td>
+                            <td>modal + be + V3</td>
+                            <td>The house <span class="highlight">must be cleaned</span>.</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-            <div style="margin-top: 15px;">
-                <div class="example">
-                    <span class="en"><strong>Ativa:</strong> <span class="highlight">John</span> <span class="highlight-blue">wrote</span> <span class="highlight-blue">the book</span>.</span><br>
-                    <span class="pt"><strong>Passiva:</strong> <span class="highlight-blue">The book</span> <span class="highlight">was written</span> by John.</span>
+        </section>
+
+        <!-- Como transformar da Ativa para a Passiva -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-repeat"></i></span>
+                Como transformar da Ativa para a Passiva
+            </h2>
+
+            <div class="info-card c-green">
+                <div class="transform-diagram">
+                    <div><strong>Ativa:</strong> <span class="highlight">Sujeito</span> + verbo + <span class="highlight-alt">Objeto</span></div>
+                    <div class="transform-arrow">&darr;</div>
+                    <div><strong>Passiva:</strong> <span class="highlight-alt">Objeto</span> + to be + V3 + (by + <span class="highlight">Sujeito</span>)</div>
                 </div>
-                <div class="example">
-                    <span class="en"><strong>Ativa:</strong> <span class="highlight">They</span> <span class="highlight-blue">are building</span> <span class="highlight-blue">a new hospital</span>.</span><br>
-                    <span class="pt"><strong>Passiva:</strong> <span class="highlight-blue">A new hospital</span> <span class="highlight">is being built</span>.</span>
+
+                <div class="example-box">
+                    <div class="example-en"><strong>Ativa:</strong> <span class="highlight">John</span> wrote <span class="highlight-alt">the book</span>.</div>
+                    <div class="example-en"><strong>Passiva:</strong> <span class="highlight-alt">The book</span> <span class="highlight">was written</span> by John.</div>
                 </div>
-                <div class="example">
-                    <span class="en"><strong>Ativa:</strong> <span class="highlight">Someone</span> <span class="highlight-blue">has stolen</span> <span class="highlight-blue">my car</span>.</span><br>
-                    <span class="pt"><strong>Passiva:</strong> <span class="highlight-blue">My car</span> <span class="highlight">has been stolen</span>.</span>
+
+                <div class="example-box">
+                    <div class="example-en"><strong>Ativa:</strong> <span class="highlight">They</span> are building <span class="highlight-alt">a new hospital</span>.</div>
+                    <div class="example-en"><strong>Passiva:</strong> <span class="highlight-alt">A new hospital</span> <span class="highlight">is being built</span>.</div>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-en"><strong>Ativa:</strong> <span class="highlight">Someone</span> has stolen <span class="highlight-alt">my car</span>.</div>
+                    <div class="example-en"><strong>Passiva:</strong> <span class="highlight-alt">My car</span> <span class="highlight">has been stolen</span>.</div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="grammar-box">
-            <h3>🔹 Quando NÃO usar a Voz Passiva</h3>
-            <ul style="margin-left: 20px; line-height: 1.8;">
-                <li><strong>Quando o sujeito é importante:</strong> <em>❌ The cake was eaten by me. → ✅ I ate the cake.</em></li>
-                <li><strong>Com verbos intransitivos (que não têm objeto):</strong> <em>❌ She was arrived. → ✅ She arrived.</em></li>
-                <li><strong>Em frases informais e conversação:</strong> <em>❌ The party was organized by us. → ✅ We organized the party.</em></li>
-            </ul>
-        </div>
+        <!-- Quando NÃO usar e Formas -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                Quando NÃO usar e Formas da Frase
+            </h2>
 
-        <div class="grammar-box">
-            <h3>🔹 Estrutura das frases na Passiva</h3>
-            <table>
-                <tr>
-                    <th>Tipo</th>
-                    <th>Estrutura</th>
-                    <th>Exemplo</th>
-                </tr>
-                <tr>
-                    <td><strong>Afirmativa</strong></td>
-                    <td>Sujeito + to be + V3</td>
-                    <td><span class="highlight">The letter was sent</span>.</td>
-                </tr>
-                <tr>
-                    <td><strong>Negativa</strong></td>
-                    <td>Sujeito + to be + not + V3</td>
-                    <td><span class="highlight">The letter was not sent</span>.</td>
-                </tr>
-                <tr>
-                    <td><strong>Interrogativa</strong></td>
-                    <td>To be + sujeito + V3?</td>
-                    <td><span class="highlight">Was the letter sent</span>?</td>
-                </tr>
-            </table>
-        </div>
-    </div>
-
-    <!-- ==================== EXERCÍCIOS ==================== -->
-
-    <!-- EXERCÍCIO 1: Escolher a forma correta -->
-    <div class="exercise-section" id="sec1">
-        <h2>📝 Exercício 1: Escolha a forma correta</h2>
-        <p style="color: #666; margin-bottom: 15px;">Selecione a opção correta para cada frase na voz passiva.</p>
-
-        <div class="exercise-item">
-            <div class="question">1. The cake ______ (eat) by the children.</div>
-            <div class="options">
-                <label><input type="radio" name="q1" value="was eaten"> was eaten</label>
-                <label><input type="radio" name="q1" value="is eat"> is eat</label>
-                <label><input type="radio" name="q1" value="ate"> ate</label>
+            <div class="info-card c-pink">
+                <h3>Quando evitar a Voz Passiva</h3>
+                <ul class="clean-list">
+                    <li><strong>Quando o sujeito é importante:</strong> <em>❌ The cake was eaten by me. &rarr; ✅ I ate the cake.</em></li>
+                    <li><strong>Com verbos intransitivos (que não têm objeto):</strong> <em>❌ She was arrived. &rarr; ✅ She arrived.</em></li>
+                    <li><strong>Em frases informais e conversação:</strong> <em>❌ The party was organized by us. &rarr; ✅ We organized the party.</em></li>
+                </ul>
             </div>
-            <span class="feedback" id="fb1"></span>
-        </div>
 
-        <div class="exercise-item">
-            <div class="question">2. The project ______ (finish) by Friday.</div>
-            <div class="options">
-                <label><input type="radio" name="q2" value="will be finished"> will be finished</label>
-                <label><input type="radio" name="q2" value="will finish"> will finish</label>
-                <label><input type="radio" name="q2" value="is finishing"> is finishing</label>
+            <div class="table-wrap" style="margin-top: 20px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Estrutura</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Afirmativa</strong></td>
+                            <td>Sujeito + to be + V3</td>
+                            <td><span class="highlight">The letter was sent</span>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Negativa</strong></td>
+                            <td>Sujeito + to be + not + V3</td>
+                            <td><span class="highlight">The letter was not sent</span>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interrogativa</strong></td>
+                            <td>To be + sujeito + V3?</td>
+                            <td><span class="highlight">Was the letter sent</span>?</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-            <span class="feedback" id="fb2"></span>
-        </div>
+        </section>
 
-        <div class="exercise-item">
-            <div class="question">3. The house ______ (clean) right now.</div>
-            <div class="options">
-                <label><input type="radio" name="q3" value="is cleaning"> is cleaning</label>
-                <label><input type="radio" name="q3" value="is being cleaned"> is being cleaned</label>
-                <label><input type="radio" name="q3" value="cleaned"> cleaned</label>
+        <!-- EXERCÍCIO 1 -->
+        <section class="lesson-section" id="sec1">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span>
+                Exercício 1: Escolha a forma correta
+            </h2>
+            <p>Selecione a opção correta para cada frase na voz passiva:</p>
+
+            <div class="exercise-item">
+                <div class="question">1. The cake ______ (eat) by the children.</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="was eaten"> was eaten</label>
+                    <label><input type="radio" name="q1" value="is eat"> is eat</label>
+                    <label><input type="radio" name="q1" value="ate"> ate</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
             </div>
-            <span class="feedback" id="fb3"></span>
-        </div>
 
-        <div class="exercise-item">
-            <div class="question">4. The car ______ (steal) last night.</div>
-            <div class="options">
-                <label><input type="radio" name="q4" value="was stole"> was stole</label>
-                <label><input type="radio" name="q4" value="was stolen"> was stolen</label>
-                <label><input type="radio" name="q4" value="is stolen"> is stolen</label>
+            <div class="exercise-item">
+                <div class="question">2. The project ______ (finish) by Friday.</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="will be finished"> will be finished</label>
+                    <label><input type="radio" name="q2" value="will finish"> will finish</label>
+                    <label><input type="radio" name="q2" value="is finishing"> is finishing</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
             </div>
-            <span class="feedback" id="fb4"></span>
-        </div>
 
-        <div class="exercise-item">
-            <div class="question">5. The documents ______ (sign) by the manager.</div>
-            <div class="options">
-                <label><input type="radio" name="q5" value="have been signed"> have been signed</label>
-                <label><input type="radio" name="q5" value="have signed"> have signed</label>
-                <label><input type="radio" name="q5" value="are signing"> are signing</label>
+            <div class="exercise-item">
+                <div class="question">3. The house ______ (clean) right now.</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="is cleaning"> is cleaning</label>
+                    <label><input type="radio" name="q3" value="is being cleaned"> is being cleaned</label>
+                    <label><input type="radio" name="q3" value="cleaned"> cleaned</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
             </div>
-            <span class="feedback" id="fb5"></span>
-        </div>
 
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkSelectExercise()">Verificar Respostas</button>
-        </div>
-        <div class="section-result" id="resultSelect"></div>
-    </div>
-
-    <!-- EXERCÍCIO 2: Transformar para Passiva -->
-    <div class="exercise-section" id="sec2">
-        <h2>✍️ Exercício 2: Transforme para a Voz Passiva</h2>
-        <p style="color: #666; margin-bottom: 15px;">Escreva a forma correta na voz passiva.</p>
-
-        <div class="exercise-item">
-            <div class="context">Ativa: They clean the office every day.</div>
-            <div class="question">6. Passiva: The office ______ every day.</div>
-            <div class="answer-line">
-                <input type="text" class="q6" placeholder="Sua resposta..." style="width: 300px;">
-                <span class="feedback" id="fb6"></span>
+            <div class="exercise-item">
+                <div class="question">4. The car ______ (steal) last night.</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="was stole"> was stole</label>
+                    <label><input type="radio" name="q4" value="was stolen"> was stolen</label>
+                    <label><input type="radio" name="q4" value="is stolen"> is stolen</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
             </div>
-        </div>
 
-        <div class="exercise-item">
-            <div class="context">Ativa: She wrote the report yesterday.</div>
-            <div class="question">7. Passiva: The report ______ yesterday.</div>
-            <div class="answer-line">
-                <input type="text" class="q7" placeholder="Sua resposta..." style="width: 300px;">
-                <span class="feedback" id="fb7"></span>
+            <div class="exercise-item">
+                <div class="question">5. The documents ______ (sign) by the manager.</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="have been signed"> have been signed</label>
+                    <label><input type="radio" name="q5" value="have signed"> have signed</label>
+                    <label><input type="radio" name="q5" value="are signing"> are signing</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
             </div>
-        </div>
 
-        <div class="exercise-item">
-            <div class="context">Ativa: They will build a new bridge.</div>
-            <div class="question">8. Passiva: A new bridge ______ .</div>
-            <div class="answer-line">
-                <input type="text" class="q8" placeholder="Sua resposta..." style="width: 300px;">
-                <span class="feedback" id="fb8"></span>
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkSelectExercise()">Verificar Respostas</button>
             </div>
-        </div>
+            <div class="section-result" id="resultSelect"></div>
+        </section>
 
-        <div class="exercise-item">
-            <div class="context">Ativa: Someone has stolen my bike.</div>
-            <div class="question">9. Passiva: My bike ______ .</div>
-            <div class="answer-line">
-                <input type="text" class="q9" placeholder="Sua resposta..." style="width: 300px;">
-                <span class="feedback" id="fb9"></span>
+        <!-- EXERCÍCIO 2 -->
+        <section class="lesson-section" id="sec2">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-pen"></i></span>
+                Exercício 2: Transforme para a Voz Passiva
+            </h2>
+            <p>Escreva a forma verbal correta na voz passiva:</p>
+
+            <div class="exercise-item">
+                <div class="context">Ativa: They clean the office every day.</div>
+                <div class="question">6. Passiva: The office ______ every day.</div>
+                <div class="answer-line">
+                    <input type="text" class="q6" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb6"></span>
+                </div>
             </div>
-        </div>
 
-        <div class="exercise-item">
-            <div class="context">Ativa: They are repairing the road.</div>
-            <div class="question">10. Passiva: The road ______ .</div>
-            <div class="answer-line">
-                <input type="text" class="q10" placeholder="Sua resposta..." style="width: 300px;">
-                <span class="feedback" id="fb10"></span>
+            <div class="exercise-item">
+                <div class="context">Ativa: She wrote the report yesterday.</div>
+                <div class="question">7. Passiva: The report ______ yesterday.</div>
+                <div class="answer-line">
+                    <input type="text" class="q7" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb7"></span>
+                </div>
             </div>
-        </div>
 
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkTransformExercise()">Verificar Respostas</button>
-        </div>
-        <div class="section-result" id="resultTransform"></div>
-    </div>
-
-    <!-- EXERCÍCIO 3: Escolher Ativa ou Passiva -->
-    <div class="exercise-section" id="sec3">
-        <h2>🔀 Exercício 3: Ativa ou Passiva?</h2>
-        <p style="color: #666; margin-bottom: 15px;">Escolha a forma correta (ativa ou passiva).</p>
-
-        <div class="exercise-item">
-            <div class="question">11. The book ______ by millions of people.</div>
-            <div class="options">
-                <label><input type="radio" name="q11" value="has read"> has read</label>
-                <label><input type="radio" name="q11" value="has been read"> has been read</label>
+            <div class="exercise-item">
+                <div class="context">Ativa: They will build a new bridge.</div>
+                <div class="question">8. Passiva: A new bridge ______.</div>
+                <div class="answer-line">
+                    <input type="text" class="q8" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb8"></span>
+                </div>
             </div>
-            <span class="feedback" id="fb11"></span>
-        </div>
 
-        <div class="exercise-item">
-            <div class="question">12. She ______ the email yesterday.</div>
-            <div class="options">
-                <label><input type="radio" name="q12" value="sent"> sent</label>
-                <label><input type="radio" name="q12" value="was sent"> was sent</label>
+            <div class="exercise-item">
+                <div class="context">Ativa: Someone has stolen my bike.</div>
+                <div class="question">9. Passiva: My bike ______.</div>
+                <div class="answer-line">
+                    <input type="text" class="q9" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb9"></span>
+                </div>
             </div>
-            <span class="feedback" id="fb12"></span>
-        </div>
 
-        <div class="exercise-item">
-            <div class="question">13. The dinner ______ by my mother.</div>
-            <div class="options">
-                <label><input type="radio" name="q13" value="is cooking"> is cooking</label>
-                <label><input type="radio" name="q13" value="is being cooked"> is being cooked</label>
+            <div class="exercise-item">
+                <div class="context">Ativa: They are repairing the road.</div>
+                <div class="question">10. Passiva: The road ______.</div>
+                <div class="answer-line">
+                    <input type="text" class="q10" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb10"></span>
+                </div>
             </div>
-            <span class="feedback" id="fb13"></span>
-        </div>
 
-        <div class="exercise-item">
-            <div class="question">14. The students ______ the exam.</div>
-            <div class="options">
-                <label><input type="radio" name="q14" value="have passed"> have passed</label>
-                <label><input type="radio" name="q14" value="have been passed"> have been passed</label>
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkTransformExercise()">Verificar Respostas</button>
             </div>
-            <span class="feedback" id="fb14"></span>
-        </div>
+            <div class="section-result" id="resultTransform"></div>
+        </section>
 
-        <div class="exercise-item">
-            <div class="question">15. The movie ______ in 1995.</div>
-            <div class="options">
-                <label><input type="radio" name="q15" value="made"> made</label>
-                <label><input type="radio" name="q15" value="was made"> was made</label>
+        <!-- EXERCÍCIO 3 -->
+        <section class="lesson-section" id="sec3">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-shuffle"></i></span>
+                Exercício 3: Ativa ou Passiva?
+            </h2>
+            <p>Escolha a forma correta (ativa ou passiva):</p>
+
+            <div class="exercise-item">
+                <div class="question">11. The book ______ by millions of people.</div>
+                <div class="options">
+                    <label><input type="radio" name="q11" value="has read"> has read</label>
+                    <label><input type="radio" name="q11" value="has been read"> has been read</label>
+                </div>
+                <span class="feedback" id="fb11"></span>
             </div>
-            <span class="feedback" id="fb15"></span>
-        </div>
 
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkActivePassiveExercise()">Verificar Respostas</button>
-        </div>
-        <div class="section-result" id="resultActivePassive"></div>
-    </div>
-
-    <!-- EXERCÍCIO 4: Tradução -->
-    <div class="exercise-section" id="sec4">
-        <h2>🌍 Exercício 4: Tradução</h2>
-        <p style="color: #666; margin-bottom: 15px;">Traduza as frases para o inglês usando a voz passiva.</p>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 O bolo foi comido pelas crianças.</div>
-            <div class="translation-box">
-                <input type="text" class="q16" placeholder="Tradução em inglês..." style="width: 400px;">
-                <span class="feedback" id="fb16"></span>
+            <div class="exercise-item">
+                <div class="question">12. She ______ the email yesterday.</div>
+                <div class="options">
+                    <label><input type="radio" name="q12" value="sent"> sent</label>
+                    <label><input type="radio" name="q12" value="was sent"> was sent</label>
+                </div>
+                <span class="feedback" id="fb12"></span>
             </div>
-        </div>
 
-        <div class="exercise-item">
-            <div class="context">🇧🇷 A casa está sendo pintada agora.</div>
-            <div class="translation-box">
-                <input type="text" class="q17" placeholder="Tradução em inglês..." style="width: 400px;">
-                <span class="feedback" id="fb17"></span>
+            <div class="exercise-item">
+                <div class="question">13. The dinner ______ by my mother.</div>
+                <div class="options">
+                    <label><input type="radio" name="q13" value="is cooking"> is cooking</label>
+                    <label><input type="radio" name="q13" value="is being cooked"> is being cooked</label>
+                </div>
+                <span class="feedback" id="fb13"></span>
             </div>
-        </div>
 
-        <div class="exercise-item">
-            <div class="context">🇧🇷 O relatório será enviado amanhã.</div>
-            <div class="translation-box">
-                <input type="text" class="q18" placeholder="Tradução em inglês..." style="width: 400px;">
-                <span class="feedback" id="fb18"></span>
+            <div class="exercise-item">
+                <div class="question">14. The students ______ the exam.</div>
+                <div class="options">
+                    <label><input type="radio" name="q14" value="have passed"> have passed</label>
+                    <label><input type="radio" name="q14" value="have been passed"> have been passed</label>
+                </div>
+                <span class="feedback" id="fb14"></span>
             </div>
-        </div>
 
-        <div class="exercise-item">
-            <div class="context">🇧🇷 O carro já foi consertado.</div>
-            <div class="translation-box">
-                <input type="text" class="q19" placeholder="Tradução em inglês..." style="width: 400px;">
-                <span class="feedback" id="fb19"></span>
+            <div class="exercise-item">
+                <div class="question">15. The movie ______ in 1995.</div>
+                <div class="options">
+                    <label><input type="radio" name="q15" value="made"> made</label>
+                    <label><input type="radio" name="q15" value="was made"> was made</label>
+                </div>
+                <span class="feedback" id="fb15"></span>
             </div>
-        </div>
 
-        <div class="exercise-item">
-            <div class="context">🇧🇷 A carta não foi enviada.</div>
-            <div class="translation-box">
-                <input type="text" class="q20" placeholder="Tradução em inglês..." style="width: 400px;">
-                <span class="feedback" id="fb20"></span>
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkActivePassiveExercise()">Verificar Respostas</button>
             </div>
+            <div class="section-result" id="resultActivePassive"></div>
+        </section>
+
+        <!-- EXERCÍCIO 4 -->
+        <section class="lesson-section" id="sec4">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-earth-americas"></i></span>
+                Exercício 4: Tradução
+            </h2>
+            <p>Traduza as frases para o inglês usando a voz passiva:</p>
+
+            <div class="exercise-item">
+                <div class="context prompt">16. 🇧🇷 O bolo foi comido pelas crianças.</div>
+                <div class="translation-box">
+                    <input type="text" class="q16" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb16"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context prompt">17. 🇧🇷 A casa está sendo pintada agora.</div>
+                <div class="translation-box">
+                    <input type="text" class="q17" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb17"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context prompt">18. 🇧🇷 O relatório será enviado amanhã.</div>
+                <div class="translation-box">
+                    <input type="text" class="q18" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb18"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context prompt">19. 🇧🇷 O carro já foi consertado.</div>
+                <div class="translation-box">
+                    <input type="text" class="q19" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb19"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context prompt">20. 🇧🇷 A carta não foi enviada.</div>
+                <div class="translation-box">
+                    <input type="text" class="q20" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb20"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkTranslationExercise()">Verificar Traduções</button>
+            </div>
+            <div class="section-result" id="resultTranslation"></div>
+        </section>
+
+        <!-- Controles Globais -->
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Todos os Exercícios
+            </button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()">
+                <i class="fa-solid fa-rotate-left"></i>
+                Resetar Todos
+            </button>
         </div>
 
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkTranslationExercise()">Verificar Traduções</button>
+        <div class="score-display" id="globalScore">
+            Total: <span id="scoreCount">0</span> / <span id="totalCount">0</span> corretas
         </div>
-        <div class="section-result" id="resultTranslation"></div>
-    </div>
+        <div class="result-box" id="globalResult"></div>
+    </main>
 
-    <!-- ==================== BOTÕES GLOBAIS ==================== -->
-    <div class="button-group">
-        <button class="btn btn-danger" onclick="checkAllExercises()">✅ Verificar Todos os Exercícios</button>
-        <button class="btn btn-secondary" onclick="resetAllExercises()">🔄 Resetar Todos</button>
-    </div>
-
-    <div class="score-display" id="globalScore">
-        Total: <span id="scoreCount">0</span> / <span id="totalCount">0</span> corretas
-    </div>
-    <div class="result-box" id="globalResult"></div>
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
-        // ==================== DADOS DAS RESPOSTAS ====================
         const answers = {
             select: ['was eaten', 'will be finished', 'is being cleaned', 'was stolen', 'have been signed'],
             transform: [
@@ -864,17 +1141,23 @@
             ],
             activePassive: ['has been read', 'sent', 'is being cooked', 'have passed', 'was made'],
             translations: [
-                'the cake was eaten by the children',
-                'the house is being painted now',
-                'the report will be sent tomorrow',
-                'the car has already been fixed',
-                'the letter was not sent'
+                ['the cake was eaten by the children', 'the cake was eaten by the kids'],
+                ['the house is being painted now', 'the house is being painted right now'],
+                ['the report will be sent tomorrow'],
+                ['the car has already been fixed', 'the car has already been repaired', 'the car was already fixed', 'the car was already repaired'],
+                ['the letter was not sent', 'the letter wasnt sent']
             ]
         };
 
-        // ==================== FUNÇÕES DE VERIFICAÇÃO ====================
         function normalize(text) {
-            return text.toLowerCase().trim().replace(/\s+/g, ' ');
+            return text.toLowerCase().trim().replace(/[.,!?;:'"]/g, '').replace(/\s+/g, ' ');
+        }
+
+        function matchesAnswer(userAnswer, expected) {
+            if (Array.isArray(expected)) {
+                return expected.some(acceptable => userAnswer === normalize(acceptable));
+            }
+            return userAnswer === normalize(expected);
         }
 
         function checkSelectExercise() {
@@ -884,7 +1167,7 @@
                 const selected = document.querySelector(`input[name="q${i}"]:checked`);
                 const fb = document.getElementById(`fb${i}`);
                 if (selected) {
-                    const isCorrect = selected.value === answers.select[i-1];
+                    const isCorrect = selected.value === answers.select[i - 1];
                     fb.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
                     fb.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
                     if (isCorrect) correct++;
@@ -904,7 +1187,7 @@
                 const fb = document.getElementById(`fb${i}`);
                 if (input) {
                     const userAnswer = normalize(input.value);
-                    const isCorrect = userAnswer === answers.transform[i-6];
+                    const isCorrect = matchesAnswer(userAnswer, answers.transform[i - 6]);
                     fb.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
                     fb.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
                     if (isCorrect) correct++;
@@ -920,7 +1203,7 @@
                 const selected = document.querySelector(`input[name="q${i}"]:checked`);
                 const fb = document.getElementById(`fb${i}`);
                 if (selected) {
-                    const isCorrect = selected.value === answers.activePassive[i-11];
+                    const isCorrect = selected.value === answers.activePassive[i - 11];
                     fb.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
                     fb.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
                     if (isCorrect) correct++;
@@ -940,7 +1223,7 @@
                 const fb = document.getElementById(`fb${i}`);
                 if (input) {
                     const userAnswer = normalize(input.value);
-                    const isCorrect = userAnswer === answers.translations[i-16];
+                    const isCorrect = matchesAnswer(userAnswer, answers.translations[i - 16]);
                     fb.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
                     fb.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
                     if (isCorrect) correct++;
@@ -949,11 +1232,10 @@
             showSectionResult('resultTranslation', correct, total);
         }
 
-        // ==================== FUNÇÕES AUXILIARES ====================
         function showSectionResult(elementId, correct, total) {
             const element = document.getElementById(elementId);
             if (element) {
-                element.textContent = `Você acertou ${correct} de ${total} (${Math.round(correct/total*100)}%)`;
+                element.textContent = `Você acertou ${correct} de ${total} (${Math.round(correct / total * 100)}%)`;
                 element.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
             }
             updateGlobalScore();
@@ -962,7 +1244,6 @@
         function updateGlobalScore() {
             let correct = 0;
             let total = 0;
-            
             document.querySelectorAll('.feedback').forEach(fb => {
                 if (fb.textContent.includes('✓')) {
                     correct++;
@@ -971,7 +1252,6 @@
                     total++;
                 }
             });
-            
             document.getElementById('scoreCount').textContent = correct;
             document.getElementById('totalCount').textContent = total;
         }
@@ -981,12 +1261,12 @@
             checkTransformExercise();
             checkActivePassiveExercise();
             checkTranslationExercise();
-            
+
             const total = document.querySelectorAll('.feedback').length;
             const correct = document.querySelectorAll('.feedback.correct').length;
             const result = document.getElementById('globalResult');
-            result.textContent = `🎯 Você acertou ${correct} de ${total} questões (${Math.round(correct/total*100)}%)`;
-            result.className = `result-box ${correct === total ? 'correct' : (correct > total/2 ? 'partial' : 'incorrect')}`;
+            result.textContent = `🎯 Você acertou ${correct} de ${total} questões (${Math.round(correct / total * 100)}%)`;
+            result.className = `result-box ${correct === total ? 'correct' : (correct > total / 2 ? 'partial' : 'incorrect')}`;
         }
 
         function resetAllExercises() {
@@ -1006,52 +1286,19 @@
             updateGlobalScore();
         }
 
-        // ==================== EVENT LISTENERS ====================
-        document.querySelectorAll('input[type="text"]').forEach(input => {
-            input.addEventListener('input', updateGlobalScore);
-        });
-        document.querySelectorAll('input[type="radio"]').forEach(input => {
-            input.addEventListener('change', updateGlobalScore);
-        });
-
-        updateGlobalScore();
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-<!-- ================= FOOTER ================= -->
-    <div class="footer">
-        <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
-    </div>
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
             document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
             if (theme !== 'light') {
                 document.body.classList.add(theme + '-mode');
             }
-            
-            // Salva a escolha do aluno no navegador
             localStorage.setItem('preferredEnglishTheme', theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
             document.getElementById('themeSelect').value = savedTheme;
             changeTheme(savedTheme);
+            updateGlobalScore();
         });
     </script>
 </body>

@@ -3,627 +3,935 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aprenda Question Tags - Inglês Básico</title>
+    <title>Question Tags · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
-        
+
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #333;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
             line-height: 1.6;
             min-height: 100vh;
-            padding: 20px;
+            display: flex;
+            flex-direction: column;
         }
-        
-        .container {
-            max-width: 1000px;
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
         }
-        
-        header {
-            background: #4e54c8;
-            color: white;
-            padding: 30px;
-            text-align: center;
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
         }
-        
-        h1 {
-            font-size: 2.5rem;
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
             margin-bottom: 10px;
         }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
         }
-        
-        .content {
-            padding: 30px;
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
         }
-        
-        .section {
-            margin-bottom: 40px;
+
+        /* Caixas de conteúdo */
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
             padding: 20px;
-            border-radius: 10px;
-            background: #f8f9fa;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-top: 16px;
         }
-        
-        h2 {
-            color: #4e54c8;
-            margin-bottom: 15px;
-            font-size: 1.8rem;
-        }
-        
-        h3 {
-            color: #5a67d8;
-            margin: 20px 0 10px;
-            font-size: 1.4rem;
-        }
-        
-        p {
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-        }
-        
-        .example-box {
-            background: white;
-            border-left: 4px solid #4e54c8;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 0 8px 8px 0;
-        }
-        
-        .example {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #4e54c8;
-        }
-        
-        .translation {
-            font-style: italic;
-            color: #666;
-            margin-top: 5px;
-        }
-        
-        .rule-box {
+
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+
+        .rule-header {
             display: flex;
             align-items: center;
-            background: #e9ecef;
-            padding: 10px 15px;
-            border-radius: 8px;
-            margin: 10px 0;
+            gap: 12px;
+            margin-bottom: 10px;
         }
-        
-        .rule-number {
-            background: #4e54c8;
-            color: white;
+
+        .rule-num {
             width: 30px;
             height: 30px;
-            border-radius: 50%;
+            border-radius: 8px;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .rule-header h3 {
+            margin-bottom: 0;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li {
+            margin-bottom: 8px;
+        }
+
+        .clean-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .example-box {
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 12px 15px;
+            margin-top: 10px;
+        }
+
+        .example-en {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .example-pt {
+            font-size: 14px;
+            font-style: italic;
+            font-weight: 500;
+            color: #4B5563;
+            margin-top: 3px;
+        }
+
+        .note-text {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .cards-grid .info-card {
+            margin-top: 0;
+        }
+
+        /* Vídeo vertical (Suno MP4) */
+        .video-stage {
+            background-color: var(--purple-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 22px;
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .video-vertical {
+            width: 100%;
+            max-width: 320px;
+            aspect-ratio: 9 / 16;
+            background-color: #000000;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            display: block;
+        }
+
+        /* Exercícios */
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .answer-line {
             display: flex;
             align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            width: 260px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line input[type="text"]:focus {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* Feedback */
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+        }
+
+        .feedback:empty {
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.waiting {
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        /* Botões */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
             justify-content: center;
-            margin-right: 15px;
-            font-weight: bold;
+            margin: 24px 0 20px;
         }
-        
-        .interactive-area {
-            background: white;
-            border: 2px dashed #4e54c8;
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
             border-radius: 10px;
-            padding: 20px;
-            margin: 20px 0;
-            text-align: center;
-        }
-        
-        .practice-box {
-            background: #f0f4ff;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-        
-        .question {
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-        }
-        
-        input {
-            padding: 10px;
-            border: 2px solid #ccc;
-            border-radius: 5px;
-            width: 200px;
-            margin: 0 10px;
-            font-size: 1rem;
-        }
-        
-        button {
-            background: #4e54c8;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
             cursor: pointer;
-            font-size: 1rem;
-            transition: background 0.3s;
-            margin: 10px 5px;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
-        
-        button:hover {
-            background: #3a40b0;
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
         }
-        
-        .result {
-            margin-top: 15px;
-            padding: 10px;
-            border-radius: 5px;
-            font-weight: bold;
-            display: block; /* Mudei de 'none' para 'block' para mostrar sempre */
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
         }
-        
-        .correct {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+
+        .btn-success {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
         }
-        
-        .incorrect {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
+
+        .btn-secondary {
+            background-color: var(--surface);
+            color: var(--ink);
         }
-        
-        .tips {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 8px 8px 0;
-        }
-        
-        footer {
+
+        /* Resultados */
+        .result-box {
+            margin-top: 16px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
             text-align: center;
-            padding: 20px;
-            background: #f8f9fa;
-            color: #666;
-            font-size: 0.9rem;
+            display: none;
         }
-        
+
+        .result-box.correct {
+            background-color: var(--green-bg);
+            display: block;
+        }
+
+        .result-box.partial {
+            background-color: var(--yellow);
+            display: block;
+        }
+
+        .result-box.incorrect {
+            background-color: var(--pink-bg);
+            display: block;
+        }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 20px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode .example-pt {
+            color: #6B5E53;
+        }
+
+        body.reading-mode .rule-num {
+            background-color: #2C2621;
+            color: #FFFCF7;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-pt {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .example-box,
+        body.dark-mode .video-stage,
+        body.dark-mode .video-vertical,
+        body.dark-mode .exercise-item,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .rule-num {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-            
-            .content {
-                padding: 20px;
-            }
-            
-            input {
-                width: 100%;
-                margin: 10px 0;
-            }
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .answer-line input[type="text"] { width: 100%; }
+            .cards-grid { grid-template-columns: 1fr; }
         }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.dark-mode table tr, body.dark-mode tbody tr { background-color: #1e1e1e; }
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) - CORREÇÃO DE CONTRASTE */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        body.dark-mode .negative, body.dark-mode .negative-word { background-color: rgba(255, 82, 82, 0.2); color: #ff5252; }
-        
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.reading-mode table tr, body.reading-mode tbody tr { background-color: #FFFCF5; }
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) */
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        body.reading-mode .negative, body.reading-mode .negative-word { background-color: rgba(192, 57, 43, 0.1); color: #c0392b; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+    </style>
 </head>
 <body>
-    <div class="container">
-        <header>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-layer-group"></i>
+                B1 – B2 · Intermediário
+            </span>
             <h1>Question Tags</h1>
-            <p class="subtitle">Aprenda a usar "não é?", "você não?", etc. em inglês</p>
-        </header>
-        
-        <div class="content">
-            <div class="section">
-                <h2>O que são Question Tags?</h2>
-                <p>Question Tags são pequenas perguntas que colocamos no final de frases para confirmar informações, pedir concordância ou iniciar uma conversa.</p>
-                
-                <div class="example-box">
-                    <div class="example">You like pizza, <span style="color:red">don't you</span>?</div>
-                    <div class="translation">Você gosta de pizza, não gosta?</div>
-                </div>
-                
-                <div class="example-box">
-                    <div class="example">She is Brazilian, <span style="color:red">isn't she</span>?</div>
-                    <div class="translation">Ela é brasileira, não é?</div>
-                </div>
-            </div>
-            
-            <div class="section">
-                <h2>Como formar Question Tags</h2>
-                <p>Existem duas regras principais para formar question tags:</p>
-                
-                <div class="rule-box">
-                    <div class="rule-number">1</div>
-                    <div>
-                        <strong>Se a frase principal é afirmativa, a question tag é negativa</strong>
-                    </div>
-                </div>
-                
-                <div class="example-box">
-                    <div class="example">You speak English, <span style="color:red">don't you</span>?</div>
-                    <div class="translation">Você fala inglês, não fala?</div>
-                </div>
-                
-                <div class="rule-box">
-                    <div class="rule-number">2</div>
-                    <div>
-                        <strong>Se a frase principal é negativa, a question tag é afirmativa</strong>
-                    </div>
-                </div>
-                
-                <div class="example-box">
-                    <div class="example">You don't like coffee, <span style="color:red">do you</span>?</div>
-                    <div class="translation">Você não gosta de café, gosta?</div>
-                </div>
-            </div>
-            
-            <div class="section">
-                <h2>Verbo TO BE</h2>
-                <p>Com o verbo TO BE, usamos a mesma forma do verbo na question tag:</p>
-                
-                <div class="example-box">
-                    <div class="example">He is tired, <span style="color:red">isn't he</span>?</div>
-                    <div class="translation">Ele está cansado, não está?</div>
-                </div>
-                
-                <div class="example-box">
-                    <div class="example">They are students, <span style="color:red">aren't they</span>?</div>
-                    <div class="translation">Eles são estudantes, não são?</div>
-                </div>
-                
-                <div class="example-box">
-                    <div class="example">I am late, <span style="color:red">aren't I</span>?</div>
-                    <div class="translation">Eu estou atrasado, não estou?</div>
-                    <p><small>Nota: Com "I am", usamos "aren't I" como exceção</small></p>
-                </div>
-            </div>
-            
-            <div class="section">
-                <h2>Verbos Modais</h2>
-                <p>Com verbos modais (can, will, should, etc.), repetimos o modal na question tag:</p>
-                
-                <div class="example-box">
-                    <div class="example">You can swim, <span style="color:red">can't you</span>?</div>
-                    <div class="translation">Você sabe nadar, não sabe?</div>
-                </div>
-                
-                <div class="example-box">
-                    <div class="example">She will come, <span style="color:red">won't she</span>?</div>
-                    <div class="translation">Ela virá, não virá?</div>
-                </div>
-            </div>
-            
-            <div class="section">
-                <h2>Verbos no Presente Simples</h2>
-                <p>Com verbos no presente simples (sem auxiliar), usamos "do" ou "does":</p>
-                
-                <div class="example-box">
-                    <div class="example">You work here, <span style="color:red">don't you</span>?</div>
-                    <div class="translation">Você trabalha aqui, não trabalha?</div>
-                </div>
-                
-                <div class="example-box">
-                    <div class="example">He likes music, <span style="color:red">doesn't he</span>?</div>
-                    <div class="translation">Ele gosta de música, não gosta?</div>
-                </div>
-            </div>
-            
-            <div class="section">
-                <h2>Verbos no Passado Simples</h2>
-                <p>Com verbos no passado simples, usamos "did":</p>
-                
-                <div class="example-box">
-                    <div class="example">You went to the party, <span style="color:red">didn't you</span>?</div>
-                    <div class="translation">Você foi à festa, não foi?</div>
-                </div>
-                
-                <div class="example-box">
-                    <div class="example">She studied English, <span style="color:red">didn't she</span>?</div>
-                    <div class="translation">Ela estudou inglês, não estudou?</div>
-                </div>
-            </div>
-               <!-- SECÇÃO DE VÍDEO / MÚSICA -->
-    <div class="teaching-section">
-        <h2>🎵 Ouça e Pratique</h2>
-        <p style="color: #666; margin-bottom: 15px;">Aperte o play para ouvir a música gerada por IA (Suno) com o vocabulário desta aula.</p>
-        
-        <div class="grammar-box" style="text-align: center; padding: 20px;">
-            <!-- A tag de vídeo -->
-            <video controls class="rounded-xl shadow-lg border border-slate-300" style="width: 100%; max-width: 320px; aspect-ratio: 9/16; background: #000;">
-                <source src="./O Jogo do Contrário (Rap das Question Tags).mp4" type="video/mp4">
-                O seu navegador não suporta a reprodução de vídeos.
-            </video>
+            <p class="subtitle">Aprenda a usar "não é?", "não gosta?", "não foi?" em inglês</p>
         </div>
-    </div>
-            <div class="section">
-                <h2>Vamos Praticar!</h2>
-                <div class="exercise">
-                    <h3>Complete as question tags corretamente:</h3> <!-- Corrigi a tag h3 -->
-                    
-                    <div class="question">
-                        <p>1. You like chocolate, __________?</p>
-                        <input type="text" id="q1" placeholder="digite a question tag">
-                        <button onclick="checkAnswer(1)">Verificar</button>
-                        <div id="result1" class="result"></div>
-                    </div>
-                    
-                    <div class="question">
-                        <p>2. She is a doctor, __________?</p>
-                        <input type="text" id="q2" placeholder="digite a question tag">
-                        <button onclick="checkAnswer(2)">Verificar</button>
-                        <div id="result2" class="result"></div>
-                    </div>
-                    
-                    <div class="question">
-                        <p>3. They can help us, __________?</p>
-                        <input type="text" id="q3" placeholder="digite a question tag">
-                        <button onclick="checkAnswer(3)">Verificar</button>
-                        <div id="result3" class="result"></div>
-                    </div>
-                    
-                    <div class="question">
-                        <p>4. He doesn't speak French, __________?</p>
-                        <input type="text" id="q4" placeholder="digite a question tag">
-                        <button onclick="checkAnswer(4)">Verificar</button>
-                        <div id="result4" class="result"></div>
-                    </div>
-                    
-                    <button onclick="checkAllAnswers()" style="margin-top: 20px;">Verificar Todas as Respostas</button>
-                    <button onclick="resetExercises()" style="margin-top: 10px; background-color: #95a5a6;">Limpar Respostas</button>
+    </header>
+
+    <main class="container">
+        <!-- O que são Question Tags -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-circle-question"></i></span>
+                O que são Question Tags?
+            </h2>
+            <p><strong>Question Tags</strong> são pequenas perguntas que colocamos no final de frases para confirmar informações, pedir concordância ou iniciar uma conversa.</p>
+
+            <div class="info-card c-blue">
+                <h3>Exemplos no dia a dia</h3>
+                <div class="example-box">
+                    <div class="example-en">You like pizza, <span class="highlight">don't you</span>?</div>
+                    <div class="example-pt">Você gosta de pizza, não gosta?</div>
                 </div>
-            </div> <!-- Fechamento correto da section -->
-            
-            <div class="section">
-                <div class="tips">
-                    <h3>Dicas Importantes:</h3>
-                    <ul>
-                        <li>Pronomes sempre se referem ao sujeito da frase principal</li>
-                        <li>A question tag sempre usa o mesmo tempo verbal da frase principal</li>
-                        <li>Com "I am", usamos "aren't I" como exceção à regra</li>
-                        <li>Com "Let's", usamos "shall we" (ex: Let's go, shall we?)</li>
-                    </ul>
+                <div class="example-box">
+                    <div class="example-en">She is Brazilian, <span class="highlight">isn't she</span>?</div>
+                    <div class="example-pt">Ela é brasileira, não é?</div>
                 </div>
-            </div> <!-- Fechamento correto da section -->
-        </div> <!-- Fechamento do content -->
-        
-        <footer>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
-        </footer>
-    </div>
+            </div>
+        </section>
+
+        <!-- Como formar -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-arrows-left-right"></i></span>
+                Como formar Question Tags (O Jogo do Contrário)
+            </h2>
+            <p>Existem duas regras principais para formar question tags:</p>
+
+            <div class="info-card c-green">
+                <div class="rule-header">
+                    <span class="rule-num">1</span>
+                    <h3>Frase afirmativa &rarr; Question tag negativa</h3>
+                </div>
+                <div class="example-box">
+                    <div class="example-en">You speak English, <span class="highlight">don't you</span>?</div>
+                    <div class="example-pt">Você fala inglês, não fala?</div>
+                </div>
+            </div>
+
+            <div class="info-card c-pink">
+                <div class="rule-header">
+                    <span class="rule-num">2</span>
+                    <h3>Frase negativa &rarr; Question tag afirmativa</h3>
+                </div>
+                <div class="example-box">
+                    <div class="example-en">You don't like coffee, <span class="highlight">do you</span>?</div>
+                    <div class="example-pt">Você não gosta de café, gosta?</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tempos Verbais e Auxiliares -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-layer-group"></i></span>
+                Question Tags em Cada Caso
+            </h2>
+
+            <div class="cards-grid">
+                <div class="info-card c-blue">
+                    <h3>Verbo TO BE</h3>
+                    <p>Usamos a mesma forma do verbo <strong>to be</strong> na question tag:</p>
+                    <div class="example-box">
+                        <div class="example-en">He is tired, <span class="highlight">isn't he</span>?</div>
+                        <div class="example-pt">Ele está cansado, não está?</div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-en">They are students, <span class="highlight">aren't they</span>?</div>
+                        <div class="example-pt">Eles são estudantes, não são?</div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-en">I am late, <span class="highlight">aren't I</span>?</div>
+                        <div class="example-pt">Eu estou atrasado, não estou?</div>
+                        <div class="note-text">⚠️ Exceção: com "I am", usamos "aren't I".</div>
+                    </div>
+                </div>
+
+                <div class="info-card c-purple">
+                    <h3>Verbos Modais</h3>
+                    <p>Com modais (<em>can, will, should</em>, etc.), repetimos o modal na question tag:</p>
+                    <div class="example-box">
+                        <div class="example-en">You can swim, <span class="highlight">can't you</span>?</div>
+                        <div class="example-pt">Você sabe nadar, não sabe?</div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-en">She will come, <span class="highlight">won't she</span>?</div>
+                        <div class="example-pt">Ela virá, não virá?</div>
+                    </div>
+                </div>
+
+                <div class="info-card c-green">
+                    <h3>Presente Simples</h3>
+                    <p>Com verbos no presente simples (sem auxiliar), usamos <strong>do</strong> ou <strong>does</strong>:</p>
+                    <div class="example-box">
+                        <div class="example-en">You work here, <span class="highlight">don't you</span>?</div>
+                        <div class="example-pt">Você trabalha aqui, não trabalha?</div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-en">He likes music, <span class="highlight">doesn't he</span>?</div>
+                        <div class="example-pt">Ele gosta de música, não gosta?</div>
+                    </div>
+                </div>
+
+                <div class="info-card c-orange">
+                    <h3>Passado Simples</h3>
+                    <p>Com verbos no passado simples (sem <em>to be</em>), usamos <strong>did</strong>:</p>
+                    <div class="example-box">
+                        <div class="example-en">You went to the party, <span class="highlight">didn't you</span>?</div>
+                        <div class="example-pt">Você foi à festa, não foi?</div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-en">She studied English, <span class="highlight">didn't she</span>?</div>
+                        <div class="example-pt">Ela estudou inglês, não estudou?</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card c-pink" style="margin-top: 20px;">
+                <h3>Dicas Importantes</h3>
+                <ul class="clean-list">
+                    <li>Os pronomes da question tag sempre se referem ao <strong>sujeito</strong> da frase principal.</li>
+                    <li>A question tag sempre usa o <strong>mesmo tempo verbal</strong> da frase principal.</li>
+                    <li>Com <strong>"I am"</strong>, usamos <span class="highlight">aren't I</span> como exceção à regra.</li>
+                    <li>Com <strong>"Let's"</strong>, usamos <span class="highlight">shall we</span> (ex: <em>Let's go, shall we?</em>).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Vídeo / Música -->
+        <section class="lesson-section" id="video">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-music"></i></span>
+                Ouça e Pratique
+            </h2>
+            <p>Aperte o play para ouvir a música gerada por IA (Suno) com o vocabulário desta aula.</p>
+
+            <div class="video-stage">
+                <video controls class="video-vertical">
+                    <source src="./O Jogo do Contrário (Rap das Question Tags).mp4" type="video/mp4">
+                    O seu navegador não suporta a reprodução de vídeos.
+                </video>
+            </div>
+        </section>
+
+        <!-- Exercícios -->
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen"></i></span>
+                Vamos Praticar!
+            </h2>
+            <p>Complete as frases abaixo com a question tag correta:</p>
+
+            <div class="exercise-item">
+                <div class="question">1. You like chocolate, __________?</div>
+                <div class="answer-line">
+                    <input type="text" id="q1" placeholder="Digite a question tag...">
+                    <span class="feedback" id="fb1"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">2. She is a doctor, __________?</div>
+                <div class="answer-line">
+                    <input type="text" id="q2" placeholder="Digite a question tag...">
+                    <span class="feedback" id="fb2"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">3. They can help us, __________?</div>
+                <div class="answer-line">
+                    <input type="text" id="q3" placeholder="Digite a question tag...">
+                    <span class="feedback" id="fb3"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">4. He doesn't speak French, __________?</div>
+                <div class="answer-line">
+                    <input type="text" id="q4" placeholder="Digite a question tag...">
+                    <span class="feedback" id="fb4"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">5. I am right, __________?</div>
+                <div class="answer-line">
+                    <input type="text" id="q5" placeholder="Digite a question tag...">
+                    <span class="feedback" id="fb5"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">6. She will call us tomorrow, __________?</div>
+                <div class="answer-line">
+                    <input type="text" id="q6" placeholder="Digite a question tag...">
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">7. You went to the party last night, __________?</div>
+                <div class="answer-line">
+                    <input type="text" id="q7" placeholder="Digite a question tag...">
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">8. They aren't ready yet, __________?</div>
+                <div class="answer-line">
+                    <input type="text" id="q8" placeholder="Digite a question tag...">
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">9. She didn't study for the test, __________?</div>
+                <div class="answer-line">
+                    <input type="text" id="q9" placeholder="Digite a question tag...">
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">10. Let's watch a movie tonight, __________?</div>
+                <div class="answer-line">
+                    <input type="text" id="q10" placeholder="Digite a question tag...">
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+
+            <div class="button-group center">
+                <button class="btn btn-success" onclick="checkAllAnswers()">
+                    <i class="fa-solid fa-check-double"></i>
+                    Verificar Respostas
+                </button>
+                <button class="btn btn-secondary" onclick="resetExercises()">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Resetar Exercícios
+                </button>
+            </div>
+
+            <div class="score-display" id="globalScore">
+                Total: <span id="scoreCount">0</span> / <span id="totalCount">10</span> corretas
+            </div>
+            <div class="result-box" id="globalResult"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
-        // Respostas corretas
         const answers = {
-            1: "don't you",
-            2: "isn't she",
-            3: "can't they",
-            4: "does he",
+            1: { display: "don't you", valid: ['dont you', 'do not you'] },
+            2: { display: "isn't she", valid: ['isnt she', 'is not she'] },
+            3: { display: "can't they", valid: ['cant they', 'cannot they'] },
+            4: { display: 'does he', valid: ['does he'] },
+            5: { display: "aren't I", valid: ['arent i'] },
+            6: { display: "won't she", valid: ['wont she', 'will not she'] },
+            7: { display: "didn't you", valid: ['didnt you', 'did not you'] },
+            8: { display: 'are they', valid: ['are they'] },
+            9: { display: 'did she', valid: ['did she'] },
+            10: { display: 'shall we', valid: ['shall we'] }
         };
-        
-        // Função para verificar uma resposta individual
-        function checkAnswer(questionNumber) {
-            const userAnswer = document.getElementById(`q${questionNumber}`).value.trim().toLowerCase();
-            const correctAnswer = answers[questionNumber].toLowerCase();
-            const resultElement = document.getElementById(`result${questionNumber}`);
-            
-            if (userAnswer === correctAnswer) {
-                resultElement.textContent = "✓ Correto!";
-                resultElement.className = "result correct";
-                resultElement.style.display = "block";
-            } else {
-                resultElement.textContent = `✗ Incorreto. A resposta correta é: "${answers[questionNumber]}"`;
-                resultElement.className = "result incorrect";
-                resultElement.style.display = "block";
-            }
+
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[.,!?;:'"]/g, '').replace(/\s+/g, ' ');
         }
-        
-        // Função para verificar todas as respostas
+
         function checkAllAnswers() {
-            for (let i = 1; i <= 4; i++) {
-                checkAnswer(i);
+            let correctCount = 0;
+            const total = 10;
+
+            for (let i = 1; i <= total; i++) {
+                const input = document.getElementById(`q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const userAnswer = normalize(input.value);
+                const expected = answers[i];
+
+                if (userAnswer === '') {
+                    fb.textContent = '⚠️ Preencha';
+                    fb.className = 'feedback waiting';
+                } else if (expected.valid.includes(userAnswer)) {
+                    fb.textContent = '✓ Correto';
+                    fb.className = 'feedback correct';
+                    correctCount++;
+                } else {
+                    fb.textContent = `✗ Incorreto (${expected.display})`;
+                    fb.className = 'feedback incorrect';
+                }
             }
+
+            document.getElementById('scoreCount').textContent = correctCount;
+            document.getElementById('totalCount').textContent = total;
+
+            const resultBox = document.getElementById('globalResult');
+            const pct = Math.round((correctCount / total) * 100);
+            resultBox.textContent = `🎯 Você acertou ${correctCount} de ${total} questões (${pct}%)`;
+            resultBox.className = `result-box ${correctCount === total ? 'correct' : (correctCount >= 5 ? 'partial' : 'incorrect')}`;
         }
-        
-        // Função para limpar todas as respostas
+
         function resetExercises() {
-            for (let i = 1; i <= 4; i++) {
-                document.getElementById(`q${i}`).value = "";
-                const resultElement = document.getElementById(`result${i}`);
-                resultElement.textContent = "";
-                resultElement.className = "result";
-                resultElement.style.display = "block";
+            for (let i = 1; i <= 10; i++) {
+                document.getElementById(`q${i}`).value = '';
+                const fb = document.getElementById(`fb${i}`);
+                fb.textContent = '';
+                fb.className = 'feedback';
             }
+            document.getElementById('scoreCount').textContent = '0';
+            document.getElementById('totalCount').textContent = '10';
+            const resultBox = document.getElementById('globalResult');
+            resultBox.textContent = '';
+            resultBox.className = 'result-box';
         }
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
 
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
             document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
             if (theme !== 'light') {
                 document.body.classList.add(theme + '-mode');
             }
-            
-            // Salva a escolha do aluno no navegador
             localStorage.setItem('preferredEnglishTheme', theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
             document.getElementById('themeSelect').value = savedTheme;
