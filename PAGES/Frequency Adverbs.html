@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequency Adverbs · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--green-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Destaques e exemplos */
+        .formula-pill {
+            display: inline-block;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 5px 11px;
+            font-weight: 800;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-top: 12px;
+        }
+
+        .example p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .negative {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Barra de frequência */
+        .freq-bar-wrap {
+            width: 100%;
+            height: 12px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .freq-bar {
+            height: 100%;
+            background-color: var(--green-strong);
+        }
+
+        /* Cards e grids */
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+        }
+
+        .c-green { background-color: var(--green-bg); }
+        .c-blue { background-color: var(--blue-bg); }
+        .c-purple { background-color: var(--purple-bg); }
+        .c-pink { background-color: var(--pink-bg); }
+        .c-orange { background-color: var(--orange-bg); }
+        .c-yellow { background-color: var(--yellow); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 11px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        /* Exercícios */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .question p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question select {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 13px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-check:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-check:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            display: none;
+        }
+
+        .result.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .result.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .result ul {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .result li {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .rule-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .formula-pill,
+        body.dark-mode .example,
+        body.dark-mode .freq-bar-wrap,
+        body.dark-mode .question,
+        body.dark-mode .question select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn-check,
+        body.dark-mode .result,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .negative {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .negative {
+            background-color: #FF595E;
+            color: #FFFFFF;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .cards-grid-2,
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-seedling"></i>
+                A1 – A2 · Básico
+            </span>
+            <h1>Frequency Adverbs</h1>
+            <p class="subtitle">Como usar always, usually, sometimes e never na posição correta da frase</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Escala de Frequência -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-chart-simple"></i></span>
+                1. A Escala de Frequência
+            </h2>
+            <p>Usamos os <strong>Advérbios de Frequência</strong> junto com o <em>Simple Present</em> para dizer com que frequência fazemos algo na nossa rotina:</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Advérbio</th>
+                            <th>Tradução</th>
+                            <th>Frequência</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ALWAYS</td>
+                            <td>sempre</td>
+                            <td>100% <div class="freq-bar-wrap"><div class="freq-bar" style="width:100%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>USUALLY</td>
+                            <td>geralmente</td>
+                            <td>85% <div class="freq-bar-wrap"><div class="freq-bar" style="width:85%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>OFTEN / FREQUENTLY</td>
+                            <td>frequentemente</td>
+                            <td>70% <div class="freq-bar-wrap"><div class="freq-bar" style="width:70%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>SOMETIMES</td>
+                            <td>às vezes</td>
+                            <td>50% <div class="freq-bar-wrap"><div class="freq-bar" style="width:50%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>RARELY / SELDOM</td>
+                            <td>raramente</td>
+                            <td>15% <div class="freq-bar-wrap"><div class="freq-bar" style="width:15%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>HARDLY EVER</td>
+                            <td>quase nunca</td>
+                            <td>5% <div class="freq-bar-wrap"><div class="freq-bar" style="width:5%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>NEVER</td>
+                            <td>nunca</td>
+                            <td>0% <div class="freq-bar-wrap"><div class="freq-bar" style="width:0%"></div></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- A Regra de Ouro da Posição -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-arrows-left-right"></i></span>
+                2. A Regra de Ouro da Posição
+            </h2>
+            <p>O lugar do advérbio de frequência na frase depende do verbo que você está usando:</p>
+
+            <div class="cards-grid-2">
+                <div class="rule-card c-green">
+                    <h3>ANTES de verbos comuns</h3>
+                    <span class="formula-pill">Sujeito + Advérbio + Verbo</span>
+                    <div class="example">
+                        <p>✅ I <span class="highlight">always</span> drink coffee in the morning.</p>
+                        <p>✅ She <span class="highlight">never</span> eats fast food.</p>
+                        <p>❌ I drink <span class="negative">always</span> coffee.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-blue">
+                    <h3>DEPOIS do Verbo TO BE</h3>
+                    <span class="formula-pill">Sujeito + am/is/are + Advérbio</span>
+                    <div class="example">
+                        <p>✅ He is <span class="highlight">always</span> late for work.</p>
+                        <p>✅ They are <span class="highlight">usually</span> very friendly.</p>
+                        <p>❌ He <span class="negative">always is</span> late.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perguntas e Cuidados -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-lightbulb"></i></span>
+                3. Como Perguntar &amp; Cuidados Importantes
+            </h2>
+
+            <div class="cards-grid-2">
+                <div class="rule-card c-yellow">
+                    <h3>❓ Perguntando: HOW OFTEN?</h3>
+                    <p>Para perguntar "Com que frequência...?", usamos <strong>How often</strong>:</p>
+                    <div class="example">
+                        <p>• <span class="highlight">How often</span> do you go to the gym?</p>
+                        <p>• I go <strong>three times a week</strong> / <strong>every day</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-orange">
+                    <h3>⚠️ NEVER não usa "don't / doesn't"!</h3>
+                    <p>Em inglês, não fazemos dupla negativa. Com <strong>never</strong>, o verbo fica na afirmativa:</p>
+                    <div class="example">
+                        <p>✅ She <span class="highlight">never</span> drinks soda.</p>
+                        <p>❌ She <span class="negative">doesn't never</span> drink soda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercícios Práticos -->
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-to-square"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Escolha a opção com a ordem e a estrutura corretas:</p>
+
+            <div class="exercise-grid">
+                <div class="question">
+                    <p>1. I __________ coffee before work.</p>
+                    <select id="q1">
+                        <option value="">Selecione</option>
+                        <option value="always drink">always drink</option>
+                        <option value="drink always">drink always</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>2. My boss __________ on time.</p>
+                    <select id="q2">
+                        <option value="">Selecione</option>
+                        <option value="always is">always is</option>
+                        <option value="is always">is always</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>3. __________ do you visit your parents?</p>
+                    <select id="q3">
+                        <option value="">Selecione</option>
+                        <option value="How much">How much</option>
+                        <option value="How often">How often</option>
+                        <option value="How many">How many</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>4. He __________ late on Mondays.</p>
+                    <select id="q4">
+                        <option value="">Selecione</option>
+                        <option value="is never">is never</option>
+                        <option value="never is">never is</option>
+                        <option value="isn't never">isn't never</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>5. They __________ soccer on Saturdays.</p>
+                    <select id="q5">
+                        <option value="">Selecione</option>
+                        <option value="play usually">play usually</option>
+                        <option value="usually play">usually play</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>6. She __________ meat because she's vegetarian.</p>
+                    <select id="q6">
+                        <option value="">Selecione</option>
+                        <option value="never eats">never eats</option>
+                        <option value="doesn't never eat">doesn't never eat</option>
+                        <option value="eats never">eats never</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>7. We __________ tired after a long week.</p>
+                    <select id="q7">
+                        <option value="">Selecione</option>
+                        <option value="often are">often are</option>
+                        <option value="are often">are often</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>8. I __________ watch TV. Maybe once a month.</p>
+                    <select id="q8">
+                        <option value="">Selecione</option>
+                        <option value="always">always</option>
+                        <option value="usually">usually</option>
+                        <option value="hardly ever">hardly ever</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>9. My brother __________ his room on weekends.</p>
+                    <select id="q9">
+                        <option value="">Selecione</option>
+                        <option value="sometimes cleans">sometimes cleans</option>
+                        <option value="cleans sometimes">cleans sometimes</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>10. You __________ so helpful! Thank you.</p>
+                    <select id="q10">
+                        <option value="">Selecione</option>
+                        <option value="always are">always are</option>
+                        <option value="are always">are always</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="checkAnswers" class="btn-check">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Respostas
+            </button>
+
+            <div class="result" id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        document.getElementById('checkAnswers').addEventListener('click', function() {
+            const answers = {
+                q1: 'always drink',
+                q2: 'is always',
+                q3: 'How often',
+                q4: 'is never',
+                q5: 'usually play',
+                q6: 'never eats',
+                q7: 'are often',
+                q8: 'hardly ever',
+                q9: 'sometimes cleans',
+                q10: 'are always'
+            };
+
+            let correctCount = 0;
+            let resultHTML = '<h3>Resultado:</h3><ul>';
+
+            for (let i = 1; i <= 10; i++) {
+                const questionId = 'q' + i;
+                const userAnswer = document.getElementById(questionId).value;
+                const correctAnswer = answers[questionId];
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    resultHTML += `<li>Pergunta ${i}: ✓ Correto!</li>`;
+                } else {
+                    resultHTML += `<li>Pergunta ${i}: ✗ Incorreto. A resposta correta é "${correctAnswer}".</li>`;
+                }
+            }
+
+            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
+
+            const resultDiv = document.getElementById('result');
+
+            if (correctCount >= 8) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Parabéns! Você domina os advérbios de frequência!</p>';
+            } else if (correctCount >= 5) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Bom trabalho! Lembre-se da posição com o Verb to Be e tente de novo.</p>';
+            } else {
+                resultDiv.className = 'result incorrect';
+                resultHTML += '<p>Revise a regra de ouro da posição na frase e tente novamente!</p>';
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = resultHTML;
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>
