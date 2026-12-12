@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narrative Tenses · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Destaques e exemplos */
+        .formula-pill {
+            display: inline-block;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-weight: 800;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-top: 12px;
+        }
+
+        .example p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .highlight-blue {
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .highlight-purple {
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards e grids */
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .cards-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+        }
+
+        .c-green { background-color: var(--green-bg); }
+        .c-blue { background-color: var(--blue-bg); }
+        .c-purple { background-color: var(--purple-bg); }
+        .c-pink { background-color: var(--pink-bg); }
+        .c-orange { background-color: var(--orange-bg); }
+        .c-yellow { background-color: var(--yellow); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+        }
+
+        /* Caixa de história */
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px 22px;
+            margin-top: 14px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Exercícios */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .question p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question select {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 13px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-check:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-check:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            display: none;
+        }
+
+        .result.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .result.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .result ul {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .result li {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .rule-card,
+        body.dark-mode .story-box,
+        body.dark-mode .formula-pill,
+        body.dark-mode .example,
+        body.dark-mode .question,
+        body.dark-mode .question select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn-check,
+        body.dark-mode .result,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .highlight-blue,
+        body.dark-mode .highlight-purple {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .highlight-blue {
+            background-color: #38BDF8;
+            color: #121212;
+        }
+
+        body.dark-mode .highlight-purple {
+            background-color: #A78BFA;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .cards-grid-2,
+            .cards-grid-3,
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-tree"></i>
+                B1 – B2 · Intermediário
+            </span>
+            <h1>Narrative Tenses</h1>
+            <p class="subtitle">Como contar histórias no passado combinando Past Simple, Past Continuous e Past Perfect</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Os 3 Tempos da Narrativa -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-book-open"></i></span>
+                1. O Trio para Contar Histórias
+            </h2>
+            <p>Quando contamos uma história em inglês, não usamos apenas o <em>Past Simple</em>. Combinamos três tempos verbais para mostrar <strong>o que aconteceu primeiro, o que estava em andamento e qual foi a ação principal</strong>:</p>
+
+            <div class="cards-grid-3">
+                <div class="rule-card c-yellow">
+                    <h3>Past Simple</h3>
+                    <span class="formula-pill">verbo + -ed / 2ª coluna</span>
+                    <p><strong>Ações principais</strong> em sequência (o que faz a história andar).</p>
+                    <div class="example">
+                        <p>I <span class="highlight">opened</span> the door and <span class="highlight">saw</span> the cat.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-blue">
+                    <h3>Past Continuous</h3>
+                    <span class="formula-pill">was / were + verbo-ing</span>
+                    <p><strong>Cenário de fundo</strong> ou uma ação em andamento que foi interrompida.</p>
+                    <div class="example">
+                        <p>It <span class="highlight-blue">was raining</span> when I left home.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-purple">
+                    <h3>Past Perfect</h3>
+                    <span class="formula-pill">had + particípio (3ª col.)</span>
+                    <p><strong>O "passado do passado"</strong>: algo que aconteceu <em>antes</em> de outra ação no passado.</p>
+                    <div class="example">
+                        <p>When I arrived, the bus <span class="highlight-purple">had already left</span>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exemplo em uma história real -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-film"></i></span>
+                2. Os 3 Tempos Juntos na Prática
+            </h2>
+            <p>Veja como os três tempos trabalham juntos para criar uma cena completa:</p>
+
+            <div class="story-box">
+                Last Friday, I <span class="highlight-blue">was walking</span> to the station when it suddenly <span class="highlight">started</span> to rain. I <span class="highlight">reached</span> into my bag, but then I <span class="highlight">realized</span> I <span class="highlight-purple">had left</span> my umbrella at home!
+            </div>
+
+            <div class="legend-row">
+                <span><span class="highlight-blue">Past Continuous</span> = cena em andamento</span>
+                <span><span class="highlight">Past Simple</span> = eventos principais</span>
+                <span><span class="highlight-purple">Past Perfect</span> = aconteceu antes de tudo</span>
+            </div>
+        </section>
+
+        <!-- Conectivos de Tempo -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-clock"></i></span>
+                3. Palavras-Chave que Ajudam a Escolher
+            </h2>
+
+            <div class="cards-grid-2">
+                <div class="rule-card c-green">
+                    <h3>WHEN vs. WHILE</h3>
+                    <p><strong>While</strong> geralmente introduz a ação longa (<em>Past Continuous</em>). <strong>When</strong> costuma introduzir a ação curta que interrompe (<em>Past Simple</em>):</p>
+                    <div class="example">
+                        <p>• <strong>While</strong> I <span class="highlight-blue">was cooking</span>, my phone <span class="highlight">rang</span>.</p>
+                        <p>• I <span class="highlight-blue">was cooking</span> <strong>when</strong> my phone <span class="highlight">rang</span>.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-orange">
+                    <h3>BY THE TIME / ALREADY / NEVER</h3>
+                    <p>Essas expressões quase sempre pedem o <strong>Past Perfect</strong> para deixar claro o que já tinha acontecido antes:</p>
+                    <div class="example">
+                        <p>• <strong>By the time</strong> we got there, the movie <span class="highlight-purple">had started</span>.</p>
+                        <p>• She was nervous because she <span class="highlight-purple">had never flown</span> before.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercícios Práticos -->
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-to-square"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Escolha o tempo verbal correto para dar sentido à narrativa:</p>
+
+            <div class="exercise-grid">
+                <div class="question">
+                    <p>1. I __________ TV when the lights went out.</p>
+                    <select id="q1">
+                        <option value="">Selecione</option>
+                        <option value="watched">watched</option>
+                        <option value="was watching">was watching</option>
+                        <option value="had watched">had watched</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>2. By the time we arrived at the airport, the plane __________.</p>
+                    <select id="q2">
+                        <option value="">Selecione</option>
+                        <option value="already took off">already took off</option>
+                        <option value="was already taking off">was already taking off</option>
+                        <option value="had already taken off">had already taken off</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>3. While she __________ to work, she saw an old friend.</p>
+                    <select id="q3">
+                        <option value="">Selecione</option>
+                        <option value="drove">drove</option>
+                        <option value="was driving">was driving</option>
+                        <option value="had driven">had driven</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>4. He wasn't hungry because he __________ lunch an hour earlier.</p>
+                    <select id="q4">
+                        <option value="">Selecione</option>
+                        <option value="ate">ate</option>
+                        <option value="was eating">was eating</option>
+                        <option value="had eaten">had eaten</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>5. She woke up, brushed her teeth, and __________ coffee.</p>
+                    <select id="q5">
+                        <option value="">Selecione</option>
+                        <option value="made">made</option>
+                        <option value="was making">was making</option>
+                        <option value="had made">had made</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>6. They __________ in the park when it started to snow.</p>
+                    <select id="q6">
+                        <option value="">Selecione</option>
+                        <option value="walked">walked</option>
+                        <option value="were walking">were walking</option>
+                        <option value="had walked">had walked</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>7. I couldn't enter my house because I __________ my keys.</p>
+                    <select id="q7">
+                        <option value="">Selecione</option>
+                        <option value="lost">lost</option>
+                        <option value="was losing">was losing</option>
+                        <option value="had lost">had lost</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>8. What __________ at 8 PM yesterday? You didn't answer my call.</p>
+                    <select id="q8">
+                        <option value="">Selecione</option>
+                        <option value="did you do">did you do</option>
+                        <option value="were you doing">were you doing</option>
+                        <option value="had you done">had you done</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>9. Before moving to Canada, she __________ snow in real life.</p>
+                    <select id="q9">
+                        <option value="">Selecione</option>
+                        <option value="never saw">never saw</option>
+                        <option value="was never seeing">was never seeing</option>
+                        <option value="had never seen">had never seen</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>10. The birds __________ and the sun was shining when we woke up.</p>
+                    <select id="q10">
+                        <option value="">Selecione</option>
+                        <option value="sang">sang</option>
+                        <option value="were singing">were singing</option>
+                        <option value="had sung">had sung</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="checkAnswers" class="btn-check">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Respostas
+            </button>
+
+            <div class="result" id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        document.getElementById('checkAnswers').addEventListener('click', function() {
+            const answers = {
+                q1: 'was watching',
+                q2: 'had already taken off',
+                q3: 'was driving',
+                q4: 'had eaten',
+                q5: 'made',
+                q6: 'were walking',
+                q7: 'had lost',
+                q8: 'were you doing',
+                q9: 'had never seen',
+                q10: 'were singing'
+            };
+
+            let correctCount = 0;
+            let resultHTML = '<h3>Resultado:</h3><ul>';
+
+            for (let i = 1; i <= 10; i++) {
+                const questionId = 'q' + i;
+                const userAnswer = document.getElementById(questionId).value;
+                const correctAnswer = answers[questionId];
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    resultHTML += `<li>Pergunta ${i}: ✓ Correto!</li>`;
+                } else {
+                    resultHTML += `<li>Pergunta ${i}: ✗ Incorreto. A resposta correta é "${correctAnswer}".</li>`;
+                }
+            }
+
+            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
+
+            const resultDiv = document.getElementById('result');
+
+            if (correctCount >= 8) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Excelente! Você já sabe combinar os Narrative Tenses como um nativo!</p>';
+            } else if (correctCount >= 5) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Bom trabalho! Revise quando usar o Past Perfect (passado do passado) e tente novamente.</p>';
+            } else {
+                resultDiv.className = 'result incorrect';
+                resultHTML += '<p>Revise a diferença entre ação em andamento, evento principal e passado anterior!</p>';
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = resultHTML;
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>

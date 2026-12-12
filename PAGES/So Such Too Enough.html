@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>So, Such, Too & Enough · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Destaques e exemplos */
+        .formula-pill {
+            display: inline-block;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 5px 11px;
+            font-weight: 800;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-top: 12px;
+        }
+
+        .example p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .negative {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards e grids */
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+        }
+
+        .c-green { background-color: var(--green-bg); }
+        .c-blue { background-color: var(--blue-bg); }
+        .c-purple { background-color: var(--purple-bg); }
+        .c-pink { background-color: var(--pink-bg); }
+        .c-orange { background-color: var(--orange-bg); }
+        .c-yellow { background-color: var(--yellow); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        /* Exercícios */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .question p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question select {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 13px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-check:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-check:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            display: none;
+        }
+
+        .result.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .result.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .result ul {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .result li {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .rule-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .formula-pill,
+        body.dark-mode .example,
+        body.dark-mode .question,
+        body.dark-mode .question select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn-check,
+        body.dark-mode .result,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .negative {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .negative {
+            background-color: #FF595E;
+            color: #FFFFFF;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .cards-grid-2,
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-tree"></i>
+                B1 – B2 · Intermediário
+            </span>
+            <h1>So, Such, Too &amp; Enough</h1>
+            <p class="subtitle">Expressando intensidade, excesso e suficiência sem confundir a ordem das palavras</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- SO vs SUCH -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-bolt"></i></span>
+                1. SO vs. SUCH (Intensidade: "tão")
+            </h2>
+            <p>Ambos significam <strong>"tão"</strong> e servem para dar ênfase, mas a estrutura que vem depois de cada um é diferente:</p>
+
+            <div class="cards-grid-2">
+                <div class="rule-card c-blue">
+                    <h3>SO + Adjetivo / Advérbio</h3>
+                    <span class="formula-pill">so + adjetivo / advérbio</span>
+                    <div class="example">
+                        <p>• This movie is <span class="highlight">so good</span>!</p>
+                        <p>• She speaks <span class="highlight">so quickly</span>.</p>
+                        <p>• Also: <strong>so much</strong> (incontável) / <strong>so many</strong> (plural).</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-purple">
+                    <h3>SUCH + (a/an) + Adjetivo + Substantivo</h3>
+                    <span class="formula-pill">such (+ a/an) + adjetivo + substantivo</span>
+                    <div class="example">
+                        <p>• It was <span class="highlight">such a good movie</span>!</p>
+                        <p>• They are <span class="highlight">such nice people</span>. <em>(plural: sem a/an)</em></p>
+                        <p>• We had <span class="highlight">such bad weather</span>. <em>(incontável: sem a/an)</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule-card c-yellow" style="margin-top: 16px;">
+                <h3>💡 Com resultado: SO / SUCH ... THAT</h3>
+                <div class="example">
+                    <p>• I was <span class="highlight">so tired that</span> I fell asleep on the sofa.</p>
+                    <p>• It was <span class="highlight">such a long day that</span> I went straight to bed.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOO -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                2. TOO (Excesso negativo: "demais")
+            </h2>
+            <p><strong>TOO</strong> sempre indica que há <strong>mais do que o necessário ou desejado</strong> (ideia de problema). Nunca use <em>too</em> para elogios — para isso use <em>very</em> ou <em>so</em>.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Estrutura</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>too + adjetivo / advérbio</td>
+                            <td>This coffee is <span class="highlight">too hot</span>. <em>(quente demais para beber)</em></td>
+                        </tr>
+                        <tr>
+                            <td>too much + incontável</td>
+                            <td>There is <span class="highlight">too much</span> salt in this soup.</td>
+                        </tr>
+                        <tr>
+                            <td>too many + contável (plural)</td>
+                            <td>There are <span class="highlight">too many</span> people in the room.</td>
+                        </tr>
+                        <tr>
+                            <td>too + adjetivo + to + verbo</td>
+                            <td>I'm <span class="highlight">too tired to go</span> out tonight.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ENOUGH -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-check-circle"></i></span>
+                3. ENOUGH (Suficiência: "suficiente")
+            </h2>
+            <p>O segredo de <strong>ENOUGH</strong> está na <strong>posição</strong> dele na frase — ela muda dependendo se você usa um adjetivo ou um substantivo:</p>
+
+            <div class="cards-grid-2">
+                <div class="rule-card c-green">
+                    <h3>DEPOIS de Adjetivo / Advérbio</h3>
+                    <span class="formula-pill">adjetivo / advérbio + ENOUGH</span>
+                    <div class="example">
+                        <p>✅ He is <span class="highlight">old enough</span> to drive.</p>
+                        <p>✅ You didn't run <span class="highlight">fast enough</span>.</p>
+                        <p>❌ He is <span class="negative">enough old</span> to drive.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-orange">
+                    <h3>ANTES de Substantivo</h3>
+                    <span class="formula-pill">ENOUGH + substantivo</span>
+                    <div class="example">
+                        <p>✅ We have <span class="highlight">enough time</span> to finish.</p>
+                        <p>✅ I don't have <span class="highlight">enough money</span>.</p>
+                        <p>❌ I don't have <span class="negative">money enough</span>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercícios Práticos -->
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-to-square"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Escolha a opção correta para completar cada frase:</p>
+
+            <div class="exercise-grid">
+                <div class="question">
+                    <p>1. The weather was __________ cold that we stayed inside.</p>
+                    <select id="q1">
+                        <option value="">Selecione</option>
+                        <option value="so">so</option>
+                        <option value="such">such</option>
+                        <option value="too">too</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>2. It was __________ great party that nobody wanted to leave.</p>
+                    <select id="q2">
+                        <option value="">Selecione</option>
+                        <option value="so">so</option>
+                        <option value="such a">such a</option>
+                        <option value="such">such</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>3. These shoes are __________ small for me. They hurt my feet.</p>
+                    <select id="q3">
+                        <option value="">Selecione</option>
+                        <option value="too">too</option>
+                        <option value="enough">enough</option>
+                        <option value="such">such</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>4. Is the water __________ to swim?</p>
+                    <select id="q4">
+                        <option value="">Selecione</option>
+                        <option value="enough warm">enough warm</option>
+                        <option value="warm enough">warm enough</option>
+                        <option value="too warm">too warm</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>5. We don't have __________ chairs for all the guests.</p>
+                    <select id="q5">
+                        <option value="">Selecione</option>
+                        <option value="enough">enough</option>
+                        <option value="too">too</option>
+                        <option value="such">such</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>6. There is __________ noise in here! I can't concentrate.</p>
+                    <select id="q6">
+                        <option value="">Selecione</option>
+                        <option value="too many">too many</option>
+                        <option value="too much">too much</option>
+                        <option value="such much">such much</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>7. They are __________ friendly neighbors!</p>
+                    <select id="q7">
+                        <option value="">Selecione</option>
+                        <option value="so">so</option>
+                        <option value="such">such</option>
+                        <option value="such a">such a</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>8. I'm __________ tired to drive right now. Let's take a taxi.</p>
+                    <select id="q8">
+                        <option value="">Selecione</option>
+                        <option value="too">too</option>
+                        <option value="enough">enough</option>
+                        <option value="such">such</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>9. There were __________ cars on the highway that we got stuck for hours.</p>
+                    <select id="q9">
+                        <option value="">Selecione</option>
+                        <option value="so much">so much</option>
+                        <option value="so many">so many</option>
+                        <option value="such many">such many</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>10. She didn't study __________ to pass the final exam.</p>
+                    <select id="q10">
+                        <option value="">Selecione</option>
+                        <option value="enough hard">enough hard</option>
+                        <option value="hard enough">hard enough</option>
+                        <option value="too hard">too hard</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="checkAnswers" class="btn-check">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Respostas
+            </button>
+
+            <div class="result" id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        document.getElementById('checkAnswers').addEventListener('click', function() {
+            const answers = {
+                q1: 'so',
+                q2: 'such a',
+                q3: 'too',
+                q4: 'warm enough',
+                q5: 'enough',
+                q6: 'too much',
+                q7: 'such',
+                q8: 'too',
+                q9: 'so many',
+                q10: 'hard enough'
+            };
+
+            let correctCount = 0;
+            let resultHTML = '<h3>Resultado:</h3><ul>';
+
+            for (let i = 1; i <= 10; i++) {
+                const questionId = 'q' + i;
+                const userAnswer = document.getElementById(questionId).value;
+                const correctAnswer = answers[questionId];
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    resultHTML += `<li>Pergunta ${i}: ✓ Correto!</li>`;
+                } else {
+                    resultHTML += `<li>Pergunta ${i}: ✗ Incorreto. A resposta correta é "${correctAnswer}".</li>`;
+                }
+            }
+
+            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
+
+            const resultDiv = document.getElementById('result');
+
+            if (correctCount >= 8) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Excelente! Você domina So, Such, Too e Enough!</p>';
+            } else if (correctCount >= 5) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Bom trabalho! Preste atenção na posição do "enough" e tente novamente.</p>';
+            } else {
+                resultDiv.className = 'result incorrect';
+                resultHTML += '<p>Revise a diferença entre so/such e a posição do enough e tente de novo!</p>';
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = resultHTML;
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>
