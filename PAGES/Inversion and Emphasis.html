@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inversion & Emphasis · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Fórmula e destaques */
+        .formula-pill {
+            display: inline-block;
+            background-color: var(--yellow);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 10px 16px;
+            font-weight: 800;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-top: 12px;
+        }
+
+        .example p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .highlight-purple {
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards e grids */
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .cards-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+        }
+
+        .c-purple { background-color: var(--purple-bg); }
+        .c-blue { background-color: var(--blue-bg); }
+        .c-green { background-color: var(--green-bg); }
+        .c-pink { background-color: var(--pink-bg); }
+        .c-orange { background-color: var(--orange-bg); }
+        .c-yellow { background-color: var(--yellow); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        /* Exercícios */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .question p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question select,
+        .question input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .question select {
+            cursor: pointer;
+        }
+
+        .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 13px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-check:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-check:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            display: none;
+        }
+
+        .result.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .result.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .result ul {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .result li {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .rule-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .formula-pill,
+        body.dark-mode .example,
+        body.dark-mode .question,
+        body.dark-mode .question select,
+        body.dark-mode .question input[type="text"],
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn-check,
+        body.dark-mode .result,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .highlight-purple {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .highlight-purple {
+            background-color: #A78BFA;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .cards-grid-2,
+            .cards-grid-3,
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-mountain-sun"></i>
+                C1 – C2 · Avançado
+            </span>
+            <h1>Inversion &amp; Emphasis</h1>
+            <p class="subtitle">Estruturas de inversão e ênfase para soar mais natural, expressivo e sofisticado</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Introdução -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-bolt"></i></span>
+                Por que usar Inversão e Ênfase?
+            </h2>
+            <p>Em inglês, a ordem padrão das frases é <strong>Sujeito + Verbo</strong>. No nível avançado (C1–C2), quebramos essa ordem de propósito para criar <strong>impacto dramático, formalidade ou destaque</strong> em uma informação específica.</p>
+
+            <div class="example">
+                <p><strong>Normal:</strong> I have never seen such a beautiful sunset.</p>
+                <p><strong>Com inversão:</strong> <span class="highlight">Never have I seen</span> such a beautiful sunset. <em>(Muito mais enfático!)</em></p>
+            </div>
+        </section>
+
+        <!-- Inversão com Advérbios Negativos -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-arrows-left-right"></i></span>
+                1. Inversão com Advérbios Negativos e Restritivos
+            </h2>
+            <p>Quando colocamos um advérbio negativo ou restritivo no <strong>início da frase</strong>, invertemos o auxiliar e o sujeito — exatamente como fazemos em uma pergunta:</p>
+
+            <div class="formula-pill">
+                Advérbio Negativo + Verbo Auxiliar + Sujeito + Verbo Principal
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Expressão</th>
+                            <th>Exemplo com Inversão</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Never / Rarely / Seldom</td>
+                            <td><span class="highlight">Rarely do we see</span> such dedication.</td>
+                        </tr>
+                        <tr>
+                            <td>Not only... but also</td>
+                            <td><span class="highlight">Not only did he</span> arrive late, but he also forgot the files.</td>
+                        </tr>
+                        <tr>
+                            <td>Little</td>
+                            <td><span class="highlight">Little did they know</span> what was about to happen.</td>
+                        </tr>
+                        <tr>
+                            <td>No sooner... than</td>
+                            <td><span class="highlight">No sooner had I left</span> than it started raining.</td>
+                        </tr>
+                        <tr>
+                            <td>Hardly / Scarcely... when</td>
+                            <td><span class="highlight">Hardly had she sat down</span> when the phone rang.</td>
+                        </tr>
+                        <tr>
+                            <td>Under no circumstances</td>
+                            <td><span class="highlight">Under no circumstances should you</span> share your password.</td>
+                        </tr>
+                        <tr>
+                            <td>Only after / Only when*</td>
+                            <td>Only after the meeting <span class="highlight">did I realize</span> the mistake.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 12px; font-size: 14px;"><em>* Atenção: com <strong>Only after / Only when / Only if</strong>, a inversão acontece na <strong>segunda oração</strong> (a principal), não na primeira.</em></p>
+        </section>
+
+        <!-- Inversão em Condicionais -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-code-branch"></i></span>
+                2. Inversão em Condicionais Formais (sem "IF")
+            </h2>
+            <p>Em textos formais, reuniões e apresentações, podemos eliminar o <strong>if</strong> invertendo o auxiliar nas condicionais:</p>
+
+            <div class="cards-grid-3">
+                <div class="rule-card c-green">
+                    <h3>1st Conditional (Should)</h3>
+                    <p>Substitui <em>If you should...</em></p>
+                    <div class="example">
+                        <p><span class="highlight">Should you need</span> any help, let me know.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-blue">
+                    <h3>2nd Conditional (Were)</h3>
+                    <p>Substitui <em>If I were...</em></p>
+                    <div class="example">
+                        <p><span class="highlight">Were I</span> in your shoes, I'd accept the offer.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-purple">
+                    <h3>3rd Conditional (Had)</h3>
+                    <p>Substitui <em>If I had known...</em></p>
+                    <div class="example">
+                        <p><span class="highlight">Had I known</span> earlier, I would have called you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cleft Sentences -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-highlighter"></i></span>
+                3. Cleft Sentences (Frases Clivadas)
+            </h2>
+            <p>Usamos <em>Cleft Sentences</em> para "dividir" uma frase e colocar um holofote exatamente na parte que queremos destacar:</p>
+
+            <div class="cards-grid-2">
+                <div class="rule-card c-pink">
+                    <h3>It-Clefts (It is / It was... that/who)</h3>
+                    <p>Destaca <strong>quem, o quê, quando ou onde</strong>:</p>
+                    <div class="example">
+                        <p>• <span class="highlight">It was Maria who</span> solved the problem.</p>
+                        <p>• <span class="highlight">It was in London that</span> they first met.</p>
+                        <p>• <span class="highlight">It's the price that</span> worries me.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-orange">
+                    <h3>What-Clefts (What + sujeito + verbo + is/was)</h3>
+                    <p>Destaca uma <strong>ação ou necessidade</strong>:</p>
+                    <div class="example">
+                        <p>• <span class="highlight">What I need is</span> a good cup of coffee.</p>
+                        <p>• <span class="highlight">What surprised me was</span> his calm reaction.</p>
+                        <p>• <span class="highlight">All I want is</span> a little peace and quiet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ênfase com DO / DOES / DID -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-volume-high"></i></span>
+                4. Ênfase com Auxiliares (DO / DOES / DID)
+            </h2>
+            <p>Embora normalmente não usemos <em>do/does/did</em> em frases afirmativas, podemos incluí-los antes do verbo principal para <strong>reforçar, contradizer alguém ou insistir</strong>:</p>
+
+            <div class="rule-card c-yellow">
+                <div class="example">
+                    <p>• "You didn't call me!" &rarr; "I <span class="highlight-purple">did</span> call you! You just didn't answer."</p>
+                    <p>• She <span class="highlight-purple">does</span> speak French very well, actually.</p>
+                    <p>• <span class="highlight-purple">Do</span> sit down and make yourself comfortable! <em>(convite caloroso)</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercícios Práticos -->
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-to-square"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Escolha a estrutura correta para completar cada frase no nível C1–C2:</p>
+
+            <div class="exercise-grid">
+                <div class="question">
+                    <p>1. Never __________ such an inspiring speech.</p>
+                    <select id="q1">
+                        <option value="">Selecione</option>
+                        <option value="I have heard">I have heard</option>
+                        <option value="have I heard">have I heard</option>
+                        <option value="did I heard">did I heard</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>2. Not only __________ the report, but she also presented it.</p>
+                    <select id="q2">
+                        <option value="">Selecione</option>
+                        <option value="she wrote">she wrote</option>
+                        <option value="did she wrote">did she wrote</option>
+                        <option value="did she write">did she write</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>3. Little __________ that the flight had been canceled.</p>
+                    <select id="q3">
+                        <option value="">Selecione</option>
+                        <option value="did he know">did he know</option>
+                        <option value="he knew">he knew</option>
+                        <option value="knew he">knew he</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>4. No sooner had we arrived __________ it started to pour.</p>
+                    <select id="q4">
+                        <option value="">Selecione</option>
+                        <option value="when">when</option>
+                        <option value="than">than</option>
+                        <option value="that">that</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>5. __________ you need further assistance, please contact us.</p>
+                    <select id="q5">
+                        <option value="">Selecione</option>
+                        <option value="Should">Should</option>
+                        <option value="Were">Were</option>
+                        <option value="Had">Had</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>6. __________ I known about the traffic, I would have left earlier.</p>
+                    <select id="q6">
+                        <option value="">Selecione</option>
+                        <option value="Should">Should</option>
+                        <option value="Were">Were</option>
+                        <option value="Had">Had</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>7. Only after reading the contract __________ the hidden fee.</p>
+                    <select id="q7">
+                        <option value="">Selecione</option>
+                        <option value="they noticed">they noticed</option>
+                        <option value="did they notice">did they notice</option>
+                        <option value="noticed they">noticed they</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>8. __________ I really need right now is a vacation.</p>
+                    <select id="q8">
+                        <option value="">Selecione</option>
+                        <option value="It">It</option>
+                        <option value="That">That</option>
+                        <option value="What">What</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>9. It was my sister __________ recommended this book.</p>
+                    <select id="q9">
+                        <option value="">Selecione</option>
+                        <option value="who">who</option>
+                        <option value="what">what</option>
+                        <option value="which">which</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>10. "You forgot to lock the door!" – "No, I __________ lock it!"</p>
+                    <select id="q10">
+                        <option value="">Selecione</option>
+                        <option value="do">do</option>
+                        <option value="did">did</option>
+                        <option value="had">had</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="checkAnswers" class="btn-check">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Respostas
+            </button>
+
+            <div class="result" id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        document.getElementById('checkAnswers').addEventListener('click', function() {
+            const answers = {
+                q1: 'have I heard',
+                q2: 'did she write',
+                q3: 'did he know',
+                q4: 'than',
+                q5: 'Should',
+                q6: 'Had',
+                q7: 'did they notice',
+                q8: 'What',
+                q9: 'who',
+                q10: 'did'
+            };
+
+            let correctCount = 0;
+            let resultHTML = '<h3>Resultado:</h3><ul>';
+
+            for (let i = 1; i <= 10; i++) {
+                const questionId = 'q' + i;
+                const userAnswer = document.getElementById(questionId).value;
+                const correctAnswer = answers[questionId];
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    resultHTML += `<li>Pergunta ${i}: ✓ Correto!</li>`;
+                } else {
+                    resultHTML += `<li>Pergunta ${i}: ✗ Incorreto. A resposta correta é "${correctAnswer}".</li>`;
+                }
+            }
+
+            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
+
+            const resultDiv = document.getElementById('result');
+
+            if (correctCount >= 8) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Excelente! Nível C1/C2 afiado em Inversion & Emphasis!</p>';
+            } else if (correctCount >= 5) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Bom trabalho! Revise os detalhes da inversão e tente novamente.</p>';
+            } else {
+                resultDiv.className = 'result incorrect';
+                resultHTML += '<p>Revise a tabela de advérbios negativos e as cleft sentences e tente de novo!</p>';
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = resultHTML;
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>

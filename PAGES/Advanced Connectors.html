@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Connectors · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Exemplos e destaques */
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-top: 12px;
+        }
+
+        .example p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .highlight-purple {
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards e grids */
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+        }
+
+        .c-purple { background-color: var(--purple-bg); }
+        .c-blue { background-color: var(--blue-bg); }
+        .c-green { background-color: var(--green-bg); }
+        .c-pink { background-color: var(--pink-bg); }
+        .c-orange { background-color: var(--orange-bg); }
+        .c-yellow { background-color: var(--yellow); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        /* Exercícios */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .question p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question select {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 13px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-check:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-check:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            display: none;
+        }
+
+        .result.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .result.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .result ul {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .result li {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .rule-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .example,
+        body.dark-mode .question,
+        body.dark-mode .question select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn-check,
+        body.dark-mode .result,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .highlight-purple {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .highlight-purple {
+            background-color: #A78BFA;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .cards-grid-2,
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-mountain-sun"></i>
+                C1 – C2 · Avançado
+            </span>
+            <h1>Advanced Connectors</h1>
+            <p class="subtitle">Conectivos avançados e marcadores discursivos para elevar sua escrita e conversação</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Introdução -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-link"></i></span>
+                Além do "but", "so" e "and"
+            </h2>
+            <p>A diferença entre um inglês intermediário e um inglês avançado muitas vezes não está em palavras difíceis, mas em <strong>como você conecta as suas ideias</strong>. Os <em>Advanced Connectors</em> e <em>Discourse Markers</em> dão precisão, fluidez e elegância tanto em reuniões e redações quanto em conversas naturais.</p>
+        </section>
+
+        <!-- Contraste e Concessão -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-scale-balanced"></i></span>
+                1. Contraste e Concessão (Substitutos de "but" e "although")
+            </h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Conectivo</th>
+                            <th>Sentido / Uso</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nevertheless / Nonetheless</td>
+                            <td>No entanto / Apesar disso (inicia frase)</td>
+                            <td>The task was tough; <span class="highlight">nevertheless</span>, we finished on time.</td>
+                        </tr>
+                        <tr>
+                            <td>Albeit</td>
+                            <td>Embora / Ainda que (seguido de adjetivo ou advérbio, sem verbo)</td>
+                            <td>He accepted the job, <span class="highlight">albeit</span> reluctantly.</td>
+                        </tr>
+                        <tr>
+                            <td>Whereas / Whilst</td>
+                            <td>Enquanto que (compara dois opostos)</td>
+                            <td>She loves cold weather, <span class="highlight">whereas</span> I prefer the heat.</td>
+                        </tr>
+                        <tr>
+                            <td>Notwithstanding</td>
+                            <td>Não obstante / Apesar de (bem formal, seguido de substantivo)</td>
+                            <td><span class="highlight">Notwithstanding</span> the delays, the project succeeded.</td>
+                        </tr>
+                        <tr>
+                            <td>Despite / In spite of</td>
+                            <td>Apesar de (seguido de substantivo ou verbo com -ing)</td>
+                            <td><span class="highlight">Despite</span> being tired, she kept working.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Causa, Consequência e Condição -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-arrows-turn-right"></i></span>
+                2. Causa, Consequência e Condição
+            </h2>
+
+            <div class="cards-grid-2">
+                <div class="rule-card c-green">
+                    <h3>Causa e Consequência</h3>
+                    <div class="example">
+                        <p>• <span class="highlight">Owing to</span> / <span class="highlight">Due to</span> (devido a):<br>
+                        <em>The flight was canceled <strong>owing to</strong> heavy fog.</em></p>
+                        <p>• <span class="highlight">Consequently</span> / <span class="highlight">Therefore</span> (portanto):<br>
+                        <em>Costs rose sharply; <strong>consequently</strong>, we adjusted prices.</em></p>
+                        <p>• <span class="highlight">Hence</span> (daí / por isso — seguido de substantivo):<br>
+                        <em>He's a native speaker, <strong>hence</strong> his natural accent.</em></p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-blue">
+                    <h3>Condição Avançada</h3>
+                    <div class="example">
+                        <p>• <span class="highlight">Provided that</span> / <span class="highlight">As long as</span> (desde que):<br>
+                        <em>You can borrow my car <strong>provided that</strong> you drive carefully.</em></p>
+                        <p>• <span class="highlight">Unless</span> (a menos que):<br>
+                        <em>We won't leave <strong>unless</strong> the rain stops.</em></p>
+                        <p>• <span class="highlight">Otherwise</span> (caso contrário):<br>
+                        <em>Submit it today; <strong>otherwise</strong>, you'll miss the deadline.</em></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marcadores Discursivos -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-comments"></i></span>
+                3. Discourse Markers (Para Soar Natural e Fluente)
+            </h2>
+            <p>Essas expressões são muito usadas por nativos para organizar o pensamento em voz alta, suavizar opiniões ou mudar de direção na conversa:</p>
+
+            <div class="cards-grid-2">
+                <div class="rule-card c-pink">
+                    <h3>Para equilibrar ou corrigir</h3>
+                    <div class="example">
+                        <p>• <span class="highlight-purple">Having said that</span> (dito isso / por outro lado):<br>
+                        <em>The hotel is pricey. <strong>Having said that</strong>, the view is unbeatable.</em></p>
+                        <p>• <span class="highlight-purple">Mind you</span> (embora / pensando bem — informal):<br>
+                        <em>He's a bit strict. <strong>Mind you</strong>, he's always fair.</em></p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-orange">
+                    <h3>Para generalizar ou reforçar</h3>
+                    <div class="example">
+                        <p>• <span class="highlight-purple">By and large</span> / <span class="highlight-purple">Broadly speaking</span> (no geral):<br>
+                        <em><strong>By and large</strong>, the new system works really well.</em></p>
+                        <p>• <span class="highlight-purple">As a matter of fact</span> (na verdade / de fato):<br>
+                        <em>I don't mind working late. <strong>As a matter of fact</strong>, I prefer it.</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule-card c-yellow" style="margin-top: 16px;">
+                <h3>Para adicionar argumentos (Escrita e Apresentações)</h3>
+                <div class="example">
+                    <p>• <span class="highlight">Furthermore</span> / <span class="highlight">Moreover</span> (além disso): <em>The plan is affordable. <strong>Moreover</strong>, it's easy to implement.</em></p>
+                    <p>• <span class="highlight">On top of that</span> (além do mais — mais conversacional): <em>It rained all day, and <strong>on top of that</strong>, we got a flat tire.</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercícios Práticos -->
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-to-square"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Escolha o conectivo ou marcador discursivo mais adequado para cada contexto:</p>
+
+            <div class="exercise-grid">
+                <div class="question">
+                    <p>1. He made great progress, __________ very slowly.</p>
+                    <select id="q1">
+                        <option value="">Selecione</option>
+                        <option value="albeit">albeit</option>
+                        <option value="whereas">whereas</option>
+                        <option value="nevertheless">nevertheless</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>2. __________ the heavy rain, the outdoor concert went ahead.</p>
+                    <select id="q2">
+                        <option value="">Selecione</option>
+                        <option value="Although">Although</option>
+                        <option value="Despite">Despite</option>
+                        <option value="Whereas">Whereas</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>3. My sister is very outgoing, __________ I'm quite introverted.</p>
+                    <select id="q3">
+                        <option value="">Selecione</option>
+                        <option value="whereas">whereas</option>
+                        <option value="therefore">therefore</option>
+                        <option value="moreover">moreover</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>4. The budget was cut; __________, we had to cancel two events.</p>
+                    <select id="q4">
+                        <option value="">Selecione</option>
+                        <option value="nonetheless">nonetheless</option>
+                        <option value="consequently">consequently</option>
+                        <option value="albeit">albeit</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>5. You can join the trip __________ you pay the deposit by Friday.</p>
+                    <select id="q5">
+                        <option value="">Selecione</option>
+                        <option value="unless">unless</option>
+                        <option value="otherwise">otherwise</option>
+                        <option value="provided that">provided that</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>6. The match was postponed __________ a power outage.</p>
+                    <select id="q6">
+                        <option value="">Selecione</option>
+                        <option value="owing to">owing to</option>
+                        <option value="therefore">therefore</option>
+                        <option value="hence">hence</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>7. The exam was extremely difficult. __________, most students passed.</p>
+                    <select id="q7">
+                        <option value="">Selecione</option>
+                        <option value="Furthermore">Furthermore</option>
+                        <option value="Nevertheless">Nevertheless</option>
+                        <option value="Consequently">Consequently</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>8. We need to leave now; __________, we'll miss the last train.</p>
+                    <select id="q8">
+                        <option value="">Selecione</option>
+                        <option value="otherwise">otherwise</option>
+                        <option value="whereas">whereas</option>
+                        <option value="moreover">moreover</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>9. __________, the feedback from our clients has been very positive.</p>
+                    <select id="q9">
+                        <option value="">Selecione</option>
+                        <option value="By and large">By and large</option>
+                        <option value="Albeit">Albeit</option>
+                        <option value="Hence">Hence</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>10. The apartment is a bit small. __________, it's in a fantastic location.</p>
+                    <select id="q10">
+                        <option value="">Selecione</option>
+                        <option value="Consequently">Consequently</option>
+                        <option value="Having said that">Having said that</option>
+                        <option value="Owing to">Owing to</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="checkAnswers" class="btn-check">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Respostas
+            </button>
+
+            <div class="result" id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        document.getElementById('checkAnswers').addEventListener('click', function() {
+            const answers = {
+                q1: 'albeit',
+                q2: 'Despite',
+                q3: 'whereas',
+                q4: 'consequently',
+                q5: 'provided that',
+                q6: 'owing to',
+                q7: 'Nevertheless',
+                q8: 'otherwise',
+                q9: 'By and large',
+                q10: 'Having said that'
+            };
+
+            let correctCount = 0;
+            let resultHTML = '<h3>Resultado:</h3><ul>';
+
+            for (let i = 1; i <= 10; i++) {
+                const questionId = 'q' + i;
+                const userAnswer = document.getElementById(questionId).value;
+                const correctAnswer = answers[questionId];
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    resultHTML += `<li>Pergunta ${i}: ✓ Correto!</li>`;
+                } else {
+                    resultHTML += `<li>Pergunta ${i}: ✗ Incorreto. A resposta correta é "${correctAnswer}".</li>`;
+                }
+            }
+
+            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
+
+            const resultDiv = document.getElementById('result');
+
+            if (correctCount >= 8) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Excelente! Seu domínio de conectivos avançados está no ponto!</p>';
+            } else if (correctCount >= 5) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Bom trabalho! Revise os conectivos de contraste e tente novamente.</p>';
+            } else {
+                resultDiv.className = 'result incorrect';
+                resultHTML += '<p>Revise a tabela de conectivos e os exemplos antes de tentar de novo!</p>';
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = resultHTML;
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>

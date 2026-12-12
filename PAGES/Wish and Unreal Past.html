@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wish & Unreal Past · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Destaques e exemplos */
+        .formula-pill {
+            display: inline-block;
+            background-color: var(--yellow);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 10px 16px;
+            font-weight: 800;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-top: 12px;
+        }
+
+        .example p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .highlight-purple {
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards e grids */
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .cards-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+        }
+
+        .c-purple { background-color: var(--purple-bg); }
+        .c-blue { background-color: var(--blue-bg); }
+        .c-green { background-color: var(--green-bg); }
+        .c-pink { background-color: var(--pink-bg); }
+        .c-orange { background-color: var(--orange-bg); }
+        .c-yellow { background-color: var(--yellow); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        /* Exercícios */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .question p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question select {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 13px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-check:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-check:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            display: none;
+        }
+
+        .result.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .result.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .result ul {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .result li {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .rule-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .formula-pill,
+        body.dark-mode .example,
+        body.dark-mode .question,
+        body.dark-mode .question select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn-check,
+        body.dark-mode .result,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .highlight-purple {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .highlight-purple {
+            background-color: #A78BFA;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .cards-grid-2,
+            .cards-grid-3,
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-mountain-sun"></i>
+                C1 – C2 · Avançado
+            </span>
+            <h1>Wish &amp; Unreal Past</h1>
+            <p class="subtitle">Expressando desejos, arrependimentos, hipóteses e o subjuntivo formal em inglês</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Introdução -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                O que é o "Unreal Past"?
+            </h2>
+            <p>Em inglês, nem sempre o tempo verbal no passado fala sobre o passado. Usamos o <strong>Unreal Past</strong> (Passado Irreal) para falar de situações <strong>imaginárias, desejos, arrependimentos ou hipóteses</strong> no presente ou no futuro.</p>
+
+            <div class="example">
+                <p>• I wish I <span class="highlight">spoke</span> Japanese. <em>(Desejo no presente — mas o verbo vai para o passado!)</em></p>
+                <p>• It's high time we <span class="highlight">left</span>. <em>(Já passou da hora de irmos agora!)</em></p>
+            </div>
+        </section>
+
+        <!-- I wish / If only -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-star"></i></span>
+                1. I wish &amp; If only (Os 3 Padrões)
+            </h2>
+            <p><strong>If only</strong> tem o mesmo sentido de <strong>I wish</strong>, mas carrega um tom mais emocional e enfático ("Quem me dera...").</p>
+
+            <div class="cards-grid-3">
+                <div class="rule-card c-blue">
+                    <h3>Presente (Past Simple)</h3>
+                    <p>Algo que você queria que fosse diferente <strong>agora</strong>:</p>
+                    <div class="example">
+                        <p>• I wish I <span class="highlight">had</span> more time.</p>
+                        <p>• If only she <span class="highlight">were</span> here.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-purple">
+                    <h3>Passado (Past Perfect)</h3>
+                    <p><strong>Arrependimento</strong> sobre algo que já aconteceu:</p>
+                    <div class="example">
+                        <p>• I wish I <span class="highlight">had studied</span> harder.</p>
+                        <p>• If only we <span class="highlight">hadn't missed</span> the train.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-pink">
+                    <h3>Reclamação (Would + verbo)</h3>
+                    <p>Hábito irritante de <strong>outra pessoa</strong> ou situação:</p>
+                    <div class="example">
+                        <p>• I wish you <span class="highlight">would stop</span> interrupting me.</p>
+                        <p>• I wish it <span class="highlight">would stop</span> raining.</p>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 12px; font-size: 14px;"><em>⚠️ Atenção: nunca usamos <strong>I wish I would...</strong> para falar de nós mesmos. Para habilidades próprias, use <strong>could</strong>: "I wish I could fly."</em></p>
+        </section>
+
+        <!-- Outras estruturas com Unreal Past -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-clock"></i></span>
+                2. Outras Estruturas com Unreal Past
+            </h2>
+
+            <div class="cards-grid-2">
+                <div class="rule-card c-green">
+                    <h3>It's (high / about) time</h3>
+                    <p>Indica que algo já deveria ter sido feito. Sempre seguido de <strong>Past Simple</strong>:</p>
+                    <div class="example">
+                        <p>• It's time we <span class="highlight">went</span> home.</p>
+                        <p>• It's high time you <span class="highlight">found</span> a new job.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-orange">
+                    <h3>Would rather / Would sooner</h3>
+                    <p>Quando há <strong>dois sujeitos diferentes</strong>, usamos o passado para expressar preferência:</p>
+                    <div class="example">
+                        <p>• I'd rather you <span class="highlight">didn't smoke</span> here. <em>(presente/futuro)</em></p>
+                        <p>• I'd rather you <span class="highlight">had told</span> me earlier. <em>(passado)</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule-card c-yellow" style="margin-top: 16px;">
+                <h3>As if / As though (Como se)</h3>
+                <p>Usamos o passado após <em>as if / as though</em> quando a comparação é claramente <strong>irreal ou exagerada</strong>:</p>
+                <div class="example">
+                    <p>• He talks as if he <span class="highlight">knew</span> everything. <em>(mas ele não sabe)</em></p>
+                    <p>• She acts as though she <span class="highlight">were</span> the boss. <em>(mas ela não é)</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subjuntivo Formal -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-briefcase"></i></span>
+                3. O Subjuntivo Formal (C1–C2)
+            </h2>
+            <p>Muito comum em inglês americano, contratos, reuniões e textos formais. Após verbos de <strong>sugestão, exigência ou urgência</strong>, o verbo fica na <strong>forma base</strong> (sem <em>-s</em> na 3ª pessoa, usando <em>be</em> em vez de <em>is/are</em> e <em>not</em> sem <em>don't/doesn't</em>):</p>
+
+            <div class="formula-pill">
+                Verbo/Adjetivo de Exigência + that + Sujeito + Verbo na Forma Base
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Gatilho</th>
+                            <th>Exemplo no Subjuntivo Formal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>suggest / recommend</td>
+                            <td>I suggest that he <span class="highlight-purple">review</span> the contract carefully.</td>
+                        </tr>
+                        <tr>
+                            <td>insist / demand</td>
+                            <td>They insisted that she <span class="highlight-purple">be</span> present at the meeting.</td>
+                        </tr>
+                        <tr>
+                            <td>It is essential / vital</td>
+                            <td>It is essential that everyone <span class="highlight-purple">arrive</span> on time.</td>
+                        </tr>
+                        <tr>
+                            <td>Forma negativa</td>
+                            <td>We recommend that he <span class="highlight-purple">not sign</span> the deal yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Exercícios Práticos -->
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-to-square"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Escolha a forma verbal correta para cada frase:</p>
+
+            <div class="exercise-grid">
+                <div class="question">
+                    <p>1. I wish I __________ how to play the piano.</p>
+                    <select id="q1">
+                        <option value="">Selecione</option>
+                        <option value="know">know</option>
+                        <option value="knew">knew</option>
+                        <option value="would know">would know</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>2. If only I __________ that job offer last year!</p>
+                    <select id="q2">
+                        <option value="">Selecione</option>
+                        <option value="accepted">accepted</option>
+                        <option value="would accept">would accept</option>
+                        <option value="had accepted">had accepted</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>3. I wish my neighbors __________ playing loud music at night.</p>
+                    <select id="q3">
+                        <option value="">Selecione</option>
+                        <option value="would stop">would stop</option>
+                        <option value="stop">stop</option>
+                        <option value="had stopped">had stopped</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>4. It's high time we __________ seriously about our budget.</p>
+                    <select id="q4">
+                        <option value="">Selecione</option>
+                        <option value="think">think</option>
+                        <option value="thought">thought</option>
+                        <option value="will think">will think</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>5. I'd rather you __________ anyone about this secret.</p>
+                    <select id="q5">
+                        <option value="">Selecione</option>
+                        <option value="don't tell">don't tell</option>
+                        <option value="didn't tell">didn't tell</option>
+                        <option value="not tell">not tell</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>6. He spends money as if he __________ a billionaire.</p>
+                    <select id="q6">
+                        <option value="">Selecione</option>
+                        <option value="is">is</option>
+                        <option value="were">were</option>
+                        <option value="has been">has been</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>7. The manager insisted that the report __________ submitted today.</p>
+                    <select id="q7">
+                        <option value="">Selecione</option>
+                        <option value="is">is</option>
+                        <option value="was">was</option>
+                        <option value="be">be</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>8. I suggest that she __________ a specialist immediately.</p>
+                    <select id="q8">
+                        <option value="">Selecione</option>
+                        <option value="consult">consult</option>
+                        <option value="consults">consults</option>
+                        <option value="consulted">consulted</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>9. I wish I __________ speak five languages fluently.</p>
+                    <select id="q9">
+                        <option value="">Selecione</option>
+                        <option value="can">can</option>
+                        <option value="could">could</option>
+                        <option value="would">would</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>10. It is vital that he __________ late for the interview.</p>
+                    <select id="q10">
+                        <option value="">Selecione</option>
+                        <option value="doesn't be">doesn't be</option>
+                        <option value="isn't">isn't</option>
+                        <option value="not be">not be</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="checkAnswers" class="btn-check">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Respostas
+            </button>
+
+            <div class="result" id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        document.getElementById('checkAnswers').addEventListener('click', function() {
+            const answers = {
+                q1: 'knew',
+                q2: 'had accepted',
+                q3: 'would stop',
+                q4: 'thought',
+                q5: "didn't tell",
+                q6: 'were',
+                q7: 'be',
+                q8: 'consult',
+                q9: 'could',
+                q10: 'not be'
+            };
+
+            let correctCount = 0;
+            let resultHTML = '<h3>Resultado:</h3><ul>';
+
+            for (let i = 1; i <= 10; i++) {
+                const questionId = 'q' + i;
+                const userAnswer = document.getElementById(questionId).value;
+                const correctAnswer = answers[questionId];
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    resultHTML += `<li>Pergunta ${i}: ✓ Correto!</li>`;
+                } else {
+                    resultHTML += `<li>Pergunta ${i}: ✗ Incorreto. A resposta correta é "${correctAnswer}".</li>`;
+                }
+            }
+
+            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
+
+            const resultDiv = document.getElementById('result');
+
+            if (correctCount >= 8) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Excelente! Você domina o Unreal Past e o Subjuntivo Formal!</p>';
+            } else if (correctCount >= 5) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Bom trabalho! Revise os detalhes do subjuntivo e do Past Perfect.</p>';
+            } else {
+                resultDiv.className = 'result incorrect';
+                resultHTML += '<p>Revise os 3 padrões de "I wish" e tente novamente!</p>';
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = resultHTML;
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>
