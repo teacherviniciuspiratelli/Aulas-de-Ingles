@@ -3,917 +3,1205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RATHER em Inglês - Guia Completo</title>
+    <title>Rather em Inglês · Teacher Vinícius Piratelli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --muted: #525252;
+            --shadow: 4px 4px 0 var(--ink);
+            --shadow-sm: 3px 3px 0 var(--ink);
+            --shadow-lg: 5px 5px 0 var(--ink);
+        }
+
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-sizing: border-box;
         }
-        
+
         body {
-            background-color: #f5f7fa;
-            color: #333;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
             line-height: 1.6;
-            padding: 20px;
+            padding: 24px 16px 48px;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
-        
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.2px;
+        }
+
         .container {
-            max-width: 1200px;
+            max-width: 960px;
             margin: 0 auto;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
         }
-        
-        header {
-            background: linear-gradient(135deg, #e67e22, #d35400);
-            color: white;
-            padding: 30px 20px;
-            text-align: center;
+
+        /* ================= HERO / CABEÇALHO ================= */
+        .hero {
+            background-color: var(--yellow);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: var(--shadow-lg);
+            padding: 24px 28px 28px;
+            margin-bottom: 32px;
         }
-        
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-        
-        .content {
-            padding: 30px;
-        }
-        
-        section {
-            margin-bottom: 40px;
-        }
-        
-        h2 {
-            color: #e67e22;
-            border-bottom: 2px solid #eaeaea;
-            padding-bottom: 10px;
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
             margin-bottom: 20px;
         }
-        
-        h3 {
-            color: #2c3e50;
-            margin: 15px 0 10px 0;
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 9px 16px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        
-        .usage-card {
-            background-color: #f9f9f9;
-            border-left: 4px solid #e67e22;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 0 8px 8px 0;
-            transition: transform 0.3s;
+
+        .back-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
-        
-        .usage-card:hover {
-            transform: translateX(5px);
+
+        .back-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 var(--ink);
         }
-        
-        .usage-header {
+
+        .hero-controls {
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
-        
-        .usage-badge {
-            background-color: #e67e22;
-            color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            margin-right: 15px;
-            font-size: 1.1rem;
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--purple-bg);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 8px 14px;
+            border: 2.5px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: var(--shadow-sm);
         }
-        
-        .example {
-            background-color: #fef5e7;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-        }
-        
-        .example p {
-            margin-bottom: 10px;
-        }
-        
-        .highlight {
-            background-color: #f8c471;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-weight: bold;
-        }
-        
-        .structure {
-            background-color: #e8f6f3;
-            padding: 10px;
-            border-radius: 5px;
-            margin: 10px 0;
-            font-family: monospace;
-        }
-        
-        .exercise {
-            background-color: #fdf2e9;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-        
-        .question {
-            margin-bottom: 15px;
-            padding: 10px;
-            background-color: white;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        
-        select {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 100%;
-            margin-top: 5px;
-        }
-        
-        input[type="text"] {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 100%;
-            margin-top: 5px;
-        }
-        
-        button {
-            background-color: #e67e22;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
+
+        #themeSelect {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            background: var(--surface);
+            color: var(--ink);
+            padding: 8px 14px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
             cursor: pointer;
-            font-size: 1rem;
-            transition: background-color 0.3s;
-            margin-top: 10px;
+            outline: none;
         }
-        
-        button:hover {
-            background-color: #d35400;
+
+        .hero-title {
+            font-size: 2.35rem;
+            line-height: 1.15;
+            margin-bottom: 8px;
+            color: var(--ink);
         }
-        
-        .result {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 5px;
-            display: none;
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink);
+            opacity: 0.88;
         }
-        
-        .correct {
-            background-color: #e8f5e9;
-            color: #2e7d32;
-            border: 1px solid #c8e6c9;
+
+        /* ================= SEÇÕES DE ENSINO ================= */
+        .lesson-section {
+            background: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            padding: 26px;
+            margin-bottom: 28px;
         }
-        
-        .incorrect {
-            background-color: #ffebee;
-            color: #c62828;
-            border: 1px solid #ffcdd2;
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2.5px solid var(--ink);
         }
-        
-        .usage-grid {
+
+        .sec-badge {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            color: var(--ink);
+        }
+
+        .bg-green { background-color: var(--green-bg); }
+        .bg-blue { background-color: var(--blue-bg); }
+        .bg-purple { background-color: var(--purple-bg); }
+        .bg-pink { background-color: var(--pink-bg); }
+        .bg-orange { background-color: var(--orange-bg); }
+        .bg-yellow { background-color: var(--yellow); }
+
+        .section-header h2 {
+            font-size: 1.55rem;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 0.96rem;
+            color: var(--muted);
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .two-col {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 20px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
         }
-        
-        .usage-type-card {
-            background-color: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            border-top: 4px solid #e67e22;
+
+        .rule-card {
+            background: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
-        
-        .usage-type-card h3 {
-            color: #e67e22;
-            margin-bottom: 15px;
-            text-align: center;
+
+        .rule-card:last-child {
+            margin-bottom: 0;
         }
-        
-        .tip-box {
-            background-color: #e8f4f8;
-            border-left: 4px solid #3498db;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
+
+        .two-col .rule-card {
+            margin-bottom: 0;
         }
-        
-        .warning-box {
-            background-color: #fdebd0;
-            border-left: 4px solid #f39c12;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
+
+        .rule-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
-        
-        .comparison-table {
+
+        .rule-tag {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .rule-card h3 {
+            font-size: 1.18rem;
+            line-height: 1.25;
+        }
+
+        .formula-pill {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--ink);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 7px 14px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+        }
+
+        .formula-pill span {
+            color: var(--yellow);
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 11px;
+            padding: 13px 16px;
+            font-size: 0.94rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .info-card li::before {
+            content: "▸ ";
+            font-weight: 800;
+            color: var(--purple-strong);
+        }
+
+        .info-card .pt {
+            color: var(--muted);
+            font-style: italic;
+            font-size: 0.88rem;
+        }
+
+        .note-box {
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: 3px 3px 0 var(--ink);
+            font-size: 0.93rem;
+        }
+
+        .note-box h3 {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .note-box p + p,
+        .note-box .info-card {
+            margin-top: 8px;
+        }
+
+        .highlight {
+            background: var(--yellow);
+            color: var(--ink);
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+        }
+
+        .highlight-purple {
+            background: var(--purple-bg);
+            color: var(--ink);
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+        }
+
+        .badge-ok {
+            display: inline-block;
+            background: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            margin-left: 4px;
+        }
+
+        .badge-err {
+            display: inline-block;
+            background: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            margin-left: 4px;
+        }
+
+        /* ================= TABELA ================= */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            margin-top: 18px;
+        }
+
+        table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-size: 0.92rem;
+            background: var(--surface);
         }
-        
-        .comparison-table th {
-            background-color: #e67e22;
-            color: white;
-            padding: 12px;
+
+        th {
+            background: var(--purple-bg);
+            color: var(--ink);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
             text-align: left;
+            padding: 12px 14px;
+            border-bottom: 2.5px solid var(--ink);
+            border-right: 2px solid var(--ink);
         }
-        
-        .comparison-table td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
+
+        th:last-child, td:last-child {
+            border-right: none;
         }
-        
-        .comparison-table tr:nth-child(even) {
-            background-color: #f9f9f9;
+
+        td {
+            padding: 11px 14px;
+            border-bottom: 2px solid var(--ink);
+            border-right: 2px solid var(--ink);
+            vertical-align: middle;
         }
-        
-        .visual-guide {
-            background: linear-gradient(135deg, #fef5e7, #fdebd0);
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
+
+        tr:last-child td {
+            border-bottom: none;
         }
-        
-        .visual-guide h3 {
-            text-align: center;
-            margin-bottom: 15px;
+
+        tbody tr:nth-child(even) {
+            background: var(--bg);
         }
-        
+
+        /* ================= VÍDEO 16:9 ================= */
+        .video-wrap {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border: 3px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            background: #000000;
+        }
+
+        .video-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ================= EXERCÍCIOS (PADRÃO C1–C2) ================= */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .exercise-card {
+            background: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            transition: background-color 0.2s ease;
+        }
+
+        .exercise-card.is-correct {
+            background: var(--green-bg);
+        }
+
+        .exercise-card.is-wrong {
+            background: var(--pink-bg);
+        }
+
+        .exercise-card label {
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: var(--yellow);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            border-radius: 7px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.85rem;
+            margin-right: 6px;
+        }
+
+        .exercise-card select {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            width: 100%;
+            padding: 10px 12px;
+            border: 2.5px solid var(--ink);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .exercise-card select:focus {
+            box-shadow: 3px 3px 0 var(--purple-strong);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 0.96rem;
+            padding: 12px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--ink);
+        }
+
+        .btn-reset {
+            background: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .result {
+            display: none;
+            margin-top: 22px;
+            padding: 20px 22px;
+            border: 3px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result.correct {
+            background: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .result.partial {
+            background: var(--yellow);
+            color: var(--ink);
+        }
+
+        .result.incorrect {
+            background: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .result-score {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.45rem;
+            margin-bottom: 6px;
+        }
+
+        .result-msg {
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .result-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .result-list li {
+            background: var(--surface);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            line-height: 1.4;
+        }
+
+        .result-list li .status-ok {
+            font-weight: 800;
+            color: var(--green-strong);
+        }
+
+        .result-list li .status-err {
+            font-weight: 800;
+            color: var(--pink-strong);
+        }
+
+        .result-list li .exp {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        /* ================= RODAPÉ ================= */
         footer {
             text-align: center;
-            padding: 20px;
-            background-color: #f1f1f1;
-            color: #666;
+            font-weight: 700;
             font-size: 0.9rem;
+            color: var(--muted);
+            padding: 18px 12px 8px;
+            border-top: 2.5px solid var(--ink);
         }
-        
-        .formula-box {
-            background-color: #2c3e50;
-            color: white;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 10px 0;
-            font-family: monospace;
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFDF8;
+            --ink: #2B241D;
+            --muted: #635547;
+            --yellow: #F2D388;
+            --green-bg: #DCEAD7;
+            --green-strong: #2E7D32;
+            --blue-bg: #D8E6F2;
+            --purple-bg: #E5DDF0;
+            --purple-strong: #5B3E8C;
+            --pink-bg: #F2DCDC;
+            --pink-strong: #B71C1C;
+            --orange-bg: #F4E4CE;
+            --coral: #C95B5B;
         }
-        
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121212;
+            --surface: #1E1E1E;
+            --ink: #F5F5F5;
+            --muted: #B8B8B8;
+            --yellow: #EAB308;
+            --coral: #EF4444;
+            --green-bg: #14532D;
+            --green-strong: #34D399;
+            --blue-bg: #1E3A8A;
+            --purple-bg: #4C1D95;
+            --purple-strong: #C4B5FD;
+            --pink-bg: #881337;
+            --pink-strong: #FB7185;
+            --orange-bg: #7C2D12;
+            --shadow: 4px 4px 0 #000000;
+            --shadow-sm: 3px 3px 0 #000000;
+            --shadow-lg: 5px 5px 0 #000000;
+        }
+
+        body.dark-mode .hero,
+        body.dark-mode .hero-title,
+        body.dark-mode .hero-subtitle,
+        body.dark-mode .highlight,
+        body.dark-mode .btn-primary,
+        body.dark-mode .q-num,
+        body.dark-mode .result.partial {
+            color: #121212;
+        }
+
+        body.dark-mode .back-btn,
+        body.dark-mode #themeSelect {
+            background: #1E1E1E;
+            color: #F5F5F5;
+            border-color: #121212;
+        }
+
+        body.dark-mode .level-pill {
+            color: #F5F5F5;
+            border-color: #121212;
+        }
+
+        body.dark-mode .formula-pill {
+            background: #000000;
+            color: #FFFFFF;
+            border-color: var(--ink);
+        }
+
+        /* ================= RESPONSIVIDADE ================= */
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-            
-            .content {
+            .hero {
                 padding: 20px;
             }
-            
-            .usage-grid {
+            .hero-title {
+                font-size: 1.9rem;
+            }
+            .lesson-section {
+                padding: 20px;
+            }
+            .two-col,
+            .exercise-grid,
+            .result-list {
                 grid-template-columns: 1fr;
             }
-            
-            .comparison-table {
-                font-size: 0.9rem;
+            .section-header h2 {
+                font-size: 1.35rem;
             }
         }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
 
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
+        @media (max-width: 480px) {
+            body {
+                padding: 14px 10px 36px;
+            }
+            .hero-top {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero-controls {
+                justify-content: space-between;
+            }
+            .hero-title {
+                font-size: 1.65rem;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            th, td {
+                padding: 9px 10px;
+                font-size: 0.84rem;
+            }
         }
-        
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.dark-mode table tr, body.dark-mode tbody tr { background-color: #1e1e1e; }
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) - CORREÇÃO DE CONTRASTE */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        body.dark-mode .negative, body.dark-mode .negative-word { background-color: rgba(255, 82, 82, 0.2); color: #ff5252; }
-        
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.reading-mode table tr, body.reading-mode tbody tr { background-color: #FFFCF5; }
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) */
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        body.reading-mode .negative, body.reading-mode .negative-word { background-color: rgba(192, 57, 43, 0.1); color: #c0392b; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+    </style>
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>RATHER EM INGLÊS</h1>
-            <p class="subtitle">Guia Completo - Todos os Usos e Estruturas</p>
+        <!-- ==================== HERO ==================== -->
+        <header class="hero">
+            <div class="hero-top">
+                <a href="../index.html" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar para o Portal
+                </a>
+                <div class="hero-controls">
+                    <span class="level-pill">
+                        <i class="fa-solid fa-layer-group"></i> C1–C2 · Avançado
+                    </span>
+                    <select id="themeSelect" aria-label="Selecionar tema" onchange="changeTheme(this.value)">
+                        <option value="light">☀️ Modo Claro</option>
+                        <option value="reading">📖 Modo Leitura</option>
+                        <option value="dark">🌙 Modo Escuro</option>
+                    </select>
+                </div>
+            </div>
+            <h1 class="hero-title"><i class="fa-solid fa-sliders"></i> Rather em Inglês</h1>
+            <p class="hero-subtitle">Guia completo de todos os usos — preferência, grau, correção, comparação e nuances formais.</p>
         </header>
-        
-        <div class="content">
-            <section id="introduction">
+
+        <!-- ==================== SEÇÃO 1: VISÃO GERAL ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-yellow"><i class="fa-solid fa-compass"></i></div>
                 <h2>O que é RATHER?</h2>
-                <p><strong>Rather</strong> é uma palavra versátil em inglês que pode expressar <strong>preferência, grau, correção</strong> e outros significados. É frequentemente confundida pelos estudantes, mas com prática, seu uso se torna natural.</p>
-                
-                <div class="example">
-                    <p>• I would <span class="highlight">rather</span> stay home. (Prefiro ficar em casa)</p>
-                    <p>• It's <span class="highlight">rather</span> cold today. (Está um tanto frio hoje)</p>
-                    <p>• Or <span class="highlight">rather</span>, let me explain better. (Ou melhor, deixe-me explicar melhor)</p>
-                </div>
-            </section>
+            </div>
+            <p class="section-desc">
+                <strong>Rather</strong> é uma das palavras mais versáteis do inglês avançado. Dependendo da estrutura, ela expressa <strong>preferência</strong>, <strong>grau/intensidade</strong>, <strong>correção</strong> ou <strong>contraste</strong>.
+            </p>
+            <div class="info-card">
+                <ul>
+                    <li>I would <span class="highlight">rather</span> stay home. <span class="pt">(Prefiro ficar em casa — preferência)</span></li>
+                    <li>It's <span class="highlight-purple">rather</span> cold today. <span class="pt">(Está um tanto frio hoje — grau)</span></li>
+                    <li>Or <span class="highlight">rather</span>, let me explain better. <span class="pt">(Ou melhor, deixe-me explicar melhor — correção)</span></li>
+                </ul>
+            </div>
+        </section>
 
-            <section id="preference">
-                <h2>1. RATHER para PREFERÊNCIA</h2>
-                
-                <div class="usage-card">
-                    <div class="usage-header">
-                        <div class="usage-badge">WOULD RATHER</div>
-                        <h3>Expressando preferência entre opções</h3>
-                    </div>
-                    
-                    <div class="formula-box">
-                        WOULD RATHER + VERBO (forma base)
-                    </div>
-                    
-                    <div class="example">
-                        <p>• I <span class="highlight">would rather go</span> to the beach than stay home.</p>
-                        <p>• She <span class="highlight">would rather study</span> English than math.</p>
-                        <p>• We <span class="highlight">would rather not wait</span> any longer.</p>
-                    </div>
-                    
-                    <div class="tip-box">
-                        <h3>🎯 Forma Negativa</h3>
-                        <p>Usamos <strong>WOULD RATHER NOT</strong> para preferências negativas:</p>
-                        <div class="example">
-                            <p>• I <span class="highlight">would rather not go</span> to the party.</p>
-                            <p>• He <span class="highlight">would rather not talk</span> about it.</p>
-                        </div>
-                    </div>
-                </div>
+        <!-- ==================== SEÇÃO 2: PREFERÊNCIA ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-orange"><i class="fa-solid fa-heart"></i></div>
+                <h2>1. RATHER para Preferência</h2>
+            </div>
 
-                <div class="usage-card">
-                    <div class="usage-header">
-                        <div class="usage-badge">WOULD RATHER + THAT</div>
-                        <h3>Preferência sobre ações de outras pessoas</h3>
-                    </div>
-                    
-                    <div class="formula-box">
-                        WOULD RATHER + THAT + SUJEITO + VERBO (passado simples)
-                    </div>
-                    
-                    <div class="example">
-                        <p>• I <span class="highlight">would rather that you came</span> earlier.</p>
-                        <p>• She <span class="highlight">would rather that he studied</span> more.</p>
-                        <p>• We <span class="highlight">would rather that they didn't know</span> about this.</p>
-                    </div>
-                    
-                    <div class="warning-box">
-                        <h3>⚠️ Atenção ao tempo verbal!</h3>
-                        <p>Mesmo falando do presente ou futuro, usamos o <strong>passado simples</strong> após "that":</p>
-                        <div class="example">
-                            <p>• I'd rather you <span class="highlight">came</span> now. (não "come")</p>
-                            <p>• She'd rather he <span class="highlight">called</span> tomorrow. (não "calls")</p>
-                        </div>
-                    </div>
+            <div class="rule-card">
+                <div class="rule-card-header">
+                    <span class="rule-tag bg-yellow">WOULD RATHER</span>
+                    <h3>Preferência pessoal (mesmo sujeito)</h3>
                 </div>
-            </section>
+                <div class="formula-pill"><span>WOULD RATHER</span> + verbo na forma base (sem "to")</div>
+                <div class="info-card">
+                    <ul>
+                        <li>I <span class="highlight">would rather go</span> to the beach than stay home.</li>
+                        <li>She <span class="highlight">'d rather study</span> English than math.</li>
+                        <li>We <span class="highlight">would rather not wait</span> any longer.</li>
+                    </ul>
+                </div>
+                <div class="note-box bg-blue">
+                    <h3><i class="fa-solid fa-ban"></i> Forma Negativa &amp; Contração</h3>
+                    <p>Negue colocando <strong>not</strong> logo após <em>rather</em> (<code>would rather not + verbo</code>). Na fala natural, <em>would</em> quase sempre contrai para <strong>'d</strong> (<em>I'd rather</em>, <em>She'd rather</em>).</p>
+                </div>
+            </div>
 
-            <section id="degree">
-                <h2>2. RATHER para GRAU/INTENSIDADE</h2>
-                
-                <div class="usage-card">
-                    <div class="usage-header">
-                        <div class="usage-badge">RATHER + ADJETIVO/ADVÉRBIO</div>
-                        <h3>Significando "um tanto", "bastante" ou "um pouco"</h3>
-                    </div>
-                    
-                    <p>Neste uso, <strong>rather</strong> é similar a "quite", "fairly" ou "somewhat".</p>
-                    
-                    <div class="example">
-                        <p>• The movie was <span class="highlight">rather interesting</span>.</p>
-                        <p>• She speaks English <span class="highlight">rather well</span>.</p>
-                        <p>• It's <span class="highlight">rather difficult</span> to explain.</p>
-                        <p>• He arrived <span class="highlight">rather late</span>.</p>
-                    </div>
-                    
-                    <div class="tip-box">
-                        <h3>🎯 Posição na Frase</h3>
-                        <p><strong>Rather</strong> geralmente vem antes do adjetivo/advérbio que modifica:</p>
-                        <div class="example">
-                            <p>• It's <span class="highlight">rather cold</span> today. (✓)</p>
-                            <p>• It's cold rather today. (✗)</p>
-                        </div>
-                    </div>
+            <div class="rule-card">
+                <div class="rule-card-header">
+                    <span class="rule-tag bg-purple">WOULD RATHER + SUJEITO</span>
+                    <h3>Preferência sobre a ação de outra pessoa</h3>
                 </div>
-            </section>
+                <div class="formula-pill"><span>WOULD RATHER</span> + (that) + sujeito + <span>Past Simple</span></div>
+                <div class="info-card">
+                    <ul>
+                        <li>I<span class="highlight-purple">'d rather you came</span> earlier. <span class="pt">("that" é opcional e normalmente omitido)</span></li>
+                        <li>She <span class="highlight-purple">would rather (that) he studied</span> more.</li>
+                        <li>We<span class="highlight-purple">'d rather they didn't know</span> about this.</li>
+                    </ul>
+                </div>
+                <div class="note-box bg-pink">
+                    <h3><i class="fa-solid fa-triangle-exclamation"></i> Atenção ao Tempo Verbal (Unreal Past)</h3>
+                    <p>Mesmo falando do <strong>presente ou futuro</strong>, o verbo seguinte vai para o <strong>Past Simple</strong>: <em>I'd rather you <strong>came</strong> tomorrow</em> (não <em>come</em>).</p>
+                    <p>Se a preferência for sobre algo que <strong>já aconteceu no passado</strong>, use <strong>Past Perfect</strong>: <em>I'd rather you <strong>hadn't told</strong> him yesterday.</em></p>
+                </div>
+            </div>
+        </section>
 
-            <section id="correction">
-                <h2>3. RATHER para CORREÇÃO</h2>
-                
-                <div class="usage-card">
-                    <div class="usage-header">
-                        <div class="usage-badge">OR RATHER</div>
-                        <h3>Corrigindo ou especificando algo dito anteriormente</h3>
-                    </div>
-                    
-                    <p>Usado quando queremos corrigir ou ser mais precisos sobre algo que acabamos de dizer.</p>
-                    
-                    <div class="example">
-                        <p>• I'll see you tomorrow - <span class="highlight">or rather</span>, on Friday.</p>
-                        <p>• She's a doctor, <span class="highlight">or rather</span>, a surgeon.</p>
-                        <p>• We need to leave at 5, <span class="highlight">or rather</span>, 5:15.</p>
-                        <p>• I live in Tokyo, <span class="highlight">or rather</span>, just outside Tokyo.</p>
-                    </div>
-                </div>
-            </section>
+        <!-- ==================== SEÇÃO 3: GRAU, CORREÇÃO E COMPARAÇÃO ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-blue"><i class="fa-solid fa-arrows-left-right"></i></div>
+                <h2>2. Grau, Correção e Comparação</h2>
+            </div>
 
-            <section id="comparison">
-                <h2>4. RATHER THAN - Comparações e Preferências</h2>
-                
-                <div class="usage-card">
-                    <div class="usage-header">
-                        <div class="usage-badge">RATHER THAN</div>
-                        <h3>Indicando preferência entre duas opções</h3>
-                    </div>
-                    
-                    <div class="example">
-                        <p>• I prefer tea <span class="highlight">rather than</span> coffee.</p>
-                        <p>• She chose to study <span class="highlight">rather than</span> go out.</p>
-                        <p>• We decided to walk <span class="highlight">rather than</span> take the bus.</p>
-                        <p>• He would help <span class="highlight">rather than</span> criticize.</p>
-                    </div>
-                    
-                    <div class="tip-box">
-                        <h3>🎯 Estrutura Paralela</h3>
-                        <p>Após "rather than", usamos a mesma forma verbal que vem antes:</p>
-                        <div class="example">
-                            <p>• I prefer <span class="highlight">to read</span> rather than <span class="highlight">to watch</span> TV.</p>
-                            <p>• She likes <span class="highlight">swimming</span> rather than <span class="highlight">running</span>.</p>
-                        </div>
-                    </div>
+            <div class="rule-card">
+                <div class="rule-card-header">
+                    <span class="rule-tag bg-blue">RATHER + ADJ / ADV</span>
+                    <h3>Grau ou intensidade ("um tanto", "bastante")</h3>
                 </div>
-            </section>
+                <p>Semelhante a <em>quite</em>, <em>fairly</em> ou <em>somewhat</em> — frequentemente usado para suavizar críticas ou adjetivos negativos.</p>
+                <div class="info-card">
+                    <ul>
+                        <li>The movie was <span class="highlight">rather interesting</span>.</li>
+                        <li>She speaks English <span class="highlight">rather well</span>.</li>
+                        <li>It's <span class="highlight">rather difficult</span> to explain.</li>
+                        <li>It's <span class="highlight">rather cold</span> today. <span class="badge-ok">✓</span> &nbsp;/&nbsp; It's cold rather today. <span class="badge-err">✗</span></li>
+                    </ul>
+                </div>
+            </div>
 
-            <section id="formal">
-                <h2>5. Usos Formais de RATHER</h2>
-                
-                <div class="usage-grid">
-                    <div class="usage-type-card">
-                        <h3>RATHER + Verbo</h3>
-                        <p>Em contextos formais, significa "preferir":</p>
-                        <div class="example">
-                            <p>• I <span class="highlight">rather think</span> you're right.</p>
-                            <p>• We <span class="highlight">rather suspect</span> something is wrong.</p>
-                            <p>• He <span class="highlight">rather enjoys</span> classical music.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="usage-type-card">
-                        <h3>HAD RATHER</h3>
-                        <p>Forma mais formal e menos comum que "would rather":</p>
-                        <div class="example">
-                            <p>• I <span class="highlight">had rather</span> not say.</p>
-                            <p>• We <span class="highlight">had rather</span> you didn't know.</p>
-                            <p>• She <span class="highlight">had rather</span> stay home.</p>
-                        </div>
-                    </div>
+            <div class="rule-card">
+                <div class="rule-card-header">
+                    <span class="rule-tag bg-green">OR RATHER</span>
+                    <h3>Correção ou precisão ("ou melhor")</h3>
                 </div>
-            </section>
+                <p>Usado para corrigir ou refinar algo que você acabou de dizer.</p>
+                <div class="info-card">
+                    <ul>
+                        <li>I'll see you tomorrow — <span class="highlight">or rather</span>, on Friday.</li>
+                        <li>She's a doctor, <span class="highlight">or rather</span>, a surgeon.</li>
+                        <li>I live in Tokyo, <span class="highlight">or rather</span>, just outside Tokyo.</li>
+                    </ul>
+                </div>
+            </div>
 
-            <section id="common-mistakes">
-                <h2>Erros Comuns e Dicas</h2>
-                
-                <div class="warning-box">
-                    <h3>⚠️ RATHER vs. PREFER</h3>
-                    <p>Não confunda as estruturas:</p>
-                    <div class="example">
-                        <p>• I <span class="highlight">would rather drink</span> tea. (✓)</p>
-                        <p>• I <span class="highlight">would rather to drink</span> tea. (✗)</p>
-                        <p>• I <span class="highlight">prefer to drink</span> tea. (✓)</p>
-                        <p>• I <span class="highlight">prefer drink</span> tea. (✗)</p>
-                    </div>
+            <div class="rule-card">
+                <div class="rule-card-header">
+                    <span class="rule-tag bg-purple">RATHER THAN</span>
+                    <h3>Comparação e preferência ("em vez de")</h3>
                 </div>
-                
-                <div class="tip-box">
-                    <h3>🎯 Contração Comum</h3>
-                    <p>"Would rather" frequentemente é contraído na fala informal:</p>
-                    <div class="example">
-                        <p>• I <span class="highlight">would rather</span> → I<span class="highlight">'d rather</span></p>
-                        <p>• She <span class="highlight">would rather</span> → She<span class="highlight">'d rather</span></p>
-                        <p>• We <span class="highlight">would rather</span> → We<span class="highlight">'d rather</span></p>
+                <div class="info-card">
+                    <ul>
+                        <li>I'll have tea <span class="highlight-purple">rather than</span> coffee.</li>
+                        <li>She chose to study <span class="highlight-purple">rather than</span> go out.</li>
+                        <li>We decided to walk <span class="highlight-purple">rather than</span> take the bus.</li>
+                    </ul>
+                </div>
+                <div class="note-box bg-green">
+                    <h3><i class="fa-solid fa-equals"></i> Paralelismo Verbal</h3>
+                    <p>Mantenha a estrutura equilibrada antes e depois de <em>rather than</em>: <em>She likes <strong>swimming</strong> rather than <strong>running</strong></em> / <em>I'd prefer <strong>to read</strong> rather than <strong>(to) watch</strong> TV.</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 4: USOS FORMAIS & ERROS COMUNS ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-purple"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h2>3. Nuances Formais &amp; Erros Comuns</h2>
+            </div>
+
+            <div class="two-col" style="margin-bottom: 18px;">
+                <div class="rule-card">
+                    <div class="rule-card-header">
+                        <span class="rule-tag bg-purple">RATHER + VERBO</span>
+                        <h3>Atenuador formal / britânico</h3>
+                    </div>
+                    <p>Antes de verbos de opinião ou sentimento, <em>rather</em> suaviza a afirmação (equivalente a <strong>"tendo a"</strong>, <strong>"meio que"</strong> ou <strong>"até que"</strong>):</p>
+                    <div class="info-card">
+                        <ul>
+                            <li>I <span class="highlight-purple">rather think</span> you're right. <span class="pt">(Tendo a achar que...)</span></li>
+                            <li>We <span class="highlight-purple">rather suspect</span> something is wrong.</li>
+                            <li>He <span class="highlight-purple">rather enjoys</span> classical music.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <div class="visual-guide">
-                    <h3>📚 Resumo das Estruturas do RATHER</h3>
-                    <table class="comparison-table">
-                        <thead>
-                            <tr>
-                                <th>Estrutura</th>
-                                <th>Significado</th>
-                                <th>Exemplo</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>would rather + verbo</strong></td>
-                                <td>Preferência pessoal</td>
-                                <td>I'd rather go home.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>would rather + that + passado</strong></td>
-                                <td>Preferência sobre outros</td>
-                                <td>I'd rather that you came.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>rather + adjetivo</strong></td>
-                                <td>Grau/intensidade</td>
-                                <td>It's rather cold.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>or rather</strong></td>
-                                <td>Correção</td>
-                                <td>On Monday, or rather Tuesday.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>rather than</strong></td>
-                                <td>Comparação</td>
-                                <td>Tea rather than coffee.</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="rule-card">
+                    <div class="rule-card-header">
+                        <span class="rule-tag bg-orange">WOULD RATHER vs. PREFER</span>
+                        <h3>Não misture as estruturas!</h3>
+                    </div>
+                    <p><em>Would rather</em> nunca leva <strong>to</strong> antes do verbo; já <em>prefer</em> exige <strong>to</strong> (ou <em>-ing</em>):</p>
+                    <div class="info-card">
+                        <ul>
+                            <li>I <span class="highlight">would rather drink</span> tea. <span class="badge-ok">✓</span></li>
+                            <li>I would rather to drink tea. <span class="badge-err">✗</span></li>
+                            <li>I <span class="highlight">prefer to drink</span> tea. <span class="badge-ok">✓</span></li>
+                            <li>I prefer drink tea. <span class="badge-err">✗</span></li>
+                        </ul>
+                    </div>
                 </div>
-            </section>
-   <!-- SECÇÃO DE VÍDEO / MÚSICA -->
-    <div class="teaching-section">
-        <h2>🎵 Ouça e Pratique</h2>
-        <p class="subtitle" style="margin-bottom: 15px;">Aperte o play para ouvir a música com o vocabulário desta aula.</p>
-        
-        <div class="grammar-box" style="padding: 20px;">
-            <!-- Player configurado para vídeo do YouTube no formato horizontal (16:9) -->
-            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-                <iframe 
-                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
-                    src="https://www.youtube.com/embed/EbbDR9RyxiE?si=MP1Uxsr3tmi9H7kB" 
-                    title="YouTube video player" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Estrutura</th>
+                            <th>Função / Sentido</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>would rather + base verb</strong></td>
+                            <td>Preferência pessoal</td>
+                            <td>I'd <span class="highlight">rather</span> go home.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>would rather + sujeito + passado</strong></td>
+                            <td>Preferência sobre outra pessoa</td>
+                            <td>I'd <span class="highlight-purple">rather</span> you came early.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>rather + adjetivo / advérbio</strong></td>
+                            <td>Grau / intensidade</td>
+                            <td>It's <span class="highlight">rather</span> cold.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>or rather</strong></td>
+                            <td>Correção / precisão</td>
+                            <td>On Monday, <span class="highlight">or rather</span>, Tuesday.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>rather than</strong></td>
+                            <td>Contraste ("em vez de")</td>
+                            <td>Tea <span class="highlight-purple">rather than</span> coffee.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 5: MÚSICA / VÍDEO ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-pink"><i class="fa-solid fa-music"></i></div>
+                <h2>Ouça e Pratique</h2>
+            </div>
+            <p class="section-desc">Aperte o play para ouvir a música e fixar os diferentes usos de <strong>Rather</strong> em contexto.</p>
+            <div class="video-wrap">
+                <iframe
+                    src="https://www.youtube.com/embed/EbbDR9RyxiE?si=MP1Uxsr3tmi9H7kB"
+                    title="Rather em Inglês - Música da Aula"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowfullscreen>
                 </iframe>
             </div>
-        </div>
-    </div>
-            <section id="practice">
-                <h2>Exercícios Práticos</h2>
-                <p>Complete as frases com a forma correta:</p>
-                
-                <div class="exercise">
-                    <div class="question">
-                        <p>1. I would __________ stay home tonight.</p>
-                        <select id="q1">
-                            <option value="">Selecione</option>
-                            <option value="rather">rather</option>
-                            <option value="prefer">prefer</option>
-                            <option value="better">better</option>
-                            <option value="more">more</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>2. She'd rather that you __________ earlier.</p>
-                        <select id="q2">
-                            <option value="">Selecione</option>
-                            <option value="come">come</option>
-                            <option value="came">came</option>
-                            <option value="coming">coming</option>
-                            <option value="to come">to come</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>3. This coffee is __________ strong.</p>
-                        <select id="q3">
-                            <option value="">Selecione</option>
-                            <option value="rather">rather</option>
-                            <option value="would rather">would rather</option>
-                            <option value="rather than">rather than</option>
-                            <option value="or rather">or rather</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>4. I prefer tea __________ coffee.</p>
-                        <select id="q4">
-                            <option value="">Selecione</option>
-                            <option value="rather">rather</option>
-                            <option value="would rather">would rather</option>
-                            <option value="rather than">rather than</option>
-                            <option value="or rather">or rather</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>5. Let's meet on Monday - __________, Tuesday.</p>
-                        <select id="q5">
-                            <option value="">Selecione</option>
-                            <option value="rather">rather</option>
-                            <option value="would rather">would rather</option>
-                            <option value="rather than">rather than</option>
-                            <option value="or rather">or rather</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>6. They'd rather __________ to the beach.</p>
-                        <select id="q6">
-                            <option value="">Selecione</option>
-                            <option value="go">go</option>
-                            <option value="to go">to go</option>
-                            <option value="going">going</option>
-                            <option value="went">went</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>7. I'd rather you __________ me the truth.</p>
-                        <select id="q7">
-                            <option value="">Selecione</option>
-                            <option value="tell">tell</option>
-                            <option value="told">told</option>
-                            <option value="telling">telling</option>
-                            <option value="to tell">to tell</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>8. She speaks __________ quickly for me to understand.</p>
-                        <select id="q8">
-                            <option value="">Selecione</option>
-                            <option value="rather">rather</option>
-                            <option value="would rather">would rather</option>
-                            <option value="rather than">rather than</option>
-                            <option value="or rather">or rather</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>9. We'd rather __________ about this now.</p>
-                        <select id="q9">
-                            <option value="">Selecione</option>
-                            <option value="not talk">not talk</option>
-                            <option value="not to talk">not to talk</option>
-                            <option value="not talking">not talking</option>
-                            <option value="don't talk">don't talk</option>
-                        </select>
-                    </div>
-                    
-                    <div class="question">
-                        <p>10. He chose to walk __________ drive.</p>
-                        <select id="q10">
-                            <option value="">Selecione</option>
-                            <option value="rather">rather</option>
-                            <option value="would rather">would rather</option>
-                            <option value="rather than">rather than</option>
-                            <option value="or rather">or rather</option>
-                        </select>
-                    </div>
-                    
-                    <button id="checkAnswers">Verificar Respostas</button>
-                    
-                    <div class="result" id="result">
-                        <!-- Resultado será inserido aqui -->
-                    </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 6: EXERCÍCIOS (PADRÃO C1–C2) ==================== -->
+        <section class="lesson-section" id="practice">
+            <div class="section-header">
+                <div class="sec-badge bg-green"><i class="fa-solid fa-pen-ruler"></i></div>
+                <h2>Prática Guiada (10 Questões)</h2>
+            </div>
+            <p class="section-desc">Selecione a opção correta para completar cada frase e confira o gabarito detalhado.</p>
+
+            <div class="exercise-grid">
+                <div class="exercise-card" id="card-q1">
+                    <label for="q1"><span class="q-num">1</span> I would __________ stay home tonight.</label>
+                    <select id="q1">
+                        <option value="">Selecione...</option>
+                        <option value="rather">rather</option>
+                        <option value="prefer">prefer</option>
+                        <option value="better">better</option>
+                        <option value="more">more</option>
+                    </select>
                 </div>
-            </section>
-        </div>
-        
+
+                <div class="exercise-card" id="card-q2">
+                    <label for="q2"><span class="q-num">2</span> She'd rather that you __________ earlier.</label>
+                    <select id="q2">
+                        <option value="">Selecione...</option>
+                        <option value="come">come</option>
+                        <option value="came">came</option>
+                        <option value="coming">coming</option>
+                        <option value="to come">to come</option>
+                    </select>
+                </div>
+
+                <div class="exercise-card" id="card-q3">
+                    <label for="q3"><span class="q-num">3</span> This coffee is __________ strong.</label>
+                    <select id="q3">
+                        <option value="">Selecione...</option>
+                        <option value="rather">rather</option>
+                        <option value="would rather">would rather</option>
+                        <option value="rather than">rather than</option>
+                        <option value="or rather">or rather</option>
+                    </select>
+                </div>
+
+                <div class="exercise-card" id="card-q4">
+                    <label for="q4"><span class="q-num">4</span> I'll have tea __________ coffee, please.</label>
+                    <select id="q4">
+                        <option value="">Selecione...</option>
+                        <option value="rather">rather</option>
+                        <option value="would rather">would rather</option>
+                        <option value="rather than">rather than</option>
+                        <option value="or rather">or rather</option>
+                    </select>
+                </div>
+
+                <div class="exercise-card" id="card-q5">
+                    <label for="q5"><span class="q-num">5</span> Let's meet on Monday — __________, Tuesday.</label>
+                    <select id="q5">
+                        <option value="">Selecione...</option>
+                        <option value="rather">rather</option>
+                        <option value="would rather">would rather</option>
+                        <option value="rather than">rather than</option>
+                        <option value="or rather">or rather</option>
+                    </select>
+                </div>
+
+                <div class="exercise-card" id="card-q6">
+                    <label for="q6"><span class="q-num">6</span> They'd rather __________ to the beach.</label>
+                    <select id="q6">
+                        <option value="">Selecione...</option>
+                        <option value="go">go</option>
+                        <option value="to go">to go</option>
+                        <option value="going">going</option>
+                        <option value="went">went</option>
+                    </select>
+                </div>
+
+                <div class="exercise-card" id="card-q7">
+                    <label for="q7"><span class="q-num">7</span> I'd rather you __________ me the truth.</label>
+                    <select id="q7">
+                        <option value="">Selecione...</option>
+                        <option value="tell">tell</option>
+                        <option value="told">told</option>
+                        <option value="telling">telling</option>
+                        <option value="to tell">to tell</option>
+                    </select>
+                </div>
+
+                <div class="exercise-card" id="card-q8">
+                    <label for="q8"><span class="q-num">8</span> She speaks __________ quickly for me to understand.</label>
+                    <select id="q8">
+                        <option value="">Selecione...</option>
+                        <option value="rather">rather</option>
+                        <option value="would rather">would rather</option>
+                        <option value="rather than">rather than</option>
+                        <option value="or rather">or rather</option>
+                    </select>
+                </div>
+
+                <div class="exercise-card" id="card-q9">
+                    <label for="q9"><span class="q-num">9</span> We'd rather __________ about this now.</label>
+                    <select id="q9">
+                        <option value="">Selecione...</option>
+                        <option value="not talk">not talk</option>
+                        <option value="not to talk">not to talk</option>
+                        <option value="not talking">not talking</option>
+                        <option value="don't talk">don't talk</option>
+                    </select>
+                </div>
+
+                <div class="exercise-card" id="card-q10">
+                    <label for="q10"><span class="q-num">10</span> He chose to walk __________ drive.</label>
+                    <select id="q10">
+                        <option value="">Selecione...</option>
+                        <option value="rather">rather</option>
+                        <option value="would rather">would rather</option>
+                        <option value="rather than">rather than</option>
+                        <option value="or rather">or rather</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" id="checkAnswers">
+                    <i class="fa-solid fa-circle-check"></i> Verificar Respostas
+                </button>
+                <button class="btn btn-reset" id="resetAnswers" type="button">
+                    <i class="fa-solid fa-rotate-left"></i> Resetar
+                </button>
+            </div>
+
+            <div class="result" id="result" aria-live="polite"></div>
+        </section>
+
+        <!-- ==================== RODAPÉ ==================== -->
         <footer>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
+            Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
         </footer>
     </div>
 
     <script>
-        document.getElementById('checkAnswers').addEventListener('click', function() {
-            const answers = {
-                q1: 'rather',
-                q2: 'came',
-                q3: 'rather',
-                q4: 'rather than',
-                q5: 'or rather',
-                q6: 'go',
-                q7: 'told',
-                q8: 'rather',
-                q9: 'not talk',
-                q10: 'rather than'
-            };
-            
-            let correctCount = 0;
-            let resultHTML = '<h3>Resultado:</h3><ul>';
-            
-            for (let i = 1; i <= 10; i++) {
-                const questionId = 'q' + i;
-                const userAnswer = document.getElementById(questionId).value;
-                const correctAnswer = answers[questionId];
-                
-                if (userAnswer === correctAnswer) {
-                    correctCount++;
-                    resultHTML += `<li>Pergunta ${i}: <span style="color: green;">✓ Correto!</span></li>`;
-                } else {
-                    resultHTML += `<li>Pergunta ${i}: <span style="color: red;">✗ Incorreto. A resposta correta é "${correctAnswer}".</span></li>`;
-                }
-            }
-            
-            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
-            
-            const resultDiv = document.getElementById('result');
-            
-            if (correctCount >= 8) {
-                resultDiv.className = 'result correct';
-                resultHTML += '<p>Parabéns! Você domina todos os usos do RATHER!</p>';
-            } else if (correctCount >= 5) {
-                resultDiv.className = 'result correct';
-                resultHTML += '<p>Bom trabalho! Revise as estruturas e tente novamente.</p>';
-            } else {
-                resultDiv.className = 'result incorrect';
-                resultHTML += '<p>Estude mais os usos do RATHER e tente novamente. Você consegue!</p>';
-            }
-            
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = resultHTML;
-        });
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-
-    <!-- SCRIPT DO TEMA -->
-    <script>
+        // ==================== SISTEMA DE TEMAS ====================
         function changeTheme(theme) {
-            // Remove as classes antigas
             document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
             if (theme !== 'light') {
                 document.body.classList.add(theme + '-mode');
             }
-            
-            // Salva a escolha do aluno no navegador
             localStorage.setItem('preferredEnglishTheme', theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
             document.getElementById('themeSelect').value = savedTheme;
             changeTheme(savedTheme);
+        });
+
+        // ==================== CORREÇÃO DOS EXERCÍCIOS ====================
+        const answerKey = {
+            q1: { ans: 'rather', exp: '"Would rather + base verb" expressa preferência pessoal (sem "to").' },
+            q2: { ans: 'came', exp: 'Com outro sujeito ("you"), "would rather" exige o verbo no Past Simple.' },
+            q3: { ans: 'rather', exp: '"Rather" antes do adjetivo ("strong") indica grau/intensidade.' },
+            q4: { ans: 'rather than', exp: '"Rather than" compara duas opções com sentido de "em vez de".' },
+            q5: { ans: 'or rather', exp: '"Or rather" corrige ou torna mais preciso o que acabou de ser dito.' },
+            q6: { ans: 'go', exp: 'Mesmo sujeito: "would rather" pede o verbo na forma base, sem "to".' },
+            q7: { ans: 'told', exp: 'Sujeito diferente ("you") após "I\'d rather" exige Past Simple ("told").' },
+            q8: { ans: 'rather', exp: '"Rather" modifica o advérbio "quickly" indicando intensidade.' },
+            q9: { ans: 'not talk', exp: 'A negativa de "would rather" é "would rather not + forma base".' },
+            q10: { ans: 'rather than', exp: '"Rather than" contrapõe duas ações ("walk" em vez de "drive").' }
+        };
+
+        document.getElementById('checkAnswers').addEventListener('click', function () {
+            let correctCount = 0;
+            let listItems = '';
+
+            for (let i = 1; i <= 10; i++) {
+                const qId = 'q' + i;
+                const selectEl = document.getElementById(qId);
+                const cardEl = document.getElementById('card-' + qId);
+                const userAnswer = selectEl.value;
+                const { ans, exp } = answerKey[qId];
+
+                cardEl.classList.remove('is-correct', 'is-wrong');
+
+                if (userAnswer === ans) {
+                    correctCount++;
+                    cardEl.classList.add('is-correct');
+                    listItems += `
+                        <li>
+                            <strong>Questão ${i}:</strong> <span class="status-ok">✓ Correto (${ans})</span>
+                            <span class="exp">${exp}</span>
+                        </li>`;
+                } else {
+                    cardEl.classList.add('is-wrong');
+                    const shownUser = userAnswer ? `Você marcou "${userAnswer}"` : 'Em branco';
+                    listItems += `
+                        <li>
+                            <strong>Questão ${i}:</strong> <span class="status-err">✗ Incorreto</span> (${shownUser} · Correta: <strong>${ans}</strong>)
+                            <span class="exp">${exp}</span>
+                        </li>`;
+                }
+            }
+
+            const resultDiv = document.getElementById('result');
+            let statusClass = 'incorrect';
+            let feedbackMsg = 'Revise as estruturas do RATHER e tente novamente — você consegue!';
+
+            if (correctCount >= 8) {
+                statusClass = 'correct';
+                feedbackMsg = 'Excelente! Você domina todos os usos de RATHER.';
+            } else if (correctCount >= 5) {
+                statusClass = 'partial';
+                feedbackMsg = 'Bom progresso! Veja os comentários abaixo para fechar 10/10.';
+            }
+
+            resultDiv.className = `result show ${statusClass}`;
+            resultDiv.innerHTML = `
+                <div class="result-score">🎯 Nota Final: ${correctCount} / 10 (${correctCount * 10}%)</div>
+                <p class="result-msg">${feedbackMsg}</p>
+                <ul class="result-list">${listItems}</ul>
+            `;
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        document.getElementById('resetAnswers').addEventListener('click', function () {
+            for (let i = 1; i <= 10; i++) {
+                const qId = 'q' + i;
+                document.getElementById(qId).value = '';
+                document.getElementById('card-' + qId).classList.remove('is-correct', 'is-wrong');
+            }
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = 'result';
+            resultDiv.innerHTML = '';
         });
     </script>
 </body>

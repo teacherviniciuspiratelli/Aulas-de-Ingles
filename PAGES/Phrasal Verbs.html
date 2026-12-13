@@ -3,647 +3,849 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 Phrasal Verbs - Ensino e Exercícios</title>
+    <title>Phrasal Verbs · Teacher Vinícius Piratelli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --muted: #525252;
+            --shadow: 4px 4px 0 var(--ink);
+            --shadow-sm: 3px 3px 0 var(--ink);
+            --shadow-lg: 5px 5px 0 var(--ink);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f4f8;
-            padding: 20px;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-            font-size: 1.1em;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            padding: 24px 16px 48px;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Teaching Section */
-        .teaching-section {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 40px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.2px;
         }
-        .teaching-section h2 {
-            color: #2c3e50;
-            border-bottom: 3px solid #e67e22;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
         }
-        .grammar-box {
-            background: #ecf0f1;
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin: 15px 0;
-            border-left: 5px solid #e67e22;
+
+        /* ================= HERO / CABEÇALHO ================= */
+        .hero {
+            background-color: var(--yellow);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: var(--shadow-lg);
+            padding: 24px 28px 28px;
+            margin-bottom: 32px;
         }
-        .grammar-box h3 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-        .grammar-box table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 10px 0;
-        }
-        .grammar-box table td, .grammar-box table th {
-            padding: 8px 12px;
-            border: 1px solid #bdc3c7;
-        }
-        .grammar-box table th {
-            background: #e67e22;
-            color: white;
-            text-align: left;
-        }
-        .example {
-            background: #f8f9fa;
-            padding: 10px 15px;
-            border-radius: 5px;
-            margin: 8px 0;
-            border-left: 4px solid #3498db;
-        }
-        .example .en {
-            color: #2c3e50;
-            font-weight: 500;
-        }
-        .example .pt {
-            color: #7f8c8d;
-            font-style: italic;
-        }
-        .highlight {
-            color: #e67e22;
-            font-weight: bold;
-        }
-        .phrasal-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 10px;
-            margin: 15px 0;
-        }
-        .phrasal-list .item {
-            background: #f8f9fa;
-            padding: 10px 15px;
-            border-radius: 5px;
+
+        .hero-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-        }
-        .phrasal-list .item .verb {
-            font-weight: 600;
-            color: #2c3e50;
-        }
-        .phrasal-list .item .meaning {
-            color: #7f8c8d;
-            font-size: 0.9em;
-        }
-        .tip {
-            background: #d1ecf1;
-            padding: 12px 18px;
-            border-radius: 8px;
-            margin: 10px 0;
-            border-left: 4px solid #17a2b8;
-        }
-        .tip strong {
-            color: #0c5460;
-        }
-
-        /* Exercise Sections */
-        .exercise-section {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .exercise-section h2 {
-            color: #2c3e50;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 10px;
+            gap: 12px;
+            flex-wrap: wrap;
             margin-bottom: 20px;
         }
-        .exercise-item {
-            background: #f8f9fa;
-            padding: 15px 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #3498db;
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 9px 16px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .exercise-item .question {
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 8px;
+
+        .back-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
-        .exercise-item .context {
-            color: #666;
-            font-style: italic;
-            font-size: 0.95em;
-            margin-bottom: 8px;
+
+        .back-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 var(--ink);
         }
-        .options {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin: 8px 0;
-        }
-        .options label {
+
+        .hero-controls {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--purple-bg);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 8px 14px;
+            border: 2.5px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        #themeSelect {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            background: var(--surface);
+            color: var(--ink);
+            padding: 8px 14px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
             cursor: pointer;
-            padding: 5px 10px;
+            outline: none;
+        }
+
+        .hero-title {
+            font-size: 2.35rem;
+            line-height: 1.15;
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink);
+            opacity: 0.88;
+        }
+
+        /* ================= SEÇÕES DE ENSINO ================= */
+        .lesson-section {
+            background: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            padding: 26px;
+            margin-bottom: 28px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2.5px solid var(--ink);
+        }
+
+        .sec-badge {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            color: var(--ink);
+        }
+
+        .bg-green { background-color: var(--green-bg); }
+        .bg-blue { background-color: var(--blue-bg); }
+        .bg-purple { background-color: var(--purple-bg); }
+        .bg-pink { background-color: var(--pink-bg); }
+        .bg-orange { background-color: var(--orange-bg); }
+        .bg-yellow { background-color: var(--yellow); }
+
+        .section-header h2 {
+            font-size: 1.55rem;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 0.96rem;
+            color: var(--muted);
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .info-card {
+            background: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .info-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card p + p {
+            margin-top: 6px;
+        }
+
+        .formula-pill {
+            display: inline-block;
+            background: var(--ink);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 7px 14px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .formula-pill span {
+            color: var(--yellow);
+        }
+
+        .note-box {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            padding: 14px 18px;
+            box-shadow: var(--shadow-sm);
+            margin-top: 16px;
+            font-size: 0.94rem;
+        }
+
+        .highlight {
+            background: var(--yellow);
+            color: var(--ink);
+            font-weight: 800;
+            padding: 1px 6px;
             border-radius: 5px;
-            transition: background 0.2s;
+            border: 1.5px solid var(--ink);
         }
+
+        .highlight-purple {
+            background: var(--purple-bg);
+            color: var(--ink);
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+        }
+
+        /* ================= TABELAS ================= */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            background: var(--surface);
+        }
+
+        th {
+            background: var(--purple-bg);
+            color: var(--ink);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 2.5px solid var(--ink);
+            border-right: 2px solid var(--ink);
+        }
+
+        th:last-child, td:last-child {
+            border-right: none;
+        }
+
+        td {
+            padding: 11px 14px;
+            border-bottom: 2px solid var(--ink);
+            border-right: 2px solid var(--ink);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--bg);
+        }
+
+        /* ================= GRADE DE PHRASAL VERBS ================= */
+        .phrasal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .rule-card {
+            background: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.15s ease;
+        }
+
+        .rule-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .pv-verb {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+        }
+
+        .pv-meaning {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        /* ================= EXERCÍCIOS ================= */
+        .exercise-item {
+            background: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .exercise-item .context {
+            display: inline-block;
+            background: var(--blue-bg);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 4px 10px;
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .exercise-item .question {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 7px 13px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: transform 0.12s ease, background-color 0.15s ease;
+        }
+
         .options label:hover {
-            background: #e8f4f8;
+            background: var(--yellow);
+            transform: translateY(-1px);
         }
+
         .options input[type="radio"] {
+            accent-color: var(--purple-strong);
+            width: 16px;
+            height: 16px;
             cursor: pointer;
         }
+
         .answer-line {
             display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin-top: 8px;
         }
+
         .answer-line input[type="text"] {
-            padding: 8px 12px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-size: 15px;
-            width: 250px;
-            transition: border-color 0.3s;
-        }
-        .answer-line input[type="text"]:focus {
-            outline: none;
-            border-color: #3498db;
-        }
-        .translation-box {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-        .translation-box input {
-            flex: 1;
-            min-width: 200px;
-        }
-
-        /* Feedback */
-        .feedback {
-            font-size: 0.9em;
-            margin-left: 10px;
-            padding: 3px 12px;
-            border-radius: 4px;
-            display: inline-block;
-        }
-        .feedback.correct {
-            background: #d4edda;
-            color: #155724;
-        }
-        .feedback.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-        }
-        .feedback.waiting {
-            background: #e9ecef;
-            color: #6c757d;
-        }
-
-        /* Buttons */
-        .btn {
-            padding: 10px 25px;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.3s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
             font-weight: 600;
-            margin: 5px;
+            padding: 10px 14px;
+            border: 2.5px solid var(--ink);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--ink);
+            width: 100%;
+            max-width: 340px;
+            outline: none;
+            transition: box-shadow 0.15s ease;
         }
-        .btn-primary {
-            background: #3498db;
-            color: white;
+
+        .answer-line input[type="text"].wide-input {
+            max-width: 520px;
         }
-        .btn-primary:hover {
-            background: #2980b9;
-            transform: translateY(-2px);
+
+        .answer-line input[type="text"]:focus {
+            box-shadow: 3px 3px 0 var(--purple-strong);
         }
-        .btn-success {
-            background: #2ecc71;
-            color: white;
+
+        /* ================= FEEDBACK & BOTÕES ================= */
+        .feedback {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-top: 4px;
         }
-        .btn-success:hover {
-            background: #27ae60;
-            transform: translateY(-2px);
+
+        .feedback.correct {
+            background: var(--green-bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
         }
-        .btn-danger {
-            background: #e74c3c;
-            color: white;
+
+        .feedback.incorrect {
+            background: var(--pink-bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
         }
-        .btn-danger:hover {
-            background: #c0392b;
-            transform: translateY(-2px);
+
+        .feedback.waiting {
+            background: var(--orange-bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
         }
-        .btn-warning {
-            background: #f39c12;
-            color: white;
-        }
-        .btn-warning:hover {
-            background: #e67e22;
-            transform: translateY(-2px);
-        }
-        .btn-secondary {
-            background: #95a5a6;
-            color: white;
-        }
-        .btn-secondary:hover {
-            background: #7f8c8d;
-            transform: translateY(-2px);
-        }
+
         .button-group {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
             justify-content: center;
-            margin: 20px 0;
-        }
-        .result-box {
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
-            text-align: center;
-            display: none;
-            font-weight: 600;
-            font-size: 1.1em;
-        }
-        .result-box.correct {
-            background: #d4edda;
-            color: #155724;
-            display: block;
-        }
-        .result-box.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-            display: block;
-        }
-        .result-box.partial {
-            background: #fff3cd;
-            color: #856404;
-            display: block;
-        }
-        .section-result {
-            margin-top: 15px;
-            padding: 10px;
-            border-radius: 6px;
-            text-align: center;
-            font-weight: 600;
-            display: none;
-        }
-        .section-result.correct {
-            background: #d4edda;
-            color: #155724;
-            display: block;
-        }
-        .section-result.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-            display: block;
-        }
-        .section-result.partial {
-            background: #fff3cd;
-            color: #856404;
-            display: block;
-        }
-        .score-display {
-            text-align: center;
-            font-size: 1.2em;
-            padding: 10px;
-            background: #ecf0f1;
-            border-radius: 8px;
-            margin: 10px 0;
-        }
-        .score-display span {
-            font-weight: bold;
-            color: #2c3e50;
+            margin-top: 18px;
         }
 
-        @media (max-width: 600px) {
-            .options {
-                flex-direction: column;
-                gap: 5px;
+        .btn {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 11px 22px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-check {
+            background: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--ink);
+        }
+
+        .btn-reset {
+            background: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.98rem;
+            display: none;
+        }
+
+        .section-result.correct, .result-box.correct {
+            display: block;
+            background: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .section-result.partial, .result-box.partial {
+            display: block;
+            background: var(--yellow);
+            color: var(--ink);
+        }
+
+        .section-result.incorrect, .result-box.incorrect {
+            display: block;
+            background: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .global-panel {
+            background: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: var(--shadow-lg);
+            padding: 24px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        #globalScore {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.35rem;
+            background: var(--purple-bg);
+            color: var(--ink);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            padding: 12px 20px;
+            display: inline-block;
+            margin-top: 18px;
+        }
+
+        /* ================= RODAPÉ ================= */
+        footer {
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--muted);
+            padding: 18px 12px 8px;
+            border-top: 2.5px solid var(--ink);
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFDF8;
+            --ink: #2B241D;
+            --muted: #635547;
+            --yellow: #F2D388;
+            --green-bg: #DCEAD7;
+            --blue-bg: #D8E6F2;
+            --purple-bg: #E5DDF0;
+            --purple-strong: #5B3E8C;
+            --pink-bg: #F2DCDC;
+            --orange-bg: #F4E4CE;
+            --coral: #C95B5B;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121212;
+            --surface: #1E1E1E;
+            --ink: #F5F5F5;
+            --muted: #B8B8B8;
+            --yellow: #EAB308;
+            --coral: #EF4444;
+            --green-bg: #14532D;
+            --blue-bg: #1E3A8A;
+            --purple-bg: #4C1D95;
+            --purple-strong: #C4B5FD;
+            --pink-bg: #881337;
+            --orange-bg: #7C2D12;
+            --shadow: 4px 4px 0 #000000;
+            --shadow-sm: 3px 3px 0 #000000;
+            --shadow-lg: 5px 5px 0 #000000;
+        }
+
+        body.dark-mode .hero,
+        body.dark-mode .hero-title,
+        body.dark-mode .hero-subtitle,
+        body.dark-mode .highlight,
+        body.dark-mode .btn-primary,
+        body.dark-mode .section-result.partial,
+        body.dark-mode .result-box.partial {
+            color: #121212;
+        }
+
+        body.dark-mode .back-btn,
+        body.dark-mode #themeSelect {
+            background: #1E1E1E;
+            color: #F5F5F5;
+            border-color: #121212;
+        }
+
+        body.dark-mode .level-pill {
+            color: #F5F5F5;
+            border-color: #121212;
+        }
+
+        body.dark-mode .formula-pill {
+            background: #000000;
+            color: #FFFFFF;
+            border-color: var(--ink);
+        }
+
+        body.dark-mode .options label:hover {
+            background: var(--yellow);
+            color: #121212;
+        }
+
+        /* ================= RESPONSIVIDADE ================= */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 20px;
             }
-            .answer-line input[type="text"] {
-                width: 100%;
+            .hero-title {
+                font-size: 1.9rem;
             }
-            .translation-box {
-                flex-direction: column;
+            .lesson-section {
+                padding: 20px;
             }
-            .phrasal-list {
+            .phrasal-grid {
                 grid-template-columns: 1fr;
             }
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
+            .section-header h2 {
+                font-size: 1.35rem;
+            }
         }
 
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
+        @media (max-width: 480px) {
+            body {
+                padding: 14px 10px 36px;
+            }
+            .hero-top {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero-controls {
+                justify-content: space-between;
+            }
+            .hero-title {
+                font-size: 1.65rem;
+            }
+            .options {
+                flex-direction: column;
+            }
+            .options label {
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            th, td {
+                padding: 8px 10px;
+                font-size: 0.84rem;
+            }
         }
-        
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.dark-mode table tr, body.dark-mode tbody tr { background-color: #1e1e1e; }
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        body.dark-mode .negative, body.dark-mode .negative-word { background-color: rgba(255, 82, 82, 0.2); color: #ff5252; }
-        
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-        /* CORREÇÕES ESPECÍFICAS (GET, Phrasal Verbs, Tip-boxes) */
-        body.dark-mode .tip, body.dark-mode .tips, body.dark-mode .tip-box,
-        body.dark-mode .meaning-box, body.dark-mode .phrase-list li,
-        body.dark-mode .exercise-box {
-            background-color: #2d2d2d; border-color: #bb86fc; color: #e0e0e0;
-        }
-        body.dark-mode p { color: #e0e0e0; }
-        body.dark-mode .tips strong, body.dark-mode .tip strong, body.dark-mode .tip-box strong { color: #bb86fc; }
-        body.dark-mode .portuguese { color: #aaaaaa; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.reading-mode table tr, body.reading-mode tbody tr { background-color: #FFFCF5; }
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) */
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        body.reading-mode .negative, body.reading-mode .negative-word { background-color: rgba(192, 57, 43, 0.1); color: #c0392b; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }
-
-        /* CORREÇÕES ESPECÍFICAS (GET, Phrasal Verbs, Tip-boxes) */
-        body.reading-mode .tip, body.reading-mode .tips, body.reading-mode .tip-box,
-        body.reading-mode .meaning-box, body.reading-mode .phrase-list li,
-        body.reading-mode .exercise-box {
-            background-color: #F4F1EA; border-color: #5D4037; color: #2A2A2A;
-        }
-        body.reading-mode p { color: #2A2A2A; }
-        body.reading-mode .tips strong, body.reading-mode .tip strong, body.reading-mode .tip-box strong { color: #5D4037; }
-        body.reading-mode .portuguese { color: #6D4C41; }    </style>
+    </style>
 </head>
 <body>
     <div class="container">
-        <h1>📚 Phrasal Verbs</h1>
-        <p class="subtitle">Aprenda e pratique os verbos frasais em inglês</p>
-
-        <!-- ==================== ENSINO ==================== -->
-        <div class="teaching-section">
-            <h2>📖 O que são Phrasal Verbs?</h2>
-            
-            <div class="grammar-box">
-                <h3>🔹 Definição</h3>
-                <p><strong>Phrasal verbs</strong> são combinações de um <strong>verbo</strong> + uma <strong>partícula</strong> (preposição ou advérbio) que criam um novo significado, muitas vezes diferente do verbo original.</p>
-                <div class="example">
-                    <div class="en">💡 <strong>look</strong> = olhar</div>
-                    <div class="en">💡 <strong>look for</strong> = procurar (significado diferente!)</div>
+        <!-- ==================== HERO ==================== -->
+        <header class="hero">
+            <div class="hero-top">
+                <a href="../index.html" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar para o Portal
+                </a>
+                <div class="hero-controls">
+                    <span class="level-pill">
+                        <i class="fa-solid fa-layer-group"></i> C1–C2 · Avançado
+                    </span>
+                    <select id="themeSelect" aria-label="Selecionar tema" onchange="changeTheme(this.value)">
+                        <option value="light">☀️ Modo Claro</option>
+                        <option value="reading">📖 Modo Leitura</option>
+                        <option value="dark">🌙 Modo Escuro</option>
+                    </select>
                 </div>
             </div>
+            <h1 class="hero-title"><i class="fa-solid fa-puzzle-piece"></i> Phrasal Verbs</h1>
+            <p class="hero-subtitle">Aprenda como funcionam, quando separam e pratique os verbos frasais mais usados do inglês.</p>
+        </header>
 
-            <div class="grammar-box">
-                <h3>🔹 Tipos de Phrasal Verbs</h3>
+        <!-- ==================== SEÇÃO 1: DEFINIÇÃO & TIPOS ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-orange"><i class="fa-solid fa-book-open"></i></div>
+                <h2>O que são Phrasal Verbs?</h2>
+            </div>
+            <p class="section-desc">
+                <strong>Phrasal verbs</strong> combinam um <strong>verbo</strong> + uma <strong>partícula</strong> (preposição ou advérbio), criando um novo significado — muitas vezes bem diferente do verbo original.
+            </p>
+            <div class="formula-pill"><span>Verbo</span> + <span>Partícula</span> = Novo Significado</div>
+
+            <div class="info-card">
+                <p><i class="fa-solid fa-lightbulb"></i> <strong>look</strong> = olhar</p>
+                <p><i class="fa-solid fa-lightbulb"></i> <span class="highlight">look for</span> = procurar &nbsp;|&nbsp; <span class="highlight-purple">look after</span> = cuidar de &nbsp;|&nbsp; <span class="highlight">look up</span> = pesquisar (informação)</p>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 18px;">
                 <table>
-                    <tr>
-                        <th>Tipo</th>
-                        <th>Característica</th>
-                        <th>Exemplo</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Intransitivos</strong></td>
-                        <td>Não têm objeto</td>
-                        <td><span class="highlight">get up</span> (levantar-se)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Transitivos</strong></td>
-                        <td>Precisam de objeto</td>
-                        <td><span class="highlight">turn on</span> the TV (ligar)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Separáveis</strong></td>
-                        <td>Objeto pode ir entre verbo e partícula</td>
-                        <td><span class="highlight">pick up</span> the book → <span class="highlight">pick</span> it <span class="highlight">up</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Inseparáveis</strong></td>
-                        <td>Objeto sempre depois da partícula</td>
-                        <td><span class="highlight">look after</span> the children</td>
-                    </tr>
-                </table>
-                <div class="tip">
-                    <strong>💡 Dica importante:</strong> Com <strong>pronomes</strong> (it, him, her, them), os phrasal verbs <strong>separáveis</strong> <u>sempre</u> separam: <em>pick <strong>it</strong> up</em> (NÃO <em>pick up it</em>).
-                </div>
-            </div>
-
-            <div class="grammar-box">
-                <h3>🔹 Os Phrasal Verbs Mais Comuns</h3>
-                <div class="phrasal-list">
-                    <div class="item"><span class="verb">get up</span><span class="meaning">levantar-se</span></div>
-                    <div class="item"><span class="verb">wake up</span><span class="meaning">acordar</span></div>
-                    <div class="item"><span class="verb">look for</span><span class="meaning">procurar</span></div>
-                    <div class="item"><span class="verb">look after</span><span class="meaning">cuidar de</span></div>
-                    <div class="item"><span class="verb">turn on</span><span class="meaning">ligar</span></div>
-                    <div class="item"><span class="verb">turn off</span><span class="meaning">desligar</span></div>
-                    <div class="item"><span class="verb">put on</span><span class="meaning">colocar (roupa)</span></div>
-                    <div class="item"><span class="verb">take off</span><span class="meaning">tirar (roupa)</span></div>
-                    <div class="item"><span class="verb">give up</span><span class="meaning">desistir</span></div>
-                    <div class="item"><span class="verb">break down</span><span class="meaning">quebrar (máquina)</span></div>
-                    <div class="item"><span class="verb">run out</span><span class="meaning">acabar (estoque)</span></div>
-                    <div class="item"><span class="verb">look up</span><span class="meaning">procurar (informação)</span></div>
-                    <div class="item"><span class="verb">bring up</span><span class="meaning">criar (filhos)</span></div>
-                    <div class="item"><span class="verb">call off</span><span class="meaning">cancelar</span></div>
-                    <div class="item"><span class="verb">find out</span><span class="meaning">descobrir</span></div>
-                    <div class="item"><span class="verb">get along</span><span class="meaning">dar-se bem</span></div>
-                </div>
-            </div>
-
-            <div class="grammar-box">
-                <h3>🔹 Estrutura das Frases</h3>
-                <table>
-                    <tr>
-                        <th>Tipo</th>
-                        <th>Estrutura</th>
-                        <th>Exemplo</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Afirmativa</strong></td>
-                        <td>Sujeito + phrasal verb</td>
-                        <td><span class="highlight">I wake up</span> at 7 AM.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Negativa</strong></td>
-                        <td>Sujeito + auxiliar + not + phrasal verb</td>
-                        <td><span class="highlight">She didn't give up</span>.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Interrogativa</strong></td>
-                        <td>Auxiliar + sujeito + phrasal verb?</td>
-                        <td><span class="highlight">Did you find out</span>?</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Com objeto separável</strong></td>
-                        <td>Verbo + objeto + partícula</td>
-                        <td><span class="highlight">Pick it up</span>.</td>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Característica</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Intransitivos</strong></td>
+                            <td>Não precisam de objeto</td>
+                            <td><span class="highlight">get up</span> (levantar-se)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transitivos</strong></td>
+                            <td>Precisam de objeto</td>
+                            <td><span class="highlight">turn on</span> the TV (ligar)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Separáveis</strong></td>
+                            <td>Objeto pode ir no meio</td>
+                            <td><span class="highlight">pick up</span> the book → <span class="highlight">pick</span> it <span class="highlight">up</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Inseparáveis</strong></td>
+                            <td>Objeto sempre depois da partícula</td>
+                            <td><span class="highlight-purple">look after</span> the children</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
-        </div>
 
-        <!-- ==================== EXERCÍCIOS ==================== -->
+            <div class="note-box bg-blue">
+                <strong><i class="fa-solid fa-circle-info"></i> Regra de ouro com pronomes:</strong> Com pronomes (<em>it, him, her, them</em>), os phrasal verbs <strong>separáveis</strong> <u>sempre</u> separam: <em>pick <strong>it</strong> up</em> (nunca <em>pick up it</em>).
+            </div>
+        </section>
 
-        <!-- EXERCÍCIO 1: Selecionar -->
-        <div class="exercise-section" id="sec1">
-            <h2>📝 Exercício 1: Escolha o phrasal verb correto</h2>
-            <p style="color: #666; margin-bottom: 15px;">Selecione o phrasal verb que melhor completa a frase.</p>
+        <!-- ==================== SEÇÃO 2: MAIS COMUNS ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-purple"><i class="fa-solid fa-star"></i></div>
+                <h2>16 Phrasal Verbs Essenciais</h2>
+            </div>
+
+            <div class="phrasal-grid">
+                <div class="rule-card"><span class="pv-verb">get up</span><span class="pv-meaning">levantar-se</span></div>
+                <div class="rule-card"><span class="pv-verb">wake up</span><span class="pv-meaning">acordar</span></div>
+                <div class="rule-card"><span class="pv-verb">look for</span><span class="pv-meaning">procurar</span></div>
+                <div class="rule-card"><span class="pv-verb">look after</span><span class="pv-meaning">cuidar de</span></div>
+                <div class="rule-card"><span class="pv-verb">turn on</span><span class="pv-meaning">ligar (aparelho/luz)</span></div>
+                <div class="rule-card"><span class="pv-verb">turn off</span><span class="pv-meaning">desligar</span></div>
+                <div class="rule-card"><span class="pv-verb">put on</span><span class="pv-meaning">vestir / colocar</span></div>
+                <div class="rule-card"><span class="pv-verb">take off</span><span class="pv-meaning">tirar (roupa) / decolar</span></div>
+                <div class="rule-card"><span class="pv-verb">give up</span><span class="pv-meaning">desistir</span></div>
+                <div class="rule-card"><span class="pv-verb">break down</span><span class="pv-meaning">quebrar (máquina/carro)</span></div>
+                <div class="rule-card"><span class="pv-verb">run out (of)</span><span class="pv-meaning">ficar sem / acabar</span></div>
+                <div class="rule-card"><span class="pv-verb">look up</span><span class="pv-meaning">pesquisar (dicionário/info)</span></div>
+                <div class="rule-card"><span class="pv-verb">bring up</span><span class="pv-meaning">criar (filhos) / mencionar</span></div>
+                <div class="rule-card"><span class="pv-verb">call off</span><span class="pv-meaning">cancelar</span></div>
+                <div class="rule-card"><span class="pv-verb">find out</span><span class="pv-meaning">descobrir</span></div>
+                <div class="rule-card"><span class="pv-verb">get along (with)</span><span class="pv-meaning">dar-se bem (com)</span></div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 3: ESTRUTURA DAS FRASES ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-green"><i class="fa-solid fa-layer-group"></i></div>
+                <h2>Estrutura das Frases</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Forma</th>
+                            <th>Estrutura</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Afirmativa</strong></td>
+                            <td>Sujeito + phrasal verb</td>
+                            <td>I <span class="highlight">wake up</span> at 7 AM.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Negativa</strong></td>
+                            <td>Sujeito + auxiliar + not + phrasal verb</td>
+                            <td>She didn't <span class="highlight">give up</span>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interrogativa</strong></td>
+                            <td>Auxiliar + sujeito + phrasal verb?</td>
+                            <td>Did you <span class="highlight">find out</span>?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Com pronome separável</strong></td>
+                            <td>Verbo + pronome + partícula</td>
+                            <td><span class="highlight-purple">Pick it up</span>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== EXERCÍCIO 1 ==================== -->
+        <section class="lesson-section" id="sec1">
+            <div class="section-header">
+                <div class="sec-badge bg-yellow"><i class="fa-solid fa-list-check"></i></div>
+                <h2>Exercício 1: Escolha o phrasal verb correto</h2>
+            </div>
+            <p class="section-desc">Selecione o phrasal verb que melhor completa cada frase.</p>
 
             <div class="exercise-item">
                 <div class="question">1. Please ______ the lights when you leave.</div>
@@ -696,18 +898,23 @@
             </div>
 
             <div class="button-group">
-                <button class="btn btn-success" onclick="checkSelectExercise()">Verificar Respostas</button>
+                <button class="btn btn-check" onclick="checkSelectExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
             </div>
             <div class="section-result" id="resultSelect"></div>
-        </div>
+        </section>
 
-        <!-- EXERCÍCIO 2: Escrever (completar) -->
-        <div class="exercise-section" id="sec2">
-            <h2>✍️ Exercício 2: Complete com o phrasal verb correto</h2>
-            <p style="color: #666; margin-bottom: 15px;">Use a forma correta do phrasal verb entre parênteses.</p>
+        <!-- ==================== EXERCÍCIO 2 ==================== -->
+        <section class="lesson-section" id="sec2">
+            <div class="section-header">
+                <div class="sec-badge bg-orange"><i class="fa-solid fa-pen-to-square"></i></div>
+                <h2>Exercício 2: Complete com o phrasal verb correto</h2>
+            </div>
+            <p class="section-desc">Escreva o phrasal verb adequado no tempo verbal pedido pelo contexto.</p>
 
             <div class="exercise-item">
-                <div class="question">6. Please ______ (remove) your shoes before entering.</div>
+                <div class="question">6. Please ______ (tirar) your shoes before entering.</div>
                 <div class="answer-line">
                     <input type="text" class="q6" placeholder="Sua resposta...">
                     <span class="feedback" id="fb6"></span>
@@ -715,7 +922,7 @@
             </div>
 
             <div class="exercise-item">
-                <div class="question">7. I need to ______ (discover) the truth.</div>
+                <div class="question">7. I need to ______ (descobrir) the truth.</div>
                 <div class="answer-line">
                     <input type="text" class="q7" placeholder="Sua resposta...">
                     <span class="feedback" id="fb7"></span>
@@ -723,7 +930,7 @@
             </div>
 
             <div class="exercise-item">
-                <div class="question">8. Don't ______ (quit)! Keep trying!</div>
+                <div class="question">8. Don't ______ (desistir)! Keep trying!</div>
                 <div class="answer-line">
                     <input type="text" class="q8" placeholder="Sua resposta...">
                     <span class="feedback" id="fb8"></span>
@@ -731,7 +938,7 @@
             </div>
 
             <div class="exercise-item">
-                <div class="question">9. I ______ (wake) early this morning.</div>
+                <div class="question">9. I ______ (acordar — passado) early this morning.</div>
                 <div class="answer-line">
                     <input type="text" class="q9" placeholder="Sua resposta...">
                     <span class="feedback" id="fb9"></span>
@@ -739,7 +946,7 @@
             </div>
 
             <div class="exercise-item">
-                <div class="question">10. We ______ (run) of milk. I need to buy more.</div>
+                <div class="question">10. We ______ (ficar sem — passado) of milk. I need to buy more.</div>
                 <div class="answer-line">
                     <input type="text" class="q10" placeholder="Sua resposta...">
                     <span class="feedback" id="fb10"></span>
@@ -747,20 +954,25 @@
             </div>
 
             <div class="button-group">
-                <button class="btn btn-success" onclick="checkWriteExercise()">Verificar Respostas</button>
+                <button class="btn btn-check" onclick="checkWriteExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
             </div>
             <div class="section-result" id="resultWrite"></div>
-        </div>
+        </section>
 
-        <!-- EXERCÍCIO 3: Escrever (frases completas) -->
-        <div class="exercise-section" id="sec3">
-            <h2>✍️ Exercício 3: Forme frases com phrasal verbs</h2>
-            <p style="color: #666; margin-bottom: 15px;">Crie frases completas usando o phrasal verb indicado.</p>
+        <!-- ==================== EXERCÍCIO 3 ==================== -->
+        <section class="lesson-section" id="sec3">
+            <div class="section-header">
+                <div class="sec-badge bg-blue"><i class="fa-solid fa-keyboard"></i></div>
+                <h2>Exercício 3: Forme frases com phrasal verbs</h2>
+            </div>
+            <p class="section-desc">Crie frases completas usando o phrasal verb e o tempo verbal indicados.</p>
 
             <div class="exercise-item">
                 <div class="question">11. Use "look after" (cuidar de) no passado.</div>
                 <div class="answer-line">
-                    <input type="text" class="q11" placeholder="Escreva a frase..." style="width: 400px;">
+                    <input type="text" class="q11 wide-input" placeholder="Ex.: I looked after my dog yesterday.">
                     <span class="feedback" id="fb11"></span>
                 </div>
             </div>
@@ -768,7 +980,7 @@
             <div class="exercise-item">
                 <div class="question">12. Use "turn on" (ligar) no presente com "the TV".</div>
                 <div class="answer-line">
-                    <input type="text" class="q12" placeholder="Escreva a frase..." style="width: 400px;">
+                    <input type="text" class="q12 wide-input" placeholder="Ex.: I turn on the TV at night.">
                     <span class="feedback" id="fb12"></span>
                 </div>
             </div>
@@ -776,7 +988,7 @@
             <div class="exercise-item">
                 <div class="question">13. Use "get along" (dar-se bem) no presente com "my brother".</div>
                 <div class="answer-line">
-                    <input type="text" class="q13" placeholder="Escreva a frase..." style="width: 400px;">
+                    <input type="text" class="q13 wide-input" placeholder="Ex.: I get along with my brother.">
                     <span class="feedback" id="fb13"></span>
                 </div>
             </div>
@@ -784,75 +996,85 @@
             <div class="exercise-item">
                 <div class="question">14. Use "give up" (desistir) no passado negativo.</div>
                 <div class="answer-line">
-                    <input type="text" class="q14" placeholder="Escreva a frase..." style="width: 400px;">
+                    <input type="text" class="q14 wide-input" placeholder="Ex.: She didn't give up.">
                     <span class="feedback" id="fb14"></span>
                 </div>
             </div>
 
             <div class="button-group">
-                <button class="btn btn-success" onclick="checkSentenceExercise()">Verificar Respostas</button>
+                <button class="btn btn-check" onclick="checkSentenceExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
             </div>
             <div class="section-result" id="resultSentence"></div>
-        </div>
+        </section>
 
-        <!-- EXERCÍCIO 4: Tradução -->
-        <div class="exercise-section" id="sec4">
-            <h2>🌍 Exercício 4: Tradução</h2>
-            <p style="color: #666; margin-bottom: 15px;">Traduza as frases para o inglês usando phrasal verbs.</p>
+        <!-- ==================== EXERCÍCIO 4 ==================== -->
+        <section class="lesson-section" id="sec4">
+            <div class="section-header">
+                <div class="sec-badge bg-green"><i class="fa-solid fa-earth-americas"></i></div>
+                <h2>Exercício 4: Tradução (PT → EN)</h2>
+            </div>
+            <p class="section-desc">Traduza as frases para o inglês usando os phrasal verbs estudados.</p>
 
             <div class="exercise-item">
                 <div class="context">🇧🇷 Eu acordo às 7 horas todos os dias.</div>
-                <div class="translation-box">
-                    <input type="text" class="q15" placeholder="Tradução em inglês..." style="width: 400px;">
+                <div class="answer-line">
+                    <input type="text" class="q15 wide-input" placeholder="Tradução em inglês...">
                     <span class="feedback" id="fb15"></span>
                 </div>
             </div>
 
             <div class="exercise-item">
                 <div class="context">🇧🇷 Ela está procurando o celular dela.</div>
-                <div class="translation-box">
-                    <input type="text" class="q16" placeholder="Tradução em inglês..." style="width: 400px;">
+                <div class="answer-line">
+                    <input type="text" class="q16 wide-input" placeholder="Tradução em inglês...">
                     <span class="feedback" id="fb16"></span>
                 </div>
             </div>
 
             <div class="exercise-item">
                 <div class="context">🇧🇷 Por favor, desligue a televisão.</div>
-                <div class="translation-box">
-                    <input type="text" class="q17" placeholder="Tradução em inglês..." style="width: 400px;">
+                <div class="answer-line">
+                    <input type="text" class="q17 wide-input" placeholder="Tradução em inglês...">
                     <span class="feedback" id="fb17"></span>
                 </div>
             </div>
 
             <div class="exercise-item">
                 <div class="context">🇧🇷 Eles cancelaram o show.</div>
-                <div class="translation-box">
-                    <input type="text" class="q18" placeholder="Tradução em inglês..." style="width: 400px;">
+                <div class="answer-line">
+                    <input type="text" class="q18 wide-input" placeholder="Tradução em inglês...">
                     <span class="feedback" id="fb18"></span>
                 </div>
             </div>
 
             <div class="exercise-item">
                 <div class="context">🇧🇷 Preciso descobrir o que aconteceu.</div>
-                <div class="translation-box">
-                    <input type="text" class="q19" placeholder="Tradução em inglês..." style="width: 400px;">
+                <div class="answer-line">
+                    <input type="text" class="q19 wide-input" placeholder="Tradução em inglês...">
                     <span class="feedback" id="fb19"></span>
                 </div>
             </div>
 
             <div class="button-group">
-                <button class="btn btn-success" onclick="checkTranslationExercise()">Verificar Traduções</button>
+                <button class="btn btn-check" onclick="checkTranslationExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Traduções
+                </button>
             </div>
             <div class="section-result" id="resultTranslation"></div>
-        </div>
+        </section>
 
-        <!-- EXERCÍCIO 5: Misto -->
-        <div class="exercise-section" id="sec5">
-            <h2>🔀 Exercício 5: Misto</h2>
-            <p style="color: #666; margin-bottom: 15px;">Combine diferentes habilidades.</p>
+        <!-- ==================== EXERCÍCIO 5 ==================== -->
+        <section class="lesson-section" id="sec5">
+            <div class="section-header">
+                <div class="sec-badge bg-purple"><i class="fa-solid fa-shuffle"></i></div>
+                <h2>Exercício 5: Misto</h2>
+            </div>
+            <p class="section-desc">Combine escolha, preenchimento, frase e tradução.</p>
 
             <div class="exercise-item">
-                <div class="question">20. Escolha: He ______ (take off/took off/taken off) his jacket.</div>
+                <div class="question">20. Escolha: He ______ his jacket when he got home.</div>
                 <div class="options">
                     <label><input type="radio" name="q20" value="take off"> take off</label>
                     <label><input type="radio" name="q20" value="took off"> took off</label>
@@ -862,7 +1084,7 @@
             </div>
 
             <div class="exercise-item">
-                <div class="question">21. Complete: I ______ (look up) the word in the dictionary.</div>
+                <div class="question">21. Complete (passado): I ______ (look up) the word in the dictionary yesterday.</div>
                 <div class="answer-line">
                     <input type="text" class="q21" placeholder="Sua resposta...">
                     <span class="feedback" id="fb21"></span>
@@ -871,8 +1093,8 @@
 
             <div class="exercise-item">
                 <div class="context">🇧🇷 Ela não desistiu do sonho dela.</div>
-                <div class="translation-box">
-                    <input type="text" class="q22" placeholder="Tradução em inglês..." style="width: 400px;">
+                <div class="answer-line">
+                    <input type="text" class="q22 wide-input" placeholder="Tradução em inglês...">
                     <span class="feedback" id="fb22"></span>
                 </div>
             </div>
@@ -880,13 +1102,13 @@
             <div class="exercise-item">
                 <div class="question">23. Use "break down" no passado com "my car".</div>
                 <div class="answer-line">
-                    <input type="text" class="q23" placeholder="Escreva a frase..." style="width: 400px;">
+                    <input type="text" class="q23 wide-input" placeholder="Escreva a frase...">
                     <span class="feedback" id="fb23"></span>
                 </div>
             </div>
 
             <div class="exercise-item">
-                <div class="question">24. Escolha: Please ______ the volume.</div>
+                <div class="question">24. Escolha: Please ______ the volume, I can't hear the music.</div>
                 <div class="options">
                     <label><input type="radio" name="q24" value="turn up"> turn up</label>
                     <label><input type="radio" name="q24" value="turn down"> turn down</label>
@@ -896,48 +1118,91 @@
             </div>
 
             <div class="button-group">
-                <button class="btn btn-success" onclick="checkMixedExercise()">Verificar Respostas</button>
+                <button class="btn btn-check" onclick="checkMixedExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
             </div>
             <div class="section-result" id="resultMixed"></div>
-        </div>
+        </section>
 
-        <!-- ==================== BOTÕES GLOBAIS ==================== -->
-        <div class="button-group">
-            <button class="btn btn-danger" onclick="checkAllExercises()">✅ Verificar Todos os Exercícios</button>
-            <button class="btn btn-secondary" onclick="resetAllExercises()">🔄 Resetar Todos</button>
-        </div>
+        <!-- ==================== PAINEL GLOBAL ==================== -->
+        <section class="global-panel">
+            <div class="button-group" style="margin-top: 0;">
+                <button class="btn btn-primary" onclick="checkAllExercises()">
+                    <i class="fa-solid fa-circle-check"></i> Verificar Todos
+                </button>
+                <button class="btn btn-reset" onclick="resetAllExercises()">
+                    <i class="fa-solid fa-rotate-left"></i> Resetar Todos
+                </button>
+            </div>
 
-        <div class="score-display">
-            Total: <span id="scoreCount">0</span> / <span id="totalCount">0</span> corretas
-        </div>
-        <div class="result-box" id="globalResult"></div>
+            <div id="globalScore">
+                Placar Global: <span id="scoreCount">0</span> / <span id="totalCount">24</span> corretas
+            </div>
+            <div class="result-box" id="globalResult"></div>
+        </section>
 
+        <!-- ==================== RODAPÉ ==================== -->
+        <footer>
+            Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+        </footer>
     </div>
 
     <script>
-        // ==================== RESPOSTAS ====================
+        // ==================== SISTEMA DE TEMAS ====================
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            updateGlobalScore();
+        });
+
+        // ==================== GABARITO ====================
         const answers = {
             select: ['turn off', 'looking for', 'broke down', 'brings up', 'called off'],
-            write: ['take off', 'find out', 'give up', 'woke up', 'ran out'],
+            write: [
+                ['take off'],
+                ['find out'],
+                ['give up'],
+                ['woke up'],
+                ['ran out', 'have run out', "'ve run out"]
+            ],
             sentences: [
-                ['i looked after', 'she looked after', 'he looked after'],
-                ['i turn on the tv', 'she turns on the tv', 'he turns on the tv'],
-                ['i get along with my brother', 'she gets along with my brother', 'we get along with my brother'],
-                ['i did not give up', 'she did not give up', 'he did not give up', 'i didn\'t give up', 'she didn\'t give up', 'he didn\'t give up']
+                { check: (s) => s.includes('looked after') && s.split(' ').length >= 3, example: 'I looked after my sister.' },
+                { check: (s) => (s.includes('turn on the tv') || s.includes('turns on the tv') || s.includes('turn the tv on') || s.includes('turns the tv on')), example: 'I turn on the TV.' },
+                { check: (s) => (s.includes('get along with my brother') || s.includes('gets along with my brother')), example: 'I get along with my brother.' },
+                { check: (s) => (s.includes("didn't give up") || s.includes('did not give up')), example: "I didn't give up." }
             ],
             translations: [
-                ['i wake up at 7 o\'clock every day', 'i get up at 7 o\'clock every day'],
-                ['she is looking for her phone', 'she\'s looking for her phone'],
-                ['please turn off the tv', 'turn off the tv please'],
+                ["i wake up at 7 o'clock every day", 'i wake up at 7 am every day', 'i wake up at 7 every day', "i get up at 7 o'clock every day", 'i get up at 7 am every day'],
+                ['she is looking for her phone', "she's looking for her phone", 'she is looking for her cell phone', "she's looking for her cell phone"],
+                ['please turn off the tv', 'please, turn off the tv', 'turn off the tv please', 'turn off the tv, please', 'please turn off the television', 'please, turn off the television'],
                 ['they called off the show', 'they called off the concert'],
                 ['i need to find out what happened']
             ],
-            mixed: ['took off', 'looked up', 'she did not give up on her dream', 'my car broke down', 'turn up']
+            mixed: {
+                q20: 'took off',
+                q21: ['looked up'],
+                q22: ["she didn't give up on her dream", 'she did not give up on her dream'],
+                q23: (s) => s.includes('my car broke down'),
+                q24: 'turn up'
+            }
         };
 
-        // ==================== FUNÇÕES ====================
         function normalize(text) {
-            return text.toLowerCase().trim().replace(/\s+/g, ' ');
+            return text
+                .toLowerCase()
+                .trim()
+                .replace(/[.!?]+$/g, '')
+                .replace(/\s+/g, ' ');
         }
 
         function checkSelectExercise() {
@@ -947,10 +1212,10 @@
                 const selected = document.querySelector(`input[name="q${i}"]:checked`);
                 const fb = document.getElementById(`fb${i}`);
                 if (selected) {
-                    const isCorrect = selected.value === answers.select[i-1];
-                    fb.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
-                    fb.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
-                    if (isCorrect) correct++;
+                    const ok = selected.value === answers.select[i - 1];
+                    fb.textContent = ok ? '✓ Correto' : '✗ Incorreto';
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
                 } else {
                     fb.textContent = '⚠️ Selecione uma opção';
                     fb.className = 'feedback waiting';
@@ -965,12 +1230,18 @@
             for (let i = 6; i <= 10; i++) {
                 const input = document.querySelector(`.q${i}`);
                 const fb = document.getElementById(`fb${i}`);
-                if (input) {
-                    const userAnswer = normalize(input.value);
-                    const isCorrect = userAnswer === answers.write[i-6];
-                    fb.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                    fb.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                    if (isCorrect) correct++;
+                const val = normalize(input.value);
+                const valid = answers.write[i - 6];
+                if (val === '') {
+                    fb.textContent = '⚠️ Preencha';
+                    fb.className = 'feedback waiting';
+                } else if (valid.includes(val)) {
+                    fb.textContent = '✓ Correto';
+                    fb.className = 'feedback correct';
+                    correct++;
+                } else {
+                    fb.textContent = `✗ Incorreto (Ex.: ${valid[0]})`;
+                    fb.className = 'feedback incorrect';
                 }
             }
             showSectionResult('resultWrite', correct, total);
@@ -982,14 +1253,18 @@
             for (let i = 11; i <= 14; i++) {
                 const input = document.querySelector(`.q${i}`);
                 const fb = document.getElementById(`fb${i}`);
-                if (input) {
-                    const userAnswer = normalize(input.value);
-                    const isValid = answers.sentences[i-11].some(acceptable => 
-                        userAnswer.includes(acceptable)
-                    );
-                    fb.textContent = userAnswer === '' ? '⚠️ Preencha' : (isValid ? '✓ Correto' : '✗ Incorreto - dica: use a estrutura correta');
-                    fb.className = `feedback ${userAnswer === '' ? 'waiting' : (isValid ? 'correct' : 'incorrect')}`;
-                    if (isValid) correct++;
+                const val = normalize(input.value);
+                const rule = answers.sentences[i - 11];
+                if (val === '') {
+                    fb.textContent = '⚠️ Preencha';
+                    fb.className = 'feedback waiting';
+                } else if (rule.check(val)) {
+                    fb.textContent = '✓ Correto';
+                    fb.className = 'feedback correct';
+                    correct++;
+                } else {
+                    fb.textContent = `✗ Incorreto (Ex.: ${rule.example})`;
+                    fb.className = 'feedback incorrect';
                 }
             }
             showSectionResult('resultSentence', correct, total);
@@ -1001,14 +1276,18 @@
             for (let i = 15; i <= 19; i++) {
                 const input = document.querySelector(`.q${i}`);
                 const fb = document.getElementById(`fb${i}`);
-                if (input) {
-                    const userAnswer = normalize(input.value);
-                    const isValid = answers.translations[i-15].some(acceptable => 
-                        userAnswer === acceptable
-                    );
-                    fb.textContent = userAnswer === '' ? '⚠️ Preencha' : (isValid ? '✓ Correto' : '✗ Incorreto');
-                    fb.className = `feedback ${userAnswer === '' ? 'waiting' : (isValid ? 'correct' : 'incorrect')}`;
-                    if (isValid) correct++;
+                const val = normalize(input.value);
+                const valid = answers.translations[i - 15];
+                if (val === '') {
+                    fb.textContent = '⚠️ Preencha';
+                    fb.className = 'feedback waiting';
+                } else if (valid.includes(val)) {
+                    fb.textContent = '✓ Correto';
+                    fb.className = 'feedback correct';
+                    correct++;
+                } else {
+                    fb.textContent = `✗ Incorreto (Ex.: ${valid[0]})`;
+                    fb.className = 'feedback incorrect';
                 }
             }
             showSectionResult('resultTranslation', correct, total);
@@ -1019,59 +1298,71 @@
             const total = 5;
 
             // Q20
-            const selected = document.querySelector(`input[name="q20"]:checked`);
+            const sel20 = document.querySelector('input[name="q20"]:checked');
             const fb20 = document.getElementById('fb20');
-            if (selected) {
-                const isCorrect = selected.value === answers.mixed[0];
-                fb20.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
-                fb20.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
-                if (isCorrect) correct++;
+            if (sel20) {
+                const ok = sel20.value === answers.mixed.q20;
+                fb20.textContent = ok ? '✓ Correto' : '✗ Incorreto';
+                fb20.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                if (ok) correct++;
             } else {
                 fb20.textContent = '⚠️ Selecione uma opção';
                 fb20.className = 'feedback waiting';
             }
 
             // Q21
-            const input21 = document.querySelector('.q21');
+            const val21 = normalize(document.querySelector('.q21').value);
             const fb21 = document.getElementById('fb21');
-            if (input21) {
-                const userAnswer = normalize(input21.value);
-                const isCorrect = userAnswer === answers.mixed[1];
-                fb21.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                fb21.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                if (isCorrect) correct++;
+            if (val21 === '') {
+                fb21.textContent = '⚠️ Preencha';
+                fb21.className = 'feedback waiting';
+            } else if (answers.mixed.q21.includes(val21)) {
+                fb21.textContent = '✓ Correto';
+                fb21.className = 'feedback correct';
+                correct++;
+            } else {
+                fb21.textContent = `✗ Incorreto (Ex.: ${answers.mixed.q21[0]})`;
+                fb21.className = 'feedback incorrect';
             }
 
             // Q22
-            const input22 = document.querySelector('.q22');
+            const val22 = normalize(document.querySelector('.q22').value);
             const fb22 = document.getElementById('fb22');
-            if (input22) {
-                const userAnswer = normalize(input22.value);
-                const isCorrect = userAnswer === answers.mixed[2];
-                fb22.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                fb22.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                if (isCorrect) correct++;
+            if (val22 === '') {
+                fb22.textContent = '⚠️ Preencha';
+                fb22.className = 'feedback waiting';
+            } else if (answers.mixed.q22.includes(val22)) {
+                fb22.textContent = '✓ Correto';
+                fb22.className = 'feedback correct';
+                correct++;
+            } else {
+                fb22.textContent = `✗ Incorreto (Ex.: ${answers.mixed.q22[0]})`;
+                fb22.className = 'feedback incorrect';
             }
 
             // Q23
-            const input23 = document.querySelector('.q23');
+            const val23 = normalize(document.querySelector('.q23').value);
             const fb23 = document.getElementById('fb23');
-            if (input23) {
-                const userAnswer = normalize(input23.value);
-                const isCorrect = userAnswer === answers.mixed[3];
-                fb23.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                fb23.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                if (isCorrect) correct++;
+            if (val23 === '') {
+                fb23.textContent = '⚠️ Preencha';
+                fb23.className = 'feedback waiting';
+            } else if (answers.mixed.q23(val23)) {
+                fb23.textContent = '✓ Correto';
+                fb23.className = 'feedback correct';
+                correct++;
+            } else {
+                fb23.textContent = '✗ Incorreto (Ex.: My car broke down.)';
+                fb23.className = 'feedback incorrect';
             }
 
             // Q24
-            const selected24 = document.querySelector(`input[name="q24"]:checked`);
+            const sel24 = document.querySelector('input[name="q24"]:checked');
             const fb24 = document.getElementById('fb24');
-            if (selected24) {
-                const isCorrect = selected24.value === answers.mixed[4];
-                fb24.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
-                fb24.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
-                if (isCorrect) correct++;
+            if (sel24) {
+                const ok = sel24.value === answers.mixed.q24;
+                fb24.textContent = ok ? '✓ Correto' : '✗ Incorreto';
+                fb24.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                if (ok) correct++;
             } else {
                 fb24.textContent = '⚠️ Selecione uma opção';
                 fb24.className = 'feedback waiting';
@@ -1080,29 +1371,18 @@
             showSectionResult('resultMixed', correct, total);
         }
 
-        // ==================== FUNÇÕES AUXILIARES ====================
         function showSectionResult(elementId, correct, total) {
             const element = document.getElementById(elementId);
             if (element) {
-                element.textContent = `Você acertou ${correct} de ${total} (${Math.round(correct/total*100)}%)`;
+                element.textContent = `Você acertou ${correct} de ${total} (${Math.round((correct / total) * 100)}%)`;
                 element.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
             }
             updateGlobalScore();
         }
 
         function updateGlobalScore() {
-            let correct = 0;
-            let total = 0;
-            
-            document.querySelectorAll('.feedback').forEach(fb => {
-                if (fb.textContent.includes('✓')) {
-                    correct++;
-                    total++;
-                } else if (fb.textContent.includes('✗') || fb.textContent.includes('⚠️')) {
-                    total++;
-                }
-            });
-            
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
             document.getElementById('scoreCount').textContent = correct;
             document.getElementById('totalCount').textContent = total;
         }
@@ -1113,12 +1393,12 @@
             checkSentenceExercise();
             checkTranslationExercise();
             checkMixedExercise();
-            
+
             const total = document.querySelectorAll('.feedback').length;
             const correct = document.querySelectorAll('.feedback.correct').length;
             const result = document.getElementById('globalResult');
-            result.textContent = `🎯 Você acertou ${correct} de ${total} questões (${Math.round(correct/total*100)}%)`;
-            result.className = `result-box ${correct === total ? 'correct' : (correct > total/2 ? 'partial' : 'incorrect')}`;
+            result.textContent = `🎯 Você acertou ${correct} de ${total} questões (${Math.round((correct / total) * 100)}%)`;
+            result.className = `result-box ${correct === total ? 'correct' : (correct > total / 2 ? 'partial' : 'incorrect')}`;
         }
 
         function resetAllExercises() {
@@ -1137,54 +1417,6 @@
             result.className = 'result-box';
             updateGlobalScore();
         }
-
-        // Event listeners
-        document.querySelectorAll('input[type="text"]').forEach(input => {
-            input.addEventListener('input', updateGlobalScore);
-        });
-        document.querySelectorAll('input[type="radio"]').forEach(input => {
-            input.addEventListener('change', updateGlobalScore);
-        });
-
-        updateGlobalScore();
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-<!-- ================= FOOTER ================= -->
-    <div class="footer">
-        <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
-    </div>
-    <!-- SCRIPT DO TEMA -->
-    <script>
-        function changeTheme(theme) {
-            // Remove as classes antigas
-            document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
-            if (theme !== 'light') {
-                document.body.classList.add(theme + '-mode');
-            }
-            
-            // Salva a escolha do aluno no navegador
-            localStorage.setItem('preferredEnglishTheme', theme);
-        }
-
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
-            document.getElementById('themeSelect').value = savedTheme;
-            changeTheme(savedTheme);
-        });
     </script>
 </body>
 </html>

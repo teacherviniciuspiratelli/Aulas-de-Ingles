@@ -3,1164 +3,1517 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 Idioms and Expressions - Expressões Idiomáticas em Inglês</title>
+    <title>Idioms and Expressions · Teacher Vinícius Piratelli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --muted: #525252;
+            --shadow: 4px 4px 0 var(--ink);
+            --shadow-sm: 3px 3px 0 var(--ink);
+            --shadow-lg: 5px 5px 0 var(--ink);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 1100px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            padding: 24px 16px 48px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.2px;
+        }
+
+        .container {
+            max-width: 960px;
             margin: 0 auto;
-            padding: 20px;
-            background: #f0f4f8;
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-        }
-        
-        .teaching-section {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 40px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .teaching-section h2 {
-            color: #2c3e50;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-        .grammar-box {
-            background: #ecf0f1;
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin: 15px 0;
-            border-left: 5px solid #3498db;
-        }
-        .grammar-box h3 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-        .example {
-            background: #f8f9fa;
-            padding: 10px 15px;
-            border-radius: 5px;
-            margin: 8px 0;
-            border-left: 4px solid #2ecc71;
-        }
-        .example .en {
-            color: #2c3e50;
-            font-weight: 500;
-        }
-        .example .pt {
-            color: #7f8c8d;
-            font-style: italic;
-        }
-        .highlight {
-            color: #e74c3c;
-            font-weight: bold;
-        }
-        .highlight-blue {
-            color: #2980b9;
-            font-weight: bold;
         }
 
-        .idiom-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 15px;
-            margin: 10px 0;
-        }
-        .idiom-card {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #2ecc71;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            transition: transform 0.2s;
-        }
-        .idiom-card:hover {
-            transform: translateY(-3px);
-        }
-        .idiom-card .idiom {
-            font-weight: 700;
-            color: #2c3e50;
-            font-size: 1.05em;
-        }
-        .idiom-card .meaning {
-            color: #7f8c8d;
-            font-size: 0.9em;
-            margin-top: 5px;
-        }
-        .idiom-card .ex {
-            color: #2c3e50;
-            font-size: 0.85em;
-            margin-top: 5px;
-            font-style: italic;
+        /* ================= HERO / CABEÇALHO ================= */
+        .hero {
+            background-color: var(--yellow);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: var(--shadow-lg);
+            padding: 24px 28px 28px;
+            margin-bottom: 32px;
         }
 
-        .category-tag {
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 700;
-            margin-top: 5px;
-        }
-        .category-tag.body { background: #f8d7da; color: #721c24; }
-        .category-tag.animal { background: #d4edda; color: #155724; }
-        .category-tag.food { background: #fff3cd; color: #856404; }
-        .category-tag.color { background: #cce5ff; color: #004085; }
-        .category-tag.time { background: #e8d5f5; color: #6c3483; }
-        .category-tag.weather { background: #d6eaf8; color: #1a5276; }
-        .category-tag.action { background: #fdebd0; color: #935e38; }
-        .category-tag.feeling { background: #fadbd8; color: #922b21; }
-
-        @media (max-width: 768px) {
-            .idiom-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-        @media (max-width: 480px) {
-            .idiom-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .exercise-section {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .exercise-section h2 {
-            color: #2c3e50;
-            border-bottom: 3px solid #e67e22;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-        .exercise-item {
-            background: #f8f9fa;
-            padding: 15px 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #3498db;
-        }
-        .exercise-item .question {
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-        .exercise-item .context {
-            color: #666;
-            font-style: italic;
-            font-size: 0.95em;
-            margin-bottom: 8px;
-        }
-        .options {
+        .hero-top {
             display: flex;
-            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
             flex-wrap: wrap;
-            margin: 8px 0;
+            margin-bottom: 20px;
         }
-        .options label {
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 9px 16px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .back-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .back-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .hero-controls {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--purple-bg);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 8px 14px;
+            border: 2.5px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        #themeSelect {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            background: var(--surface);
+            color: var(--ink);
+            padding: 8px 14px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
             cursor: pointer;
-            padding: 5px 10px;
+            outline: none;
+        }
+
+        .hero-title {
+            font-size: 2.35rem;
+            line-height: 1.15;
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink);
+            opacity: 0.88;
+        }
+
+        /* ================= SEÇÕES DE ENSINO ================= */
+        .lesson-section {
+            background: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            padding: 26px;
+            margin-bottom: 28px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2.5px solid var(--ink);
+        }
+
+        .sec-badge {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            color: var(--ink);
+        }
+
+        .bg-green { background-color: var(--green-bg); }
+        .bg-blue { background-color: var(--blue-bg); }
+        .bg-purple { background-color: var(--purple-bg); }
+        .bg-pink { background-color: var(--pink-bg); }
+        .bg-orange { background-color: var(--orange-bg); }
+        .bg-yellow { background-color: var(--yellow); }
+
+        .section-header h2 {
+            font-size: 1.55rem;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .info-card {
+            background: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .info-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card .en {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .info-card .pt {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .highlight {
+            background: var(--yellow);
+            color: var(--ink);
+            font-weight: 800;
+            padding: 1px 6px;
             border-radius: 5px;
-            transition: background 0.2s;
+            border: 1.5px solid var(--ink);
         }
+
+        .highlight-purple {
+            background: var(--purple-bg);
+            color: var(--ink);
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+        }
+
+        /* ================= FILTRO DE CATEGORIAS ================= */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 7px 14px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            background: var(--bg);
+            color: var(--ink);
+            cursor: pointer;
+            box-shadow: 2px 2px 0 var(--ink);
+            transition: transform 0.12s ease, background-color 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-1px);
+            background: var(--yellow);
+        }
+
+        .filter-btn.active {
+            background: var(--ink);
+            color: #FFFFFF;
+        }
+
+        /* ================= GRADE DE IDIOMS ================= */
+        .idiom-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .rule-card {
+            background: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            transition: transform 0.15s ease;
+        }
+
+        .rule-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .rule-card.hidden {
+            display: none;
+        }
+
+        .rule-card h3 {
+            font-size: 1.12rem;
+            line-height: 1.25;
+            margin-bottom: 4px;
+        }
+
+        .idiom-meaning {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--purple-strong);
+        }
+
+        .idiom-ex {
+            font-size: 0.86rem;
+            color: var(--muted);
+            font-style: italic;
+            background: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 9px;
+            padding: 8px 10px;
+        }
+
+        .cat-pill {
+            align-self: flex-start;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+        }
+
+        /* ================= EXERCÍCIOS ================= */
+        .exercise-item {
+            background: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .exercise-item .context {
+            display: inline-block;
+            background: var(--blue-bg);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 4px 10px;
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .exercise-item .question {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 7px 13px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: transform 0.12s ease, background-color 0.15s ease;
+        }
+
         .options label:hover {
-            background: #e8f4f8;
+            background: var(--yellow);
+            transform: translateY(-1px);
         }
+
         .options input[type="radio"] {
+            accent-color: var(--purple-strong);
+            width: 16px;
+            height: 16px;
             cursor: pointer;
         }
+
         .answer-line {
             display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin-top: 8px;
         }
+
         .answer-line input[type="text"] {
-            padding: 8px 12px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-size: 15px;
-            width: 350px;
-            transition: border-color 0.3s;
-        }
-        .answer-line input[type="text"]:focus {
-            outline: none;
-            border-color: #3498db;
-        }
-        .translation-box {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-        .translation-box input {
-            flex: 1;
-            min-width: 200px;
-        }
-        
-        .feedback {
-            font-size: 0.9em;
-            margin-left: 10px;
-            padding: 3px 12px;
-            border-radius: 4px;
-            display: inline-block;
-        }
-        .feedback.correct {
-            background: #d4edda;
-            color: #155724;
-        }
-        .feedback.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-        }
-        .feedback.waiting {
-            background: #e9ecef;
-            color: #6c757d;
-        }
-        
-        .btn {
-            padding: 10px 25px;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.3s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
             font-weight: 600;
-            margin: 5px;
+            padding: 10px 14px;
+            border: 2.5px solid var(--ink);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--ink);
+            width: 100%;
+            max-width: 340px;
+            outline: none;
+            transition: box-shadow 0.15s ease;
         }
-        .btn-success {
-            background: #2ecc71;
-            color: white;
+
+        .answer-line input[type="text"].wide-input {
+            max-width: 520px;
         }
-        .btn-success:hover {
-            background: #27ae60;
-            transform: translateY(-2px);
+
+        .answer-line input[type="text"]:focus {
+            box-shadow: 3px 3px 0 var(--purple-strong);
         }
-        .btn-danger {
-            background: #e74c3c;
-            color: white;
+
+        /* ================= FEEDBACK & BOTÕES ================= */
+        .feedback {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-top: 4px;
         }
-        .btn-danger:hover {
-            background: #c0392b;
-            transform: translateY(-2px);
+
+        .feedback.correct {
+            background: var(--green-bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
         }
-        .btn-secondary {
-            background: #95a5a6;
-            color: white;
+
+        .feedback.incorrect {
+            background: var(--pink-bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
         }
-        .btn-secondary:hover {
-            background: #7f8c8d;
-            transform: translateY(-2px);
+
+        .feedback.waiting {
+            background: var(--orange-bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
         }
+
         .button-group {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
             justify-content: center;
-            margin: 20px 0;
+            margin-top: 18px;
         }
+
+        .btn {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 11px 22px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-check {
+            background: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--ink);
+        }
+
+        .btn-reset {
+            background: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .section-result,
         .result-box {
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
+            margin-top: 16px;
+            padding: 12px 16px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
             text-align: center;
-            display: none;
-            font-weight: 600;
-            font-size: 1.1em;
-        }
-        .result-box.correct {
-            background: #d4edda;
-            color: #155724;
-            display: block;
-        }
-        .result-box.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-            display: block;
-        }
-        .result-box.partial {
-            background: #fff3cd;
-            color: #856404;
-            display: block;
-        }
-
-        .section-result {
-            margin-top: 15px;
-            padding: 10px;
-            border-radius: 6px;
-            text-align: center;
-            font-weight: 600;
+            font-weight: 800;
+            font-size: 0.98rem;
             display: none;
         }
-        .section-result.correct {
-            background: #d4edda;
-            color: #155724;
+
+        .section-result.correct, .result-box.correct {
             display: block;
-        }
-        .section-result.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-            display: block;
-        }
-        .section-result.partial {
-            background: #fff3cd;
-            color: #856404;
-            display: block;
+            background: var(--green-bg);
+            color: var(--ink);
         }
 
-        .score-display {
+        .section-result.partial, .result-box.partial {
+            display: block;
+            background: var(--yellow);
+            color: var(--ink);
+        }
+
+        .section-result.incorrect, .result-box.incorrect {
+            display: block;
+            background: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .global-panel {
+            background: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: var(--shadow-lg);
+            padding: 24px;
+            margin-bottom: 32px;
             text-align: center;
-            font-size: 1.2em;
-            padding: 10px;
-            background: #ecf0f1;
-            border-radius: 8px;
-            margin: 10px 0;
-        }
-        .score-display span {
-            font-weight: bold;
-            color: #2c3e50;
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
         }
 
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        /* Fundos Principais (Ecrã e Secções Maiores) */
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        /* Caixas Internas, Cartões, Listas e Destaques */
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        /* Títulos, Nomes em Destaque e Textos Escuros Antigos */
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        /* Textos Secundários, Traduções e Contextos */
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
+        #globalScore {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.35rem;
+            background: var(--purple-bg);
+            color: var(--ink);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            padding: 12px 20px;
+            display: inline-block;
+            margin-top: 18px;
         }
 
-        /* Campos de Preenchimento, Pesquisa e Botões de Filtro */
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* Tabelas */
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* Destaques de Cor Suave (Highlights) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        
-        /* Rodapé */
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+        /* ================= RODAPÉ ================= */
+        footer {
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--muted);
+            padding: 18px 12px 8px;
+            border-top: 2.5px solid var(--ink);
         }
 
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFDF8;
+            --ink: #2B241D;
+            --muted: #635547;
+            --yellow: #F2D388;
+            --green-bg: #DCEAD7;
+            --blue-bg: #D8E6F2;
+            --purple-bg: #E5DDF0;
+            --purple-strong: #5B3E8C;
+            --pink-bg: #F2DCDC;
+            --orange-bg: #F4E4CE;
+            --coral: #C95B5B;
         }
 
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121212;
+            --surface: #1E1E1E;
+            --ink: #F5F5F5;
+            --muted: #B8B8B8;
+            --yellow: #EAB308;
+            --coral: #EF4444;
+            --green-bg: #14532D;
+            --blue-bg: #1E3A8A;
+            --purple-bg: #4C1D95;
+            --purple-strong: #C4B5FD;
+            --pink-bg: #881337;
+            --orange-bg: #7C2D12;
+            --shadow: 4px 4px 0 #000000;
+            --shadow-sm: 3px 3px 0 #000000;
+            --shadow-lg: 5px 5px 0 #000000;
         }
 
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
+        body.dark-mode .hero,
+        body.dark-mode .hero-title,
+        body.dark-mode .hero-subtitle,
+        body.dark-mode .highlight,
+        body.dark-mode .btn-primary,
+        body.dark-mode .section-result.partial,
+        body.dark-mode .result-box.partial {
+            color: #121212;
         }
 
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
+        body.dark-mode .back-btn,
+        body.dark-mode #themeSelect {
+            background: #1E1E1E;
+            color: #F5F5F5;
+            border-color: #121212;
         }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
+
+        body.dark-mode .level-pill {
+            color: #F5F5F5;
+            border-color: #121212;
         }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
 
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
+        body.dark-mode .filter-btn.active {
+            background: var(--yellow);
+            color: #121212;
+        }
 
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+        body.dark-mode .filter-btn:hover,
+        body.dark-mode .options label:hover {
+            background: var(--yellow);
+            color: #121212;
+        }
+
+        /* ================= RESPONSIVIDADE ================= */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 20px;
+            }
+            .hero-title {
+                font-size: 1.9rem;
+            }
+            .lesson-section {
+                padding: 20px;
+            }
+            .idiom-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .section-header h2 {
+                font-size: 1.35rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 14px 10px 36px;
+            }
+            .hero-top {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero-controls {
+                justify-content: space-between;
+            }
+            .hero-title {
+                font-size: 1.65rem;
+            }
+            .idiom-grid {
+                grid-template-columns: 1fr;
+            }
+            .options {
+                flex-direction: column;
+            }
+            .options label {
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 <body>
-
-    <h1>📚 Idioms and Expressions</h1>
-    <p class="subtitle">Aprenda as expressões idiomáticas mais comuns do inglês</p>
-
-    <!-- ==================== ENSINO ==================== -->
-    <div class="teaching-section">
-        <h2>📖 O que são Idioms?</h2>
-        
-        <div class="grammar-box">
-            <h3>🔹 O que são expressões idiomáticas?</h3>
-            <p>Idioms são expressões cujo significado não pode ser deduzido pelas palavras individuais. Elas são usadas no dia a dia por falantes nativos e são essenciais para soar mais natural.</p>
-            <div class="example">
-                <span class="en"><span class="highlight">"Break a leg!"</span> - Boa sorte! (Não significa quebrar uma perna)</span>
-                <span class="pt">"Quebre uma perna!" = Boa sorte!</span>
-            </div>
-            <div class="example">
-                <span class="en"><span class="highlight">"It's raining cats and dogs"</span> - Está chovendo muito.</span>
-                <span class="pt">"Está chovendo gatos e cachorros" = Está chovendo muito.</span>
-            </div>
-        </div>
-
-        <div class="grammar-box">
-            <h3>🔹 Idioms mais comuns por categoria</h3>
-            
-            <h4 style="margin-top: 10px;">🦴 Idioms com partes do corpo</h4>
-            <div class="idiom-grid">
-                <div class="idiom-card">
-                    <div class="idiom">Break a leg</div>
-                    <div class="meaning">Boa sorte</div>
-                    <div class="ex">"Break a leg on your test!"</div>
-                    <span class="category-tag body">Corpo</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Cost an arm and a leg</div>
-                    <div class="meaning">Ser muito caro</div>
-                    <div class="ex">"This car costs an arm and a leg."</div>
-                    <span class="category-tag body">Corpo</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Give someone a hand</div>
-                    <div class="meaning">Ajudar alguém</div>
-                    <div class="ex">"Can you give me a hand?"</div>
-                    <span class="category-tag body">Corpo</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Keep an eye on</div>
-                    <div class="meaning">Observar, cuidar</div>
-                    <div class="ex">"Keep an eye on my bag."</div>
-                    <span class="category-tag body">Corpo</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Pull someone's leg</div>
-                    <div class="meaning">Zoar, brincar com alguém</div>
-                    <div class="ex">"Are you pulling my leg?"</div>
-                    <span class="category-tag body">Corpo</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Hit the nail on the head</div>
-                    <div class="meaning">Acertar em cheio</div>
-                    <div class="ex">"You hit the nail on the head."</div>
-                    <span class="category-tag body">Corpo</span>
+    <div class="container">
+        <!-- ==================== HERO ==================== -->
+        <header class="hero">
+            <div class="hero-top">
+                <a href="../index.html" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar para o Portal
+                </a>
+                <div class="hero-controls">
+                    <span class="level-pill">
+                        <i class="fa-solid fa-layer-group"></i> C1–C2 · Avançado
+                    </span>
+                    <select id="themeSelect" aria-label="Selecionar tema" onchange="changeTheme(this.value)">
+                        <option value="light">☀️ Modo Claro</option>
+                        <option value="reading">📖 Modo Leitura</option>
+                        <option value="dark">🌙 Modo Escuro</option>
+                    </select>
                 </div>
             </div>
+            <h1 class="hero-title"><i class="fa-solid fa-comments"></i> Idioms and Expressions</h1>
+            <p class="hero-subtitle">Domine as expressões idiomáticas mais usadas no inglês natural do dia a dia.</p>
+        </header>
 
-            <h4 style="margin-top: 15px;">🐾 Idioms com animais</h4>
-            <div class="idiom-grid">
-                <div class="idiom-card">
-                    <div class="idiom">Let the cat out of the bag</div>
-                    <div class="meaning">Contar um segredo</div>
-                    <div class="ex">"Who let the cat out of the bag?"</div>
-                    <span class="category-tag animal">Animal</span>
+        <!-- ==================== SEÇÃO 1: CONCEITO ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-yellow"><i class="fa-solid fa-lightbulb"></i></div>
+                <h2>O que são Idioms?</h2>
+            </div>
+            <p class="section-desc">
+                <strong>Idioms</strong> (expressões idiomáticas) são frases cujo significado real não pode ser traduzido ao pé da letra. Usá-las corretamente faz seu inglês soar muito mais fluente e natural.
+            </p>
+            <div class="info-card">
+                <span class="en"><span class="highlight">"Break a leg!"</span> — Boa sorte!</span>
+                <span class="pt">Literalmente "quebre uma perna", mas usado para desejar boa sorte antes de apresentações ou provas.</span>
+            </div>
+            <div class="info-card">
+                <span class="en"><span class="highlight-purple">"It's raining cats and dogs."</span> — Está chovendo muito.</span>
+                <span class="pt">Literalmente "está chovendo gatos e cachorros", mas equivale ao nosso "está caindo o mundo".</span>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 2: BANCO DE IDIOMS ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-purple"><i class="fa-solid fa-book-open"></i></div>
+                <h2>30 Idioms Essenciais por Categoria</h2>
+            </div>
+            <p class="section-desc">Use os filtros abaixo para estudar por tema ou revisar todos juntos.</p>
+
+            <div class="filter-bar" role="group" aria-label="Filtrar idioms por categoria">
+                <button class="filter-btn active" onclick="filterIdioms('all', this)">Todos (30)</button>
+                <button class="filter-btn" onclick="filterIdioms('body', this)">🦴 Corpo (6)</button>
+                <button class="filter-btn" onclick="filterIdioms('animal', this)">🐾 Animais (6)</button>
+                <button class="filter-btn" onclick="filterIdioms('food', this)">🍕 Comida (6)</button>
+                <button class="filter-btn" onclick="filterIdioms('color', this)">🎨 Cores (6)</button>
+                <button class="filter-btn" onclick="filterIdioms('time', this)">⏰ Tempo (6)</button>
+            </div>
+
+            <div class="idiom-grid" id="idiomGrid">
+                <!-- CORPO -->
+                <article class="rule-card" data-cat="body">
+                    <div>
+                        <h3>Break a leg</h3>
+                        <p class="idiom-meaning">Boa sorte!</p>
+                    </div>
+                    <p class="idiom-ex">"Break a leg on your test!"</p>
+                    <span class="cat-pill bg-pink">Corpo</span>
+                </article>
+                <article class="rule-card" data-cat="body">
+                    <div>
+                        <h3>Cost an arm and a leg</h3>
+                        <p class="idiom-meaning">Ser muito caro</p>
+                    </div>
+                    <p class="idiom-ex">"This car costs an arm and a leg."</p>
+                    <span class="cat-pill bg-pink">Corpo</span>
+                </article>
+                <article class="rule-card" data-cat="body">
+                    <div>
+                        <h3>Give someone a hand</h3>
+                        <p class="idiom-meaning">Ajudar alguém</p>
+                    </div>
+                    <p class="idiom-ex">"Can you give me a hand?"</p>
+                    <span class="cat-pill bg-pink">Corpo</span>
+                </article>
+                <article class="rule-card" data-cat="body">
+                    <div>
+                        <h3>Keep an eye on</h3>
+                        <p class="idiom-meaning">Ficar de olho, cuidar</p>
+                    </div>
+                    <p class="idiom-ex">"Keep an eye on my bag."</p>
+                    <span class="cat-pill bg-pink">Corpo</span>
+                </article>
+                <article class="rule-card" data-cat="body">
+                    <div>
+                        <h3>Pull someone's leg</h3>
+                        <p class="idiom-meaning">Brincar, zoar alguém</p>
+                    </div>
+                    <p class="idiom-ex">"Are you pulling my leg?"</p>
+                    <span class="cat-pill bg-pink">Corpo</span>
+                </article>
+                <article class="rule-card" data-cat="body">
+                    <div>
+                        <h3>Hit the nail on the head</h3>
+                        <p class="idiom-meaning">Acertar em cheio</p>
+                    </div>
+                    <p class="idiom-ex">"You hit the nail on the head."</p>
+                    <span class="cat-pill bg-pink">Corpo</span>
+                </article>
+
+                <!-- ANIMAIS -->
+                <article class="rule-card" data-cat="animal">
+                    <div>
+                        <h3>Let the cat out of the bag</h3>
+                        <p class="idiom-meaning">Revelar um segredo</p>
+                    </div>
+                    <p class="idiom-ex">"Who let the cat out of the bag?"</p>
+                    <span class="cat-pill bg-green">Animais</span>
+                </article>
+                <article class="rule-card" data-cat="animal">
+                    <div>
+                        <h3>Hold your horses</h3>
+                        <p class="idiom-meaning">Calma! Espere um pouco</p>
+                    </div>
+                    <p class="idiom-ex">"Hold your horses! I'm coming."</p>
+                    <span class="cat-pill bg-green">Animais</span>
+                </article>
+                <article class="rule-card" data-cat="animal">
+                    <div>
+                        <h3>Kill two birds with one stone</h3>
+                        <p class="idiom-meaning">Matar dois coelhos com uma cajadada</p>
+                    </div>
+                    <p class="idiom-ex">"We can kill two birds with one stone."</p>
+                    <span class="cat-pill bg-green">Animais</span>
+                </article>
+                <article class="rule-card" data-cat="animal">
+                    <div>
+                        <h3>The elephant in the room</h3>
+                        <p class="idiom-meaning">Problema óbvio que ninguém quer encarar</p>
+                    </div>
+                    <p class="idiom-ex">"Let's address the elephant in the room."</p>
+                    <span class="cat-pill bg-green">Animais</span>
+                </article>
+                <article class="rule-card" data-cat="animal">
+                    <div>
+                        <h3>When pigs fly</h3>
+                        <p class="idiom-meaning">Nunca (algo impossível)</p>
+                    </div>
+                    <p class="idiom-ex">"He'll clean his room when pigs fly."</p>
+                    <span class="cat-pill bg-green">Animais</span>
+                </article>
+                <article class="rule-card" data-cat="animal">
+                    <div>
+                        <h3>Raining cats and dogs</h3>
+                        <p class="idiom-meaning">Chovendo muito</p>
+                    </div>
+                    <p class="idiom-ex">"It's raining cats and dogs outside."</p>
+                    <span class="cat-pill bg-green">Animais</span>
+                </article>
+
+                <!-- COMIDA -->
+                <article class="rule-card" data-cat="food">
+                    <div>
+                        <h3>Piece of cake</h3>
+                        <p class="idiom-meaning">Muito fácil (mamão com açúcar)</p>
+                    </div>
+                    <p class="idiom-ex">"The test was a piece of cake."</p>
+                    <span class="cat-pill bg-orange">Comida</span>
+                </article>
+                <article class="rule-card" data-cat="food">
+                    <div>
+                        <h3>Spill the beans</h3>
+                        <p class="idiom-meaning">Contar um segredo / abrir o bico</p>
+                    </div>
+                    <p class="idiom-ex">"Come on, spill the beans!"</p>
+                    <span class="cat-pill bg-orange">Comida</span>
+                </article>
+                <article class="rule-card" data-cat="food">
+                    <div>
+                        <h3>Take it with a grain of salt</h3>
+                        <p class="idiom-meaning">Não levar tão a sério / ouvir com ressalvas</p>
+                    </div>
+                    <p class="idiom-ex">"Take his advice with a grain of salt."</p>
+                    <span class="cat-pill bg-orange">Comida</span>
+                </article>
+                <article class="rule-card" data-cat="food">
+                    <div>
+                        <h3>Couch potato</h3>
+                        <p class="idiom-meaning">Pessoa sedentária / preguiçosa no sofá</p>
+                    </div>
+                    <p class="idiom-ex">"He's a total couch potato on Sundays."</p>
+                    <span class="cat-pill bg-orange">Comida</span>
+                </article>
+                <article class="rule-card" data-cat="food">
+                    <div>
+                        <h3>Apple of my eye</h3>
+                        <p class="idiom-meaning">A menina dos meus olhos / pessoa mais querida</p>
+                    </div>
+                    <p class="idiom-ex">"She's the apple of my eye."</p>
+                    <span class="cat-pill bg-orange">Comida</span>
+                </article>
+                <article class="rule-card" data-cat="food">
+                    <div>
+                        <h3>Not my cup of tea</h3>
+                        <p class="idiom-meaning">Não é a minha praia</p>
+                    </div>
+                    <p class="idiom-ex">"Horror movies are not my cup of tea."</p>
+                    <span class="cat-pill bg-orange">Comida</span>
+                </article>
+
+                <!-- CORES -->
+                <article class="rule-card" data-cat="color">
+                    <div>
+                        <h3>Once in a blue moon</h3>
+                        <p class="idiom-meaning">Muito raramente</p>
+                    </div>
+                    <p class="idiom-ex">"I go there once in a blue moon."</p>
+                    <span class="cat-pill bg-blue">Cores</span>
+                </article>
+                <article class="rule-card" data-cat="color">
+                    <div>
+                        <h3>Out of the blue</h3>
+                        <p class="idiom-meaning">Do nada, de repente</p>
+                    </div>
+                    <p class="idiom-ex">"She called me out of the blue."</p>
+                    <span class="cat-pill bg-blue">Cores</span>
+                </article>
+                <article class="rule-card" data-cat="color">
+                    <div>
+                        <h3>Feel blue</h3>
+                        <p class="idiom-meaning">Estar triste / para baixo</p>
+                    </div>
+                    <p class="idiom-ex">"I'm feeling a bit blue today."</p>
+                    <span class="cat-pill bg-blue">Cores</span>
+                </article>
+                <article class="rule-card" data-cat="color">
+                    <div>
+                        <h3>Green with envy</h3>
+                        <p class="idiom-meaning">Morrendo de inveja</p>
+                    </div>
+                    <p class="idiom-ex">"She was green with envy."</p>
+                    <span class="cat-pill bg-blue">Cores</span>
+                </article>
+                <article class="rule-card" data-cat="color">
+                    <div>
+                        <h3>Black sheep</h3>
+                        <p class="idiom-meaning">Ovelha negra da família</p>
+                    </div>
+                    <p class="idiom-ex">"He's the black sheep of the family."</p>
+                    <span class="cat-pill bg-blue">Cores</span>
+                </article>
+                <article class="rule-card" data-cat="color">
+                    <div>
+                        <h3>Golden opportunity</h3>
+                        <p class="idiom-meaning">Oportunidade de ouro</p>
+                    </div>
+                    <p class="idiom-ex">"It's a golden opportunity."</p>
+                    <span class="cat-pill bg-blue">Cores</span>
+                </article>
+
+                <!-- TEMPO -->
+                <article class="rule-card" data-cat="time">
+                    <div>
+                        <h3>Kill time</h3>
+                        <p class="idiom-meaning">Matar o tempo</p>
+                    </div>
+                    <p class="idiom-ex">"I'm just killing time before my flight."</p>
+                    <span class="cat-pill bg-purple">Tempo</span>
+                </article>
+                <article class="rule-card" data-cat="time">
+                    <div>
+                        <h3>Call it a day</h3>
+                        <p class="idiom-meaning">Encerrar por hoje / dar por encerrado</p>
+                    </div>
+                    <p class="idiom-ex">"We've worked enough. Let's call it a day."</p>
+                    <span class="cat-pill bg-purple">Tempo</span>
+                </article>
+                <article class="rule-card" data-cat="time">
+                    <div>
+                        <h3>Time flies</h3>
+                        <p class="idiom-meaning">O tempo voa</p>
+                    </div>
+                    <p class="idiom-ex">"Time flies when you're having fun."</p>
+                    <span class="cat-pill bg-purple">Tempo</span>
+                </article>
+                <article class="rule-card" data-cat="time">
+                    <div>
+                        <h3>Better late than never</h3>
+                        <p class="idiom-meaning">Antes tarde do que nunca</p>
+                    </div>
+                    <p class="idiom-ex">"Better late than never!"</p>
+                    <span class="cat-pill bg-purple">Tempo</span>
+                </article>
+                <article class="rule-card" data-cat="time">
+                    <div>
+                        <h3>In the nick of time</h3>
+                        <p class="idiom-meaning">No último minuto / em cima da hora</p>
+                    </div>
+                    <p class="idiom-ex">"We arrived in the nick of time."</p>
+                    <span class="cat-pill bg-purple">Tempo</span>
+                </article>
+                <article class="rule-card" data-cat="time">
+                    <div>
+                        <h3>Once in a lifetime</h3>
+                        <p class="idiom-meaning">Uma vez na vida</p>
+                    </div>
+                    <p class="idiom-ex">"It's a once-in-a-lifetime opportunity."</p>
+                    <span class="cat-pill bg-purple">Tempo</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== EXERCÍCIO 1 ==================== -->
+        <section class="lesson-section" id="sec1">
+            <div class="section-header">
+                <div class="sec-badge bg-yellow"><i class="fa-solid fa-circle-question"></i></div>
+                <h2>Exercício 1: O que significa a expressão?</h2>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">1. "Break a leg!" significa:</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="good luck"> Boa sorte</label>
+                    <label><input type="radio" name="q1" value="break a bone"> Quebrar um osso</label>
+                    <label><input type="radio" name="q1" value="run fast"> Correr rápido</label>
                 </div>
-                <div class="idiom-card">
-                    <div class="idiom">Hold your horses</div>
-                    <div class="meaning">Calma! Espere</div>
-                    <div class="ex">"Hold your horses! I'm coming."</div>
-                    <span class="category-tag animal">Animal</span>
+                <span class="feedback" id="fb1"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">2. "It's raining cats and dogs" significa:</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="sunny"> Está ensolarado</label>
+                    <label><input type="radio" name="q2" value="raining hard"> Está chovendo muito</label>
+                    <label><input type="radio" name="q2" value="windy"> Está ventando</label>
                 </div>
-                <div class="idiom-card">
-                    <div class="idiom">Kill two birds with one stone</div>
-                    <div class="meaning">Resolver dois problemas de uma vez</div>
-                    <div class="ex">"We can kill two birds with one stone."</div>
-                    <span class="category-tag animal">Animal</span>
+                <span class="feedback" id="fb2"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">3. "Piece of cake" significa:</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="very easy"> Muito fácil</label>
+                    <label><input type="radio" name="q3" value="very hard"> Muito difícil</label>
+                    <label><input type="radio" name="q3" value="delicious"> Delicioso</label>
                 </div>
-                <div class="idiom-card">
-                    <div class="idiom">The elephant in the room</div>
-                    <div class="meaning">O problema que ninguém quer encarar</div>
-                    <div class="ex">"Let's address the elephant in the room."</div>
-                    <span class="category-tag animal">Animal</span>
+                <span class="feedback" id="fb3"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">4. "Cost an arm and a leg" significa:</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="very expensive"> Muito caro</label>
+                    <label><input type="radio" name="q4" value="very cheap"> Muito barato</label>
+                    <label><input type="radio" name="q4" value="free"> Grátis</label>
                 </div>
-                <div class="idiom-card">
-                    <div class="idiom">When pigs fly</div>
-                    <div class="meaning">Nunca (quando algo impossível acontecer)</div>
-                    <div class="ex">"He'll clean his room when pigs fly."</div>
-                    <span class="category-tag animal">Animal</span>
+                <span class="feedback" id="fb4"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">5. "Give someone a hand" significa:</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="slap"> Dar um tapa</label>
+                    <label><input type="radio" name="q5" value="help"> Ajudar</label>
+                    <label><input type="radio" name="q5" value="wave"> Acenar</label>
                 </div>
-                <div class="idiom-card">
-                    <div class="idiom">Raining cats and dogs</div>
-                    <div class="meaning">Chovendo muito</div>
-                    <div class="ex">"It's raining cats and dogs outside."</div>
-                    <span class="category-tag animal">Animal</span>
+                <span class="feedback" id="fb5"></span>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-check" onclick="checkMeaningExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
+            </div>
+            <div class="section-result" id="resultMeaning"></div>
+        </section>
+
+        <!-- ==================== EXERCÍCIO 2 ==================== -->
+        <section class="lesson-section" id="sec2">
+            <div class="section-header">
+                <div class="sec-badge bg-orange"><i class="fa-solid fa-pen-to-square"></i></div>
+                <h2>Exercício 2: Complete a expressão idiomática</h2>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">6. Break a ______! (Boa sorte!)</div>
+                <div class="answer-line">
+                    <input type="text" class="q6" placeholder="Digite a palavra...">
+                    <span class="feedback" id="fb6"></span>
                 </div>
             </div>
 
-            <h4 style="margin-top: 15px;">🍕 Idioms com comida</h4>
-            <div class="idiom-grid">
-                <div class="idiom-card">
-                    <div class="idiom">Piece of cake</div>
-                    <div class="meaning">Muito fácil</div>
-                    <div class="ex">"The test was a piece of cake."</div>
-                    <span class="category-tag food">Comida</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Spill the beans</div>
-                    <div class="meaning">Contar um segredo</div>
-                    <div class="ex">"Come on, spill the beans!"</div>
-                    <span class="category-tag food">Comida</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Take it with a grain of salt</div>
-                    <div class="meaning">Não levar muito a sério</div>
-                    <div class="ex">"Take his advice with a grain of salt."</div>
-                    <span class="category-tag food">Comida</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Couch potato</div>
-                    <div class="meaning">Preguiçoso, que passa muito tempo na TV</div>
-                    <div class="ex">"He's a couch potato."</div>
-                    <span class="category-tag food">Comida</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Apple of my eye</div>
-                    <div class="meaning">A pessoa mais querida</div>
-                    <div class="ex">"She's the apple of my eye."</div>
-                    <span class="category-tag food">Comida</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Bite the bullet</div>
-                    <div class="meaning">Encarar algo difícil</div>
-                    <div class="ex">"I'll just have to bite the bullet."</div>
-                    <span class="category-tag food">Comida</span>
+            <div class="exercise-item">
+                <div class="question">7. It's raining cats and ______. (Chovendo muito)</div>
+                <div class="answer-line">
+                    <input type="text" class="q7" placeholder="Digite a palavra...">
+                    <span class="feedback" id="fb7"></span>
                 </div>
             </div>
 
-            <h4 style="margin-top: 15px;">🎨 Idioms com cores</h4>
-            <div class="idiom-grid">
-                <div class="idiom-card">
-                    <div class="idiom">Once in a blue moon</div>
-                    <div class="meaning">Muito raramente</div>
-                    <div class="ex">"I go there once in a blue moon."</div>
-                    <span class="category-tag color">Cor</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Out of the blue</div>
-                    <div class="meaning">Do nada, de repente</div>
-                    <div class="ex">"She called me out of the blue."</div>
-                    <span class="category-tag color">Cor</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Feel blue</div>
-                    <div class="meaning">Estar triste</div>
-                    <div class="ex">"I'm feeling blue today."</div>
-                    <span class="category-tag color">Cor</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Green with envy</div>
-                    <div class="meaning">Verde de inveja</div>
-                    <div class="ex">"She was green with envy."</div>
-                    <span class="category-tag color">Cor</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Black sheep</div>
-                    <div class="meaning">Ovelha negra, diferente da família</div>
-                    <div class="ex">"He's the black sheep of the family."</div>
-                    <span class="category-tag color">Cor</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Golden opportunity</div>
-                    <div class="meaning">Oportunidade excelente</div>
-                    <div class="ex">"It's a golden opportunity."</div>
-                    <span class="category-tag color">Cor</span>
+            <div class="exercise-item">
+                <div class="question">8. Piece of ______. (Muito fácil)</div>
+                <div class="answer-line">
+                    <input type="text" class="q8" placeholder="Digite a palavra...">
+                    <span class="feedback" id="fb8"></span>
                 </div>
             </div>
 
-            <h4 style="margin-top: 15px;">⏰ Idioms sobre tempo</h4>
-            <div class="idiom-grid">
-                <div class="idiom-card">
-                    <div class="idiom">Kill time</div>
-                    <div class="meaning">Matar tempo</div>
-                    <div class="ex">"I'm just killing time."</div>
-                    <span class="category-tag time">Tempo</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Save time</div>
-                    <div class="meaning">Economizar tempo</div>
-                    <div class="ex">"This will save time."</div>
-                    <span class="category-tag time">Tempo</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Time flies</div>
-                    <div class="meaning">O tempo voa</div>
-                    <div class="ex">"Time flies when you're having fun."</div>
-                    <span class="category-tag time">Tempo</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Better late than never</div>
-                    <div class="meaning">Antes tarde do que nunca</div>
-                    <div class="ex">"Better late than never!"</div>
-                    <span class="category-tag time">Tempo</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">In the nick of time</div>
-                    <div class="meaning">No último minuto</div>
-                    <div class="ex">"We arrived in the nick of time."</div>
-                    <span class="category-tag time">Tempo</span>
-                </div>
-                <div class="idiom-card">
-                    <div class="idiom">Once in a lifetime</div>
-                    <div class="meaning">Uma vez na vida</div>
-                    <div class="ex">"It's a once in a lifetime opportunity."</div>
-                    <span class="category-tag time">Tempo</span>
+            <div class="exercise-item">
+                <div class="question">9. Cost an arm and a ______. (Muito caro)</div>
+                <div class="answer-line">
+                    <input type="text" class="q9" placeholder="Digite a palavra...">
+                    <span class="feedback" id="fb9"></span>
                 </div>
             </div>
-        </div>
+
+            <div class="exercise-item">
+                <div class="question">10. Give me a ______. (Me ajude)</div>
+                <div class="answer-line">
+                    <input type="text" class="q10" placeholder="Digite a palavra...">
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-check" onclick="checkCompleteIdiomExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
+            </div>
+            <div class="section-result" id="resultCompleteIdiom"></div>
+        </section>
+
+        <!-- ==================== EXERCÍCIO 3 ==================== -->
+        <section class="lesson-section" id="sec3">
+            <div class="section-header">
+                <div class="sec-badge bg-blue"><i class="fa-solid fa-list-check"></i></div>
+                <h2>Exercício 3: Escolha a expressão correta</h2>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">11. The test was very easy. It was a ______.</div>
+                <div class="options">
+                    <label><input type="radio" name="q11" value="piece of cake"> piece of cake</label>
+                    <label><input type="radio" name="q11" value="break a leg"> break a leg</label>
+                    <label><input type="radio" name="q11" value="raining cats"> raining cats</label>
+                </div>
+                <span class="feedback" id="fb11"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">12. ______ on your audition tonight! (Boa sorte!)</div>
+                <div class="options">
+                    <label><input type="radio" name="q12" value="break a leg"> Break a leg</label>
+                    <label><input type="radio" name="q12" value="spill the beans"> Spill the beans</label>
+                    <label><input type="radio" name="q12" value="feel blue"> Feel blue</label>
+                </div>
+                <span class="feedback" id="fb12"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">13. That bag is really expensive. It costs ______.</div>
+                <div class="options">
+                    <label><input type="radio" name="q13" value="an arm and a leg"> an arm and a leg</label>
+                    <label><input type="radio" name="q13" value="a piece of cake"> a piece of cake</label>
+                    <label><input type="radio" name="q13" value="a golden opportunity"> a golden opportunity</label>
+                </div>
+                <span class="feedback" id="fb13"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">14. Can you ______ with these boxes? (Ajudar)</div>
+                <div class="options">
+                    <label><input type="radio" name="q14" value="give me a hand"> give me a hand</label>
+                    <label><input type="radio" name="q14" value="pull my leg"> pull my leg</label>
+                    <label><input type="radio" name="q14" value="hold your horses"> hold your horses</label>
+                </div>
+                <span class="feedback" id="fb14"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">15. I only see him ______. (Muito raramente)</div>
+                <div class="options">
+                    <label><input type="radio" name="q15" value="once in a blue moon"> once in a blue moon</label>
+                    <label><input type="radio" name="q15" value="in the nick of time"> in the nick of time</label>
+                    <label><input type="radio" name="q15" value="better late than never"> better late than never</label>
+                </div>
+                <span class="feedback" id="fb15"></span>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-check" onclick="checkChooseIdiomExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
+            </div>
+            <div class="section-result" id="resultChooseIdiom"></div>
+        </section>
+
+        <!-- ==================== EXERCÍCIO 4 ==================== -->
+        <section class="lesson-section" id="sec4">
+            <div class="section-header">
+                <div class="sec-badge bg-green"><i class="fa-solid fa-earth-americas"></i></div>
+                <h2>Exercício 4: Tradução (PT → EN) usando Idioms</h2>
+            </div>
+            <p class="section-desc">Traduza as frases usando uma das expressões idiomáticas estudadas.</p>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 O teste foi muito fácil.</div>
+                <div class="answer-line">
+                    <input type="text" class="q16 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb16"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 Está chovendo muito lá fora.</div>
+                <div class="answer-line">
+                    <input type="text" class="q17 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb17"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 Esta bolsa é muito cara.</div>
+                <div class="answer-line">
+                    <input type="text" class="q18 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb18"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 Você pode me ajudar?</div>
+                <div class="answer-line">
+                    <input type="text" class="q19 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb19"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 Boa sorte no seu teste!</div>
+                <div class="answer-line">
+                    <input type="text" class="q20 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb20"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-check" onclick="checkTranslationIdiomExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Traduções
+                </button>
+            </div>
+            <div class="section-result" id="resultTranslationIdiom"></div>
+        </section>
+
+        <!-- ==================== EXERCÍCIO 5 ==================== -->
+        <section class="lesson-section" id="sec5">
+            <div class="section-header">
+                <div class="sec-badge bg-purple"><i class="fa-solid fa-shuffle"></i></div>
+                <h2>Exercício 5: Misto</h2>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">21. "______" significa "nunca" (quando algo impossível acontecer).</div>
+                <div class="options">
+                    <label><input type="radio" name="q21" value="When pigs fly"> When pigs fly</label>
+                    <label><input type="radio" name="q21" value="Time flies"> Time flies</label>
+                    <label><input type="radio" name="q21" value="Feel blue"> Feel blue</label>
+                </div>
+                <span class="feedback" id="fb21"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">22. Complete: Let's finally address the ______ in the room. (o problema que ninguém quer encarar)</div>
+                <div class="answer-line">
+                    <input type="text" class="q22" placeholder="Digite a palavra...">
+                    <span class="feedback" id="fb22"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 Ele é a ovelha negra da família.</div>
+                <div class="answer-line">
+                    <input type="text" class="q23 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb23"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">24. "Spill the beans" significa:</div>
+                <div class="options">
+                    <label><input type="radio" name="q24" value="make a mess"> Fazer bagunça</label>
+                    <label><input type="radio" name="q24" value="tell a secret"> Contar um segredo</label>
+                    <label><input type="radio" name="q24" value="cook dinner"> Cozinhar</label>
+                </div>
+                <span class="feedback" id="fb24"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">25. Complete: We arrived just ______. (no último minuto)</div>
+                <div class="answer-line">
+                    <input type="text" class="q25" placeholder="Digite a expressão...">
+                    <span class="feedback" id="fb25"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-check" onclick="checkMixedIdiomExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
+            </div>
+            <div class="section-result" id="resultMixedIdiom"></div>
+        </section>
+
+        <!-- ==================== PAINEL GLOBAL ==================== -->
+        <section class="global-panel">
+            <div class="button-group" style="margin-top: 0;">
+                <button class="btn btn-primary" onclick="checkAllIdiomExercises()">
+                    <i class="fa-solid fa-circle-check"></i> Verificar Todos
+                </button>
+                <button class="btn btn-reset" onclick="resetAllIdiomExercises()">
+                    <i class="fa-solid fa-rotate-left"></i> Resetar Todos
+                </button>
+            </div>
+
+            <div id="globalScore">
+                Placar Global: <span id="scoreCount">0</span> / <span id="totalCount">25</span> corretas
+            </div>
+            <div class="result-box" id="globalResult"></div>
+        </section>
+
+        <!-- ==================== RODAPÉ ==================== -->
+        <footer>
+            Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+        </footer>
     </div>
-
-    <!-- ==================== EXERCÍCIOS ==================== -->
-
-    <!-- EXERCÍCIO 1: Escolher o significado -->
-    <div class="exercise-section" id="sec1">
-        <h2>📝 Exercício 1: O que significa a expressão?</h2>
-
-        <div class="exercise-item">
-            <div class="question">1. "Break a leg!" significa:</div>
-            <div class="options">
-                <label><input type="radio" name="q1" value="good luck"> Boa sorte</label>
-                <label><input type="radio" name="q1" value="break a bone"> Quebrar um osso</label>
-                <label><input type="radio" name="q1" value="run fast"> Correr rápido</label>
-            </div>
-            <span class="feedback" id="fb1"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">2. "It's raining cats and dogs" significa:</div>
-            <div class="options">
-                <label><input type="radio" name="q2" value="sunny"> Está ensolarado</label>
-                <label><input type="radio" name="q2" value="raining hard"> Está chovendo muito</label>
-                <label><input type="radio" name="q2" value="windy"> Está ventando</label>
-            </div>
-            <span class="feedback" id="fb2"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">3. "Piece of cake" significa:</div>
-            <div class="options">
-                <label><input type="radio" name="q3" value="very easy"> Muito fácil</label>
-                <label><input type="radio" name="q3" value="very hard"> Muito difícil</label>
-                <label><input type="radio" name="q3" value="delicious"> Delicioso</label>
-            </div>
-            <span class="feedback" id="fb3"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">4. "Cost an arm and a leg" significa:</div>
-            <div class="options">
-                <label><input type="radio" name="q4" value="very expensive"> Muito caro</label>
-                <label><input type="radio" name="q4" value="very cheap"> Muito barato</label>
-                <label><input type="radio" name="q4" value="free"> Grátis</label>
-            </div>
-            <span class="feedback" id="fb4"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">5. "Give someone a hand" significa:</div>
-            <div class="options">
-                <label><input type="radio" name="q5" value="slap"> Dar um tapa</label>
-                <label><input type="radio" name="q5" value="help"> Ajudar</label>
-                <label><input type="radio" name="q5" value="wave"> Acenar</label>
-            </div>
-            <span class="feedback" id="fb5"></span>
-        </div>
-
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkMeaningExercise()">Verificar Respostas</button>
-        </div>
-        <div class="section-result" id="resultMeaning"></div>
-    </div>
-
-    <!-- EXERCÍCIO 2: Completar a expressão -->
-    <div class="exercise-section" id="sec2">
-        <h2>✍️ Exercício 2: Complete a expressão idiomática</h2>
-
-        <div class="exercise-item">
-            <div class="question">6. Break a ______! (Boa sorte!)</div>
-            <div class="answer-line">
-                <input type="text" class="q6" placeholder="Sua resposta..." style="width: 200px;">
-                <span class="feedback" id="fb6"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">7. It's raining cats and ______. (Chovendo muito)</div>
-            <div class="answer-line">
-                <input type="text" class="q7" placeholder="Sua resposta..." style="width: 200px;">
-                <span class="feedback" id="fb7"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">8. Piece of ______. (Muito fácil)</div>
-            <div class="answer-line">
-                <input type="text" class="q8" placeholder="Sua resposta..." style="width: 200px;">
-                <span class="feedback" id="fb8"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">9. Cost an arm and a ______. (Muito caro)</div>
-            <div class="answer-line">
-                <input type="text" class="q9" placeholder="Sua resposta..." style="width: 200px;">
-                <span class="feedback" id="fb9"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">10. Give me a ______. (Me ajude)</div>
-            <div class="answer-line">
-                <input type="text" class="q10" placeholder="Sua resposta..." style="width: 200px;">
-                <span class="feedback" id="fb10"></span>
-            </div>
-        </div>
-
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkCompleteIdiomExercise()">Verificar Respostas</button>
-        </div>
-        <div class="section-result" id="resultCompleteIdiom"></div>
-    </div>
-
-    <!-- EXERCÍCIO 3: Escolher a expressão correta -->
-    <div class="exercise-section" id="sec3">
-        <h2>🔀 Exercício 3: Escolha a expressão correta</h2>
-
-        <div class="exercise-item">
-            <div class="question">11. The test was very easy. It was a ______.</div>
-            <div class="options">
-                <label><input type="radio" name="q11" value="piece of cake"> piece of cake</label>
-                <label><input type="radio" name="q11" value="break a leg"> break a leg</label>
-                <label><input type="radio" name="q11" value="raining cats"> raining cats</label>
-            </div>
-            <span class="feedback" id="fb11"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">12. You should ______ before the audition. (Boa sorte!)</div>
-            <div class="options">
-                <label><input type="radio" name="q12" value="break a leg"> break a leg</label>
-                <label><input type="radio" name="q12" value="spill the beans"> spill the beans</label>
-                <label><input type="radio" name="q12" value="feel blue"> feel blue</label>
-            </div>
-            <span class="feedback" id="fb12"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">13. That bag is really expensive. It costs ______.</div>
-            <div class="options">
-                <label><input type="radio" name="q13" value="an arm and a leg"> an arm and a leg</label>
-                <label><input type="radio" name="q13" value="a piece of cake"> a piece of cake</label>
-                <label><input type="radio" name="q13" value="a golden opportunity"> a golden opportunity</label>
-            </div>
-            <span class="feedback" id="fb13"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">14. Can you ______ with these boxes? (Ajudar)</div>
-            <div class="options">
-                <label><input type="radio" name="q14" value="give me a hand"> give me a hand</label>
-                <label><input type="radio" name="q14" value="pull my leg"> pull my leg</label>
-                <label><input type="radio" name="q14" value="hold your horses"> hold your horses</label>
-            </div>
-            <span class="feedback" id="fb14"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">15. I only see him ______. (Muito raramente)</div>
-            <div class="options">
-                <label><input type="radio" name="q15" value="once in a blue moon"> once in a blue moon</label>
-                <label><input type="radio" name="q15" value="in the nick of time"> in the nick of time</label>
-                <label><input type="radio" name="q15" value="better late than never"> better late than never</label>
-            </div>
-            <span class="feedback" id="fb15"></span>
-        </div>
-
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkChooseIdiomExercise()">Verificar Respostas</button>
-        </div>
-        <div class="section-result" id="resultChooseIdiom"></div>
-    </div>
-
-    <!-- EXERCÍCIO 4: Tradução -->
-    <div class="exercise-section" id="sec4">
-        <h2>🌍 Exercício 4: Traduza a frase usando um idiom</h2>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 O teste foi muito fácil.</div>
-            <div class="translation-box">
-                <input type="text" class="q16" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb16"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 Está chovendo muito lá fora.</div>
-            <div class="translation-box">
-                <input type="text" class="q17" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb17"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 Esta bolsa é muito cara.</div>
-            <div class="translation-box">
-                <input type="text" class="q18" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb18"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 Você pode me ajudar?</div>
-            <div class="translation-box">
-                <input type="text" class="q19" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb19"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 Boa sorte no seu teste!</div>
-            <div class="translation-box">
-                <input type="text" class="q20" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb20"></span>
-            </div>
-        </div>
-
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkTranslationIdiomExercise()">Verificar Traduções</button>
-        </div>
-        <div class="section-result" id="resultTranslationIdiom"></div>
-    </div>
-
-    <!-- EXERCÍCIO 5: Misto -->
-    <div class="exercise-section" id="sec5">
-        <h2>🔀 Exercício 5: Misto</h2>
-
-        <div class="exercise-item">
-            <div class="question">21. "______" significa "nunca" (quando algo impossível acontecer).</div>
-            <div class="options">
-                <label><input type="radio" name="q21" value="When pigs fly"> When pigs fly</label>
-                <label><input type="radio" name="q21" value="Time flies"> Time flies</label>
-                <label><input type="radio" name="q21" value="Feel blue"> Feel blue</label>
-            </div>
-            <span class="feedback" id="fb21"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">22. The elephant in the room significa ______.</div>
-            <div class="answer-line">
-                <input type="text" class="q22" placeholder="Sua resposta..." style="width: 300px;">
-                <span class="feedback" id="fb22"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 Ele é a ovelha negra da família.</div>
-            <div class="translation-box">
-                <input type="text" class="q23" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb23"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">24. "Spill the beans" significa:</div>
-            <div class="options">
-                <label><input type="radio" name="q24" value="make a mess"> Fazer bagunça</label>
-                <label><input type="radio" name="q24" value="tell a secret"> Contar um segredo</label>
-                <label><input type="radio" name="q24" value="cook dinner"> Cozinhar</label>
-            </div>
-            <span class="feedback" id="fb24"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">25. Complete: We arrived just ______. (no último minuto)</div>
-            <div class="answer-line">
-                <input type="text" class="q25" placeholder="Sua resposta..." style="width: 300px;">
-                <span class="feedback" id="fb25"></span>
-            </div>
-        </div>
-
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkMixedIdiomExercise()">Verificar Respostas</button>
-        </div>
-        <div class="section-result" id="resultMixedIdiom"></div>
-    </div>
-
-    <!-- ==================== BOTÕES GLOBAIS ==================== -->
-    <div class="button-group">
-        <button class="btn btn-danger" onclick="checkAllIdiomExercises()">✅ Verificar Todos os Exercícios</button>
-        <button class="btn btn-secondary" onclick="resetAllIdiomExercises()">🔄 Resetar Todos</button>
-    </div>
-
-    <div class="score-display" id="globalScore">
-        Total: <span id="scoreCount">0</span> / <span id="totalCount">0</span> corretas
-    </div>
-    <div class="result-box" id="globalResult"></div>
 
     <script>
+        // ==================== SISTEMA DE TEMAS ====================
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            updateGlobalScore();
+        });
+
+        // ==================== FILTRO DE CATEGORIAS ====================
+        function filterIdioms(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#idiomGrid .rule-card').forEach(card => {
+                if (category === 'all' || card.dataset.cat === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // ==================== GABARITO ====================
         const answers = {
             meaning: ['good luck', 'raining hard', 'very easy', 'very expensive', 'help'],
-            completeIdiom: ['leg', 'dogs', 'cake', 'leg', 'hand'],
+            completeIdiom: [['leg'], ['dogs'], ['cake'], ['leg'], ['hand']],
             chooseIdiom: ['piece of cake', 'break a leg', 'an arm and a leg', 'give me a hand', 'once in a blue moon'],
             translationIdiom: [
-                'the test was a piece of cake',
-                'it is raining cats and dogs outside',
-                'this bag costs an arm and a leg',
-                'can you give me a hand',
-                'break a leg on your test'
+                ['the test was a piece of cake', 'the exam was a piece of cake'],
+                ['it is raining cats and dogs outside', "it's raining cats and dogs outside"],
+                ['this bag costs an arm and a leg', 'this purse costs an arm and a leg'],
+                ['can you give me a hand', 'could you give me a hand'],
+                ['break a leg on your test', 'break a leg on your exam']
             ],
-            mixed: ['When pigs fly', 'O problema que ninguém quer encarar', 'he is the black sheep of the family', 'tell a secret', 'in the nick of time']
+            mixed: [
+                'When pigs fly',
+                ['elephant'],
+                ['he is the black sheep of the family', "he's the black sheep of the family"],
+                'tell a secret',
+                ['in the nick of time']
+            ]
         };
 
         function normalize(text) {
-            return text.toLowerCase().trim().replace(/\s+/g, ' ');
+            return text
+                .toLowerCase()
+                .trim()
+                .replace(/[.!?]+$/g, '')
+                .replace(/\s+/g, ' ');
+        }
+
+        function checkRadioRange(start, end, expectedList, resultId) {
+            let correct = 0;
+            const total = end - start + 1;
+            for (let i = start; i <= end; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const isCorrect = selected.value === expectedList[i - start];
+                    fb.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
+                    fb.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+                    if (isCorrect) correct++;
+                } else {
+                    fb.textContent = '⚠️ Selecione uma opção';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult(resultId, correct, total);
+        }
+
+        function checkTextRange(start, end, expectedLists, resultId) {
+            let correct = 0;
+            const total = end - start + 1;
+            for (let i = start; i <= end; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                if (input) {
+                    const userAnswer = normalize(input.value);
+                    const validOptions = expectedLists[i - start];
+                    if (userAnswer === '') {
+                        fb.textContent = '⚠️ Preencha';
+                        fb.className = 'feedback waiting';
+                    } else if (validOptions.includes(userAnswer)) {
+                        fb.textContent = '✓ Correto';
+                        fb.className = 'feedback correct';
+                        correct++;
+                    } else {
+                        fb.textContent = `✗ Incorreto (Ex.: ${validOptions[0]})`;
+                        fb.className = 'feedback incorrect';
+                    }
+                }
+            }
+            showSectionResult(resultId, correct, total);
         }
 
         function checkMeaningExercise() {
-            let correct = 0;
-            const total = 5;
-            for (let i = 1; i <= total; i++) {
-                const selected = document.querySelector(`input[name="q${i}"]:checked`);
-                const fb = document.getElementById(`fb${i}`);
-                if (selected) {
-                    const isCorrect = selected.value === answers.meaning[i-1];
-                    fb.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
-                    fb.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
-                    if (isCorrect) correct++;
-                } else {
-                    fb.textContent = '⚠️ Selecione uma opção';
-                    fb.className = 'feedback waiting';
-                }
-            }
-            showSectionResult('resultMeaning', correct, total);
+            checkRadioRange(1, 5, answers.meaning, 'resultMeaning');
         }
 
         function checkCompleteIdiomExercise() {
-            let correct = 0;
-            const total = 5;
-            for (let i = 6; i <= 10; i++) {
-                const input = document.querySelector(`.q${i}`);
-                const fb = document.getElementById(`fb${i}`);
-                if (input) {
-                    const userAnswer = normalize(input.value);
-                    const isCorrect = userAnswer === answers.completeIdiom[i-6];
-                    fb.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                    fb.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                    if (isCorrect) correct++;
-                }
-            }
-            showSectionResult('resultCompleteIdiom', correct, total);
+            checkTextRange(6, 10, answers.completeIdiom, 'resultCompleteIdiom');
         }
 
         function checkChooseIdiomExercise() {
-            let correct = 0;
-            const total = 5;
-            for (let i = 11; i <= 15; i++) {
-                const selected = document.querySelector(`input[name="q${i}"]:checked`);
-                const fb = document.getElementById(`fb${i}`);
-                if (selected) {
-                    const isCorrect = selected.value === answers.chooseIdiom[i-11];
-                    fb.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
-                    fb.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
-                    if (isCorrect) correct++;
-                } else {
-                    fb.textContent = '⚠️ Selecione uma opção';
-                    fb.className = 'feedback waiting';
-                }
-            }
-            showSectionResult('resultChooseIdiom', correct, total);
+            checkRadioRange(11, 15, answers.chooseIdiom, 'resultChooseIdiom');
         }
 
         function checkTranslationIdiomExercise() {
-            let correct = 0;
-            const total = 5;
-            for (let i = 16; i <= 20; i++) {
-                const input = document.querySelector(`.q${i}`);
-                const fb = document.getElementById(`fb${i}`);
-                if (input) {
-                    const userAnswer = normalize(input.value);
-                    const isCorrect = userAnswer === answers.translationIdiom[i-16];
-                    fb.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                    fb.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                    if (isCorrect) correct++;
-                }
-            }
-            showSectionResult('resultTranslationIdiom', correct, total);
+            checkTextRange(16, 20, answers.translationIdiom, 'resultTranslationIdiom');
         }
 
         function checkMixedIdiomExercise() {
             let correct = 0;
             const total = 5;
-            
-            // Q21
-            const selected21 = document.querySelector(`input[name="q21"]:checked`);
+
+            // Q21 (radio)
+            const selected21 = document.querySelector('input[name="q21"]:checked');
             const fb21 = document.getElementById('fb21');
             if (selected21) {
-                const isCorrect = selected21.value === answers.mixed[0];
-                fb21.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
-                fb21.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
-                if (isCorrect) correct++;
+                const ok = selected21.value === answers.mixed[0];
+                fb21.textContent = ok ? '✓ Correto' : '✗ Incorreto';
+                fb21.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                if (ok) correct++;
             } else {
                 fb21.textContent = '⚠️ Selecione uma opção';
                 fb21.className = 'feedback waiting';
             }
 
-            // Q22
-            const input22 = document.querySelector('.q22');
+            // Q22 (text)
+            const val22 = normalize(document.querySelector('.q22').value);
             const fb22 = document.getElementById('fb22');
-            if (input22) {
-                const userAnswer = normalize(input22.value);
-                const isCorrect = userAnswer === answers.mixed[1];
-                fb22.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                fb22.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                if (isCorrect) correct++;
+            if (val22 === '') {
+                fb22.textContent = '⚠️ Preencha';
+                fb22.className = 'feedback waiting';
+            } else if (answers.mixed[1].includes(val22)) {
+                fb22.textContent = '✓ Correto';
+                fb22.className = 'feedback correct';
+                correct++;
+            } else {
+                fb22.textContent = `✗ Incorreto (Ex.: ${answers.mixed[1][0]})`;
+                fb22.className = 'feedback incorrect';
             }
 
-            // Q23
-            const input23 = document.querySelector('.q23');
+            // Q23 (text)
+            const val23 = normalize(document.querySelector('.q23').value);
             const fb23 = document.getElementById('fb23');
-            if (input23) {
-                const userAnswer = normalize(input23.value);
-                const isCorrect = userAnswer === answers.mixed[2];
-                fb23.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                fb23.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                if (isCorrect) correct++;
+            if (val23 === '') {
+                fb23.textContent = '⚠️ Preencha';
+                fb23.className = 'feedback waiting';
+            } else if (answers.mixed[2].includes(val23)) {
+                fb23.textContent = '✓ Correto';
+                fb23.className = 'feedback correct';
+                correct++;
+            } else {
+                fb23.textContent = `✗ Incorreto (Ex.: ${answers.mixed[2][0]})`;
+                fb23.className = 'feedback incorrect';
             }
 
-            // Q24
-            const selected24 = document.querySelector(`input[name="q24"]:checked`);
+            // Q24 (radio)
+            const selected24 = document.querySelector('input[name="q24"]:checked');
             const fb24 = document.getElementById('fb24');
             if (selected24) {
-                const isCorrect = selected24.value === answers.mixed[3];
-                fb24.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
-                fb24.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
-                if (isCorrect) correct++;
+                const ok = selected24.value === answers.mixed[3];
+                fb24.textContent = ok ? '✓ Correto' : '✗ Incorreto';
+                fb24.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                if (ok) correct++;
             } else {
                 fb24.textContent = '⚠️ Selecione uma opção';
                 fb24.className = 'feedback waiting';
             }
 
-            // Q25
-            const input25 = document.querySelector('.q25');
+            // Q25 (text)
+            const val25 = normalize(document.querySelector('.q25').value);
             const fb25 = document.getElementById('fb25');
-            if (input25) {
-                const userAnswer = normalize(input25.value);
-                const isCorrect = userAnswer === answers.mixed[4];
-                fb25.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                fb25.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                if (isCorrect) correct++;
+            if (val25 === '') {
+                fb25.textContent = '⚠️ Preencha';
+                fb25.className = 'feedback waiting';
+            } else if (answers.mixed[4].includes(val25)) {
+                fb25.textContent = '✓ Correto';
+                fb25.className = 'feedback correct';
+                correct++;
+            } else {
+                fb25.textContent = `✗ Incorreto (Ex.: ${answers.mixed[4][0]})`;
+                fb25.className = 'feedback incorrect';
             }
 
             showSectionResult('resultMixedIdiom', correct, total);
@@ -1169,23 +1522,15 @@
         function showSectionResult(elementId, correct, total) {
             const element = document.getElementById(elementId);
             if (element) {
-                element.textContent = `Você acertou ${correct} de ${total} (${Math.round(correct/total*100)}%)`;
+                element.textContent = `Você acertou ${correct} de ${total} (${Math.round((correct / total) * 100)}%)`;
                 element.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
             }
             updateGlobalScore();
         }
 
         function updateGlobalScore() {
-            let correct = 0;
-            let total = 0;
-            document.querySelectorAll('.feedback').forEach(fb => {
-                if (fb.textContent.includes('✓')) {
-                    correct++;
-                    total++;
-                } else if (fb.textContent.includes('✗') || fb.textContent.includes('⚠️')) {
-                    total++;
-                }
-            });
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
             document.getElementById('scoreCount').textContent = correct;
             document.getElementById('totalCount').textContent = total;
         }
@@ -1196,11 +1541,12 @@
             checkChooseIdiomExercise();
             checkTranslationIdiomExercise();
             checkMixedIdiomExercise();
+
             const total = document.querySelectorAll('.feedback').length;
             const correct = document.querySelectorAll('.feedback.correct').length;
             const result = document.getElementById('globalResult');
-            result.textContent = `🎯 Você acertou ${correct} de ${total} questões (${Math.round(correct/total*100)}%)`;
-            result.className = `result-box ${correct === total ? 'correct' : (correct > total/2 ? 'partial' : 'incorrect')}`;
+            result.textContent = `🎯 Você acertou ${correct} de ${total} questões (${Math.round((correct / total) * 100)}%)`;
+            result.className = `result-box ${correct === total ? 'correct' : (correct > total / 2 ? 'partial' : 'incorrect')}`;
         }
 
         function resetAllIdiomExercises() {
@@ -1219,53 +1565,6 @@
             result.className = 'result-box';
             updateGlobalScore();
         }
-
-        document.querySelectorAll('input[type="text"]').forEach(input => {
-            input.addEventListener('input', updateGlobalScore);
-        });
-        document.querySelectorAll('input[type="radio"]').forEach(input => {
-            input.addEventListener('change', updateGlobalScore);
-        });
-
-        updateGlobalScore();
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-<!-- ================= FOOTER ================= -->
-    <div class="footer">
-        <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
-    </div>
-    <!-- SCRIPT DO TEMA -->
-    <script>
-        function changeTheme(theme) {
-            // Remove as classes antigas
-            document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
-            if (theme !== 'light') {
-                document.body.classList.add(theme + '-mode');
-            }
-            
-            // Salva a escolha do aluno no navegador
-            localStorage.setItem('preferredEnglishTheme', theme);
-        }
-
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
-            document.getElementById('themeSelect').value = savedTheme;
-            changeTheme(savedTheme);
-        });
     </script>
 </body>
 </html>

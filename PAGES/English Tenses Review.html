@@ -3,1212 +3,1515 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 English Tenses Review - Revisão dos Tempos Verbais</title>
+    <title>English Tenses Review · Teacher Vinícius Piratelli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --muted: #525252;
+            --shadow: 4px 4px 0 var(--ink);
+            --shadow-sm: 3px 3px 0 var(--ink);
+            --shadow-lg: 5px 5px 0 var(--ink);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 20px;
-            background: #f0f4f8;
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-        }
-        
-        /* Teaching Section */
-        .teaching-section {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 40px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .teaching-section h2 {
-            color: #2c3e50;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-        .grammar-box {
-            background: #ecf0f1;
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin: 15px 0;
-            border-left: 5px solid #3498db;
-        }
-        .grammar-box h3 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-        .grammar-box table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 10px 0;
-            font-size: 13px;
-        }
-        .grammar-box table td {
-            padding: 8px 12px;
-            border: 1px solid #bdc3c7;
-        }
-        .grammar-box table th {
-            background: #2c3e50;
-            color: white;
-            padding: 8px 12px;
-            border: 1px solid #2c3e50;
-            text-align: left;
-        }
-        .example {
-            background: #f8f9fa;
-            padding: 10px 15px;
-            border-radius: 5px;
-            margin: 8px 0;
-            border-left: 4px solid #2ecc71;
-        }
-        .example .en {
-            color: #2c3e50;
-            font-weight: 500;
-        }
-        .example .pt {
-            color: #7f8c8d;
-            font-style: italic;
-        }
-        .highlight {
-            color: #e74c3c;
-            font-weight: bold;
-        }
-        .highlight-blue {
-            color: #2980b9;
-            font-weight: bold;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            padding: 24px 16px 48px;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .tense-card {
-            background: white;
-            border-radius: 10px;
-            padding: 15px 20px;
-            margin: 15px 0;
-            border-left: 6px solid #2ecc71;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.2px;
         }
-        .tense-card .tense-name {
-            font-size: 1.1em;
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* ================= HERO / CABEÇALHO ================= */
+        .hero {
+            background-color: var(--yellow);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: var(--shadow-lg);
+            padding: 24px 28px 28px;
+            margin-bottom: 32px;
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            color: var(--ink);
+            text-decoration: none;
             font-weight: 700;
-            color: #2c3e50;
+            font-size: 0.92rem;
+            padding: 9px 16px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .tense-card .tense-use {
-            color: #7f8c8d;
-            font-style: italic;
-            font-size: 0.95em;
+
+        .back-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
-        .tense-card .formula {
-            background: #2c3e50;
-            color: white;
-            padding: 8px 15px;
-            border-radius: 6px;
-            margin: 8px 0;
-            font-size: 0.95em;
-            display: inline-block;
+
+        .back-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 var(--ink);
         }
-        .tense-card .formula span {
-            color: #f1c40f;
+
+        .hero-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--purple-bg);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 8px 14px;
+            border: 2.5px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-select-wrap {
+            position: relative;
+        }
+
+        #themeSelect {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            background: var(--surface);
+            color: var(--ink);
+            padding: 8px 14px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .hero-title {
+            font-size: 2.35rem;
+            line-height: 1.15;
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink);
+            opacity: 0.88;
+        }
+
+        /* ================= SEÇÕES DE ENSINO ================= */
+        .lesson-section {
+            background: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            padding: 26px;
+            margin-bottom: 28px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2.5px solid var(--ink);
+        }
+
+        .sec-badge {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            color: var(--ink);
+        }
+
+        .bg-green { background-color: var(--green-bg); }
+        .bg-blue { background-color: var(--blue-bg); }
+        .bg-purple { background-color: var(--purple-bg); }
+        .bg-pink { background-color: var(--pink-bg); }
+        .bg-orange { background-color: var(--orange-bg); }
+        .bg-yellow { background-color: var(--yellow); }
+
+        .section-header h2 {
+            font-size: 1.55rem;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 18px;
+            font-weight: 600;
         }
 
         .tense-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin: 15px 0;
-        }
-        .tense-grid .tense-card {
-            margin: 0;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
         }
 
-        @media (max-width: 768px) {
-            .tense-grid {
-                grid-template-columns: 1fr;
-            }
+        .rule-card {
+            background: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        /* Exercise Sections */
-        .exercise-section {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        .rule-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            flex-wrap: wrap;
         }
-        .exercise-section h2 {
-            color: #2c3e50;
-            border-bottom: 3px solid #e67e22;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
+
+        .rule-card h3 {
+            font-size: 1.18rem;
+            line-height: 1.25;
         }
-        .exercise-item {
-            background: #f8f9fa;
-            padding: 15px 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #3498db;
+
+        .tense-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            letter-spacing: 0.4px;
         }
-        .exercise-item .question {
+
+        .tense-use {
+            font-size: 0.9rem;
             font-weight: 600;
-            color: #2c3e50;
+            color: var(--muted);
+        }
+
+        .formula-pill {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--ink);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 6px 12px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+        }
+
+        .formula-pill span {
+            color: var(--yellow);
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 10px 13px;
+            font-size: 0.92rem;
+        }
+
+        .info-card .en {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .info-card .pt {
+            display: block;
+            font-size: 0.86rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .highlight {
+            background: var(--yellow);
+            color: var(--ink);
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+        }
+
+        .highlight-purple {
+            background: var(--purple-bg);
+            color: var(--ink);
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+        }
+
+        /* ================= TABELA COMPARATIVA ================= */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            background: var(--surface);
+        }
+
+        th {
+            background: var(--purple-bg);
+            color: var(--ink);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 2.5px solid var(--ink);
+            border-right: 2px solid var(--ink);
+        }
+
+        th:last-child, td:last-child {
+            border-right: none;
+        }
+
+        td {
+            padding: 11px 14px;
+            border-bottom: 2px solid var(--ink);
+            border-right: 2px solid var(--ink);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--bg);
+        }
+
+        /* ================= EXERCÍCIOS ================= */
+        .exercise-item {
+            background: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .exercise-item .context {
+            display: inline-block;
+            background: var(--blue-bg);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 4px 10px;
+            border: 2px solid var(--ink);
+            border-radius: 8px;
             margin-bottom: 10px;
         }
-        .exercise-item .context {
-            color: #666;
-            font-style: italic;
-            font-size: 0.95em;
-            margin-bottom: 8px;
+
+        .exercise-item .question {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 10px;
         }
+
         .options {
             display: flex;
-            gap: 15px;
             flex-wrap: wrap;
-            margin: 8px 0;
+            gap: 10px;
+            margin-bottom: 8px;
         }
+
         .options label {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 7px;
+            background: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 7px 13px;
+            font-weight: 700;
+            font-size: 0.92rem;
             cursor: pointer;
-            padding: 5px 10px;
-            border-radius: 5px;
-            transition: background 0.2s;
+            transition: transform 0.12s ease, background-color 0.15s ease;
         }
+
         .options label:hover {
-            background: #e8f4f8;
+            background: var(--yellow);
+            transform: translateY(-1px);
         }
+
         .options input[type="radio"] {
+            accent-color: var(--purple-strong);
+            width: 16px;
+            height: 16px;
             cursor: pointer;
         }
+
         .answer-line {
             display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin-top: 8px;
         }
+
         .answer-line input[type="text"] {
-            padding: 8px 12px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-size: 15px;
-            width: 300px;
-            transition: border-color 0.3s;
-        }
-        .answer-line input[type="text"]:focus {
-            outline: none;
-            border-color: #3498db;
-        }
-        .translation-box {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-        .translation-box input {
-            flex: 1;
-            min-width: 200px;
-        }
-        
-        /* Feedback */
-        .feedback {
-            font-size: 0.9em;
-            margin-left: 10px;
-            padding: 3px 12px;
-            border-radius: 4px;
-            display: inline-block;
-        }
-        .feedback.correct {
-            background: #d4edda;
-            color: #155724;
-        }
-        .feedback.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-        }
-        .feedback.waiting {
-            background: #e9ecef;
-            color: #6c757d;
-        }
-        
-        /* Buttons */
-        .btn {
-            padding: 10px 25px;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.3s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
             font-weight: 600;
-            margin: 5px;
+            padding: 10px 14px;
+            border: 2.5px solid var(--ink);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--ink);
+            width: 100%;
+            max-width: 380px;
+            outline: none;
+            transition: box-shadow 0.15s ease;
         }
-        .btn-success {
-            background: #2ecc71;
-            color: white;
+
+        .answer-line input[type="text"].wide-input {
+            max-width: 520px;
         }
-        .btn-success:hover {
-            background: #27ae60;
-            transform: translateY(-2px);
+
+        .answer-line input[type="text"]:focus {
+            box-shadow: 3px 3px 0 var(--purple-strong);
         }
-        .btn-danger {
-            background: #e74c3c;
-            color: white;
+
+        /* ================= FEEDBACK & BOTÕES ================= */
+        .feedback {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-top: 4px;
         }
-        .btn-danger:hover {
-            background: #c0392b;
-            transform: translateY(-2px);
+
+        .feedback.correct {
+            background: var(--green-bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
         }
-        .btn-secondary {
-            background: #95a5a6;
-            color: white;
+
+        .feedback.incorrect {
+            background: var(--pink-bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
         }
-        .btn-secondary:hover {
-            background: #7f8c8d;
-            transform: translateY(-2px);
+
+        .feedback.waiting {
+            background: var(--orange-bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
         }
+
         .button-group {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
             justify-content: center;
-            margin: 20px 0;
+            margin-top: 18px;
         }
+
+        .btn {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 11px 22px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-check {
+            background: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--ink);
+        }
+
+        .btn-reset {
+            background: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .section-result,
         .result-box {
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
+            margin-top: 16px;
+            padding: 12px 16px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
             text-align: center;
-            display: none;
-            font-weight: 600;
-            font-size: 1.1em;
-        }
-        .result-box.correct {
-            background: #d4edda;
-            color: #155724;
-            display: block;
-        }
-        .result-box.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-            display: block;
-        }
-        .result-box.partial {
-            background: #fff3cd;
-            color: #856404;
-            display: block;
-        }
-
-        .section-result {
-            margin-top: 15px;
-            padding: 10px;
-            border-radius: 6px;
-            text-align: center;
-            font-weight: 600;
+            font-weight: 800;
+            font-size: 0.98rem;
             display: none;
         }
-        .section-result.correct {
-            background: #d4edda;
-            color: #155724;
+
+        .section-result.correct, .result-box.correct {
             display: block;
-        }
-        .section-result.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-            display: block;
-        }
-        .section-result.partial {
-            background: #fff3cd;
-            color: #856404;
-            display: block;
+            background: var(--green-bg);
+            color: var(--ink);
         }
 
-        .score-display {
+        .section-result.partial, .result-box.partial {
+            display: block;
+            background: var(--yellow);
+            color: var(--ink);
+        }
+
+        .section-result.incorrect, .result-box.incorrect {
+            display: block;
+            background: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .global-panel {
+            background: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: var(--shadow-lg);
+            padding: 24px;
+            margin-bottom: 32px;
             text-align: center;
-            font-size: 1.2em;
-            padding: 10px;
-            background: #ecf0f1;
-            border-radius: 8px;
-            margin: 10px 0;
-        }
-        .score-display span {
-            font-weight: bold;
-            color: #2c3e50;
         }
 
-        .tense-badge {
+        #globalScore {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.35rem;
+            background: var(--purple-bg);
+            color: var(--ink);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            padding: 12px 20px;
             display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 700;
-            margin-left: 8px;
+            margin-top: 18px;
         }
-        .tense-badge.present { background: #d4edda; color: #155724; }
-        .tense-badge.past { background: #f8d7da; color: #721c24; }
-        .tense-badge.future { background: #cce5ff; color: #004085; }
-        .tense-badge.perfect { background: #e8d5f5; color: #6c3483; }
 
-        @media (max-width: 600px) {
+        /* ================= RODAPÉ ================= */
+        footer {
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--muted);
+            padding: 18px 12px 8px;
+            border-top: 2.5px solid var(--ink);
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFDF8;
+            --ink: #2B241D;
+            --muted: #635547;
+            --yellow: #F2D388;
+            --green-bg: #DCEAD7;
+            --blue-bg: #D8E6F2;
+            --purple-bg: #E5DDF0;
+            --pink-bg: #F2DCDC;
+            --orange-bg: #F4E4CE;
+            --coral: #C95B5B;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121212;
+            --surface: #1E1E1E;
+            --ink: #F5F5F5;
+            --muted: #B8B8B8;
+            --yellow: #EAB308;
+            --coral: #EF4444;
+            --green-bg: #14532D;
+            --blue-bg: #1E3A8A;
+            --purple-bg: #4C1D95;
+            --pink-bg: #881337;
+            --orange-bg: #7C2D12;
+            --shadow: 4px 4px 0 #000000;
+            --shadow-sm: 3px 3px 0 #000000;
+            --shadow-lg: 5px 5px 0 #000000;
+        }
+
+        body.dark-mode .hero,
+        body.dark-mode .hero-title,
+        body.dark-mode .hero-subtitle,
+        body.dark-mode .highlight,
+        body.dark-mode .btn-primary,
+        body.dark-mode .section-result.partial,
+        body.dark-mode .result-box.partial {
+            color: #121212;
+        }
+
+        body.dark-mode .back-btn,
+        body.dark-mode #themeSelect {
+            background: #1E1E1E;
+            color: #F5F5F5;
+            border-color: #121212;
+        }
+
+        body.dark-mode .level-pill {
+            color: #F5F5F5;
+            border-color: #121212;
+        }
+
+        body.dark-mode .formula-pill {
+            background: #000000;
+            color: #FFFFFF;
+            border-color: var(--ink);
+        }
+
+        body.dark-mode .options label:hover {
+            background: var(--yellow);
+            color: #121212;
+        }
+
+        /* ================= RESPONSIVIDADE ================= */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 20px;
+            }
+            .hero-title {
+                font-size: 1.9rem;
+            }
+            .lesson-section {
+                padding: 20px;
+            }
+            .tense-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-header h2 {
+                font-size: 1.35rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 14px 10px 36px;
+            }
+            .hero-top {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero-controls {
+                justify-content: space-between;
+            }
+            .hero-title {
+                font-size: 1.65rem;
+            }
             .options {
                 flex-direction: column;
-                gap: 5px;
             }
-            .answer-line input[type="text"] {
+            .options label {
                 width: 100%;
             }
-            .translation-box {
-                flex-direction: column;
+            .btn {
+                width: 100%;
+                justify-content: center;
             }
-            .grammar-box table {
-                font-size: 11px;
-            }
-            .grammar-box table td, .grammar-box table th {
-                padding: 4px 6px;
+            th, td {
+                padding: 8px 10px;
+                font-size: 0.84rem;
             }
         }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        /* Fundos Principais (Ecrã e Secções Maiores) */
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        /* Caixas Internas, Cartões, Listas e Destaques */
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        /* Títulos, Nomes em Destaque e Textos Escuros Antigos */
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        /* Textos Secundários, Traduções e Contextos */
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        /* Campos de Preenchimento, Pesquisa e Botões de Filtro */
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* Tabelas */
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* Destaques de Cor Suave (Highlights) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        
-        /* Rodapé */
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+    </style>
 </head>
 <body>
+    <div class="container">
+        <!-- ==================== HERO ==================== -->
+        <header class="hero">
+            <div class="hero-top">
+                <a href="../index.html" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar para o Portal
+                </a>
+                <div class="hero-controls">
+                    <span class="level-pill">
+                        <i class="fa-solid fa-layer-group"></i> C1–C2 · Avançado
+                    </span>
+                    <div class="theme-select-wrap">
+                        <select id="themeSelect" aria-label="Selecionar tema" onchange="changeTheme(this.value)">
+                            <option value="light">☀️ Modo Claro</option>
+                            <option value="reading">📖 Modo Leitura</option>
+                            <option value="dark">🌙 Modo Escuro</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <h1 class="hero-title"><i class="fa-solid fa-clock-rotate-left"></i> English Tenses Review</h1>
+            <p class="hero-subtitle">Revisão completa de todos os tempos verbais em inglês — Present, Past e Future.</p>
+        </header>
 
-    <h1>📚 English Tenses Review</h1>
-    <p class="subtitle">Revisão completa de todos os tempos verbais em inglês</p>
-
-    <!-- ==================== ENSINO ==================== -->
-    <div class="teaching-section">
-        <h2>📖 Guia Rápido dos Tempos Verbais</h2>
-        
-        <div class="grammar-box">
-            <h3>🔹 Present Tenses</h3>
+        <!-- ==================== SEÇÃO 1: PRESENT TENSES ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-green"><i class="fa-solid fa-bolt"></i></div>
+                <h2>Present Tenses (Tempos do Presente)</h2>
+            </div>
             <div class="tense-grid">
-                <div class="tense-card" style="border-left-color: #27ae60;">
-                    <div class="tense-name">Present Simple <span class="tense-badge present">PRESENTE</span></div>
-                    <div class="tense-use">📌 Fatos, hábitos, rotinas</div>
-                    <div class="formula"><span>I</span> + <span>work</span> / <span>He</span> + <span>works</span></div>
-                    <div class="example">
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Present Simple</h3>
+                        <span class="tense-tag bg-green">Presente</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Fatos, hábitos e rotinas</p>
+                    <div class="formula-pill"><span>I</span> + <span>work</span> / <span>He</span> + <span>works</span></div>
+                    <div class="info-card">
                         <span class="en">I <span class="highlight">work</span> every day.</span>
                         <span class="pt">Eu trabalho todos os dias.</span>
                     </div>
                 </div>
-                <div class="tense-card" style="border-left-color: #2ecc71;">
-                    <div class="tense-name">Present Continuous <span class="tense-badge present">PRESENTE</span></div>
-                    <div class="tense-use">📌 Ações acontecendo agora / temporárias / futuro próximo</div>
-                    <div class="formula"><span>am/is/are</span> + <span>working</span></div>
-                    <div class="example">
+
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Present Continuous</h3>
+                        <span class="tense-tag bg-green">Presente</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Ações agora, temporárias ou futuro próximo</p>
+                    <div class="formula-pill"><span>am/is/are</span> + <span>working</span></div>
+                    <div class="info-card">
                         <span class="en">I <span class="highlight">am working</span> right now.</span>
                         <span class="pt">Eu estou trabalhando agora.</span>
                     </div>
                 </div>
-                <div class="tense-card" style="border-left-color: #8e44ad;">
-                    <div class="tense-name">Present Perfect <span class="tense-badge perfect">PERFEITO</span></div>
-                    <div class="tense-use">📌 Passado com relevância no presente / experiências</div>
-                    <div class="formula"><span>have/has</span> + <span>worked</span> (Participle)</div>
-                    <div class="example">
-                        <span class="en">I <span class="highlight">have worked</span> here for 5 years.</span>
+
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Present Perfect</h3>
+                        <span class="tense-tag bg-purple">Perfeito</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Passado com relevância no presente / experiências</p>
+                    <div class="formula-pill"><span>have/has</span> + <span>worked</span> (Participle)</div>
+                    <div class="info-card">
+                        <span class="en">I <span class="highlight-purple">have worked</span> here for 5 years.</span>
                         <span class="pt">Eu trabalho aqui há 5 anos.</span>
                     </div>
                 </div>
-                <div class="tense-card" style="border-left-color: #9b59b6;">
-                    <div class="tense-name">Present Perfect Continuous <span class="tense-badge perfect">PERFEITO</span></div>
-                    <div class="tense-use">📌 Ações que começaram no passado e continuam</div>
-                    <div class="formula"><span>have/has been</span> + <span>working</span></div>
-                    <div class="example">
-                        <span class="en">I <span class="highlight">have been working</span> for 2 hours.</span>
+
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Present Perfect Continuous</h3>
+                        <span class="tense-tag bg-purple">Perfeito</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Ações que começaram no passado e continuam</p>
+                    <div class="formula-pill"><span>have/has been</span> + <span>working</span></div>
+                    <div class="info-card">
+                        <span class="en">I <span class="highlight-purple">have been working</span> for 2 hours.</span>
                         <span class="pt">Eu estou trabalhando há 2 horas.</span>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="grammar-box">
-            <h3>🔹 Past Tenses</h3>
+        <!-- ==================== SEÇÃO 2: PAST TENSES ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-pink"><i class="fa-solid fa-backward-step"></i></div>
+                <h2>Past Tenses (Tempos do Passado)</h2>
+            </div>
             <div class="tense-grid">
-                <div class="tense-card" style="border-left-color: #e74c3c;">
-                    <div class="tense-name">Past Simple <span class="tense-badge past">PASSADO</span></div>
-                    <div class="tense-use">📌 Ações concluídas no passado</div>
-                    <div class="formula"><span>worked</span> (Past) / <span>did</span></div>
-                    <div class="example">
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Past Simple</h3>
+                        <span class="tense-tag bg-pink">Passado</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Ações concluídas no passado</p>
+                    <div class="formula-pill"><span>worked</span> (Past) / <span>did</span></div>
+                    <div class="info-card">
                         <span class="en">I <span class="highlight">worked</span> yesterday.</span>
                         <span class="pt">Eu trabalhei ontem.</span>
                     </div>
                 </div>
-                <div class="tense-card" style="border-left-color: #c0392b;">
-                    <div class="tense-name">Past Continuous <span class="tense-badge past">PASSADO</span></div>
-                    <div class="tense-use">📌 Ações em progresso no passado</div>
-                    <div class="formula"><span>was/were</span> + <span>working</span></div>
-                    <div class="example">
+
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Past Continuous</h3>
+                        <span class="tense-tag bg-pink">Passado</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Ações em progresso no passado</p>
+                    <div class="formula-pill"><span>was/were</span> + <span>working</span></div>
+                    <div class="info-card">
                         <span class="en">I <span class="highlight">was working</span> when you called.</span>
                         <span class="pt">Eu estava trabalhando quando você ligou.</span>
                     </div>
                 </div>
-                <div class="tense-card" style="border-left-color: #e67e22;">
-                    <div class="tense-name">Past Perfect <span class="tense-badge perfect">PERFEITO</span></div>
-                    <div class="tense-use">📌 Ação anterior a outra no passado</div>
-                    <div class="formula"><span>had</span> + <span>worked</span> (Participle)</div>
-                    <div class="example">
-                        <span class="en">I <span class="highlight">had worked</span> before you arrived.</span>
+
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Past Perfect</h3>
+                        <span class="tense-tag bg-purple">Perfeito</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Ação anterior a outra no passado</p>
+                    <div class="formula-pill"><span>had</span> + <span>worked</span> (Participle)</div>
+                    <div class="info-card">
+                        <span class="en">I <span class="highlight-purple">had worked</span> before you arrived.</span>
                         <span class="pt">Eu tinha trabalhado antes de você chegar.</span>
                     </div>
                 </div>
-                <div class="tense-card" style="border-left-color: #f39c12;">
-                    <div class="tense-name">Past Perfect Continuous <span class="tense-badge perfect">PERFEITO</span></div>
-                    <div class="tense-use">📌 Ação contínua anterior a outra no passado</div>
-                    <div class="formula"><span>had been</span> + <span>working</span></div>
-                    <div class="example">
-                        <span class="en">I <span class="highlight">had been working</span> for 2 hours.</span>
+
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Past Perfect Continuous</h3>
+                        <span class="tense-tag bg-purple">Perfeito</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Ação contínua anterior a outra no passado</p>
+                    <div class="formula-pill"><span>had been</span> + <span>working</span></div>
+                    <div class="info-card">
+                        <span class="en">I <span class="highlight-purple">had been working</span> for 2 hours.</span>
                         <span class="pt">Eu tinha estado trabalhando por 2 horas.</span>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="grammar-box">
-            <h3>🔹 Future Tenses</h3>
+        <!-- ==================== SEÇÃO 3: FUTURE TENSES ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-blue"><i class="fa-solid fa-forward-step"></i></div>
+                <h2>Future Tenses (Tempos do Futuro)</h2>
+            </div>
             <div class="tense-grid">
-                <div class="tense-card" style="border-left-color: #2980b9;">
-                    <div class="tense-name">Future Simple (Will) <span class="tense-badge future">FUTURO</span></div>
-                    <div class="tense-use">📌 Previsões, decisões, promessas</div>
-                    <div class="formula"><span>will</span> + <span>work</span></div>
-                    <div class="example">
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Future Simple (Will)</h3>
+                        <span class="tense-tag bg-blue">Futuro</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Previsões, decisões espontâneas e promessas</p>
+                    <div class="formula-pill"><span>will</span> + <span>work</span></div>
+                    <div class="info-card">
                         <span class="en">I <span class="highlight">will work</span> tomorrow.</span>
                         <span class="pt">Eu trabalharei amanhã.</span>
                     </div>
                 </div>
-                <div class="tense-card" style="border-left-color: #3498db;">
-                    <div class="tense-name">Future (Going to) <span class="tense-badge future">FUTURO</span></div>
-                    <div class="tense-use">📌 Planos, intenções</div>
-                    <div class="formula"><span>am/is/are going to</span> + <span>work</span></div>
-                    <div class="example">
+
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Future (Going to)</h3>
+                        <span class="tense-tag bg-blue">Futuro</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Planos e intenções definidas</p>
+                    <div class="formula-pill"><span>am/is/are going to</span> + <span>work</span></div>
+                    <div class="info-card">
                         <span class="en">I <span class="highlight">am going to work</span> tomorrow.</span>
                         <span class="pt">Eu vou trabalhar amanhã.</span>
                     </div>
                 </div>
-                <div class="tense-card" style="border-left-color: #5dade2;">
-                    <div class="tense-name">Future Continuous <span class="tense-badge future">FUTURO</span></div>
-                    <div class="tense-use">📌 Ações em progresso no futuro</div>
-                    <div class="formula"><span>will be</span> + <span>working</span></div>
-                    <div class="example">
+
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Future Continuous</h3>
+                        <span class="tense-tag bg-blue">Futuro</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Ações em progresso em um momento futuro</p>
+                    <div class="formula-pill"><span>will be</span> + <span>working</span></div>
+                    <div class="info-card">
                         <span class="en">I <span class="highlight">will be working</span> at 3 PM.</span>
                         <span class="pt">Eu estarei trabalhando às 3 horas.</span>
                     </div>
                 </div>
-                <div class="tense-card" style="border-left-color: #48c9b0;">
-                    <div class="tense-name">Future Perfect <span class="tense-badge perfect">PERFEITO</span></div>
-                    <div class="tense-use">📌 Ação concluída antes de um momento no futuro</div>
-                    <div class="formula"><span>will have</span> + <span>worked</span> (Participle)</div>
-                    <div class="example">
-                        <span class="en">I <span class="highlight">will have worked</span> here for 10 years.</span>
+
+                <div class="rule-card">
+                    <div class="rule-card-top">
+                        <h3>Future Perfect</h3>
+                        <span class="tense-tag bg-purple">Perfeito</span>
+                    </div>
+                    <p class="tense-use"><i class="fa-solid fa-thumbtack"></i> Ação concluída antes de um momento futuro</p>
+                    <div class="formula-pill"><span>will have</span> + <span>worked</span> (Participle)</div>
+                    <div class="info-card">
+                        <span class="en">I <span class="highlight-purple">will have worked</span> here for 10 years.</span>
                         <span class="pt">Eu terei trabalhado aqui por 10 anos.</span>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="grammar-box">
-            <h3>🔹 Resumo Comparativo</h3>
-            <table>
-                <tr>
-                    <th>Tempo</th>
-                    <th>Estrutura</th>
-                    <th>Exemplo</th>
-                    <th>Uso</th>
-                </tr>
-                <tr>
-                    <td><strong>Present Simple</strong></td>
-                    <td>I work</td>
-                    <td>I <span class="highlight">work</span> every day.</td>
-                    <td>Hábitos, fatos</td>
-                </tr>
-                <tr>
-                    <td><strong>Present Continuous</strong></td>
-                    <td>I am working</td>
-                    <td>I <span class="highlight">am working</span> now.</td>
-                    <td>Agora, temporário</td>
-                </tr>
-                <tr>
-                    <td><strong>Past Simple</strong></td>
-                    <td>I worked</td>
-                    <td>I <span class="highlight">worked</span> yesterday.</td>
-                    <td>Passado concluído</td>
-                </tr>
-                <tr>
-                    <td><strong>Past Continuous</strong></td>
-                    <td>I was working</td>
-                    <td>I <span class="highlight">was working</span> when...</td>
-                    <td>Progresso no passado</td>
-                </tr>
-                <tr>
-                    <td><strong>Present Perfect</strong></td>
-                    <td>I have worked</td>
-                    <td>I <span class="highlight">have worked</span> here.</td>
-                    <td>Experiência / até agora</td>
-                </tr>
-                <tr>
-                    <td><strong>Past Perfect</strong></td>
-                    <td>I had worked</td>
-                    <td>I <span class="highlight">had worked</span> before...</td>
-                    <td>Antes de outra ação</td>
-                </tr>
-                <tr>
-                    <td><strong>Future (will)</strong></td>
-                    <td>I will work</td>
-                    <td>I <span class="highlight">will work</span> tomorrow.</td>
-                    <td>Previsão, promessa</td>
-                </tr>
-                <tr>
-                    <td><strong>Future (going to)</strong></td>
-                    <td>I am going to work</td>
-                    <td>I <span class="highlight">am going to work</span>.</td>
-                    <td>Plano, intenção</td>
-                </tr>
-            </table>
-        </div>
+        <!-- ==================== SEÇÃO 4: TABELA COMPARATIVA ==================== -->
+        <section class="lesson-section">
+            <div class="section-header">
+                <div class="sec-badge bg-purple"><i class="fa-solid fa-table-list"></i></div>
+                <h2>Resumo Comparativo</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tempo</th>
+                            <th>Estrutura</th>
+                            <th>Exemplo</th>
+                            <th>Uso Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Present Simple</strong></td>
+                            <td>I work</td>
+                            <td>I <span class="highlight">work</span> every day.</td>
+                            <td>Hábitos, fatos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Present Continuous</strong></td>
+                            <td>I am working</td>
+                            <td>I <span class="highlight">am working</span> now.</td>
+                            <td>Agora, temporário</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Past Simple</strong></td>
+                            <td>I worked</td>
+                            <td>I <span class="highlight">worked</span> yesterday.</td>
+                            <td>Passado concluído</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Past Continuous</strong></td>
+                            <td>I was working</td>
+                            <td>I <span class="highlight">was working</span> when...</td>
+                            <td>Progresso no passado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Present Perfect</strong></td>
+                            <td>I have worked</td>
+                            <td>I <span class="highlight-purple">have worked</span> here.</td>
+                            <td>Experiência / até agora</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Past Perfect</strong></td>
+                            <td>I had worked</td>
+                            <td>I <span class="highlight-purple">had worked</span> before...</td>
+                            <td>Antes de outra ação</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Future (will)</strong></td>
+                            <td>I will work</td>
+                            <td>I <span class="highlight">will work</span> tomorrow.</td>
+                            <td>Previsão, promessa</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Future (going to)</strong></td>
+                            <td>I am going to work</td>
+                            <td>I <span class="highlight">am going to work</span>.</td>
+                            <td>Plano, intenção</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== EXERCÍCIO 1 ==================== -->
+        <section class="lesson-section" id="sec1">
+            <div class="section-header">
+                <div class="sec-badge bg-yellow"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h2>Exercício 1: Identifique o tempo verbal</h2>
+            </div>
+            <p class="section-desc">Escolha qual tempo verbal está sendo usado em cada frase.</p>
+
+            <div class="exercise-item">
+                <div class="context">"I work every day."</div>
+                <div class="question">1. Qual é o tempo verbal?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="present simple"> Present Simple</label>
+                    <label><input type="radio" name="q1" value="present continuous"> Present Continuous</label>
+                    <label><input type="radio" name="q1" value="past simple"> Past Simple</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">"I am working right now."</div>
+                <div class="question">2. Qual é o tempo verbal?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="present simple"> Present Simple</label>
+                    <label><input type="radio" name="q2" value="present continuous"> Present Continuous</label>
+                    <label><input type="radio" name="q2" value="future"> Future</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">"I have worked here for 5 years."</div>
+                <div class="question">3. Qual é o tempo verbal?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="past simple"> Past Simple</label>
+                    <label><input type="radio" name="q3" value="present perfect"> Present Perfect</label>
+                    <label><input type="radio" name="q3" value="past perfect"> Past Perfect</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">"I will travel tomorrow."</div>
+                <div class="question">4. Qual é o tempo verbal?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="present"> Present</label>
+                    <label><input type="radio" name="q4" value="past"> Past</label>
+                    <label><input type="radio" name="q4" value="future"> Future</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">"I was working when you called."</div>
+                <div class="question">5. Qual é o tempo verbal?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="past simple"> Past Simple</label>
+                    <label><input type="radio" name="q5" value="past continuous"> Past Continuous</label>
+                    <label><input type="radio" name="q5" value="present continuous"> Present Continuous</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-check" onclick="checkIdentifyExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
+            </div>
+            <div class="section-result" id="resultIdentify"></div>
+        </section>
+
+        <!-- ==================== EXERCÍCIO 2 ==================== -->
+        <section class="lesson-section" id="sec2">
+            <div class="section-header">
+                <div class="sec-badge bg-blue"><i class="fa-solid fa-list-check"></i></div>
+                <h2>Exercício 2: Escolha a forma correta</h2>
+            </div>
+            <p class="section-desc">Escolha o tempo verbal correto para completar cada frase.</p>
+
+            <div class="exercise-item">
+                <div class="question">6. She ______ (study) English every day.</div>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="studies"> studies</label>
+                    <label><input type="radio" name="q6" value="is studying"> is studying</label>
+                    <label><input type="radio" name="q6" value="studied"> studied</label>
+                </div>
+                <span class="feedback" id="fb6"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">7. I ______ (work) when you called.</div>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="work"> work</label>
+                    <label><input type="radio" name="q7" value="was working"> was working</label>
+                    <label><input type="radio" name="q7" value="have worked"> have worked</label>
+                </div>
+                <span class="feedback" id="fb7"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">8. They ______ (travel) to Paris next month.</div>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="travel"> travel</label>
+                    <label><input type="radio" name="q8" value="traveled"> traveled</label>
+                    <label><input type="radio" name="q8" value="are going to travel"> are going to travel</label>
+                </div>
+                <span class="feedback" id="fb8"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">9. I ______ (live) here since 2018.</div>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="live"> live</label>
+                    <label><input type="radio" name="q9" value="have lived"> have lived</label>
+                    <label><input type="radio" name="q9" value="lived"> lived</label>
+                </div>
+                <span class="feedback" id="fb9"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">10. She ______ (finish) the project before the deadline.</div>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="finishes"> finishes</label>
+                    <label><input type="radio" name="q10" value="has finished"> has finished</label>
+                    <label><input type="radio" name="q10" value="will have finished"> will have finished</label>
+                </div>
+                <span class="feedback" id="fb10"></span>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-check" onclick="checkChooseExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
+            </div>
+            <div class="section-result" id="resultChoose"></div>
+        </section>
+
+        <!-- ==================== EXERCÍCIO 3 ==================== -->
+        <section class="lesson-section" id="sec3">
+            <div class="section-header">
+                <div class="sec-badge bg-orange"><i class="fa-solid fa-pen-to-square"></i></div>
+                <h2>Exercício 3: Complete com o tempo correto</h2>
+            </div>
+            <p class="section-desc">Digite o verbo conjugado no tempo verbal adequado.</p>
+
+            <div class="exercise-item">
+                <div class="question">11. I usually ______ (wake up) at 7 AM.</div>
+                <div class="answer-line">
+                    <input type="text" class="q11" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb11"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">12. She ______ (cook) dinner when I arrived.</div>
+                <div class="answer-line">
+                    <input type="text" class="q12" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb12"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">13. They ______ (live) in London for 3 years.</div>
+                <div class="answer-line">
+                    <input type="text" class="q13" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb13"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">14. I ______ (travel) to Japan next year.</div>
+                <div class="answer-line">
+                    <input type="text" class="q14" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb14"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">15. By 2025, I ______ (work) here for 10 years.</div>
+                <div class="answer-line">
+                    <input type="text" class="q15" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb15"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-check" onclick="checkCompleteExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
+            </div>
+            <div class="section-result" id="resultComplete"></div>
+        </section>
+
+        <!-- ==================== EXERCÍCIO 4 ==================== -->
+        <section class="lesson-section" id="sec4">
+            <div class="section-header">
+                <div class="sec-badge bg-green"><i class="fa-solid fa-earth-americas"></i></div>
+                <h2>Exercício 4: Tradução (PT → EN)</h2>
+            </div>
+            <p class="section-desc">Traduza as frases para o inglês usando o tempo verbal correto.</p>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 Eu trabalho todos os dias.</div>
+                <div class="answer-line">
+                    <input type="text" class="q16 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb16"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 Eu estou estudando agora.</div>
+                <div class="answer-line">
+                    <input type="text" class="q17 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb17"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 Eu morei em Paris por 5 anos.</div>
+                <div class="answer-line">
+                    <input type="text" class="q18 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb18"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 Ela vai viajar amanhã.</div>
+                <div class="answer-line">
+                    <input type="text" class="q19 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb19"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 Eu estou trabalhando há 2 horas.</div>
+                <div class="answer-line">
+                    <input type="text" class="q20 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb20"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-check" onclick="checkTranslationExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Traduções
+                </button>
+            </div>
+            <div class="section-result" id="resultTranslation"></div>
+        </section>
+
+        <!-- ==================== EXERCÍCIO 5 ==================== -->
+        <section class="lesson-section" id="sec5">
+            <div class="section-header">
+                <div class="sec-badge bg-purple"><i class="fa-solid fa-shuffle"></i></div>
+                <h2>Exercício 5: Misto</h2>
+            </div>
+            <p class="section-desc">Combine diferentes tempos verbais em questões variadas.</p>
+
+            <div class="exercise-item">
+                <div class="context">"I am going to the store."</div>
+                <div class="question">21. Qual é o tempo verbal?</div>
+                <div class="options">
+                    <label><input type="radio" name="q21" value="present simple"> Present Simple</label>
+                    <label><input type="radio" name="q21" value="present continuous"> Present Continuous</label>
+                    <label><input type="radio" name="q21" value="future"> Future</label>
+                </div>
+                <span class="feedback" id="fb21"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">22. I ______ (be) a student since 2019.</div>
+                <div class="answer-line">
+                    <input type="text" class="q22" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb22"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">🇧🇷 Ela estava lendo quando eu cheguei.</div>
+                <div class="answer-line">
+                    <input type="text" class="q23 wide-input" placeholder="Tradução em inglês...">
+                    <span class="feedback" id="fb23"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">24. Escolha: He ______ (eat) breakfast right now.</div>
+                <div class="options">
+                    <label><input type="radio" name="q24" value="eats"> eats</label>
+                    <label><input type="radio" name="q24" value="is eating"> is eating</label>
+                    <label><input type="radio" name="q24" value="ate"> ate</label>
+                </div>
+                <span class="feedback" id="fb24"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">25. Complete: They ______ (finish) the project by Friday.</div>
+                <div class="answer-line">
+                    <input type="text" class="q25" placeholder="Sua resposta...">
+                    <span class="feedback" id="fb25"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-check" onclick="checkMixedExercise()">
+                    <i class="fa-solid fa-check"></i> Verificar Respostas
+                </button>
+            </div>
+            <div class="section-result" id="resultMixed"></div>
+        </section>
+
+        <!-- ==================== PAINEL GLOBAL ==================== -->
+        <section class="global-panel">
+            <div class="button-group" style="margin-top: 0;">
+                <button class="btn btn-primary" onclick="checkAllExercises()">
+                    <i class="fa-solid fa-circle-check"></i> Verificar Todos
+                </button>
+                <button class="btn btn-reset" onclick="resetAllExercises()">
+                    <i class="fa-solid fa-rotate-left"></i> Resetar Todos
+                </button>
+            </div>
+
+            <div id="globalScore">
+                Placar Global: <span id="scoreCount">0</span> / <span id="totalCount">25</span> corretas
+            </div>
+            <div class="result-box" id="globalResult"></div>
+        </section>
+
+        <!-- ==================== RODAPÉ ==================== -->
+        <footer>
+            Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+        </footer>
     </div>
-
-    <!-- ==================== EXERCÍCIOS ==================== -->
-
-    <!-- EXERCÍCIO 1: Identificar o tempo verbal -->
-    <div class="exercise-section" id="sec1">
-        <h2>📝 Exercício 1: Identifique o tempo verbal</h2>
-        <p style="color: #666; margin-bottom: 15px;">Escolha qual tempo verbal está sendo usado.</p>
-
-        <div class="exercise-item">
-            <div class="context">"I work every day."</div>
-            <div class="question">1. Qual é o tempo verbal?</div>
-            <div class="options">
-                <label><input type="radio" name="q1" value="present simple"> Present Simple</label>
-                <label><input type="radio" name="q1" value="present continuous"> Present Continuous</label>
-                <label><input type="radio" name="q1" value="past simple"> Past Simple</label>
-            </div>
-            <span class="feedback" id="fb1"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">"I am working right now."</div>
-            <div class="question">2. Qual é o tempo verbal?</div>
-            <div class="options">
-                <label><input type="radio" name="q2" value="present simple"> Present Simple</label>
-                <label><input type="radio" name="q2" value="present continuous"> Present Continuous</label>
-                <label><input type="radio" name="q2" value="future"> Future</label>
-            </div>
-            <span class="feedback" id="fb2"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">"I have worked here for 5 years."</div>
-            <div class="question">3. Qual é o tempo verbal?</div>
-            <div class="options">
-                <label><input type="radio" name="q3" value="past simple"> Past Simple</label>
-                <label><input type="radio" name="q3" value="present perfect"> Present Perfect</label>
-                <label><input type="radio" name="q3" value="past perfect"> Past Perfect</label>
-            </div>
-            <span class="feedback" id="fb3"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">"I will travel tomorrow."</div>
-            <div class="question">4. Qual é o tempo verbal?</div>
-            <div class="options">
-                <label><input type="radio" name="q4" value="present"> Present</label>
-                <label><input type="radio" name="q4" value="past"> Past</label>
-                <label><input type="radio" name="q4" value="future"> Future</label>
-            </div>
-            <span class="feedback" id="fb4"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">"I was working when you called."</div>
-            <div class="question">5. Qual é o tempo verbal?</div>
-            <div class="options">
-                <label><input type="radio" name="q5" value="past simple"> Past Simple</label>
-                <label><input type="radio" name="q5" value="past continuous"> Past Continuous</label>
-                <label><input type="radio" name="q5" value="present continuous"> Present Continuous</label>
-            </div>
-            <span class="feedback" id="fb5"></span>
-        </div>
-
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkIdentifyExercise()">Verificar Respostas</button>
-        </div>
-        <div class="section-result" id="resultIdentify"></div>
-    </div>
-
-    <!-- EXERCÍCIO 2: Escolher a forma correta -->
-    <div class="exercise-section" id="sec2">
-        <h2>📝 Exercício 2: Escolha a forma correta</h2>
-        <p style="color: #666; margin-bottom: 15px;">Escolha o tempo verbal correto para cada frase.</p>
-
-        <div class="exercise-item">
-            <div class="question">6. She ______ (study) English every day.</div>
-            <div class="options">
-                <label><input type="radio" name="q6" value="studies"> studies</label>
-                <label><input type="radio" name="q6" value="is studying"> is studying</label>
-                <label><input type="radio" name="q6" value="studied"> studied</label>
-            </div>
-            <span class="feedback" id="fb6"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">7. I ______ (work) when you called.</div>
-            <div class="options">
-                <label><input type="radio" name="q7" value="work"> work</label>
-                <label><input type="radio" name="q7" value="was working"> was working</label>
-                <label><input type="radio" name="q7" value="have worked"> have worked</label>
-            </div>
-            <span class="feedback" id="fb7"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">8. They ______ (travel) to Paris next month.</div>
-            <div class="options">
-                <label><input type="radio" name="q8" value="travel"> travel</label>
-                <label><input type="radio" name="q8" value="traveled"> traveled</label>
-                <label><input type="radio" name="q8" value="are going to travel"> are going to travel</label>
-            </div>
-            <span class="feedback" id="fb8"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">9. I ______ (live) here since 2018.</div>
-            <div class="options">
-                <label><input type="radio" name="q9" value="live"> live</label>
-                <label><input type="radio" name="q9" value="have lived"> have lived</label>
-                <label><input type="radio" name="q9" value="lived"> lived</label>
-            </div>
-            <span class="feedback" id="fb9"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">10. She ______ (finish) the project before the deadline.</div>
-            <div class="options">
-                <label><input type="radio" name="q10" value="finishes"> finishes</label>
-                <label><input type="radio" name="q10" value="has finished"> has finished</label>
-                <label><input type="radio" name="q10" value="will have finished"> will have finished</label>
-            </div>
-            <span class="feedback" id="fb10"></span>
-        </div>
-
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkChooseExercise()">Verificar Respostas</button>
-        </div>
-        <div class="section-result" id="resultChoose"></div>
-    </div>
-
-    <!-- EXERCÍCIO 3: Completar com o tempo correto -->
-    <div class="exercise-section" id="sec3">
-        <h2>✍️ Exercício 3: Complete com o tempo correto</h2>
-        <p style="color: #666; margin-bottom: 15px;">Use o tempo verbal adequado.</p>
-
-        <div class="exercise-item">
-            <div class="question">11. I usually ______ (wake up) at 7 AM.</div>
-            <div class="answer-line">
-                <input type="text" class="q11" placeholder="Sua resposta..." style="width: 250px;">
-                <span class="feedback" id="fb11"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">12. She ______ (cook) dinner when I arrived.</div>
-            <div class="answer-line">
-                <input type="text" class="q12" placeholder="Sua resposta..." style="width: 250px;">
-                <span class="feedback" id="fb12"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">13. They ______ (live) in London for 3 years.</div>
-            <div class="answer-line">
-                <input type="text" class="q13" placeholder="Sua resposta..." style="width: 250px;">
-                <span class="feedback" id="fb13"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">14. I ______ (travel) to Japan next year.</div>
-            <div class="answer-line">
-                <input type="text" class="q14" placeholder="Sua resposta..." style="width: 250px;">
-                <span class="feedback" id="fb14"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">15. By 2025, I ______ (work) here for 10 years.</div>
-            <div class="answer-line">
-                <input type="text" class="q15" placeholder="Sua resposta..." style="width: 250px;">
-                <span class="feedback" id="fb15"></span>
-            </div>
-        </div>
-
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkCompleteExercise()">Verificar Respostas</button>
-        </div>
-        <div class="section-result" id="resultComplete"></div>
-    </div>
-
-    <!-- EXERCÍCIO 4: Tradução -->
-    <div class="exercise-section" id="sec4">
-        <h2>🌍 Exercício 4: Tradução</h2>
-        <p style="color: #666; margin-bottom: 15px;">Traduza as frases para o inglês usando o tempo correto.</p>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 Eu trabalho todos os dias.</div>
-            <div class="translation-box">
-                <input type="text" class="q16" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb16"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 Eu estou estudando agora.</div>
-            <div class="translation-box">
-                <input type="text" class="q17" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb17"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 Eu morei em Paris por 5 anos.</div>
-            <div class="translation-box">
-                <input type="text" class="q18" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb18"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 Ela vai viajar amanhã.</div>
-            <div class="translation-box">
-                <input type="text" class="q19" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb19"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 Eu estou trabalhando há 2 horas.</div>
-            <div class="translation-box">
-                <input type="text" class="q20" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb20"></span>
-            </div>
-        </div>
-
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkTranslationExercise()">Verificar Traduções</button>
-        </div>
-        <div class="section-result" id="resultTranslation"></div>
-    </div>
-
-    <!-- EXERCÍCIO 5: Misto -->
-    <div class="exercise-section" id="sec5">
-        <h2>🔀 Exercício 5: Misto</h2>
-        <p style="color: #666; margin-bottom: 15px;">Combine diferentes tempos verbais.</p>
-
-        <div class="exercise-item">
-            <div class="context">"I am going to the store."</div>
-            <div class="question">21. Qual é o tempo verbal?</div>
-            <div class="options">
-                <label><input type="radio" name="q21" value="present simple"> Present Simple</label>
-                <label><input type="radio" name="q21" value="present continuous"> Present Continuous</label>
-                <label><input type="radio" name="q21" value="future"> Future</label>
-            </div>
-            <span class="feedback" id="fb21"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">22. I ______ (be) a student since 2019.</div>
-            <div class="answer-line">
-                <input type="text" class="q22" placeholder="Sua resposta..." style="width: 250px;">
-                <span class="feedback" id="fb22"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="context">🇧🇷 Ela estava lendo quando eu cheguei.</div>
-            <div class="translation-box">
-                <input type="text" class="q23" placeholder="Tradução em inglês..." style="width: 450px;">
-                <span class="feedback" id="fb23"></span>
-            </div>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">24. Escolha: He ______ (eat) breakfast right now.</div>
-            <div class="options">
-                <label><input type="radio" name="q24" value="eats"> eats</label>
-                <label><input type="radio" name="q24" value="is eating"> is eating</label>
-                <label><input type="radio" name="q24" value="ate"> ate</label>
-            </div>
-            <span class="feedback" id="fb24"></span>
-        </div>
-
-        <div class="exercise-item">
-            <div class="question">25. Complete: They ______ (finish) the project by Friday.</div>
-            <div class="answer-line">
-                <input type="text" class="q25" placeholder="Sua resposta..." style="width: 250px;">
-                <span class="feedback" id="fb25"></span>
-            </div>
-        </div>
-
-        <div class="button-group">
-            <button class="btn btn-success" onclick="checkMixedExercise()">Verificar Respostas</button>
-        </div>
-        <div class="section-result" id="resultMixed"></div>
-    </div>
-
-    <!-- ==================== BOTÕES GLOBAIS ==================== -->
-    <div class="button-group">
-        <button class="btn btn-danger" onclick="checkAllExercises()">✅ Verificar Todos os Exercícios</button>
-        <button class="btn btn-secondary" onclick="resetAllExercises()">🔄 Resetar Todos</button>
-    </div>
-
-    <div class="score-display" id="globalScore">
-        Total: <span id="scoreCount">0</span> / <span id="totalCount">0</span> corretas
-    </div>
-    <div class="result-box" id="globalResult"></div>
 
     <script>
-        // ==================== DADOS DAS RESPOSTAS ====================
+        // ==================== SISTEMA DE TEMAS ====================
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            updateGlobalScore();
+        });
+
+        // ==================== GABARITO ====================
         const answers = {
             identify: ['present simple', 'present continuous', 'present perfect', 'future', 'past continuous'],
             choose: ['studies', 'was working', 'are going to travel', 'have lived', 'will have finished'],
-            complete: ['wake up', 'was cooking', 'have lived', 'am going to travel', 'will have worked'],
-            translations: [
-                'i work every day',
-                'i am studying now',
-                'i lived in paris for 5 years',
-                'she is going to travel tomorrow',
-                'i have been working for 2 hours'
+            complete: [
+                ['wake up'],
+                ['was cooking'],
+                ['have lived', 'have been living'],
+                ['am going to travel', 'will travel', 'am traveling', 'am travelling'],
+                ['will have worked', 'will have been working']
             ],
-            mixed: ['present continuous', 'have been', 'she was reading when i arrived', 'is eating', 'will have finished']
+            translations: [
+                ['i work every day'],
+                ['i am studying now', "i'm studying now", 'i am studying right now', "i'm studying right now"],
+                ['i lived in paris for 5 years', 'i lived in paris for five years'],
+                ['she is going to travel tomorrow', "she's going to travel tomorrow", 'she will travel tomorrow', "she'll travel tomorrow"],
+                ['i have been working for 2 hours', "i've been working for 2 hours", 'i have been working for two hours', "i've been working for two hours"]
+            ],
+            mixed: [
+                'present continuous',
+                ['have been'],
+                ['she was reading when i arrived'],
+                'is eating',
+                ['will have finished']
+            ]
         };
 
-        // ==================== FUNÇÕES DE VERIFICAÇÃO ====================
         function normalize(text) {
-            return text.toLowerCase().trim().replace(/\s+/g, ' ');
+            return text
+                .toLowerCase()
+                .trim()
+                .replace(/[.!?]+$/g, '')
+                .replace(/\s+/g, ' ');
+        }
+
+        function checkRadioRange(start, end, expectedList, resultId) {
+            let correct = 0;
+            const total = end - start + 1;
+            for (let i = start; i <= end; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const isCorrect = selected.value === expectedList[i - start];
+                    fb.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
+                    fb.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+                    if (isCorrect) correct++;
+                } else {
+                    fb.textContent = '⚠️ Selecione uma opção';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult(resultId, correct, total);
+        }
+
+        function checkTextRange(start, end, expectedLists, resultId) {
+            let correct = 0;
+            const total = end - start + 1;
+            for (let i = start; i <= end; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                if (input) {
+                    const userAnswer = normalize(input.value);
+                    const validOptions = expectedLists[i - start];
+                    const isCorrect = validOptions.includes(userAnswer);
+                    if (userAnswer === '') {
+                        fb.textContent = '⚠️ Preencha';
+                        fb.className = 'feedback waiting';
+                    } else if (isCorrect) {
+                        fb.textContent = '✓ Correto';
+                        fb.className = 'feedback correct';
+                        correct++;
+                    } else {
+                        fb.textContent = `✗ Incorreto (Ex.: ${validOptions[0]})`;
+                        fb.className = 'feedback incorrect';
+                    }
+                }
+            }
+            showSectionResult(resultId, correct, total);
         }
 
         function checkIdentifyExercise() {
-            let correct = 0;
-            const total = 5;
-            for (let i = 1; i <= total; i++) {
-                const selected = document.querySelector(`input[name="q${i}"]:checked`);
-                const fb = document.getElementById(`fb${i}`);
-                if (selected) {
-                    const isCorrect = selected.value === answers.identify[i-1];
-                    fb.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
-                    fb.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
-                    if (isCorrect) correct++;
-                } else {
-                    fb.textContent = '⚠️ Selecione uma opção';
-                    fb.className = 'feedback waiting';
-                }
-            }
-            showSectionResult('resultIdentify', correct, total);
+            checkRadioRange(1, 5, answers.identify, 'resultIdentify');
         }
 
         function checkChooseExercise() {
-            let correct = 0;
-            const total = 5;
-            for (let i = 6; i <= 10; i++) {
-                const selected = document.querySelector(`input[name="q${i}"]:checked`);
-                const fb = document.getElementById(`fb${i}`);
-                if (selected) {
-                    const isCorrect = selected.value === answers.choose[i-6];
-                    fb.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
-                    fb.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
-                    if (isCorrect) correct++;
-                } else {
-                    fb.textContent = '⚠️ Selecione uma opção';
-                    fb.className = 'feedback waiting';
-                }
-            }
-            showSectionResult('resultChoose', correct, total);
+            checkRadioRange(6, 10, answers.choose, 'resultChoose');
         }
 
         function checkCompleteExercise() {
-            let correct = 0;
-            const total = 5;
-            for (let i = 11; i <= 15; i++) {
-                const input = document.querySelector(`.q${i}`);
-                const fb = document.getElementById(`fb${i}`);
-                if (input) {
-                    const userAnswer = normalize(input.value);
-                    const isCorrect = userAnswer === answers.complete[i-11];
-                    fb.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                    fb.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                    if (isCorrect) correct++;
-                }
-            }
-            showSectionResult('resultComplete', correct, total);
+            checkTextRange(11, 15, answers.complete, 'resultComplete');
         }
 
         function checkTranslationExercise() {
-            let correct = 0;
-            const total = 5;
-            for (let i = 16; i <= 20; i++) {
-                const input = document.querySelector(`.q${i}`);
-                const fb = document.getElementById(`fb${i}`);
-                if (input) {
-                    const userAnswer = normalize(input.value);
-                    const isCorrect = userAnswer === answers.translations[i-16];
-                    fb.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                    fb.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                    if (isCorrect) correct++;
-                }
-            }
-            showSectionResult('resultTranslation', correct, total);
+            checkTextRange(16, 20, answers.translations, 'resultTranslation');
         }
 
         function checkMixedExercise() {
             let correct = 0;
             const total = 5;
-            
-            // Q21
-            const selected21 = document.querySelector(`input[name="q21"]:checked`);
+
+            // Q21 (radio)
+            const selected21 = document.querySelector('input[name="q21"]:checked');
             const fb21 = document.getElementById('fb21');
             if (selected21) {
-                const isCorrect = selected21.value === answers.mixed[0];
-                fb21.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
-                fb21.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
-                if (isCorrect) correct++;
+                const ok = selected21.value === answers.mixed[0];
+                fb21.textContent = ok ? '✓ Correto' : '✗ Incorreto';
+                fb21.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                if (ok) correct++;
             } else {
                 fb21.textContent = '⚠️ Selecione uma opção';
                 fb21.className = 'feedback waiting';
             }
 
-            // Q22
-            const input22 = document.querySelector('.q22');
+            // Q22 (text)
+            const val22 = normalize(document.querySelector('.q22').value);
             const fb22 = document.getElementById('fb22');
-            if (input22) {
-                const userAnswer = normalize(input22.value);
-                const isCorrect = userAnswer === answers.mixed[1];
-                fb22.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                fb22.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                if (isCorrect) correct++;
+            if (val22 === '') {
+                fb22.textContent = '⚠️ Preencha';
+                fb22.className = 'feedback waiting';
+            } else if (answers.mixed[1].includes(val22)) {
+                fb22.textContent = '✓ Correto';
+                fb22.className = 'feedback correct';
+                correct++;
+            } else {
+                fb22.textContent = `✗ Incorreto (Ex.: ${answers.mixed[1][0]})`;
+                fb22.className = 'feedback incorrect';
             }
 
-            // Q23
-            const input23 = document.querySelector('.q23');
+            // Q23 (text)
+            const val23 = normalize(document.querySelector('.q23').value);
             const fb23 = document.getElementById('fb23');
-            if (input23) {
-                const userAnswer = normalize(input23.value);
-                const isCorrect = userAnswer === answers.mixed[2];
-                fb23.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                fb23.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                if (isCorrect) correct++;
+            if (val23 === '') {
+                fb23.textContent = '⚠️ Preencha';
+                fb23.className = 'feedback waiting';
+            } else if (answers.mixed[2].includes(val23)) {
+                fb23.textContent = '✓ Correto';
+                fb23.className = 'feedback correct';
+                correct++;
+            } else {
+                fb23.textContent = `✗ Incorreto (Ex.: ${answers.mixed[2][0]})`;
+                fb23.className = 'feedback incorrect';
             }
 
-            // Q24
-            const selected24 = document.querySelector(`input[name="q24"]:checked`);
+            // Q24 (radio)
+            const selected24 = document.querySelector('input[name="q24"]:checked');
             const fb24 = document.getElementById('fb24');
             if (selected24) {
-                const isCorrect = selected24.value === answers.mixed[3];
-                fb24.textContent = isCorrect ? '✓ Correto' : '✗ Incorreto';
-                fb24.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
-                if (isCorrect) correct++;
+                const ok = selected24.value === answers.mixed[3];
+                fb24.textContent = ok ? '✓ Correto' : '✗ Incorreto';
+                fb24.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                if (ok) correct++;
             } else {
                 fb24.textContent = '⚠️ Selecione uma opção';
                 fb24.className = 'feedback waiting';
             }
 
-            // Q25
-            const input25 = document.querySelector('.q25');
+            // Q25 (text)
+            const val25 = normalize(document.querySelector('.q25').value);
             const fb25 = document.getElementById('fb25');
-            if (input25) {
-                const userAnswer = normalize(input25.value);
-                const isCorrect = userAnswer === answers.mixed[4];
-                fb25.textContent = userAnswer === '' ? '⚠️ Preencha' : (isCorrect ? '✓ Correto' : '✗ Incorreto');
-                fb25.className = `feedback ${userAnswer === '' ? 'waiting' : (isCorrect ? 'correct' : 'incorrect')}`;
-                if (isCorrect) correct++;
+            if (val25 === '') {
+                fb25.textContent = '⚠️ Preencha';
+                fb25.className = 'feedback waiting';
+            } else if (answers.mixed[4].includes(val25)) {
+                fb25.textContent = '✓ Correto';
+                fb25.className = 'feedback correct';
+                correct++;
+            } else {
+                fb25.textContent = `✗ Incorreto (Ex.: ${answers.mixed[4][0]})`;
+                fb25.className = 'feedback incorrect';
             }
 
             showSectionResult('resultMixed', correct, total);
         }
 
-        // ==================== FUNÇÕES AUXILIARES ====================
         function showSectionResult(elementId, correct, total) {
             const element = document.getElementById(elementId);
             if (element) {
-                element.textContent = `Você acertou ${correct} de ${total} (${Math.round(correct/total*100)}%)`;
+                element.textContent = `Você acertou ${correct} de ${total} (${Math.round((correct / total) * 100)}%)`;
                 element.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
             }
             updateGlobalScore();
         }
 
         function updateGlobalScore() {
-            let correct = 0;
-            let total = 0;
-            
-            document.querySelectorAll('.feedback').forEach(fb => {
-                if (fb.textContent.includes('✓')) {
-                    correct++;
-                    total++;
-                } else if (fb.textContent.includes('✗') || fb.textContent.includes('⚠️')) {
-                    total++;
-                }
-            });
-            
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
             document.getElementById('scoreCount').textContent = correct;
             document.getElementById('totalCount').textContent = total;
         }
@@ -1219,12 +1522,12 @@
             checkCompleteExercise();
             checkTranslationExercise();
             checkMixedExercise();
-            
+
             const total = document.querySelectorAll('.feedback').length;
             const correct = document.querySelectorAll('.feedback.correct').length;
             const result = document.getElementById('globalResult');
-            result.textContent = `🎯 Você acertou ${correct} de ${total} questões (${Math.round(correct/total*100)}%)`;
-            result.className = `result-box ${correct === total ? 'correct' : (correct > total/2 ? 'partial' : 'incorrect')}`;
+            result.textContent = `🎯 Você acertou ${correct} de ${total} questões (${Math.round((correct / total) * 100)}%)`;
+            result.className = `result-box ${correct === total ? 'correct' : (correct > total / 2 ? 'partial' : 'incorrect')}`;
         }
 
         function resetAllExercises() {
@@ -1243,53 +1546,6 @@
             result.className = 'result-box';
             updateGlobalScore();
         }
-
-        document.querySelectorAll('input[type="text"]').forEach(input => {
-            input.addEventListener('input', updateGlobalScore);
-        });
-        document.querySelectorAll('input[type="radio"]').forEach(input => {
-            input.addEventListener('change', updateGlobalScore);
-        });
-
-        updateGlobalScore();
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-<!-- ================= FOOTER ================= -->
-    <div class="footer">
-        <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
-    </div>
-    <!-- SCRIPT DO TEMA -->
-    <script>
-        function changeTheme(theme) {
-            // Remove as classes antigas
-            document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
-            if (theme !== 'light') {
-                document.body.classList.add(theme + '-mode');
-            }
-            
-            // Salva a escolha do aluno no navegador
-            localStorage.setItem('preferredEnglishTheme', theme);
-        }
-
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
-            document.getElementById('themeSelect').value = savedTheme;
-            changeTheme(savedTheme);
-        });
     </script>
 </body>
 </html>
