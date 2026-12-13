@@ -3,747 +3,1171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 Regras de Pronúncia em Inglês</title>
+    <title>Regras de Pronúncia em Inglês · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --teal-strong: #0D9488;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f4f8;
-            padding: 20px;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        .container {
-            max-width: 1100px;
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-            font-size: 1.1em;
-        }
-        
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin: 20px 0 30px;
-        }
-        .stat-card {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .stat-card .number {
-            font-size: 2em;
-            font-weight: 700;
-        }
-        .stat-card .label {
-            color: #7f8c8d;
-            font-size: 0.9em;
-        }
-        .stat-card .number.purple { color: #8e44ad; }
-        .stat-card .number.blue { color: #2980b9; }
-        .stat-card .number.green { color: #27ae60; }
-        .stat-card .number.orange { color: #f39c12; }
-
-        .search-box {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-        .search-box input {
-            padding: 12px 20px;
-            width: 100%;
-            max-width: 500px;
-            border: 2px solid #ddd;
-            border-radius: 25px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-        .search-box input:focus {
-            outline: none;
-            border-color: #3498db;
         }
 
-        .category-filter {
+        .topbar {
             display: flex;
-            justify-content: center;
-            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
         }
-        .category-filter button {
-            padding: 8px 20px;
-            border: none;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            background: #ecf0f1;
-            color: #2c3e50;
-        }
-        .category-filter button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-        }
-        .category-filter button.active {
-            background: #3498db;
-            color: white;
-        }
-        .category-filter button.btn-all { background: #3498db; color: white; }
-        .category-filter button.btn-all:hover { background: #2980b9; }
 
-        .legend {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 10px;
-        }
-        .legend-item {
-            display: flex;
+        .btn-top {
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
             font-size: 14px;
-        }
-        .legend-item .color-box {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-        }
-        .legend-item .color-box.vowels { background: #e74c3c; }
-        .legend-item .color-box.consonants { background: #2ecc71; }
-        .legend-item .color-box.ed { background: #3498db; }
-        .legend-item .color-box.es { background: #f39c12; }
-        .legend-item .color-box.stress { background: #8e44ad; }
-        .legend-item .color-box.silent { background: #e67e22; }
-
-        .table-wrapper {
-            overflow-x: auto;
+            padding: 9px 15px;
             border-radius: 10px;
-            border: 1px solid #ecf0f1;
-            max-height: 600px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 740px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-coral { background-color: var(--coral); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-teal { background-color: var(--teal-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 440px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
             overflow-y: auto;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 13px;
+            background-color: var(--surface);
+            min-width: 780px;
         }
+
         thead {
-            background: #2c3e50;
-            color: white;
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 5;
         }
-        thead th {
-            padding: 12px 10px;
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
             text-align: left;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             cursor: pointer;
             user-select: none;
             white-space: nowrap;
         }
-        thead th:hover {
-            background: #34495e;
-        }
-        thead th:nth-child(1) { width: 5%; }
-        thead th:nth-child(2) { width: 20%; }
-        thead th:nth-child(3) { width: 30%; }
-        thead th:nth-child(4) { width: 30%; }
-        thead th:nth-child(5) { width: 15%; }
 
-        tbody tr {
-            border-bottom: 1px solid #ecf0f1;
-            transition: background 0.2s;
+        th:hover {
+            background-color: #27272A;
         }
-        tbody tr:hover {
-            background: #f8f9fa;
-        }
-        tbody td {
-            padding: 10px 10px;
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
             vertical-align: middle;
         }
-        tbody td:first-child {
-            font-weight: 600;
-            color: #7f8c8d;
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
         }
-        .rule-en {
-            font-weight: 600;
-            color: #2c3e50;
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 48px;
         }
-        .rule-pt {
-            color: #7f8c8d;
+
+        .word-en {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
         }
-        .example-text {
-            color: #666;
+
+        .word-pt {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .example-cell {
+            font-size: 13.5px;
             font-style: italic;
-            font-size: 0.9em;
+            font-weight: 500;
+            color: #374151;
         }
-        .example-text .highlight {
-            color: #e74c3c;
-            font-weight: 700;
-        }
-        .category-badge {
+
+        .cat-tag {
             display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 700;
+            font-size: 11px;
+            font-weight: 800;
             text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
             white-space: nowrap;
         }
-        .category-badge.vowels { background: #f8d7da; color: #721c24; }
-        .category-badge.consonants { background: #d4edda; color: #155724; }
-        .category-badge.ed { background: #cce5ff; color: #004085; }
-        .category-badge.es { background: #fff3cd; color: #856404; }
-        .category-badge.stress { background: #e8d5f5; color: #6c3483; }
-        .category-badge.silent { background: #fdebd0; color: #935e38; }
 
-        .phonetic {
-            font-family: 'Courier New', monospace;
-            background: #ecf0f1;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 1.1em;
-            color: #2c3e50;
+        .cat-vowels { background-color: var(--pink-bg); }
+        .cat-consonants { background-color: var(--green-bg); }
+        .cat-ed { background-color: var(--blue-bg); }
+        .cat-es { background-color: var(--orange-bg); }
+        .cat-stress { background-color: var(--purple-bg); }
+        .cat-silent { background-color: var(--teal-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .footer {
+        .empty-row {
             text-align: center;
-            margin-top: 30px;
-            color: #7f8c8d;
-            font-size: 0.9em;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
         }
-        .loading {
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
             text-align: center;
-            padding: 40px;
-            font-size: 1.2em;
-            color: #7f8c8d;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .col-id { color: #A1A1AA; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag { box-shadow: none; }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
         }
 
         @media (max-width: 768px) {
-            .container { padding: 15px; }
-            h1 { font-size: 1.8em; }
-            table { font-size: 11px; }
-            thead th, tbody td { padding: 6px 5px; }
-            .category-badge { font-size: 8px; padding: 2px 6px; }
-            .stats { grid-template-columns: repeat(2, 1fr); }
-            .category-filter button { padding: 6px 12px; font-size: 11px; }
-            thead th:nth-child(4) { display: none; }
-            tbody td:nth-child(4) { display: none; }
-            .phonetic { font-size: 0.9em; }
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        @media (max-width: 480px) {
-            table { font-size: 9px; }
-            thead th, tbody td { padding: 4px 3px; }
-            .legend { gap: 10px; font-size: 11px; }
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        /* Fundos Principais (Ecrã e Secções Maiores) */
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        /* Caixas Internas, Cartões, Listas e Destaques */
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        /* Títulos, Nomes em Destaque e Textos Escuros Antigos */
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        /* Textos Secundários, Traduções e Contextos */
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        /* Campos de Preenchimento, Pesquisa e Botões de Filtro */
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* Tabelas */
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* Destaques de Cor Suave (Highlights) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        
-        /* Rodapé */
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🔊 Regras de Pronúncia</h1>
-        <p class="subtitle">As principais regras de pronúncia do inglês com exemplos</p>
 
-        <div class="stats">
-            <div class="stat-card">
-                <div class="number purple">60</div>
-                <div class="label">Total de regras</div>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>Regras de Pronúncia em Inglês</h1>
+            <p class="subtitle">60 padrões essenciais de vogais, consoantes, terminações -ed e -s/-es, sílaba tônica e letras mudas com transcrição fonética e exemplos.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-volume-high"></i></span>
+                Por que a ortografia do inglês engana tanto?
+            </h2>
+            <p>O inglês não é uma língua fonética como o português: a mesma letra pode ter sons diferentes (<span class="highlight">cat /æ/</span>, <span class="highlight">cake /eɪ/</span>, <span class="highlight">car /ɑːr/</span>) e várias letras podem ser mudas (<span class="highlight">knife</span>, <span class="highlight">listen</span>, <span class="highlight">through</span>). Reconhecer esses padrões acelera tanto a fala quanto a compreensão auditiva.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">60</div>
+                <div class="stat-label">Exibidas</div>
             </div>
-            <div class="stat-card">
-                <div class="number red" id="vowelsCount">0</div>
-                <div class="label">Vogais</div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catVowels">0</div>
+                <div class="stat-label">Vogais</div>
             </div>
-            <div class="stat-card">
-                <div class="number green" id="consonantsCount">0</div>
-                <div class="label">Consoantes</div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catConsonants">0</div>
+                <div class="stat-label">Consoantes</div>
             </div>
-            <div class="stat-card">
-                <div class="number blue" id="edCount">0</div>
-                <div class="label">Terminação -ed</div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catEd">0</div>
+                <div class="stat-label">Terminação -ed</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catEs">0</div>
+                <div class="stat-label">Terminação -s/-es</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catStress">0</div>
+                <div class="stat-label">Sílaba Tônica</div>
+            </div>
+            <div class="stat-card c-teal">
+                <div class="stat-num" id="catSilent">0</div>
+                <div class="stat-label">Letras Mudas</div>
             </div>
         </div>
 
-        <div class="legend">
-            <div class="legend-item"><div class="color-box vowels"></div> Vogais</div>
-            <div class="legend-item"><div class="color-box consonants"></div> Consoantes</div>
-            <div class="legend-item"><div class="color-box ed"></div> Terminação -ed</div>
-            <div class="legend-item"><div class="color-box es"></div> Terminação -s/-es</div>
-            <div class="legend-item"><div class="color-box stress"></div> Sílaba Tônica</div>
-            <div class="legend-item"><div class="color-box silent"></div> Letras Mudas</div>
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar regra, som ou palavra (ex.: schwa, knife, -ed, tônica)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todas (60)</button>
+                <button class="filter-btn" data-cat="vowels">Vogais</button>
+                <button class="filter-btn" data-cat="consonants">Consoantes</button>
+                <button class="filter-btn" data-cat="ed">Terminação -ed</button>
+                <button class="filter-btn" data-cat="es">Terminação -s/-es</button>
+                <button class="filter-btn" data-cat="stress">Sílaba Tônica</button>
+                <button class="filter-btn" data-cat="silent">Letras Mudas</button>
+            </div>
         </div>
 
-        <div class="category-filter">
-            <button class="btn-all active" onclick="filterCategory('all')">📋 Todos</button>
-            <button onclick="filterCategory('vowels')">🔴 Vogais</button>
-            <button onclick="filterCategory('consonants')">🟢 Consoantes</button>
-            <button onclick="filterCategory('ed')">🔵 Terminação -ed</button>
-            <button onclick="filterCategory('es')">🟡 Terminação -s/-es</button>
-            <button onclick="filterCategory('stress')">🟣 Sílaba Tônica</button>
-            <button onclick="filterCategory('silent')">🟠 Letras Mudas</button>
-            <button onclick="resetFilter()">🔄 Resetar</button>
-        </div>
-
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="🔍 Buscar regra ou palavra..." onkeyup="searchRule()">
-        </div>
-
-        <div class="table-wrapper">
+        <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>#</th>
-                        <th>Regra</th>
-                        <th>Explicação</th>
+                        <th data-sort="id">#</th>
+                        <th data-sort="rule">Regra / Padrão <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="explanation">Explicação <i class="fa-solid fa-sort"></i></th>
                         <th>Exemplos</th>
-                        <th>Categoria</th>
+                        <th data-sort="category">Categoria <i class="fa-solid fa-sort"></i></th>
                     </tr>
                 </thead>
-                <tbody id="pronunciationTable">
-                    <tr><td colspan="5" class="loading">Carregando regras de pronúncia...</td></tr>
-                </tbody>
+                <tbody id="tableBody"></tbody>
             </table>
         </div>
 
-        <div class="footer">
-            <p style="margin-bottom: 10px;">💡 Clique no cabeçalho para ordenar • Use a busca para encontrar itens específicos</p>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 60 de 60 regras</span>
         </div>
-    </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
-        // ============================================================
-        // REGRAS DE PRONÚNCIA
-        // ============================================================
         const rules = [
-            // ========== VOGAIS (1-20) ==========
-            { id: 1, en: 'Short "a"', pt: 'Som curto de "a"', category: 'vowels', example: 'cat /kæt/, hat /hæt/, man /mæn/' },
-            { id: 2, en: 'Short "e"', pt: 'Som curto de "e"', category: 'vowels', example: 'bed /bɛd/, red /rɛd/, pen /pɛn/' },
-            { id: 3, en: 'Short "i"', pt: 'Som curto de "i"', category: 'vowels', example: 'sit /sɪt/, big /bɪɡ/, fish /fɪʃ/' },
-            { id: 4, en: 'Short "o"', pt: 'Som curto de "o"', category: 'vowels', example: 'hot /hɒt/, dog /dɒɡ/, box /bɒks/' },
-            { id: 5, en: 'Short "u"', pt: 'Som curto de "u"', category: 'vowels', example: 'cup /kʌp/, sun /sʌn/, bus /bʌs/' },
-            { id: 6, en: 'Long "a" (silent e)', pt: '"a" longo (e mudo)', category: 'vowels', example: 'cake /keɪk/, make /meɪk/, name /neɪm/' },
-            { id: 7, en: 'Long "e" (ee/ea)', pt: '"e" longo (ee/ea)', category: 'vowels', example: 'see /siː/, meet /miːt/, beach /biːtʃ/' },
-            { id: 8, en: 'Long "i" (silent e)', pt: '"i" longo (e mudo)', category: 'vowels', example: 'bike /baɪk/, time /taɪm/, like /laɪk/' },
-            { id: 9, en: 'Long "o" (silent e)', pt: '"o" longo (e mudo)', category: 'vowels', example: 'home /hoʊm/, bone /boʊn/, note /noʊt/' },
-            { id: 10, en: 'Long "u" (silent e)', pt: '"u" longo (e mudo)', category: 'vowels', example: 'cute /kjuːt/, tube /tjuːb/, mute /mjuːt/' },
-            { id: 11, en: '"ai" sound', pt: 'Som de "ai"', category: 'vowels', example: 'rain /reɪn/, train /treɪn/, pain /peɪn/' },
-            { id: 12, en: '"ea" sound', pt: 'Som de "ea"', category: 'vowels', example: 'eat /iːt/, meat /miːt/, read /riːd/' },
-            { id: 13, en: '"ee" sound', pt: 'Som de "ee"', category: 'vowels', example: 'see /siː/, tree /triː/, free /friː/' },
-            { id: 14, en: '"oa" sound', pt: 'Som de "oa"', category: 'vowels', example: 'boat /boʊt/, coat /koʊt/, road /roʊd/' },
-            { id: 15, en: '"ou" sound', pt: 'Som de "ou"', category: 'vowels', example: 'house /haʊs/, mouse /maʊs/, out /aʊt/' },
-            { id: 16, en: '"ow" sound', pt: 'Som de "ow"', category: 'vowels', example: 'cow /kaʊ/, now /naʊ/, how /haʊ/' },
-            { id: 17, en: '"aw" sound', pt: 'Som de "aw"', category: 'vowels', example: 'saw /sɔː/, law /lɔː/, paw /pɔː/' },
-            { id: 18, en: '"oy" sound', pt: 'Som de "oy"', category: 'vowels', example: 'boy /bɔɪ/, toy /tɔɪ/, joy /dʒɔɪ/' },
-            { id: 19, en: 'Schwa sound (ə)', pt: 'Som neutro (ə)', category: 'vowels', example: 'about /əˈbaʊt/, sofa /ˈsoʊfə/, banana /bəˈnænə/' },
-            { id: 20, en: '"r" controlled vowels', pt: 'Vogais controladas por "r"', category: 'vowels', example: 'car /kɑːr/, bird /bɜːrd/, her /hɜːr/' },
+            {
+                        "id": 1,
+                        "rule": "Short /æ/ (\"a\" aberto)",
+                        "explanation": "Som de \"a\" com boca aberta e relaxada (entre \"a\" e \"é\")",
+                        "example": "cat /kæt/, hat /hæt/, map /mæp/, black /blæk/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 2,
+                        "rule": "Short /ɛ/ (\"e\" aberto)",
+                        "explanation": "Som de \"é\" curto em sílabas fechadas",
+                        "example": "bed /bɛd/, red /rɛd/, pen /pɛn/, desk /dɛsk/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 3,
+                        "rule": "Short /ɪ/ (\"i\" curto)",
+                        "explanation": "Som curto entre \"i\" e \"ê\", sem esticar os lábios",
+                        "example": "sit /sɪt/, big /bɪɡ/, fish /fɪʃ/, live /lɪv/ (morar)",
+                        "category": "vowels"
+            },
+            {
+                        "id": 4,
+                        "rule": "Short /ɒ/ ou /ɑː/ (\"o\"/\"a\")",
+                        "explanation": "Som aberto de \"á\" (US) ou \"ó\" curto (UK)",
+                        "example": "hot /hɑːt/, dog /dɔːɡ/, box /bɑːks/, stop /stɑːp/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 5,
+                        "rule": "Short /ʌ/ (\"u\" curto)",
+                        "explanation": "Som central curto parecido com um \"ã/á\" relaxado",
+                        "example": "cup /kʌp/, sun /sʌn/, bus /bʌs/, love /lʌv/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 6,
+                        "rule": "Long /eɪ/ (\"a\" longo)",
+                        "explanation": "Som de \"êi\" em palavras terminadas em consoante + \"e\" mudo",
+                        "example": "cake /keɪk/, make /meɪk/, name /neɪm/, rain /reɪn/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 7,
+                        "rule": "Long /iː/ (\"e\" longo)",
+                        "explanation": "Som de \"ii\" prolongado (comum em \"ee\" e \"ea\")",
+                        "example": "see /siː/, meet /miːt/, beach /biːtʃ/, read /riːd/ (ler)",
+                        "category": "vowels"
+            },
+            {
+                        "id": 8,
+                        "rule": "Long /aɪ/ (\"i\" longo)",
+                        "explanation": "Som de \"ái\" em palavras com \"i + cons. + e\", \"igh\" ou \"y\" final",
+                        "example": "bike /baɪk/, time /taɪm/, light /laɪt/, fly /flaɪ/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 9,
+                        "rule": "Long /oʊ/ (\"o\" longo)",
+                        "explanation": "Som de \"ôu\" em palavras com \"o + cons. + e\" ou \"oa\"",
+                        "example": "home /hoʊm/, boat /boʊt/, coat /koʊt/, show /ʃoʊ/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 10,
+                        "rule": "Long /uː/ (\"u\" longo)",
+                        "explanation": "Som de \"uu\" com lábios arredondados (\"oo\", \"ue\", \"ew\")",
+                        "example": "food /fuːd/, blue /bluː/, new /nuː/, rule /ruːl/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 11,
+                        "rule": "Diphthong /aʊ/ (\"ou\"/\"ow\")",
+                        "explanation": "Som de \"áu\" em \"ou\" e \"ow\"",
+                        "example": "house /haʊs/, out /aʊt/, cow /kaʊ/, now /naʊ/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 12,
+                        "rule": "Diphthong /ɔɪ/ (\"oi\"/\"oy\")",
+                        "explanation": "Som de \"ói\" em \"oi\" e \"oy\"",
+                        "example": "boy /bɔɪ/, toy /tɔɪ/, coin /kɔɪn/, voice /vɔɪs/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 13,
+                        "rule": "Diphthong /ɔː/ (\"aw\"/\"au\"/\"ought\")",
+                        "explanation": "Som de \"ó\" longo ou \"óu\" aberto",
+                        "example": "saw /sɔː/, law /lɔː/, walk /wɔːk/, thought /θɔːt/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 14,
+                        "rule": "Schwa /ə/ (vogal neutra)",
+                        "explanation": "A vogal mais comum do inglês: som fraco e relaxado em sílabas átonas",
+                        "example": "about /əˈbaʊt/, sofa /ˈsoʊfə/, banana /bəˈnænə/, teacher /ˈtiːtʃər/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 15,
+                        "rule": "R-controlled /ɑːr/ (\"ar\")",
+                        "explanation": "Som de \"ár\" com o \"r\" retroflexo puxado para trás",
+                        "example": "car /kɑːr/, start /stɑːrt/, park /pɑːrk/, hard /hɑːrd/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 16,
+                        "rule": "R-controlled /ɜːr/ (\"er/ir/ur\")",
+                        "explanation": "Som central único com \"r\" em \"er\", \"ir\", \"ur\" ou \"or\" após \"w\"",
+                        "example": "bird /bɜːrd/, her /hɜːr/, turn /tɜːrn/, work /wɜːrk/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 17,
+                        "rule": "R-controlled /ɔːr/ (\"or/ore/oar\")",
+                        "explanation": "Som de \"ór\" com \"r\" retroflexo no fim ou antes de consoante",
+                        "example": "more /mɔːr/, door /dɔːr/, short /ʃɔːrt/, port /pɔːrt/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 18,
+                        "rule": "\"oo\" curto /ʊ/ vs. longo /uː/",
+                        "explanation": "\"oo\" antes de \"k\" costuma ser curto (/ʊ/); em outros casos, longo (/uː/)",
+                        "example": "book /bʊk/, look /lʊk/, good /ɡʊd/ vs. moon /muːn/, cool /kuːl/",
+                        "category": "vowels"
+            },
+            {
+                        "id": 19,
+                        "rule": "\"th\" sonoro /ð/",
+                        "explanation": "Língua levemente entre os dentes com vibração das cordas vocais",
+                        "example": "this /ðɪs/, that /ðæt/, the /ðə/, brother /ˈbrʌðər/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 20,
+                        "rule": "\"th\" surdo /θ/",
+                        "explanation": "Língua levemente entre os dentes sem vibrar a voz (sopro)",
+                        "example": "thin /θɪn/, think /θɪŋk/, three /θriː/, bath /bæθ/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 21,
+                        "rule": "\"sh\" /ʃ/",
+                        "explanation": "Som de \"x\" suave sem puxar a língua para trás como no \"x\" carioca",
+                        "example": "she /ʃiː/, ship /ʃɪp/, fish /fɪʃ/, shower /ˈʃaʊər/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 22,
+                        "rule": "\"ch\" /tʃ/",
+                        "explanation": "Som de \"tch\" explosivo e curto",
+                        "example": "chair /tʃɛər/, child /tʃaɪld/, beach /biːtʃ/, watch /wɑːtʃ/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 23,
+                        "rule": "\"j\" e \"g\" antes de e/i/y /dʒ/",
+                        "explanation": "Som de \"dj\" em \"j\" e em \"g\" antes de \"e\", \"i\" ou \"y\"",
+                        "example": "job /dʒɑːb/, jump /dʒʌmp/, gym /dʒɪm/, giant /ˈdʒaɪənt/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 24,
+                        "rule": "\"ng\" final /ŋ/",
+                        "explanation": "Som nasalizado na garganta/céu da boca, sem pronunciar um \"g\" seco no fim",
+                        "example": "sing /sɪŋ/, song /sɒŋ/, long /lɒŋ/, morning /ˈmɔːrnɪŋ/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 25,
+                        "rule": "\"r\" inicial e medial /ɹ/",
+                        "explanation": "Língua curvada para trás sem encostar no céu da boca (não é \"rr\" do português)",
+                        "example": "red /rɛd/, run /rʌn/, right /raɪt/, very /ˈvɛri/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 26,
+                        "rule": "\"h\" aspirado /h/",
+                        "explanation": "Sopro suave de ar no início da palavra (nunca mudo como em português)",
+                        "example": "house /haʊs/, help /hɛlp/, happy /ˈhæpi/, head /hɛd/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 27,
+                        "rule": "\"w\" /w/ vs. \"v\" /v/",
+                        "explanation": "\"w\" arredonda os lábios como \"u\"; \"v\" encosta o lábio inferior nos dentes superiores",
+                        "example": "water /ˈwɔːtər/, we /wiː/ vs. very /ˈvɛri/, video /ˈvɪdioʊ/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 28,
+                        "rule": "\"y\" como consoante /j/",
+                        "explanation": "No início de sílaba, soa como \"i/y\" rápido antes de vogal",
+                        "example": "yes /jɛs/, yellow /ˈjɛloʊ/, young /jʌŋ/, year /jɪr/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 29,
+                        "rule": "\"ph\" /f/ e \"gh\" final /f/",
+                        "explanation": "\"ph\" sempre soa como \"f\"; \"gh\" no fim de certas palavras também soa como \"f\"",
+                        "example": "phone /foʊn/, photo /ˈfoʊtoʊ/, laugh /læf/, enough /ɪˈnʌf/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 30,
+                        "rule": "\"c\" antes de e/i/y /s/",
+                        "explanation": "\"c\" antes de \"e\", \"i\" ou \"y\" tem som de \"s\" (antes de a/o/u, som de \"k\")",
+                        "example": "city /ˈsɪti/, cell /sɛl/, cycle /ˈsaɪkəl/ vs. cat /kæt/, cup /kʌp/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 31,
+                        "rule": "\"s\" entre vogais /z/",
+                        "explanation": "\"s\" simples entre duas vogais geralmente tem som de \"z\"",
+                        "example": "music /ˈmjuːzɪk/, easy /ˈiːzi/, busy /ˈbɪzi/, visit /ˈvɪzɪt/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 32,
+                        "rule": "\"x\" no início /z/ vs. meio /ks/ ou /ɡz/",
+                        "explanation": "No começo de palavra soa como \"z\"; no meio/fim, \"ks\" ou \"gz\"",
+                        "example": "xylophone /ˈzaɪləfoʊn/ vs. box /bɑːks/, exam /ɪɡˈzæm/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 33,
+                        "rule": "L escuro /ɫ/ no fim de sílaba",
+                        "explanation": "No fim da palavra ou antes de consoante, a língua pesa atrás sem virar \"u\" forte",
+                        "example": "feel /fiːl/, call /kɔːl/, small /smɔːl/, milk /mɪlk/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 34,
+                        "rule": "Flapping /ɾ/ entre vogais (US)",
+                        "explanation": "No inglês americano, \"t\" ou \"d\" entre vogais soa como um \"r\" leve de \"arara\"",
+                        "example": "water /ˈwɑːɾər/, better /ˈbɛɾər/, city /ˈsɪɾi/, party /ˈpɑːɾi/",
+                        "category": "consonants"
+            },
+            {
+                        "id": 35,
+                        "rule": "-ed como /t/ (sons surdos)",
+                        "explanation": "Após consoantes surdas (p, k, f, s, sh, ch, x), o \"-ed\" tem som de \"t\"",
+                        "example": "walked /wɔːkt/, stopped /stɑːpt/, laughed /læft/, watched /wɑːtʃt/",
+                        "category": "ed"
+            },
+            {
+                        "id": 36,
+                        "rule": "-ed como /d/ (sons sonoros)",
+                        "explanation": "Após vogais e consoantes sonoras (b, g, v, l, m, n, r, z), o \"-ed\" tem som de \"d\"",
+                        "example": "played /pleɪd/, called /kɔːld/, lived /lɪvd/, cleaned /kliːnd/",
+                        "category": "ed"
+            },
+            {
+                        "id": 37,
+                        "rule": "-ed como /ɪd/ (após t ou d)",
+                        "explanation": "Apenas quando o verbo termina em som de \"t\" ou \"d\", ganha sílaba extra /ɪd/",
+                        "example": "wanted /ˈwɑːntɪd/, needed /ˈniːdɪd/, started /ˈstɑːrtɪd/, decided /dɪˈsaɪdɪd/",
+                        "category": "ed"
+            },
+            {
+                        "id": 38,
+                        "rule": "-s / -es como /s/ (surdos)",
+                        "explanation": "Após consoantes surdas (p, t, k, f, th surdo), o plural ou 3ª pessoa soa /s/",
+                        "example": "cats /kæts/, books /bʊks/, stops /stɑːps/, thinks /θɪŋks/",
+                        "category": "es"
+            },
+            {
+                        "id": 39,
+                        "rule": "-s / -es como /z/ (sonoros)",
+                        "explanation": "Após vogais e consoantes sonoras, o \"-s\" final costuma soar como \"z\"",
+                        "example": "dogs /dɔːɡz/, plays /pleɪz/, cars /kɑːrz/, reads /riːdz/",
+                        "category": "es"
+            },
+            {
+                        "id": 40,
+                        "rule": "-s / -es como /ɪz/ (sibilantes)",
+                        "explanation": "Após s, z, x, ch, sh ou j/ge, ganha sílaba \"-iz\" (/ɪz/)",
+                        "example": "boxes /ˈbɑːksɪz/, watches /ˈwɑːtʃɪz/, buses /ˈbʌsɪz/, changes /ˈtʃeɪndʒɪz/",
+                        "category": "es"
+            },
+            {
+                        "id": 41,
+                        "rule": "Final \"-ed\" em adjetivos (-ed)",
+                        "explanation": "Adjetivos terminados em \"-ed\" seguem a mesma regra fonética do passado regular",
+                        "example": "relaxed /rɪˈlækst/, confused /kənˈfjuːzd/, excited /ɪkˈsaɪɾɪd/",
+                        "category": "ed"
+            },
+            {
+                        "id": 42,
+                        "rule": "Substantivos/adjetivos de 2 sílabas",
+                        "explanation": "Muitas palavras de 2 sílabas têm a ênfase na 1ª sílaba",
+                        "example": "PENcil /ˈpɛnsəl/, DOCtor /ˈdɑːktər/, TAble /ˈteɪbəl/, CLEver /ˈklɛvər/",
+                        "category": "stress"
+            },
+            {
+                        "id": 43,
+                        "rule": "Verbos de 2 sílabas",
+                        "explanation": "Muitos verbos de 2 sílabas têm a ênfase na 2ª sílaba",
+                        "example": "deCIDE /dɪˈsaɪd/, reCEIVE /rɪˈsiːv/, preTEND /prɪˈtɛnd/, reLAX /rɪˈlæks/",
+                        "category": "stress"
+            },
+            {
+                        "id": 44,
+                        "rule": "Par homógrapho (subst. vs. verbo)",
+                        "explanation": "Algumas palavras mudam a sílaba tônica conforme a classe gramatical",
+                        "example": "REcord (subst.) vs. reCORD (verbo); PREsent (subst.) vs. preSENT (verbo)",
+                        "category": "stress"
+            },
+            {
+                        "id": 45,
+                        "rule": "Terminações -tion e -sion",
+                        "explanation": "A sílaba tônica cai logo antes de \"-tion\" ou \"-sion\"",
+                        "example": "naTION /ˈneɪʃən/, deCIsion /dɪˈsɪʒən/, inforMAtion /ˌɪnfərˈmeɪʃən/",
+                        "category": "stress"
+            },
+            {
+                        "id": 46,
+                        "rule": "Terminações -ic e -ical",
+                        "explanation": "A sílaba tônica cai imediatamente antes de \"-ic\"",
+                        "example": "baSIC /ˈbeɪsɪk/, draMAtic /drəˈmætɪk/, eCOlogical /ˌiːkəˈlɑːdʒɪkəl/",
+                        "category": "stress"
+            },
+            {
+                        "id": 47,
+                        "rule": "Palavras compostas (substantivo)",
+                        "explanation": "Em substantivos compostos, a ênfase principal costuma ficar no 1º elemento",
+                        "example": "BEDroom /ˈbɛdruːm/, NOTEbook /ˈnoʊtbʊk/, AIRport /ˈɛrpɔːrt/, SUNrise /ˈsʌnraɪz/",
+                        "category": "stress"
+            },
+            {
+                        "id": 48,
+                        "rule": "\"e\" mudo no final",
+                        "explanation": "O \"e\" final geralmente não se pronuncia e costuma alongar a vogal anterior",
+                        "example": "make /meɪk/, like /laɪk/, home /hoʊm/, time /taɪm/",
+                        "category": "silent"
+            },
+            {
+                        "id": 49,
+                        "rule": "\"k\" mudo antes de \"n\"",
+                        "explanation": "No início de palavra, \"kn-\" pronuncia apenas o som de \"n\"",
+                        "example": "knife /naɪf/, know /noʊ/, knee /niː/, knock /nɑːk/",
+                        "category": "silent"
+            },
+            {
+                        "id": 50,
+                        "rule": "\"w\" mudo antes de \"r\"",
+                        "explanation": "No início de palavra, \"wr-\" pronuncia apenas o som de \"r\"",
+                        "example": "write /raɪt/, wrong /rɔːŋ/, wrist /rɪst/, wrap /ræp/",
+                        "category": "silent"
+            },
+            {
+                        "id": 51,
+                        "rule": "\"b\" mudo após \"m\" no fim",
+                        "explanation": "O \"b\" após \"m\" no fim de palavra normalmente é mudo",
+                        "example": "climb /klaɪm/, thumb /θʌm/, comb /koʊm/, lamb /læm/",
+                        "category": "silent"
+            },
+            {
+                        "id": 52,
+                        "rule": "\"b\" mudo antes de \"t\"",
+                        "explanation": "Em algumas palavras, o \"b\" antes de \"t\" não é pronunciado",
+                        "example": "doubt /daʊt/, debt /dɛt/, subtle /ˈsʌtəl/",
+                        "category": "silent"
+            },
+            {
+                        "id": 53,
+                        "rule": "\"h\" mudo após \"g\"",
+                        "explanation": "Em \"gh-\" inicial, o \"h\" é mudo e o \"g\" tem som duro",
+                        "example": "ghost /ɡoʊst/, ghoul /ɡuːl/, ghostwriter /ˈɡoʊstraɪɾər/",
+                        "category": "silent"
+            },
+            {
+                        "id": 54,
+                        "rule": "\"h\" mudo em palavras comuns",
+                        "explanation": "Algumas palavras começam com \"h\" mudo (especialmente em \"hour\" e \"honest\")",
+                        "example": "hour /aʊər/, honest /ˈɑːnɪst/, honor /ˈɑːnər/, heir /ɛr/",
+                        "category": "silent"
+            },
+            {
+                        "id": 55,
+                        "rule": "\"p\" mudo antes de \"s\" ou \"n\"",
+                        "explanation": "Em palavras de origem grega iniciadas por \"ps-\" ou \"pn-\", o \"p\" é mudo",
+                        "example": "psychology /saɪˈkɑːlədʒi/, psychiatrist /saɪˈkaɪətrɪst/, pneumonia /njuːˈmoʊniə/",
+                        "category": "silent"
+            },
+            {
+                        "id": 56,
+                        "rule": "\"t\" mudo em \"-sten\" e \"-stle\"",
+                        "explanation": "O \"t\" costuma desaparecer entre \"s\" e \"en/le\"",
+                        "example": "listen /ˈlɪsən/, castle /ˈkæsəl/, whistle /ˈwɪsəl/, fasten /ˈfæsən/",
+                        "category": "silent"
+            },
+            {
+                        "id": 57,
+                        "rule": "\"gh\" mudo após vogal",
+                        "explanation": "Em muitas palavras, \"gh\" após vogal não tem som algum",
+                        "example": "though /ðoʊ/, through /θruː/, light /laɪt/, night /naɪt/, bought /bɔːt/",
+                        "category": "silent"
+            },
+            {
+                        "id": 58,
+                        "rule": "\"l\" mudo em verbos/modais",
+                        "explanation": "O \"l\" não é pronunciado em várias formas comuns com \"a\" ou \"o\"",
+                        "example": "walk /wɔːk/, talk /tɔːk/, half /hæf/, could /kʊd/, should /ʃʊd/, would /wʊd/",
+                        "category": "silent"
+            },
+            {
+                        "id": 59,
+                        "rule": "\"g\" mudo antes de \"n\" no fim/início",
+                        "explanation": "Em \"-gn\" final ou \"gn-\" inicial, o \"g\" é mudo",
+                        "example": "sign /saɪn/, design /dɪˈzaɪn/, foreign /ˈfɔːrən/, gnome /noʊm/",
+                        "category": "silent"
+            },
+            {
+                        "id": 60,
+                        "rule": "\"u\" mudo após \"g\" + vogal",
+                        "explanation": "Em \"gu-\" seguido de vogal, o \"u\" frequentemente é apenas gráfico",
+                        "example": "guitar /ɡɪˈtɑːr/, guess /ɡɛs/, guide /ɡaɪd/, guard /ɡɑːrd/",
+                        "category": "silent"
+            }
+];
 
-            // ========== CONSOANTES (21-38) ==========
-            { id: 21, en: '"th" voiced (ð)', pt: '"th" sonoro (ð)', category: 'consonants', example: 'this /ðɪs/, that /ðæt/, the /ðə/' },
-            { id: 22, en: '"th" voiceless (θ)', pt: '"th" surdo (θ)', category: 'consonants', example: 'thin /θɪn/, think /θɪŋk/, three /θriː/' },
-            { id: 23, en: '"sh" sound (ʃ)', pt: 'Som de "sh" (ʃ)', category: 'consonants', example: 'she /ʃiː/, ship /ʃɪp/, fish /fɪʃ/' },
-            { id: 24, en: '"ch" sound (tʃ)', pt: 'Som de "ch" (tʃ)', category: 'consonants', example: 'chair /tʃɛər/, child /tʃaɪld/, church /tʃɜːrtʃ/' },
-            { id: 25, en: '"j" sound (dʒ)', pt: 'Som de "j" (dʒ)', category: 'consonants', example: 'just /dʒʌst/, jump /dʒʌmp/, job /dʒɒb/' },
-            { id: 26, en: '"ng" sound (ŋ)', pt: 'Som de "ng" (ŋ)', category: 'consonants', example: 'sing /sɪŋ/, song /sɒŋ/, long /lɒŋ/' },
-            { id: 27, en: '"wh" sound (w/h)', pt: 'Som de "wh"', category: 'consonants', example: 'what /wɒt/, when /wɛn/, why /waɪ/' },
-            { id: 28, en: '"ph" sound (f)', pt: '"ph" tem som de "f"', category: 'consonants', example: 'phone /foʊn/, photo /ˈfoʊtoʊ/, phrase /freɪz/' },
-            { id: 29, en: '"gh" sound (f)', pt: '"gh" tem som de "f"', category: 'consonants', example: 'laugh /læf/, cough /kɒf/, tough /tʌf/' },
-            { id: 30, en: '"c" before e/i/y (s)', pt: '"c" antes de e/i/y soa como "s"', category: 'consonants', example: 'city /ˈsɪti/, cell /sɛl/, cycle /ˈsaɪkəl/' },
-            { id: 31, en: '"g" before e/i/y (dʒ)', pt: '"g" antes de e/i/y soa como "j"', category: 'consonants', example: 'gym /dʒɪm/, giant /ˈdʒaɪənt/, gentle /ˈdʒɛntl/' },
-            { id: 32, en: '"s" between vowels (z)', pt: '"s" entre vogais soa como "z"', category: 'consonants', example: 'music /ˈmjuːzɪk/, easy /ˈiːzi/, busy /ˈbɪzi/' },
-            { id: 33, en: '"x" at start (z)', pt: '"x" no início soa como "z"', category: 'consonants', example: 'xylophone /ˈzaɪləfoʊn/, xenial /ˈziːniəl/' },
-            { id: 34, en: '"x" in middle (ks/gz)', pt: '"x" no meio soa como "ks" ou "gz"', category: 'consonants', example: 'box /bɒks/, exam /ɪɡˈzæm/, ex /ɛks/' },
-            { id: 35, en: '"w" sound', pt: 'Som de "w"', category: 'consonants', example: 'we /wiː/, water /ˈwɔːtər/, window /ˈwɪndoʊ/' },
-            { id: 36, en: '"y" as consonant (j)', pt: '"y" como consoante (j)', category: 'consonants', example: 'yes /jɛs/, yellow /ˈjɛloʊ/, young /jʌŋ/' },
-            { id: 37, en: '"r" sound (ɹ)', pt: 'Som de "r" (ɹ)', category: 'consonants', example: 'red /rɛd/, run /rʌn/, right /raɪt/' },
-            { id: 38, en: '"l" sound (l)', pt: 'Som de "l" (l)', category: 'consonants', example: 'like /laɪk/, love /lʌv/, long /lɒŋ/' },
+        const categoryLabels = {
+            "vowels": "Vogais",
+            "consonants": "Consoantes",
+            "ed": "Terminação -ed",
+            "es": "Terminação -s/-es",
+            "stress": "Sílaba Tônica",
+            "silent": "Letras Mudas"
+        };
 
-            // ========== TERMINAÇÃO -ED (39-43) ==========
-            { id: 39, en: '-ed = /t/ after voiceless', pt: '-ed = /t/ após sons surdos', category: 'ed', example: 'walked /wɔːkt/, stopped /stɒpt/, laughed /læft/' },
-            { id: 40, en: '-ed = /d/ after voiced', pt: '-ed = /d/ após sons sonoros', category: 'ed', example: 'played /pleɪd/, loved /lʌvd/, called /kɔːld/' },
-            { id: 41, en: '-ed = /ɪd/ after t/d', pt: '-ed = /ɪd/ após t ou d', category: 'ed', example: 'wanted /ˈwɒntɪd/, needed /ˈniːdɪd/, started /ˈstɑːrtɪd/' },
-            { id: 42, en: '-ed = /t/ after p/k/f/s/ʃ/tʃ', pt: '-ed = /t/ após p,k,f,s,ʃ,tʃ', category: 'ed', example: 'hoped /hoʊpt/, laughed /læft/, watched /wɒtʃt/' },
-            { id: 43, en: '-ed = /d/ after b/g/v/ð/z/ʒ/dʒ', pt: '-ed = /d/ após b,g,v,ð,z,ʒ,dʒ', category: 'ed', example: 'loved /lʌvd/, used /juːzd/, changed /tʃeɪndʒd/' },
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
 
-            // ========== TERMINAÇÃO -S/-ES (44-47) ==========
-            { id: 44, en: '-s = /s/ after voiceless', pt: '-s = /s/ após sons surdos', category: 'es', example: 'cats /kæts/, books /bʊks/, stops /stɒps/' },
-            { id: 45, en: '-s = /z/ after voiced', pt: '-s = /z/ após sons sonoros', category: 'es', example: 'dogs /dɒɡz/, plays /pleɪz/, cars /kɑːrz/' },
-            { id: 46, en: '-s = /ɪz/ after s/z/ʃ/ʒ/tʃ/dʒ', pt: '-s = /ɪz/ após s,z,ʃ,ʒ,tʃ,dʒ', category: 'es', example: 'boxes /ˈbɒksɪz/, watches /ˈwɒtʃɪz/, judges /ˈdʒʌdʒɪz/' },
-            { id: 47, en: '-es = /ɪz/ after s/z/ʃ/ʒ/tʃ/dʒ', pt: '-es = /ɪz/ após s,z,ʃ,ʒ,tʃ,dʒ', category: 'es', example: 'buses /ˈbʌsɪz/, dresses /ˈdrɛsɪz/, dishes /ˈdɪʃɪz/' },
-
-            // ========== SÍLABA TÔNICA (48-52) ==========
-            { id: 48, en: '2-syllable nouns: stress 1st', pt: 'Substantivos de 2 sílabas: ênfase na 1ª', category: 'stress', example: 'PENcil /ˈpɛnsəl/, DOCtor /ˈdɒktər/, TABLE /ˈteɪbəl/' },
-            { id: 49, en: '2-syllable verbs: stress 2nd', pt: 'Verbos de 2 sílabas: ênfase na 2ª', category: 'stress', example: 'deCIDE /dɪˈsaɪd/, reCEIVE /rɪˈsiːv/, preTEND /prɪˈtɛnd/' },
-            { id: 50, en: 'Words ending in -tion/-sion', pt: 'Palavras com -tion/-sion', category: 'stress', example: 'nation /ˈneɪʃən/, decision /dɪˈsɪʒən/, television /ˈtɛlɪvɪʒən/' },
-            { id: 51, en: 'Words ending in -ic/-ical', pt: 'Palavras com -ic/-ical', category: 'stress', example: 'atlantic /ætˈlæntɪk/, political /pəˈlɪtɪkəl/, logical /ˈlɒdʒɪkəl/' },
-            { id: 52, en: 'Compound words: stress 1st', pt: 'Palavras compostas: ênfase na 1ª', category: 'stress', example: 'BEDroom /ˈbɛdruːm/, BLACKboard /ˈblækbɔːrd/, NOTEbook /ˈnoʊtbʊk/' },
-
-            // ========== LETRAS MUDAS (53-60) ==========
-            { id: 53, en: 'Silent "e" at the end', pt: '"e" mudo no final', category: 'silent', example: 'make /meɪk/, like /laɪk/, home /hoʊm/, have /hæv/' },
-            { id: 54, en: 'Silent "k" before "n"', pt: '"k" mudo antes de "n"', category: 'silent', example: 'knife /naɪf/, know /noʊ/, knee /niː/, knock /nɒk/' },
-            { id: 55, en: 'Silent "w" before "r"', pt: '"w" mudo antes de "r"', category: 'silent', example: 'write /raɪt/, wrong /rɒŋ/, wrist /rɪst/, wrap /ræp/' },
-            { id: 56, en: 'Silent "b" after "m"', pt: '"b" mudo depois de "m"', category: 'silent', example: 'climb /klaɪm/, thumb /θʌm/, comb /koʊm/, tomb /tuːm/' },
-            { id: 57, en: 'Silent "h" after "g"', pt: '"h" mudo depois de "g"', category: 'silent', example: 'ghost /ɡoʊst/, ghoul /ɡuːl/, gherkin /ˈɡɜːrkɪn/' },
-            { id: 58, en: 'Silent "p" before "s"', pt: '"p" mudo antes de "s"', category: 'silent', example: 'psychology /saɪˈkɒlədʒi/, psychiatrist /saɪˈkaɪətrɪst/, psalm /sɑːm/' },
-            { id: 59, en: 'Silent "t" in "sten/ stle"', pt: '"t" mudo em "sten/stle"', category: 'silent', example: 'listen /ˈlɪsən/, castle /ˈkɑːsəl/, whistle /ˈwɪsəl/, often /ˈɒfən/' },
-            { id: 60, en: 'Silent "gh" in "though/through"', pt: '"gh" mudo', category: 'silent', example: 'though /ðoʊ/, through /θruː/, light /laɪt/, night /naɪt/' }
-        ];
-
-        // ============================================================
-        // LÓGICA DE RENDERIZAÇÃO
-        // ============================================================
-
-        let currentFilter = 'all';
-        let currentSearch = '';
-
-        function getCategoryBadge(category) {
-            const map = {
-                'vowels': 'vowels',
-                'consonants': 'consonants',
-                'ed': 'ed',
-                'es': 'es',
-                'stress': 'stress',
-                'silent': 'silent'
-            };
-            const labels = {
-                'vowels': 'Vogais',
-                'consonants': 'Consoantes',
-                'ed': '-ed',
-                'es': '-s/-es',
-                'stress': 'Sílaba Tônica',
-                'silent': 'Letras Mudas'
-            };
-            return `<span class="category-badge ${map[category] || 'vowels'}">${labels[category] || 'Vogais'}</span>`;
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catVowels").textContent = list.filter(i => i.category === "vowels").length;
+            document.getElementById("catConsonants").textContent = list.filter(i => i.category === "consonants").length;
+            document.getElementById("catEd").textContent = list.filter(i => i.category === "ed").length;
+            document.getElementById("catEs").textContent = list.filter(i => i.category === "es").length;
+            document.getElementById("catStress").textContent = list.filter(i => i.category === "stress").length;
+            document.getElementById("catSilent").textContent = list.filter(i => i.category === "silent").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${rules.length} regras`;
         }
 
-        function renderTable(filteredRules) {
-            const tbody = document.getElementById('pronunciationTable');
-            tbody.innerHTML = '';
-            if (filteredRules.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:#7f8c8d;">Nenhuma regra encontrada.</td></tr>';
+        function renderTable() {
+            let filtered = rules.filter(item => {
+                const catMatch = activeCat === "all" || item.category === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.rule} ${item.explanation} ${item.example}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Nenhuma regra encontrada para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
                 return;
             }
-            filteredRules.forEach(rule => {
-                const tr = document.createElement('tr');
-                // Destacar palavras nos exemplos
-                let exampleHtml = rule.example;
-                // Destacar palavras com cores diferentes
-                const words = rule.example.split(', ');
-                let highlightedExample = words.map(w => {
-                    const parts = w.split(' ');
-                    return parts.map(p => {
-                        if (p.includes('/')) {
-                            return `<span class="highlight">${p}</span>`;
-                        }
-                        return p;
-                    }).join(' ');
-                }).join(', ');
-                
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
                 tr.innerHTML = `
-                    <td>${rule.id}</td>
-                    <td class="rule-en">${rule.en}</td>
-                    <td class="rule-pt">${rule.pt}</td>
-                    <td class="example-text">${highlightedExample}</td>
-                    <td>${getCategoryBadge(rule.category)}</td>
+                    <td class="col-id">${item.id}</td>
+                    <td class="word-en">${item.rule}</td>
+                    <td class="word-pt">${item.explanation}</td>
+                    <td class="example-cell">${item.example}</td>
+                    <td><span class="cat-tag cat-${item.category}">${categoryLabels[item.category]}</span></td>
                 `;
-                tbody.appendChild(tr);
+                fragment.appendChild(tr);
             });
-            updateStats(filteredRules);
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
         }
 
-        function updateStats(rulesList) {
-            const vowels = rulesList.filter(r => r.category === 'vowels').length;
-            const consonants = rulesList.filter(r => r.category === 'consonants').length;
-            const ed = rulesList.filter(r => r.category === 'ed').length;
-            
-            document.getElementById('vowelsCount').textContent = vowels;
-            document.getElementById('consonantsCount').textContent = consonants;
-            document.getElementById('edCount').textContent = ed;
-        }
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
 
-        // ============================================================
-        // FILTROS
-        // ============================================================
-
-        function filterCategory(category) {
-            currentFilter = category;
-            document.querySelectorAll('.category-filter button').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            const buttons = document.querySelectorAll('.category-filter button');
-            const index = ['all', 'vowels', 'consonants', 'ed', 'es', 'stress', 'silent'].indexOf(category);
-            if (buttons[index]) buttons[index].classList.add('active');
-            applyFilters();
-        }
-
-        function resetFilter() {
-            currentFilter = 'all';
-            document.getElementById('searchInput').value = '';
-            currentSearch = '';
-            document.querySelectorAll('.category-filter button').forEach(btn => btn.classList.remove('active'));
-            document.querySelector('.category-filter .btn-all').classList.add('active');
-            applyFilters();
-        }
-
-        function searchRule() {
-            const input = document.getElementById('searchInput');
-            currentSearch = input.value.toLowerCase().trim();
-            applyFilters();
-        }
-
-        function applyFilters() {
-            let filtered = [...rules];
-
-            if (currentFilter !== 'all') {
-                filtered = filtered.filter(r => r.category === currentFilter);
-            }
-
-            if (currentSearch) {
-                filtered = filtered.filter(r => 
-                    r.en.toLowerCase().includes(currentSearch) ||
-                    r.pt.toLowerCase().includes(currentSearch) ||
-                    r.example.toLowerCase().includes(currentSearch)
-                );
-            }
-
-            renderTable(filtered);
-        }
-
-        // ============================================================
-        // ORDENAÇÃO
-        // ============================================================
-
-        document.querySelectorAll('thead th').forEach((th, index) => {
-            if (index === 0) return;
-            th.addEventListener('click', () => {
-                const tbody = document.getElementById('pronunciationTable');
-                const rows = Array.from(tbody.querySelectorAll('tr'));
-                if (rows.length === 1 && rows[0].querySelector('td[colspan]')) return;
-                
-                const direction = th.dataset.direction === 'asc' ? 'desc' : 'asc';
-                th.dataset.direction = direction;
-
-                rows.sort((a, b) => {
-                    const aText = a.children[index].textContent.trim().toLowerCase();
-                    const bText = b.children[index].textContent.trim().toLowerCase();
-                    if (aText < bText) return direction === 'asc' ? -1 : 1;
-                    if (aText > bText) return direction === 'asc' ? 1 : -1;
-                    return 0;
-                });
-
-                rows.forEach(row => tbody.appendChild(row));
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
             });
         });
 
-        // ============================================================
-        // INICIALIZAÇÃO
-        // ============================================================
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
 
-        renderTable(rules);
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
-            document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
-            if (theme !== 'light') {
-                document.body.classList.add(theme + '-mode');
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
             }
-            
-            // Salva a escolha do aluno no navegador
-            localStorage.setItem('preferredEnglishTheme', theme);
+            localStorage.setItem("preferredEnglishTheme", theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
-            document.getElementById('themeSelect').value = savedTheme;
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
             changeTheme(savedTheme);
+            renderTable();
         });
     </script>
 </body>

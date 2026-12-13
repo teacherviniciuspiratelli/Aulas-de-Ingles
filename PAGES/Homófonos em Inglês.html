@@ -3,804 +3,1429 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 Homófonos em Inglês</title>
+    <title>Homófonos em Inglês · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f4f8;
-            padding: 20px;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        .container {
-            max-width: 1200px;
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-            font-size: 1.1em;
-        }
-        
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin: 20px 0 30px;
-        }
-        .stat-card {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .stat-card .number {
-            font-size: 2em;
-            font-weight: 700;
-        }
-        .stat-card .label {
-            color: #7f8c8d;
-            font-size: 0.9em;
-        }
-        .stat-card .number.purple { color: #8e44ad; }
-        .stat-card .number.blue { color: #2980b9; }
-        .stat-card .number.green { color: #27ae60; }
-        .stat-card .number.orange { color: #f39c12; }
-
-        .search-box {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-        .search-box input {
-            padding: 12px 20px;
-            width: 100%;
-            max-width: 500px;
-            border: 2px solid #ddd;
-            border-radius: 25px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-        .search-box input:focus {
-            outline: none;
-            border-color: #3498db;
         }
 
-        .category-filter {
+        .topbar {
             display: flex;
-            justify-content: center;
-            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
         }
-        .category-filter button {
-            padding: 8px 20px;
-            border: none;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            background: #ecf0f1;
-            color: #2c3e50;
-        }
-        .category-filter button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-        }
-        .category-filter button.active {
-            background: #3498db;
-            color: white;
-        }
-        .category-filter button.btn-all { background: #3498db; color: white; }
-        .category-filter button.btn-all:hover { background: #2980b9; }
 
-        .legend {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 10px;
-        }
-        .legend-item {
-            display: flex;
+        .btn-top {
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
             font-size: 14px;
-        }
-        .legend-item .color-box {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-        }
-        .legend-item .color-box.common { background: #3498db; }
-        .legend-item .color-box.advanced { background: #e74c3c; }
-        .legend-item .color-box.verbs { background: #2ecc71; }
-        .legend-item .color-box.nouns { background: #f39c12; }
-
-        .table-wrapper {
-            overflow-x: auto;
+            padding: 9px 15px;
             border-radius: 10px;
-            border: 1px solid #ecf0f1;
-            max-height: 600px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 740px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-purple { background-color: var(--purple-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 440px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
             overflow-y: auto;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 13px;
+            background-color: var(--surface);
+            min-width: 780px;
         }
+
         thead {
-            background: #2c3e50;
-            color: white;
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 5;
         }
-        thead th {
-            padding: 12px 10px;
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
             text-align: left;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             cursor: pointer;
             user-select: none;
             white-space: nowrap;
         }
-        thead th:hover {
-            background: #34495e;
-        }
-        thead th:nth-child(1) { width: 5%; }
-        thead th:nth-child(2) { width: 25%; }
-        thead th:nth-child(3) { width: 25%; }
-        thead th:nth-child(4) { width: 30%; }
-        thead th:nth-child(5) { width: 15%; }
 
-        tbody tr {
-            border-bottom: 1px solid #ecf0f1;
-            transition: background 0.2s;
+        th:hover {
+            background-color: #27272A;
         }
-        tbody tr:hover {
-            background: #f8f9fa;
-        }
-        tbody td {
-            padding: 10px 10px;
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
             vertical-align: middle;
         }
-        tbody td:first-child {
-            font-weight: 600;
-            color: #7f8c8d;
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
         }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 48px;
+        }
+
         .word-en {
-            font-weight: 600;
-            color: #2c3e50;
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
         }
-        .word-en .pronunciation {
-            font-weight: 400;
-            color: #7f8c8d;
-            font-style: italic;
-            font-size: 0.85em;
-        }
+
         .word-pt {
-            color: #7f8c8d;
-        }
-        .example-text {
-            color: #666;
-            font-style: italic;
-            font-size: 0.85em;
-        }
-        .example-text .highlight {
-            color: #e74c3c;
-            font-weight: 600;
-        }
-        .category-badge {
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: 10px;
             font-weight: 700;
+            color: var(--ink);
+        }
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
             text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
             white-space: nowrap;
         }
-        .category-badge.common { background: #cce5ff; color: #004085; }
-        .category-badge.advanced { background: #f8d7da; color: #721c24; }
-        .category-badge.verbs { background: #d4edda; color: #155724; }
-        .category-badge.nouns { background: #fff3cd; color: #856404; }
 
-        .homophone-pair {
+        .cat-common { background-color: var(--blue-bg); }
+        .cat-verbs { background-color: var(--green-bg); }
+        .cat-nouns { background-color: var(--orange-bg); }
+        .cat-advanced { background-color: var(--pink-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
             display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-        .homophone-pair .word1 {
-            color: #2c3e50;
-            font-weight: 600;
-        }
-        .homophone-pair .word2 {
-            color: #2980b9;
-            font-weight: 600;
-        }
-        .homophone-pair .sep {
-            color: #bdc3c7;
-            font-size: 0.8em;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .footer {
+        .empty-row {
             text-align: center;
-            margin-top: 30px;
-            color: #7f8c8d;
-            font-size: 0.9em;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
         }
-        .loading {
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
             text-align: center;
-            padding: 40px;
-            font-size: 1.2em;
-            color: #7f8c8d;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .col-id { color: #A1A1AA; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag { box-shadow: none; }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
         }
 
         @media (max-width: 768px) {
-            .container { padding: 15px; }
-            h1 { font-size: 1.8em; }
-            table { font-size: 11px; }
-            thead th, tbody td { padding: 6px 5px; }
-            .category-badge { font-size: 8px; padding: 2px 6px; }
-            .stats { grid-template-columns: repeat(2, 1fr); }
-            .category-filter button { padding: 6px 12px; font-size: 11px; }
-            thead th:nth-child(4) { display: none; }
-            tbody td:nth-child(4) { display: none; }
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        @media (max-width: 480px) {
-            table { font-size: 9px; }
-            thead th, tbody td { padding: 4px 3px; }
-            .legend { gap: 10px; font-size: 11px; }
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.dark-mode table tr, body.dark-mode tbody tr { background-color: #1e1e1e; }
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) - CORREÇÃO DE CONTRASTE */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        body.dark-mode .negative, body.dark-mode .negative-word { background-color: rgba(255, 82, 82, 0.2); color: #ff5252; }
-        
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        /* TABELAS - CORREÇÃO DE CONTRASTE */
-        body.reading-mode table tr, body.reading-mode tbody tr { background-color: #FFFCF5; }
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        /* DESTAQUES (HIGHLIGHTS E NEGATIVES) */
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        body.reading-mode .negative, body.reading-mode .negative-word { background-color: rgba(192, 57, 43, 0.1); color: #c0392b; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🔊 Homófonos em Inglês</h1>
-        <p class="subtitle">Palavras que soam iguais mas têm significados diferentes</p>
 
-        <div class="stats">
-            <div class="stat-card">
-                <div class="number purple">100</div>
-                <div class="label">Total de pares</div>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>Homófonos em Inglês</h1>
+            <p class="subtitle">100 grupos de palavras com a mesma pronúncia (ou muito parecida), mas ortografia e significados diferentes — essenciais para escrita e listening.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-ear-listen"></i></span>
+                Por que homófonos derrubam tanta gente?
+            </h2>
+            <p>Na fala, <span class="highlight">there</span>, <span class="highlight">their</span> e <span class="highlight">they're</span> soam iguais, assim como <span class="highlight">write</span> e <span class="highlight">right</span> ou <span class="highlight">flour</span> e <span class="highlight">flower</span>. O contexto da frase e a função gramatical entregam qual palavra você precisa escrever ou interpretar.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">100</div>
+                <div class="stat-label">Exibidos</div>
             </div>
-            <div class="stat-card">
-                <div class="number blue" id="commonCount">0</div>
-                <div class="label">Comuns</div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catCommon">0</div>
+                <div class="stat-label">Comuns</div>
             </div>
-            <div class="stat-card">
-                <div class="number red" id="advancedCount">0</div>
-                <div class="label">Avançados</div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catVerbs">0</div>
+                <div class="stat-label">Verbos</div>
             </div>
-            <div class="stat-card">
-                <div class="number green" id="verbsCount">0</div>
-                <div class="label">Verbos</div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catNouns">0</div>
+                <div class="stat-label">Substantivos</div>
+            </div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catAdvanced">0</div>
+                <div class="stat-label">Avançados</div>
             </div>
         </div>
 
-        <div class="legend">
-            <div class="legend-item"><div class="color-box common"></div> Comuns</div>
-            <div class="legend-item"><div class="color-box advanced"></div> Avançados</div>
-            <div class="legend-item"><div class="color-box verbs"></div> Verbos</div>
-            <div class="legend-item"><div class="color-box nouns"></div> Substantivos</div>
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar homófono ou tradução (ex.: their, ilha, knight, altar)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (100)</button>
+                <button class="filter-btn" data-cat="common">Comuns</button>
+                <button class="filter-btn" data-cat="verbs">Verbos</button>
+                <button class="filter-btn" data-cat="nouns">Substantivos</button>
+                <button class="filter-btn" data-cat="advanced">Avançados</button>
+            </div>
         </div>
 
-        <div class="category-filter">
-            <button class="btn-all active" onclick="filterCategory('all')">📋 Todos</button>
-            <button onclick="filterCategory('common')">⭐ Comuns</button>
-            <button onclick="filterCategory('advanced')">🔥 Avançados</button>
-            <button onclick="filterCategory('verbs')">🔨 Verbos</button>
-            <button onclick="filterCategory('nouns')">📦 Substantivos</button>
-            <button onclick="resetFilter()">🔄 Resetar</button>
-        </div>
-
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="🔍 Buscar homófono... (inglês ou português)" onkeyup="searchHomophone()">
-        </div>
-
-        <div class="table-wrapper">
+        <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>#</th>
-                        <th>Homófonos</th>
-                        <th>Significados</th>
+                        <th data-sort="id">#</th>
+                        <th data-sort="words">Homófonos <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="meanings">Significados <i class="fa-solid fa-sort"></i></th>
                         <th>Exemplos</th>
-                        <th>Categoria</th>
+                        <th data-sort="category">Categoria <i class="fa-solid fa-sort"></i></th>
                     </tr>
                 </thead>
-                <tbody id="homophoneTable">
-                    <tr><td colspan="5" class="loading">Carregando homófonos...</td></tr>
-                </tbody>
+                <tbody id="tableBody"></tbody>
             </table>
         </div>
 
-        <div class="footer">
-            <p style="margin-bottom: 10px;">💡 Clique no cabeçalho para ordenar • Use a busca para encontrar itens específicos</p>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 100 de 100 grupos</span>
         </div>
-    </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
-        // ============================================================
-        // HOMÓFONOS EM INGLÊS
-        // ============================================================
         const homophones = [
-            // ========== COMUNS (1-50) ==========
-            { id: 1, word1: 'to', word2: 'too', word3: 'two', meaning1: 'para', meaning2: 'também/demais', meaning3: 'dois', category: 'common', example1: 'I go to school.', example2: 'I am too tired.', example3: 'I have two dogs.' },
-            { id: 2, word1: 'for', word2: 'four', meaning1: 'para/por', meaning2: 'quatro', category: 'common', example1: 'This is for you.', example2: 'I have four cats.' },
-            { id: 3, word1: 'see', word2: 'sea', meaning1: 'ver', meaning2: 'mar', category: 'common', example1: 'I see you.', example2: 'I love the sea.' },
-            { id: 4, word1: 'hear', word2: 'here', meaning1: 'ouvir', meaning2: 'aqui', category: 'common', example1: 'I can hear you.', example2: 'I am here.' },
-            { id: 5, word1: 'know', word2: 'no', meaning1: 'saber/conhecer', meaning2: 'não', category: 'common', example1: 'I know the answer.', example2: 'No, I don\'t.' },
-            { id: 6, word1: 'there', word2: 'their', word3: 'they\'re', meaning1: 'lá', meaning2: 'deles', meaning3: 'eles estão', category: 'common', example1: 'I went there.', example2: 'This is their house.', example3: 'They\'re coming.' },
-            { id: 7, word1: 'write', word2: 'right', meaning1: 'escrever', meaning2: 'certo/direita', category: 'common', example1: 'I write a letter.', example2: 'You are right.' },
-            { id: 8, word1: 'read', word2: 'red', meaning1: 'ler', meaning2: 'vermelho', category: 'common', example1: 'I read books.', example2: 'The car is red.' },
-            { id: 9, word1: 'meet', word2: 'meat', meaning1: 'encontrar', meaning2: 'carne', category: 'common', example1: 'Let\'s meet at 5.', example2: 'I eat meat.' },
-            { id: 10, word1: 'ate', word2: 'eight', meaning1: 'comeu', meaning2: 'oito', category: 'common', example1: 'I ate breakfast.', example2: 'I have eight apples.' },
-            { id: 11, word1: 'buy', word2: 'by', word3: 'bye', meaning1: 'comprar', meaning2: 'por/perto de', meaning3: 'tchau', category: 'common', example1: 'I buy a car.', example2: 'I sit by the window.', example3: 'Goodbye!' },
-            { id: 12, word1: 'one', word2: 'won', meaning1: 'um', meaning2: 'ganhou', category: 'common', example1: 'I have one dog.', example2: 'We won the game.' },
-            { id: 13, word1: 'hole', word2: 'whole', meaning1: 'buraco', meaning2: 'inteiro', category: 'common', example1: 'There is a hole.', example2: 'I ate the whole cake.' },
-            { id: 14, word1: 'son', word2: 'sun', meaning1: 'filho', meaning2: 'sol', category: 'common', example1: 'My son is young.', example2: 'The sun is hot.' },
-            { id: 15, word1: 'beat', word2: 'beet', meaning1: 'bater/derrotar', meaning2: 'beterraba', category: 'common', example1: 'I beat him at chess.', example2: 'I eat beet salad.' },
-            { id: 16, word1: 'beach', word2: 'beech', meaning1: 'praia', meaning2: 'faia (árvore)', category: 'common', example1: 'Let\'s go to the beach.', example2: 'The beech tree is tall.' },
-            { id: 17, word1: 'fair', word2: 'fare', meaning1: 'justo/feira', meaning2: 'tarifa', category: 'common', example1: 'That is not fair.', example2: 'The bus fare is expensive.' },
-            { id: 18, word1: 'hour', word2: 'our', meaning1: 'hora', meaning2: 'nosso', category: 'common', example1: 'I have an hour.', example2: 'This is our house.' },
-            { id: 19, word1: 'mail', word2: 'male', meaning1: 'correio', meaning2: 'masculino', category: 'common', example1: 'I got the mail.', example2: 'He is male.' },
-            { id: 20, word1: 'peace', word2: 'piece', meaning1: 'paz', meaning2: 'pedaço', category: 'common', example1: 'I want peace.', example2: 'I ate a piece of cake.' },
-            { id: 21, word1: 'plain', word2: 'plane', meaning1: 'simples/liso', meaning2: 'avião', category: 'common', example1: 'I like plain pizza.', example2: 'The plane is flying.' },
-            { id: 22, word1: 'rain', word2: 'reign', word3: 'rein', meaning1: 'chuva', meaning2: 'reinado', meaning3: 'rédea', category: 'common', example1: 'It is raining.', example2: 'The queen\'s reign.', example3: 'Hold the reins.' },
-            { id: 23, word1: 'sail', word2: 'sale', meaning1: 'vela/navegar', meaning2: 'venda', category: 'common', example1: 'We sail the boat.', example2: 'The shoes are on sale.' },
-            { id: 24, word1: 'stairs', word2: 'stares', meaning1: 'escadas', meaning2: 'olhares fixos', category: 'common', example1: 'I climb the stairs.', example2: 'She stares at me.' },
-            { id: 25, word1: 'tail', word2: 'tale', meaning1: 'rabo', meaning2: 'conto/história', category: 'common', example1: 'The dog wags its tail.', example2: 'I told a tale.' },
-            { id: 26, word1: 'weak', word2: 'week', meaning1: 'fraco', meaning2: 'semana', category: 'common', example1: 'I feel weak.', example2: 'I work all week.' },
-            { id: 27, word1: 'wood', word2: 'would', meaning1: 'madeira', meaning2: 'faria/iria', category: 'common', example1: 'The wood is hard.', example2: 'I would like that.' },
-            { id: 28, word1: 'waste', word2: 'waist', meaning1: 'desperdiçar', meaning2: 'cintura', category: 'common', example1: 'Don\'t waste food.', example2: 'I have a small waist.' },
-            { id: 29, word1: 'weather', word2: 'whether', meaning1: 'clima', meaning2: 'se (conjunção)', category: 'common', example1: 'The weather is nice.', example2: 'I don\'t know whether to go.' },
-            { id: 30, word1: 'which', word2: 'witch', meaning1: 'qual', meaning2: 'bruxa', category: 'common', example1: 'Which one do you want?', example2: 'The witch is scary.' },
-            { id: 31, word1: 'allowed', word2: 'aloud', meaning1: 'permitido', meaning2: 'em voz alta', category: 'common', example1: 'You are allowed to enter.', example2: 'Read the book aloud.' },
-            { id: 32, word1: 'break', word2: 'brake', meaning1: 'quebrar/pausa', meaning2: 'freio', category: 'common', example1: 'Don\'t break the glass.', example2: 'I press the brake.' },
-            { id: 33, word1: 'brews', word2: 'bruise', meaning1: 'prepara (chá/café)', meaning2: 'hematoma', category: 'common', example1: 'She brews coffee.', example2: 'I have a bruise on my leg.' },
-            { id: 34, word1: 'cell', word2: 'sell', meaning1: 'cela/célula', meaning2: 'vender', category: 'common', example1: 'The prisoner is in a cell.', example2: 'I sell cars.' },
-            { id: 35, word1: 'cereal', word2: 'serial', meaning1: 'cereal', meaning2: 'seriado', category: 'common', example1: 'I eat cereal for breakfast.', example2: 'I watch a serial drama.' },
-            { id: 36, word1: 'coarse', word2: 'course', meaning1: 'áspero/grosseiro', meaning2: 'curso/prato', category: 'common', example1: 'The sand is coarse.', example2: 'I am taking a course.' },
-            { id: 37, word1: 'complement', word2: 'compliment', meaning1: 'complemento', meaning2: 'elogio', category: 'common', example1: 'The wine complements the meal.', example2: 'She gave me a compliment.' },
-            { id: 38, word1: 'desert', word2: 'dessert', meaning1: 'deserto', meaning2: 'sobremesa', category: 'common', example1: 'The desert is hot.', example2: 'I love dessert.' },
-            { id: 39, word1: 'dye', word2: 'die', meaning1: 'tingir', meaning2: 'morrer', category: 'common', example1: 'I dye my hair.', example2: 'We will all die.' },
-            { id: 40, word1: 'eye', word2: 'I', meaning1: 'olho', meaning2: 'eu', category: 'common', example1: 'I have blue eyes.', example2: 'I am happy.' },
-            { id: 41, word1: 'feet', word2: 'feat', meaning1: 'pés', meaning2: 'proeza', category: 'common', example1: 'My feet hurt.', example2: 'That was a great feat.' },
-            { id: 42, word1: 'flour', word2: 'flower', meaning1: 'farinha', meaning2: 'flor', category: 'common', example1: 'I need flour for baking.', example2: 'I love this flower.' },
-            { id: 43, word1: 'foul', word2: 'fowl', meaning1: 'falta/sujo', meaning2: 'ave', category: 'common', example1: 'That was a foul ball.', example2: 'I saw a fowl.' },
-            { id: 44, word1: 'guest', word2: 'guessed', meaning1: 'convidado', meaning2: 'adivinhou', category: 'common', example1: 'We have a guest.', example2: 'She guessed the answer.' },
-            { id: 45, word1: 'hair', word2: 'hare', meaning1: 'cabelo', meaning2: 'lebre', category: 'common', example1: 'I brush my hair.', example2: 'The hare is fast.' },
-            { id: 46, word1: 'heal', word2: 'heel', meaning1: 'curar', meaning2: 'calcanhar', category: 'common', example1: 'The wound will heal.', example2: 'My heel hurts.' },
-            { id: 47, word1: 'him', word2: 'hymn', meaning1: 'ele (objeto)', meaning2: 'hino', category: 'common', example1: 'I see him.', example2: 'We sang a hymn.' },
-            { id: 48, word1: 'knight', word2: 'night', meaning1: 'cavaleiro', meaning2: 'noite', category: 'common', example1: 'The knight is brave.', example2: 'Good night!' },
-            { id: 49, word1: 'knot', word2: 'not', meaning1: 'nó', meaning2: 'não', category: 'common', example1: 'I tied a knot.', example2: 'I am not here.' },
-            { id: 50, word1: 'knows', word2: 'nose', meaning1: 'sabe', meaning2: 'nariz', category: 'common', example1: 'She knows the answer.', example2: 'My nose is cold.' },
+            {
+                        "id": 1,
+                        "words": "to / too / two",
+                        "meanings": "para / também ou demais / dois",
+                        "example": "I'm heading to the office. / It's too hot outside. / We have two cats.",
+                        "category": "common"
+            },
+            {
+                        "id": 2,
+                        "words": "for / four",
+                        "meanings": "para ou por / quatro",
+                        "example": "This guide is for self-study. / There are four bedrooms in the house.",
+                        "category": "common"
+            },
+            {
+                        "id": 3,
+                        "words": "see / sea",
+                        "meanings": "ver / mar",
+                        "example": "Can you see the mountains from here? / They drove down to the sea.",
+                        "category": "common"
+            },
+            {
+                        "id": 4,
+                        "words": "hear / here",
+                        "meanings": "ouvir / aqui",
+                        "example": "Can you hear me clearly on the mic? / Put the cables right here.",
+                        "category": "common"
+            },
+            {
+                        "id": 5,
+                        "words": "know / no",
+                        "meanings": "saber ou conhecer / não",
+                        "example": "I know the answer to that question. / No, I haven't sent the file yet.",
+                        "category": "common"
+            },
+            {
+                        "id": 6,
+                        "words": "there / their / they're",
+                        "meanings": "lá ou ali / deles ou delas / eles são ou estão",
+                        "example": "Leave the keys over there. / Their internet is super fast. / They're arriving at noon.",
+                        "category": "common"
+            },
+            {
+                        "id": 7,
+                        "words": "write / right",
+                        "meanings": "escrever / certo, direito ou à direita",
+                        "example": "Write new vocabulary in your notebook. / You got the right answer!",
+                        "category": "common"
+            },
+            {
+                        "id": 8,
+                        "words": "read / red",
+                        "meanings": "ler (presente) / vermelho",
+                        "example": "I read graphic novels every night. / Her favorite mug is red.",
+                        "category": "common"
+            },
+            {
+                        "id": 9,
+                        "words": "meet / meat",
+                        "meanings": "encontrar ou conhecer / carne",
+                        "example": "Let's meet at 3 PM for class. / Rice, beans, and meat make a classic lunch.",
+                        "category": "common"
+            },
+            {
+                        "id": 10,
+                        "words": "ate / eight",
+                        "meanings": "comeu (passado de eat) / oito",
+                        "example": "We ate early before the trip. / The lesson starts at eight o'clock.",
+                        "category": "common"
+            },
+            {
+                        "id": 11,
+                        "words": "buy / by / bye",
+                        "meanings": "comprar / por ou ao lado de / tchau",
+                        "example": "Let's buy fresh fruit at the market. / Sit by the window. / Bye, see you tomorrow!",
+                        "category": "common"
+            },
+            {
+                        "id": 12,
+                        "words": "one / won",
+                        "meanings": "um ou uma / venceu ou ganhou (passado de win)",
+                        "example": "I only need one more example. / Our team won the match.",
+                        "category": "common"
+            },
+            {
+                        "id": 13,
+                        "words": "hole / whole",
+                        "meanings": "buraco / inteiro ou completo",
+                        "example": "There's a small hole in the sock. / I read the whole chapter in one sitting.",
+                        "category": "common"
+            },
+            {
+                        "id": 14,
+                        "words": "son / sun",
+                        "meanings": "filho / sol",
+                        "example": "Our younger son loves drawing. / The morning sun warms the patio.",
+                        "category": "common"
+            },
+            {
+                        "id": 15,
+                        "words": "beat / beet",
+                        "meanings": "bater ou vencer / beterraba",
+                        "example": "Consistent practice will beat cramming. / Add sliced beet to the salad.",
+                        "category": "common"
+            },
+            {
+                        "id": 16,
+                        "words": "beach / beech",
+                        "meanings": "praia / faia (tipo de árvore)",
+                        "example": "We spent the afternoon at the beach. / A tall beech tree stood near the path.",
+                        "category": "common"
+            },
+            {
+                        "id": 17,
+                        "words": "fair / fare",
+                        "meanings": "justo ou feira / tarifa ou passagem",
+                        "example": "That sounds like a fair price. / The bus fare went up last month.",
+                        "category": "common"
+            },
+            {
+                        "id": 18,
+                        "words": "hour / our",
+                        "meanings": "hora / nosso ou nossa",
+                        "example": "Each private class lasts one hour. / Our new home has a big yard.",
+                        "category": "common"
+            },
+            {
+                        "id": 19,
+                        "words": "mail / male",
+                        "meanings": "correio ou correspondência / masculino",
+                        "example": "Check the mail before you leave. / The male cat is all orange.",
+                        "category": "common"
+            },
+            {
+                        "id": 20,
+                        "words": "peace / piece",
+                        "meanings": "paz / pedaço ou peça",
+                        "example": "Moving outside the city brought peace of mind. / Would you like a piece of cake?",
+                        "category": "common"
+            },
+            {
+                        "id": 21,
+                        "words": "plain / plane",
+                        "meanings": "simples, liso ou planície / avião",
+                        "example": "I prefer plain, unsweetened coffee. / The plane landed right on time.",
+                        "category": "common"
+            },
+            {
+                        "id": 22,
+                        "words": "rain / reign / rein",
+                        "meanings": "chuva / reinado / rédea",
+                        "example": "Light rain cooled down the valley. / During her reign, trade grew. / Hold the horse's rein gently.",
+                        "category": "common"
+            },
+            {
+                        "id": 23,
+                        "words": "sail / sale",
+                        "meanings": "vela de barco ou velejar / liquidação ou venda",
+                        "example": "The boat caught the wind and set sail. / Those sneakers are on sale today.",
+                        "category": "common"
+            },
+            {
+                        "id": 24,
+                        "words": "stairs / stares",
+                        "meanings": "escadas / olhares fixos ou encara",
+                        "example": "Take the stairs for extra cardio. / She stares at the screen when thinking.",
+                        "category": "common"
+            },
+            {
+                        "id": 25,
+                        "words": "tail / tale",
+                        "meanings": "rabo ou cauda / conto ou história",
+                        "example": "The cat wagged its tail. / That's a classic adventure tale.",
+                        "category": "common"
+            },
+            {
+                        "id": 26,
+                        "words": "weak / week",
+                        "meanings": "fraco / semana",
+                        "example": "My Wi-Fi signal gets weak upstairs. / Let's review this topic next week.",
+                        "category": "common"
+            },
+            {
+                        "id": 27,
+                        "words": "wood / would",
+                        "meanings": "madeira / faria, iria ou costumava",
+                        "example": "The table is made of solid wood. / I would love to visit that city.",
+                        "category": "common"
+            },
+            {
+                        "id": 28,
+                        "words": "waste / waist",
+                        "meanings": "desperdiçar ou lixo / cintura",
+                        "example": "Don't waste time translating word for word. / Measure around your waist.",
+                        "category": "common"
+            },
+            {
+                        "id": 29,
+                        "words": "weather / whether",
+                        "meanings": "clima ou tempo / se (alternativa)",
+                        "example": "Check the weather before walking. / I don't know whether to go by car or bus.",
+                        "category": "common"
+            },
+            {
+                        "id": 30,
+                        "words": "which / witch",
+                        "meanings": "qual ou que / bruxa",
+                        "example": "Which theme do you prefer? / The witch in the story was clever.",
+                        "category": "common"
+            },
+            {
+                        "id": 31,
+                        "words": "allowed / aloud",
+                        "meanings": "permitido / em voz alta",
+                        "example": "Pets are allowed in the yard. / Reading aloud helps pronunciation.",
+                        "category": "common"
+            },
+            {
+                        "id": 32,
+                        "words": "break / brake",
+                        "meanings": "quebrar ou pausa / freio ou frear",
+                        "example": "Take a five-minute break. / Press the brake gently on wet roads.",
+                        "category": "common"
+            },
+            {
+                        "id": 33,
+                        "words": "cell / sell",
+                        "meanings": "cela ou célula / vender",
+                        "example": "The battery cell needs charging. / They sell digital guides online.",
+                        "category": "common"
+            },
+            {
+                        "id": 34,
+                        "words": "cereal / serial",
+                        "meanings": "cereal / seriado ou em série",
+                        "example": "She had cereal for breakfast. / It's a mystery told in serial episodes.",
+                        "category": "common"
+            },
+            {
+                        "id": 35,
+                        "words": "coarse / course",
+                        "meanings": "áspero ou grosso / curso ou prato",
+                        "example": "Use coarse salt on the roast. / She finished an online HR course.",
+                        "category": "common"
+            },
+            {
+                        "id": 36,
+                        "words": "desert / dessert",
+                        "meanings": "deserto / sobremesa",
+                        "example": "The desert gets very cold at night. / Dark chocolate is my favorite dessert.",
+                        "category": "common"
+            },
+            {
+                        "id": 37,
+                        "words": "die / dye",
+                        "meanings": "morrer / tingir ou tinta de cabelo",
+                        "example": "Houseplants die if you forget to water them. / She used natural dye on the fabric.",
+                        "category": "common"
+            },
+            {
+                        "id": 38,
+                        "words": "eye / I",
+                        "meanings": "olho / eu",
+                        "example": "Rest your eyes from the monitor. / I teach online from home.",
+                        "category": "common"
+            },
+            {
+                        "id": 39,
+                        "words": "feet / feat",
+                        "meanings": "pés (plural de foot) / proeza ou feito",
+                        "example": "My feet felt tired after the long walk. / Finishing a 2,000-piece puzzle is a fun feat.",
+                        "category": "common"
+            },
+            {
+                        "id": 40,
+                        "words": "flour / flower",
+                        "meanings": "farinha / flor",
+                        "example": "Add two cups of flour to the bowl. / A yellow flower grew by the fence.",
+                        "category": "common"
+            },
+            {
+                        "id": 41,
+                        "words": "hair / hare",
+                        "meanings": "cabelo / lebre",
+                        "example": "Trim your hair evenly around the ears. / A hare looks similar to a rabbit.",
+                        "category": "common"
+            },
+            {
+                        "id": 42,
+                        "words": "heal / heel",
+                        "meanings": "curar ou cicatrizar / calcanhar ou salto",
+                        "example": "Small cuts heal quickly. / My heel hurts after wearing stiff shoes.",
+                        "category": "common"
+            },
+            {
+                        "id": 43,
+                        "words": "knight / night",
+                        "meanings": "cavaleiro medieval / noite",
+                        "example": "The knight rode across the bridge. / We enjoy quiet evenings at night.",
+                        "category": "common"
+            },
+            {
+                        "id": 44,
+                        "words": "knot / not",
+                        "meanings": "nó / não",
+                        "example": "Tie a firm knot on the rope. / I'm not available at 2 PM.",
+                        "category": "common"
+            },
+            {
+                        "id": 45,
+                        "words": "knows / nose",
+                        "meanings": "sabe ou conhece / nariz",
+                        "example": "He knows the shortcut well. / Breathe in through your nose.",
+                        "category": "common"
+            },
+            {
+                        "id": 46,
+                        "words": "accept / except",
+                        "meanings": "aceitar / exceto",
+                        "example": "Please accept my apology for the delay. / Everyone came except Lucas.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 47,
+                        "words": "affect / effect",
+                        "meanings": "afetar (verbo) / efeito ou resultado (substantivo)",
+                        "example": "Stress can affect your sleep. / Exercise has a positive effect on mood.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 48,
+                        "words": "bawl / ball",
+                        "meanings": "chorar alto ou berrar / bola ou baile",
+                        "example": "Don't bawl over a small mistake. / Kick the ball to me.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 49,
+                        "words": "board / bored",
+                        "meanings": "embarcar ou subir a bordo / entediado",
+                        "example": "Passengers can board the plane now. / I never get bored reading graphic novels.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 50,
+                        "words": "chews / choose",
+                        "meanings": "mastiga / escolher",
+                        "example": "Chew your food slowly. / You can choose between dark or light mode.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 51,
+                        "words": "creak / creek",
+                        "meanings": "ranger / riacho ou córrego",
+                        "example": "The old wooden floor creaks at night. / We walked beside a clear creek.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 52,
+                        "words": "dose / doze",
+                        "meanings": "dose (de remédio) / cochilar",
+                        "example": "Take the exact dose prescribed. / I tend to doze off after a heavy lunch.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 53,
+                        "words": "faint / feint",
+                        "meanings": "desmaiar ou fraco / finta ou disfarce",
+                        "example": "He felt faint in the hot room. / The player made a quick feint.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 54,
+                        "words": "faze / phase",
+                        "meanings": "perturbar ou abalar / fase ou etapa",
+                        "example": "Loud noises don't faze me when I'm focused. / Testing is the final phase.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 55,
+                        "words": "gamble / gambol",
+                        "meanings": "apostar / saltitar alegremente",
+                        "example": "Don't gamble your monthly budget. / Lambs gambol across the green hill.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 56,
+                        "words": "hoard / horde",
+                        "meanings": "acumular ou estocar / horda ou multidão",
+                        "example": "There's no need to hoard supplies. / A horde of fans waited outside.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 57,
+                        "words": "lead / led",
+                        "meanings": "liderar ou guiar (e chumbo) / liderou (passado de lead)",
+                        "example": "She will lead the project next month. / He led the team to a great result.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 58,
+                        "words": "guessed / guest",
+                        "meanings": "adivinhou / convidado ou hóspede",
+                        "example": "You guessed the right word! / We're expecting two guests tonight.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 59,
+                        "words": "missed / mist",
+                        "meanings": "sentiu falta ou perdeu / névoa ou neblina",
+                        "example": "I missed our morning walk today. / Morning mist covered the valley.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 60,
+                        "words": "passed / past",
+                        "meanings": "passou ou foi aprovado / passado ou além de",
+                        "example": "She passed the exam with a high score. / Walk past the bakery and turn left.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 61,
+                        "words": "paws / pause",
+                        "meanings": "patas (de animal) / pausar ou pausa",
+                        "example": "The orange kitten has white paws. / Let's pause here and review the rule.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 62,
+                        "words": "raise / rays / raze",
+                        "meanings": "levantar ou aumentar / raios / demolir",
+                        "example": "Raise your hand if you agree. / Sun rays lit the porch. / They plan to raze the old shed.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 63,
+                        "words": "rode / road / rowed",
+                        "meanings": "andou de (bicicleta/cavalo) / estrada / remou",
+                        "example": "He rode his bike along the trail. / Take the main road to town. / They rowed across the lake.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 64,
+                        "words": "sew / so / sow",
+                        "meanings": "costurar / tão ou então / semear",
+                        "example": "She knows how to sew a button on. / It was so quiet outside. / Farmers sow seeds in spring.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 65,
+                        "words": "weighed / wade",
+                        "meanings": "pesou / caminhar na água rasa",
+                        "example": "He weighed the package before shipping. / Kids like to wade in shallow water.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 66,
+                        "words": "air / heir",
+                        "meanings": "ar / herdeiro ou herdeira",
+                        "example": "Mountain air feels super refreshing. / He is the sole heir to the estate.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 67,
+                        "words": "ant / aunt",
+                        "meanings": "formiga / tia",
+                        "example": "A tiny ant crawled across the table. / My aunt lives in the interior.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 68,
+                        "words": "bare / bear",
+                        "meanings": "nu ou descalço / urso ou suportar",
+                        "example": "Walking barefoot on grass feels great. / A black bear lives in the forest.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 69,
+                        "words": "bough / bow",
+                        "meanings": "galho grande de árvore / arco, laço ou reverência",
+                        "example": "A heavy bough swayed in the wind. / Tie a neat bow with the ribbon.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 70,
+                        "words": "canvas / canvass",
+                        "meanings": "tela de pintura ou lona / sondagem ou coleta de votos",
+                        "example": "The artist painted on a large canvas. / Volunteers ran a local canvass.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 71,
+                        "words": "censer / censor / sensor",
+                        "meanings": "incensário / censor / sensor",
+                        "example": "The censer swung in the ceremony. / The censor cut a scene. / A motion sensor turned on the light.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 72,
+                        "words": "cite / sight / site",
+                        "meanings": "citar (fonte) / visão ou vista / local ou site",
+                        "example": "Always cite reliable sources. / The view was a wonderful sight. / Bookmark this study site.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 73,
+                        "words": "corps / core",
+                        "meanings": "corpo (militar ou diplomático) / núcleo ou essência",
+                        "example": "She joined the medical corps. / Core strength improves your posture.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 74,
+                        "words": "dear / deer",
+                        "meanings": "querido ou caro / cervo ou veado",
+                        "example": "Dear friend, thanks for your note. / We spotted a deer near the woods.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 75,
+                        "words": "draft / draught",
+                        "meanings": "rascunho ou corrente de ar / chope ou corrente de ar",
+                        "example": "Write a quick draft of the email. / Close the window to stop the draught.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 76,
+                        "words": "fawn / faun",
+                        "meanings": "filhote de veado / fauno (figura mitológica)",
+                        "example": "A young fawn stood near the bushes. / A faun appears in classic mythology.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 77,
+                        "words": "fir / fur",
+                        "meanings": "abeto (pinheiro) / pelo de animal",
+                        "example": "Fir trees stay green all year. / Both cats have soft fur.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 78,
+                        "words": "gait / gate",
+                        "meanings": "modo de andar ou passada / portão",
+                        "example": "He has a brisk walking gait. / Lock the front gate before bed.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 79,
+                        "words": "groan / grown",
+                        "meanings": "gemido ou gemer / crescido ou adulto (particípio de grow)",
+                        "example": "He let out a groan after lifting the box. / The kittens have grown so fast!",
+                        "category": "nouns"
+            },
+            {
+                        "id": 80,
+                        "words": "loan / lone",
+                        "meanings": "empréstimo / solitário ou único",
+                        "example": "They took out a home loan. / A lone bird perched on the roof.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 81,
+                        "words": "morning / mourning",
+                        "meanings": "manhã / luto",
+                        "example": "I drink black coffee every morning. / The family was in mourning.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 82,
+                        "words": "oar / or / ore",
+                        "meanings": "remo / ou / minério",
+                        "example": "Row harder with that oar. / Do you want tea or coffee? / Iron ore is mined in Brazil.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 83,
+                        "words": "pail / pale",
+                        "meanings": "balde / pálido",
+                        "example": "Fill the pail with water. / He looked pale after skipping meals.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 84,
+                        "words": "principle / principal",
+                        "meanings": "princípio ou regra moral / diretor de escola ou principal",
+                        "example": "Honesty is a core principle. / The school principal spoke at the meeting.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 85,
+                        "words": "scent / cent / sent",
+                        "meanings": "aroma ou perfume / centavo / enviou (passado de send)",
+                        "example": "I love the scent of fresh coffee. / Not a single cent was wasted. / I sent the link five minutes ago.",
+                        "category": "nouns"
+            },
+            {
+                        "id": 86,
+                        "words": "aisle / isle",
+                        "meanings": "corredor (avião, loja, igreja) / ilha pequena",
+                        "example": "Can I have an aisle seat, please? / They took a ferry to a small isle.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 87,
+                        "words": "already / all ready",
+                        "meanings": "já / todos prontos",
+                        "example": "I've already finished the exercise. / Are you all ready to start?",
+                        "category": "advanced"
+            },
+            {
+                        "id": 88,
+                        "words": "altar / alter",
+                        "meanings": "altar / alterar ou modificar",
+                        "example": "They stood near the altar. / Let's alter the schedule slightly.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 89,
+                        "words": "ascent / assent",
+                        "meanings": "subida ou ascensão / concordar ou aprovação",
+                        "example": "The mountain ascent took two hours. / She gave a quiet assent.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 90,
+                        "words": "bazaar / bizarre",
+                        "meanings": "bazar ou feira / bizarro ou estranho",
+                        "example": "We found handmade crafts at the bazaar. / That plot twist was bizarre.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 91,
+                        "words": "born / borne",
+                        "meanings": "nascido / suportado ou carregado (particípio de bear)",
+                        "example": "He was born in São Paulo. / The extra cost was borne by the company.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 92,
+                        "words": "bridal / bridle",
+                        "meanings": "nupcial ou de noiva / rédea de cavalo ou conter",
+                        "example": "She looked at bridal magazines. / Put the bridle on the horse carefully.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 93,
+                        "words": "complement / compliment",
+                        "meanings": "complemento ou completar / elogio ou elogiar",
+                        "example": "This color complements the design. / Thanks for the kind compliment!",
+                        "category": "advanced"
+            },
+            {
+                        "id": 94,
+                        "words": "council / counsel",
+                        "meanings": "conselho (órgão colegiado) / aconselhamento ou conselho jurídico",
+                        "example": "The city council met on Tuesday. / Seek legal counsel before signing.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 95,
+                        "words": "dual / duel",
+                        "meanings": "duplo / duelo",
+                        "example": "He holds dual citizenship. / The characters fought a duel.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 96,
+                        "words": "ewe / you",
+                        "meanings": "ovelha fêmea / você ou vocês",
+                        "example": "A ewe grazed near the fence. / You make great progress every week.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 97,
+                        "words": "forth / fourth",
+                        "meanings": "adiante ou para frente / quarto (4º)",
+                        "example": "Go forth and test your skills. / This is our fourth lesson this month.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 98,
+                        "words": "marshal / martial",
+                        "meanings": "marechal ou organizar / marcial ou militar",
+                        "example": "The marshal guided the parade. / He practiced martial arts in his youth.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 99,
+                        "words": "stationary / stationery",
+                        "meanings": "parado ou imóvel / material de escritório e papelaria",
+                        "example": "Keep the tripod stationary while filming. / Buy envelopes at the stationery store.",
+                        "category": "advanced"
+            },
+            {
+                        "id": 100,
+                        "words": "vain / vane / vein",
+                        "meanings": "vaidoso ou em vão / cata-vento / veia",
+                        "example": "All that effort wasn't in vain. / The weather vane spun in the wind. / The nurse found the vein easily.",
+                        "category": "advanced"
+            }
+];
 
-            // ========== AVANÇADOS (51-75) ==========
-            { id: 51, word1: 'ad', word2: 'add', meaning1: 'anúncio', meaning2: 'adicionar', category: 'advanced', example1: 'I saw an ad.', example2: 'I add sugar to coffee.' },
-            { id: 52, word1: 'affect', word2: 'effect', meaning1: 'afetar (verbo)', meaning2: 'efeito (substantivo)', category: 'advanced', example1: 'This will affect you.', example2: 'The effect is strong.' },
-            { id: 53, word1: 'aisle', word2: 'isle', meaning1: 'corredor', meaning2: 'ilha', category: 'advanced', example1: 'Walk down the aisle.', example2: 'I visited the isle.' },
-            { id: 54, word1: 'all ready', word2: 'already', meaning1: 'todos prontos', meaning2: 'já', category: 'advanced', example1: 'We are all ready.', example2: 'I already ate.' },
-            { id: 55, word1: 'ant', word2: 'aunt', meaning1: 'formiga', meaning2: 'tia', category: 'advanced', example1: 'The ant is small.', example2: 'My aunt is nice.' },
-            { id: 56, word1: 'bawl', word2: 'ball', meaning1: 'gritar/chorar alto', meaning2: 'bola', category: 'advanced', example1: 'She bawled loudly.', example2: 'I play ball.' },
-            { id: 57, word1: 'bazaar', word2: 'bizarre', meaning1: 'bazar', meaning2: 'bizarro', category: 'advanced', example1: 'I went to the bazaar.', example2: 'That is bizarre.' },
-            { id: 58, word1: 'bored', word2: 'board', meaning1: 'entediado', meaning2: 'tábua/quadro', category: 'advanced', example1: 'I am bored.', example2: 'The board is white.' },
-            { id: 59, word1: 'born', word2: 'borne', meaning1: 'nascido', meaning2: 'carregado/suportado', category: 'advanced', example1: 'I was born in Brazil.', example2: 'The burden was borne.' },
-            { id: 60, word1: 'brake', word2: 'break', meaning1: 'freio', meaning2: 'quebrar', category: 'advanced', example1: 'Press the brake.', example2: 'Don\'t break it.' },
-            { id: 61, word1: 'bridal', word2: 'bridle', meaning1: 'nupcial', meaning2: 'rédea', category: 'advanced', example1: 'I wore a bridal gown.', example2: 'Hold the bridle.' },
-            { id: 62, word1: 'canvas', word2: 'canvass', meaning1: 'tela (pintura)', meaning2: 'sondar', category: 'advanced', example1: 'I paint on canvas.', example2: 'I canvass for votes.' },
-            { id: 63, word1: 'censer', word2: 'censor', word3: 'sensor', meaning1: 'incensário', meaning2: 'censor', meaning3: 'sensor', category: 'advanced', example1: 'The censer burns.', example2: 'The censor approved it.', example3: 'The sensor detects light.' },
-            { id: 64, word1: 'cite', word2: 'sight', word3: 'site', meaning1: 'citar', meaning2: 'visão', meaning3: 'local/site', category: 'advanced', example1: 'Cite your sources.', example2: 'I lost my sight.', example3: 'I visit the site.' },
-            { id: 65, word1: 'corps', word2: 'core', meaning1: 'corpo (militares)', meaning2: 'núcleo', category: 'advanced', example1: 'The corps is deployed.', example2: 'The core is essential.' },
-            { id: 66, word1: 'creak', word2: 'creek', meaning1: 'ranger', meaning2: 'riacho', category: 'advanced', example1: 'The door creaks.', example2: 'I swim in the creek.' },
-            { id: 67, word1: 'dear', word2: 'deer', meaning1: 'querido', meaning2: 'veado', category: 'advanced', example1: 'My dear friend.', example2: 'I see a deer.' },
-            { id: 68, word1: 'dual', word2: 'duel', meaning1: 'duplo', meaning2: 'duelo', category: 'advanced', example1: 'I have dual citizenship.', example2: 'They fought a duel.' },
-            { id: 69, word1: 'ewe', word2: 'you', meaning1: 'ovelha fêmea', meaning2: 'você', category: 'advanced', example1: 'The ewe is white.', example2: 'You are kind.' },
-            { id: 70, word1: 'faint', word2: 'feint', meaning1: 'desmaiar', meaning2: 'finta', category: 'advanced', example1: 'I feel faint.', example2: 'He made a feint.' },
-            { id: 71, word1: 'fir', word2: 'fur', meaning1: 'abeto (árvore)', meaning2: 'pelo', category: 'advanced', example1: 'The fir tree is tall.', example2: 'The cat has fur.' },
-            { id: 72, word1: 'forbear', word2: 'forebear', meaning1: 'abster-se', meaning2: 'ancestral', category: 'advanced', example1: 'I forbear to judge.', example2: 'My forebears were brave.' },
-            { id: 73, word1: 'forth', word2: 'fourth', meaning1: 'adiante', meaning2: 'quarto', category: 'advanced', example1: 'Go forth!', example2: 'I am the fourth.' },
-            { id: 74, word1: 'gait', word2: 'gate', meaning1: 'andar/marcha', meaning2: 'portão', category: 'advanced', example1: 'He has a limp gait.', example2: 'Open the gate.' },
-            { id: 75, word1: 'gamble', word2: 'gambol', meaning1: 'apostar', meaning2: 'saltitar', category: 'advanced', example1: 'Don\'t gamble.', example2: 'Lambs gambol in the field.' },
+        const categoryLabels = {
+            "common": "Comum",
+            "verbs": "Verbos",
+            "nouns": "Substantivos",
+            "advanced": "Avançado"
+        };
 
-            // ========== VERBOS (76-90) ==========
-            { id: 76, word1: 'act', word2: 'axed', meaning1: 'agir', meaning2: 'demitido/cortado', category: 'verbs', example1: 'I act in the play.', example2: 'He was axed.' },
-            { id: 77, word1: 'base', word2: 'bass', meaning1: 'base/fundamento', meaning2: 'baixo (voz)', category: 'verbs', example1: 'I base my opinion.', example2: 'He sings bass.' },
-            { id: 78, word1: 'billed', word2: 'build', meaning1: 'faturado', meaning2: 'construir', category: 'verbs', example1: 'I was billed.', example2: 'I build houses.' },
-            { id: 79, word1: 'bridal', word2: 'bridle', meaning1: 'nupcial', meaning2: 'rédea', category: 'verbs', example1: 'It was bridal.', example2: 'I bridle the horse.' },
-            { id: 80, word1: 'canvass', word2: 'canvas', meaning1: 'sondar', meaning2: 'tela', category: 'verbs', example1: 'I canvass for votes.', example2: 'I paint on canvas.' },
-            { id: 81, word1: 'chews', word2: 'choose', meaning1: 'mastiga', meaning2: 'escolher', category: 'verbs', example1: 'She chews slowly.', example2: 'I choose wisely.' },
-            { id: 82, word1: 'creak', word2: 'creek', meaning1: 'ranger', meaning2: 'riacho', category: 'verbs', example1: 'The door creaks.', example2: 'I swim in the creek.' },
-            { id: 83, word1: 'dose', word2: 'doze', meaning1: 'dose', meaning2: 'cochilar', category: 'verbs', example1: 'I take a dose.', example2: 'I doze off.' },
-            { id: 84, word1: 'faze', word2: 'phase', meaning1: 'perturbar', meaning2: 'fase', category: 'verbs', example1: 'It doesn\'t faze me.', example2: 'This is a phase.' },
-            { id: 85, word1: 'forbear', word2: 'forebear', meaning1: 'abster-se', meaning2: 'ancestral', category: 'verbs', example1: 'I forbear to speak.', example2: 'My forebear was brave.' },
-            { id: 86, word1: 'gait', word2: 'gate', meaning1: 'andar', meaning2: 'portão', category: 'verbs', example1: 'I walk with a gait.', example2: 'I gate the entrance.' },
-            { id: 87, word1: 'gamble', word2: 'gambol', meaning1: 'apostar', meaning2: 'saltitar', category: 'verbs', example1: 'I don\'t gamble.', example2: 'The lambs gambol.' },
-            { id: 88, word1: 'hoard', word2: 'horde', meaning1: 'acumular', meaning2: 'horda', category: 'verbs', example1: 'I hoard money.', example2: 'A horde of people.' },
-            { id: 89, word1: 'join', word2: 'joyne', meaning1: 'juntar', meaning2: 'antigo para "join"', category: 'verbs', example1: 'I join the team.', example2: 'Obsolete.' },
-            { id: 90, word1: 'lead', word2: 'led', meaning1: 'chumbo/liderar', meaning2: 'liderou', category: 'verbs', example1: 'I lead the team.', example2: 'I led the team.' },
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
 
-            // ========== SUBSTANTIVOS (91-100) ==========
-            { id: 91, word1: 'air', word2: 'heir', meaning1: 'ar', meaning2: 'herdeiro', category: 'nouns', example1: 'I breathe air.', example2: 'He is the heir.' },
-            { id: 92, word1: 'aloud', word2: 'allowed', meaning1: 'em voz alta', meaning2: 'permitido', category: 'nouns', example1: 'Read aloud!', example2: 'It is allowed.' },
-            { id: 93, word1: 'bare', word2: 'bear', meaning1: 'nu', meaning2: 'urso', category: 'nouns', example1: 'I walk with bare feet.', example2: 'I see a bear.' },
-            { id: 94, word1: 'billed', word2: 'build', meaning1: 'faturado', meaning2: 'construir', category: 'nouns', example1: 'I paid the bill.', example2: 'I build houses.' },
-            { id: 95, word1: 'board', word2: 'bored', meaning1: 'tábua/quadro', meaning2: 'entediado', category: 'nouns', example1: 'The board is big.', example2: 'I am bored.' },
-            { id: 96, word1: 'bough', word2: 'bow', meaning1: 'galho', meaning2: 'arco/curvar-se', category: 'nouns', example1: 'The bough is heavy.', example2: 'I tie a bow.' },
-            { id: 97, word1: 'canvas', word2: 'canvass', meaning1: 'tela', meaning2: 'sondagem', category: 'nouns', example1: 'I paint on canvas.', example2: 'I do a canvass.' },
-            { id: 98, word1: 'coarse', word2: 'course', meaning1: 'áspero', meaning2: 'curso', category: 'nouns', example1: 'The fabric is coarse.', example2: 'I take a course.' },
-            { id: 99, word1: 'draft', word2: 'draught', meaning1: 'rascunho', meaning2: 'corrente de ar', category: 'nouns', example1: 'I write a draft.', example2: 'I feel a draught.' },
-            { id: 100, word1: 'fawn', word2: 'faun', meaning1: 'filhote de veado', meaning2: 'fauno (mitologia)', category: 'nouns', example1: 'I see a fawn.', example2: 'I read about a faun.' }
-        ];
-
-        // ============================================================
-        // LÓGICA DE RENDERIZAÇÃO
-        // ============================================================
-
-        let currentFilter = 'all';
-        let currentSearch = '';
-
-        function getCategoryBadge(category) {
-            const map = {
-                'common': 'common',
-                'advanced': 'advanced',
-                'verbs': 'verbs',
-                'nouns': 'nouns'
-            };
-            const labels = {
-                'common': 'Comum',
-                'advanced': 'Avançado',
-                'verbs': 'Verbo',
-                'nouns': 'Substantivo'
-            };
-            return `<span class="category-badge ${map[category] || 'common'}">${labels[category] || 'Comum'}</span>`;
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catCommon").textContent = list.filter(i => i.category === "common").length;
+            document.getElementById("catVerbs").textContent = list.filter(i => i.category === "verbs").length;
+            document.getElementById("catNouns").textContent = list.filter(i => i.category === "nouns").length;
+            document.getElementById("catAdvanced").textContent = list.filter(i => i.category === "advanced").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${homophones.length} grupos`;
         }
 
-        function getHomophoneDisplay(h) {
-            let result = `<div class="homophone-pair">`;
-            result += `<span class="word1">${h.word1}</span>`;
-            if (h.word2) result += `<span class="sep"> / </span><span class="word2">${h.word2}</span>`;
-            if (h.word3) result += `<span class="sep"> / </span><span class="word2">${h.word3}</span>`;
-            result += `</div>`;
-            return result;
-        }
+        function renderTable() {
+            let filtered = homophones.filter(item => {
+                const catMatch = activeCat === "all" || item.category === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.words} ${item.meanings} ${item.example}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
 
-        function getMeaningDisplay(h) {
-            let result = `<div class="homophone-pair">`;
-            result += `<span class="word1">${h.meaning1}</span>`;
-            if (h.meaning2) result += `<span class="sep"> / </span><span class="word2">${h.meaning2}</span>`;
-            if (h.meaning3) result += `<span class="sep"> / </span><span class="word2">${h.meaning3}</span>`;
-            result += `</div>`;
-            return result;
-        }
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
 
-        function getExampleDisplay(h) {
-            let result = `<div class="homophone-pair">`;
-            result += `<span class="word1">${h.example1}</span>`;
-            if (h.example2) result += `<br><span class="word2">${h.example2}</span>`;
-            if (h.example3) result += `<br><span class="word2">${h.example3}</span>`;
-            result += `</div>`;
-            return result;
-        }
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
 
-        function renderTable(filteredHomophones) {
-            const tbody = document.getElementById('homophoneTable');
-            tbody.innerHTML = '';
-            if (filteredHomophones.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:#7f8c8d;">Nenhum homófono encontrado.</td></tr>';
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Nenhum homófono encontrado para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
                 return;
             }
-            filteredHomophones.forEach(h => {
-                const tr = document.createElement('tr');
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
                 tr.innerHTML = `
-                    <td>${h.id}</td>
-                    <td>${getHomophoneDisplay(h)}</td>
-                    <td>${getMeaningDisplay(h)}</td>
-                    <td class="example-text">${getExampleDisplay(h)}</td>
-                    <td>${getCategoryBadge(h.category)}</td>
+                    <td class="col-id">${item.id}</td>
+                    <td class="word-en">${item.words}</td>
+                    <td class="word-pt">${item.meanings}</td>
+                    <td class="example-cell">${item.example}</td>
+                    <td><span class="cat-tag cat-${item.category}">${categoryLabels[item.category]}</span></td>
                 `;
-                tbody.appendChild(tr);
+                fragment.appendChild(tr);
             });
-            updateStats(filteredHomophones);
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
         }
 
-        function updateStats(homophonesList) {
-            const common = homophonesList.filter(h => h.category === 'common').length;
-            const advanced = homophonesList.filter(h => h.category === 'advanced').length;
-            const verbs = homophonesList.filter(h => h.category === 'verbs').length;
-            
-            document.getElementById('commonCount').textContent = common;
-            document.getElementById('advancedCount').textContent = advanced;
-            document.getElementById('verbsCount').textContent = verbs;
-        }
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
 
-        // ============================================================
-        // FILTROS
-        // ============================================================
-
-        function filterCategory(category) {
-            currentFilter = category;
-            document.querySelectorAll('.category-filter button').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            const buttons = document.querySelectorAll('.category-filter button');
-            const index = ['all', 'common', 'advanced', 'verbs', 'nouns'].indexOf(category);
-            if (buttons[index]) buttons[index].classList.add('active');
-            applyFilters();
-        }
-
-        function resetFilter() {
-            currentFilter = 'all';
-            document.getElementById('searchInput').value = '';
-            currentSearch = '';
-            document.querySelectorAll('.category-filter button').forEach(btn => btn.classList.remove('active'));
-            document.querySelector('.category-filter .btn-all').classList.add('active');
-            applyFilters();
-        }
-
-        function searchHomophone() {
-            const input = document.getElementById('searchInput');
-            currentSearch = input.value.toLowerCase().trim();
-            applyFilters();
-        }
-
-        function applyFilters() {
-            let filtered = [...homophones];
-
-            if (currentFilter !== 'all') {
-                filtered = filtered.filter(h => h.category === currentFilter);
-            }
-
-            if (currentSearch) {
-                filtered = filtered.filter(h => 
-                    h.word1.toLowerCase().includes(currentSearch) ||
-                    h.word2.toLowerCase().includes(currentSearch) ||
-                    (h.word3 && h.word3.toLowerCase().includes(currentSearch)) ||
-                    h.meaning1.toLowerCase().includes(currentSearch) ||
-                    (h.meaning2 && h.meaning2.toLowerCase().includes(currentSearch)) ||
-                    (h.meaning3 && h.meaning3.toLowerCase().includes(currentSearch)) ||
-                    h.example1.toLowerCase().includes(currentSearch) ||
-                    (h.example2 && h.example2.toLowerCase().includes(currentSearch)) ||
-                    (h.example3 && h.example3.toLowerCase().includes(currentSearch))
-                );
-            }
-
-            renderTable(filtered);
-        }
-
-        // ============================================================
-        // ORDENAÇÃO
-        // ============================================================
-
-        document.querySelectorAll('thead th').forEach((th, index) => {
-            if (index === 0) return;
-            th.addEventListener('click', () => {
-                const tbody = document.getElementById('homophoneTable');
-                const rows = Array.from(tbody.querySelectorAll('tr'));
-                if (rows.length === 1 && rows[0].querySelector('td[colspan]')) return;
-                
-                const direction = th.dataset.direction === 'asc' ? 'desc' : 'asc';
-                th.dataset.direction = direction;
-
-                rows.sort((a, b) => {
-                    const aText = a.children[index].textContent.trim().toLowerCase();
-                    const bText = b.children[index].textContent.trim().toLowerCase();
-                    if (aText < bText) return direction === 'asc' ? -1 : 1;
-                    if (aText > bText) return direction === 'asc' ? 1 : -1;
-                    return 0;
-                });
-
-                rows.forEach(row => tbody.appendChild(row));
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
             });
         });
 
-        // ============================================================
-        // INICIALIZAÇÃO
-        // ============================================================
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
 
-        renderTable(homophones);
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
-            document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
-            if (theme !== 'light') {
-                document.body.classList.add(theme + '-mode');
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
             }
-            
-            // Salva a escolha do aluno no navegador
-            localStorage.setItem('preferredEnglishTheme', theme);
+            localStorage.setItem("preferredEnglishTheme", theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
-            document.getElementById('themeSelect').value = savedTheme;
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
             changeTheme(savedTheme);
+            renderTable();
         });
     </script>
 </body>

@@ -3,789 +3,1440 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 Formal vs Informal English</title>
+    <title>Formal vs. Informal English · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f4f8;
-            padding: 20px;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        .container {
-            max-width: 1300px;
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-            font-size: 1.1em;
-        }
-        
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin: 20px 0 30px;
-        }
-        .stat-card {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .stat-card .number {
-            font-size: 2em;
-            font-weight: 700;
-        }
-        .stat-card .label {
-            color: #7f8c8d;
-            font-size: 0.9em;
-        }
-        .stat-card .number.purple { color: #8e44ad; }
-        .stat-card .number.blue { color: #2980b9; }
-        .stat-card .number.green { color: #27ae60; }
-        .stat-card .number.orange { color: #f39c12; }
-
-        .search-box {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-        .search-box input {
-            padding: 12px 20px;
-            width: 100%;
-            max-width: 500px;
-            border: 2px solid #ddd;
-            border-radius: 25px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-        .search-box input:focus {
-            outline: none;
-            border-color: #3498db;
         }
 
-        .category-filter {
+        .topbar {
             display: flex;
-            justify-content: center;
-            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
         }
-        .category-filter button {
-            padding: 8px 20px;
-            border: none;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            background: #ecf0f1;
-            color: #2c3e50;
-        }
-        .category-filter button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-        }
-        .category-filter button.active {
-            background: #3498db;
-            color: white;
-        }
-        .category-filter button.btn-all { background: #3498db; color: white; }
-        .category-filter button.btn-all:hover { background: #2980b9; }
 
-        .legend {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 10px;
-        }
-        .legend-item {
-            display: flex;
+        .btn-top {
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
             font-size: 14px;
-        }
-        .legend-item .color-box {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-        }
-        .legend-item .color-box.greetings { background: #3498db; }
-        .legend-item .color-box.words { background: #2ecc71; }
-        .legend-item .color-box.phrases { background: #e74c3c; }
-        .legend-item .color-box.contractions { background: #f39c12; }
-        .legend-item .color-box.writing { background: #8e44ad; }
-
-        .table-wrapper {
-            overflow-x: auto;
+            padding: 9px 15px;
             border-radius: 10px;
-            border: 1px solid #ecf0f1;
-            max-height: 600px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 740px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-purple { background-color: var(--purple-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 440px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
             overflow-y: auto;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 13px;
+            background-color: var(--surface);
+            min-width: 780px;
         }
+
         thead {
-            background: #2c3e50;
-            color: white;
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 5;
         }
-        thead th {
-            padding: 12px 10px;
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
             text-align: left;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             cursor: pointer;
             user-select: none;
             white-space: nowrap;
         }
-        thead th:hover {
-            background: #34495e;
-        }
-        thead th:nth-child(1) { width: 5%; }
-        thead th:nth-child(2) { width: 20%; }
-        thead th:nth-child(3) { width: 20%; }
-        thead th:nth-child(4) { width: 30%; }
-        thead th:nth-child(5) { width: 25%; }
 
-        tbody tr {
-            border-bottom: 1px solid #ecf0f1;
-            transition: background 0.2s;
+        th:hover {
+            background-color: #27272A;
         }
-        tbody tr:hover {
-            background: #f8f9fa;
-        }
-        tbody td {
-            padding: 10px 10px;
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
             vertical-align: middle;
         }
-        tbody td:first-child {
-            font-weight: 600;
-            color: #7f8c8d;
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
         }
-        .formal {
-            color: #2980b9;
-            font-weight: 600;
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 48px;
         }
-        .informal {
-            color: #e74c3c;
-            font-weight: 600;
+
+        .col-formal {
+            font-weight: 800;
+            font-size: 14.5px;
+            color: var(--ink);
         }
-        .arrow {
-            color: #bdc3c7;
-            font-weight: 300;
-        }
-        .example-text {
-            color: #666;
-            font-style: italic;
-            font-size: 0.85em;
-        }
-        .category-badge {
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: 10px;
+
+        .col-informal {
             font-weight: 700;
+            color: #1D4ED8;
+        }
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
             text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
             white-space: nowrap;
         }
-        .category-badge.greetings { background: #cce5ff; color: #004085; }
-        .category-badge.words { background: #d4edda; color: #155724; }
-        .category-badge.phrases { background: #f8d7da; color: #721c24; }
-        .category-badge.contractions { background: #fff3cd; color: #856404; }
-        .category-badge.writing { background: #e8d5f5; color: #6c3483; }
 
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            color: #7f8c8d;
-            font-size: 0.9em;
-        }
-        .loading {
-            text-align: center;
-            padding: 40px;
-            font-size: 1.2em;
-            color: #7f8c8d;
+        .cat-greetings { background-color: var(--blue-bg); }
+        .cat-requests { background-color: var(--green-bg); }
+        .cat-verbs { background-color: var(--pink-bg); }
+        .cat-transitions { background-color: var(--orange-bg); }
+        .cat-everyday { background-color: var(--purple-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .example-box {
-            background: #f8f9fa;
-            border-radius: 6px;
-            padding: 8px 12px;
-            margin: 4px 0;
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
         }
-        .example-box .formal-example {
-            color: #2980b9;
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
         }
-        .example-box .informal-example {
-            color: #e74c3c;
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .col-informal { color: #1E40AF; }
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .col-id { color: #A1A1AA; }
+        body.dark-mode .col-informal { color: #93C5FD; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag { box-shadow: none; }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
         }
 
         @media (max-width: 768px) {
-            .container { padding: 15px; }
-            h1 { font-size: 1.8em; }
-            table { font-size: 11px; }
-            thead th, tbody td { padding: 6px 5px; }
-            .category-badge { font-size: 8px; padding: 2px 6px; }
-            .stats { grid-template-columns: repeat(2, 1fr); }
-            .category-filter button { padding: 6px 12px; font-size: 11px; }
-            thead th:nth-child(4) { display: none; }
-            tbody td:nth-child(4) { display: none; }
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        @media (max-width: 480px) {
-            table { font-size: 9px; }
-            thead th, tbody td { padding: 4px 3px; }
-            .legend { gap: 10px; font-size: 11px; }
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        /* Fundos Principais (Ecrã e Secções Maiores) */
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        /* Caixas Internas, Cartões, Listas e Destaques */
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        /* Títulos, Nomes em Destaque e Textos Escuros Antigos */
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        /* Textos Secundários, Traduções e Contextos */
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        /* Campos de Preenchimento, Pesquisa e Botões de Filtro */
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* Tabelas */
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* Destaques de Cor Suave (Highlights) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        
-        /* Rodapé */
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>📝 Formal vs Informal English</h1>
-        <p class="subtitle">Aprenda a diferença entre linguagem formal e informal em inglês</p>
 
-        <div class="stats">
-            <div class="stat-card">
-                <div class="number purple">120</div>
-                <div class="label">Total de pares</div>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>Formal vs. Informal English</h1>
+            <p class="subtitle">100 comparações lado a lado entre inglês formal e informal para ajustar o tom conforme o contexto: e-mails, reuniões, conversa ou mensagens.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-sliders"></i></span>
+                Ajustar o registro faz diferença real
+            </h2>
+            <p>Não existe inglês "certo" ou "errado" entre formal e informal — existe o registro certo para cada situação. Usar <span class="highlight">purchase</span>, <span class="highlight">inquire</span> ou <span class="highlight">regarding</span> cai muito bem em e-mails e propostas; já <span class="highlight">buy</span>, <span class="highlight">ask</span> ou <span class="highlight">about</span> soa muito mais natural numa conversa rápida ou chamada diária.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">100</div>
+                <div class="stat-label">Exibidos</div>
             </div>
-            <div class="stat-card">
-                <div class="number blue" id="greetingsCount">0</div>
-                <div class="label">Saudações</div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catGreetings">0</div>
+                <div class="stat-label">Saudações &amp; Cortesia</div>
             </div>
-            <div class="stat-card">
-                <div class="number green" id="wordsCount">0</div>
-                <div class="label">Palavras</div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catRequests">0</div>
+                <div class="stat-label">Pedidos &amp; Respostas</div>
             </div>
-            <div class="stat-card">
-                <div class="number red" id="phrasesCount">0</div>
-                <div class="label">Frases</div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catVerbs">0</div>
+                <div class="stat-label">Verbos</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catTransitions">0</div>
+                <div class="stat-label">Conectivos</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catEveryday">0</div>
+                <div class="stat-label">Dia a Dia</div>
             </div>
         </div>
 
-        <div class="legend">
-            <div class="legend-item"><div class="color-box greetings"></div> Saudações</div>
-            <div class="legend-item"><div class="color-box words"></div> Palavras</div>
-            <div class="legend-item"><div class="color-box phrases"></div> Frases</div>
-            <div class="legend-item"><div class="color-box contractions"></div> Contrações</div>
-            <div class="legend-item"><div class="color-box writing"></div> Escrita</div>
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar expressão formal ou informal (ex.: purchase, wrap up, however)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (100)</button>
+                <button class="filter-btn" data-cat="greetings">Saudações</button>
+                <button class="filter-btn" data-cat="requests">Pedidos</button>
+                <button class="filter-btn" data-cat="verbs">Verbos</button>
+                <button class="filter-btn" data-cat="transitions">Conectivos</button>
+                <button class="filter-btn" data-cat="everyday">Dia a Dia</button>
+            </div>
         </div>
 
-        <div class="category-filter">
-            <button class="btn-all active" onclick="filterCategory('all')">📋 Todos</button>
-            <button onclick="filterCategory('greetings')">👋 Saudações</button>
-            <button onclick="filterCategory('words')">📚 Palavras</button>
-            <button onclick="filterCategory('phrases')">💬 Frases</button>
-            <button onclick="filterCategory('contractions')">📝 Contrações</button>
-            <button onclick="filterCategory('writing')">✍️ Escrita</button>
-            <button onclick="resetFilter()">🔄 Resetar</button>
-        </div>
-
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="🔍 Buscar... (formal ou informal)" onkeyup="searchPair()">
-        </div>
-
-        <div class="table-wrapper">
+        <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>#</th>
-                        <th>Formal</th>
-                        <th>Informal</th>
-                        <th>Exemplo / Contexto</th>
-                        <th>Categoria</th>
+                        <th data-sort="id">#</th>
+                        <th data-sort="formal">Formal <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="informal">Informal <i class="fa-solid fa-sort"></i></th>
+                        <th>Exemplos (Formal / Informal)</th>
+                        <th data-sort="category">Categoria <i class="fa-solid fa-sort"></i></th>
                     </tr>
                 </thead>
-                <tbody id="styleTable">
-                    <tr><td colspan="5" class="loading">Carregando pares formal/informal...</td></tr>
-                </tbody>
+                <tbody id="tableBody"></tbody>
             </table>
         </div>
 
-        <div class="footer">
-            <p style="margin-bottom: 10px;">💡 Clique no cabeçalho para ordenar • Use a busca para encontrar itens específicos</p>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 100 de 100 pares</span>
         </div>
-    </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
-        // ============================================================
-        // FORMAL VS INFORMAL ENGLISH
-        // ============================================================
-        const stylePairs = [
-            // ========== SAUDAÇÕES (1-15) ==========
-            { id: 1, formal: 'Good morning', informal: 'Morning / Hey', category: 'greetings', example: 'Formal: Good morning, Mr. Smith. / Informal: Morning, John!' },
-            { id: 2, formal: 'Good afternoon', informal: 'Afternoon / Hey', category: 'greetings', example: 'Formal: Good afternoon, everyone. / Informal: Afternoon, guys!' },
-            { id: 3, formal: 'Good evening', informal: 'Evening / Hey', category: 'greetings', example: 'Formal: Good evening, ladies and gentlemen. / Informal: Evening, folks!' },
-            { id: 4, formal: 'How do you do?', informal: 'How are you? / What\'s up?', category: 'greetings', example: 'Formal: How do you do? / Informal: What\'s up, man?' },
-            { id: 5, formal: 'Pleased to meet you', informal: 'Nice to meet you', category: 'greetings', example: 'Formal: Pleased to meet you, sir. / Informal: Nice to meet you, dude.' },
-            { id: 6, formal: 'It is a pleasure', informal: 'Great to see you', category: 'greetings', example: 'Formal: It is a pleasure to see you again. / Informal: Great to see you again!' },
-            { id: 7, formal: 'I bid you farewell', informal: 'See you later / Bye', category: 'greetings', example: 'Formal: I bid you farewell. / Informal: See you later, man!' },
-            { id: 8, formal: 'Until we meet again', informal: 'See you soon', category: 'greetings', example: 'Formal: Until we meet again. / Informal: See you soon, bro.' },
-            { id: 9, formal: 'Goodbye', informal: 'Bye / Later', category: 'greetings', example: 'Formal: Goodbye, Mr. Johnson. / Informal: Later, John.' },
-            { id: 10, formal: 'I trust you are well', informal: 'Hope you\'re good', category: 'greetings', example: 'Formal: I trust you are well. / Informal: Hope you\'re doing good.' },
-            { id: 11, formal: 'Allow me to introduce myself', informal: 'Hey, I\'m...', category: 'greetings', example: 'Formal: Allow me to introduce myself. / Informal: Hey, I\'m John.' },
-            { id: 12, formal: 'May I present...', informal: 'This is...', category: 'greetings', example: 'Formal: May I present Mr. Smith. / Informal: This is John.' },
-            { id: 13, formal: 'It is an honor', informal: 'It\'s awesome', category: 'greetings', example: 'Formal: It is an honor to meet you. / Informal: It\'s awesome to meet you.' },
-            { id: 14, formal: 'I appreciate your time', informal: 'Thanks for your time', category: 'greetings', example: 'Formal: I appreciate your time. / Informal: Thanks for your time, man.' },
-            { id: 15, formal: 'Take care of yourself', informal: 'Take care / Stay safe', category: 'greetings', example: 'Formal: Take care of yourself. / Informal: Take care, bro!' },
+        const pairs = [
+            {
+                        "id": 1,
+                        "formal": "Hello / Good morning",
+                        "informal": "Hi / Hey / Morning",
+                        "example": "Good morning, everyone. Let's begin the meeting. / Hey! Ready to start?",
+                        "category": "greetings"
+            },
+            {
+                        "id": 2,
+                        "formal": "How are you doing?",
+                        "informal": "How's it going? / What's up?",
+                        "example": "How are you doing today? / Hey, how's it going?",
+                        "category": "greetings"
+            },
+            {
+                        "id": 3,
+                        "formal": "I am very well, thank you",
+                        "informal": "I'm doing great, thanks / Not bad",
+                        "example": "I'm very well, thank you for asking. / Not bad, just busy with classes.",
+                        "category": "greetings"
+            },
+            {
+                        "id": 4,
+                        "formal": "Pleased to meet you",
+                        "informal": "Nice to meet you / Good to meet you",
+                        "example": "Pleased to meet you, Mr. Walker. / Nice to meet you! I'm Vinicius.",
+                        "category": "greetings"
+            },
+            {
+                        "id": 5,
+                        "formal": "I look forward to hearing from you",
+                        "informal": "Talk to you soon / Keep in touch",
+                        "example": "I look forward to hearing from you next week. / Keep in touch!",
+                        "category": "greetings"
+            },
+            {
+                        "id": 6,
+                        "formal": "Thank you very much",
+                        "informal": "Thanks a lot / Thanks a ton",
+                        "example": "Thank you very much for sending the report. / Thanks a ton for the help!",
+                        "category": "greetings"
+            },
+            {
+                        "id": 7,
+                        "formal": "I sincerely apologize for the delay",
+                        "informal": "Sorry I'm late / My bad",
+                        "example": "I sincerely apologize for the delay in replying. / Sorry I'm late—traffic was rough.",
+                        "category": "greetings"
+            },
+            {
+                        "id": 8,
+                        "formal": "Excuse me, may I pass?",
+                        "informal": "Coming through / Excuse me",
+                        "example": "Excuse me, may I pass by your desk? / Coming through!",
+                        "category": "greetings"
+            },
+            {
+                        "id": 9,
+                        "formal": "Would you mind waiting a moment?",
+                        "informal": "Hang on a sec / Give me a second",
+                        "example": "Would you mind waiting a moment while I share my screen? / Hang on a sec!",
+                        "category": "greetings"
+            },
+            {
+                        "id": 10,
+                        "formal": "It was a pleasure speaking with you",
+                        "informal": "Great talking to you / Good chatting",
+                        "example": "It was a pleasure speaking with you today. / Great talking to you!",
+                        "category": "greetings"
+            },
+            {
+                        "id": 11,
+                        "formal": "Best regards / Sincerely",
+                        "informal": "Best / Cheers / Take care",
+                        "example": "Kind regards, Vinicius Silva. / Take care and have a great weekend!",
+                        "category": "greetings"
+            },
+            {
+                        "id": 12,
+                        "formal": "May I offer my assistance?",
+                        "informal": "Need a hand? / Want some help?",
+                        "example": "May I offer my assistance with that document? / Need a hand moving that box?",
+                        "category": "greetings"
+            },
+            {
+                        "id": 13,
+                        "formal": "I regret to inform you",
+                        "informal": "Afraid I have some bad news",
+                        "example": "I regret to inform you that the slot is taken. / Afraid I have some bad news...",
+                        "category": "greetings"
+            },
+            {
+                        "id": 14,
+                        "formal": "Congratulations on your achievement",
+                        "informal": "Congrats / Way to go",
+                        "example": "Congratulations on your recent promotion. / Way to go on passing the exam!",
+                        "category": "greetings"
+            },
+            {
+                        "id": 15,
+                        "formal": "Please accept my gratitude",
+                        "informal": "I really appreciate it",
+                        "example": "Please accept my gratitude for your support. / I really appreciate you doing that!",
+                        "category": "greetings"
+            },
+            {
+                        "id": 16,
+                        "formal": "Could you please assist me?",
+                        "informal": "Can you help me out?",
+                        "example": "Could you please assist me with this invoice? / Can you help me out with this link?",
+                        "category": "requests"
+            },
+            {
+                        "id": 17,
+                        "formal": "May I ask a question?",
+                        "informal": "Quick question / Can I ask something?",
+                        "example": "May I ask a question about clause four? / Quick question—how does this work?",
+                        "category": "requests"
+            },
+            {
+                        "id": 18,
+                        "formal": "Would you be able to send it today?",
+                        "informal": "Can you send it over today?",
+                        "example": "Would you be able to send it today? / Can you send it over when you get a chance?",
+                        "category": "requests"
+            },
+            {
+                        "id": 19,
+                        "formal": "I would appreciate it if you could...",
+                        "informal": "It'd be awesome if you could...",
+                        "example": "I would appreciate it if you could confirm by noon. / It'd be awesome if you could check this.",
+                        "category": "requests"
+            },
+            {
+                        "id": 20,
+                        "formal": "Do you have availability on Friday?",
+                        "informal": "Are you free on Friday?",
+                        "example": "Do you have availability on Friday afternoon? / Are you free on Friday?",
+                        "category": "requests"
+            },
+            {
+                        "id": 21,
+                        "formal": "I am unable to attend",
+                        "informal": "I can't make it",
+                        "example": "I am unable to attend tomorrow's session. / Sorry, I can't make it tonight.",
+                        "category": "requests"
+            },
+            {
+                        "id": 22,
+                        "formal": "We must postpone the meeting",
+                        "informal": "Let's push the meeting back",
+                        "example": "We must postpone the meeting until Monday. / Let's push the meeting back an hour.",
+                        "category": "requests"
+            },
+            {
+                        "id": 23,
+                        "formal": "Please confirm receipt of this email",
+                        "informal": "Let me know you got this",
+                        "example": "Please confirm receipt of this email at your convenience. / Let me know you got this!",
+                        "category": "requests"
+            },
+            {
+                        "id": 24,
+                        "formal": "I agree with your proposal",
+                        "informal": "I'm with you / Makes sense to me",
+                        "example": "I agree with your proposal on the timeline. / Makes sense to me!",
+                        "category": "requests"
+            },
+            {
+                        "id": 25,
+                        "formal": "I respectfully disagree",
+                        "informal": "I don't see it that way / Not sure about that",
+                        "example": "I respectfully disagree with that assumption. / Not sure about that one.",
+                        "category": "requests"
+            },
+            {
+                        "id": 26,
+                        "formal": "Is that acceptable to you?",
+                        "informal": "Does that work for you?",
+                        "example": "Is that payment schedule acceptable to you? / Does that time work for you?",
+                        "category": "requests"
+            },
+            {
+                        "id": 27,
+                        "formal": "Please refrain from doing that",
+                        "informal": "Please don't do that / Cut it out",
+                        "example": "Please refrain from recording without permission. / Hey, cut it out!",
+                        "category": "requests"
+            },
+            {
+                        "id": 28,
+                        "formal": "Grant access / approve",
+                        "informal": "Go ahead / You're good to go",
+                        "example": "We grant access to the shared drive. / Go ahead—you're good to go!",
+                        "category": "requests"
+            },
+            {
+                        "id": 29,
+                        "formal": "I must decline your invitation",
+                        "informal": "I'll have to pass",
+                        "example": "I must decline your invitation due to prior commitments. / Thanks, but I'll have to pass.",
+                        "category": "requests"
+            },
+            {
+                        "id": 30,
+                        "formal": "Could you clarify this point?",
+                        "informal": "What do you mean by that?",
+                        "example": "Could you clarify this point in the contract? / What do you mean by that?",
+                        "category": "requests"
+            },
+            {
+                        "id": 31,
+                        "formal": "Let me verify that information",
+                        "informal": "Let me double-check that",
+                        "example": "Let me verify that information before replying. / Let me double-check that real quick.",
+                        "category": "requests"
+            },
+            {
+                        "id": 32,
+                        "formal": "I am writing to inquire about...",
+                        "informal": "Just reaching out about...",
+                        "example": "I am writing to inquire about available hours. / Just reaching out about next week.",
+                        "category": "requests"
+            },
+            {
+                        "id": 33,
+                        "formal": "Kindly provide more details",
+                        "informal": "Fill me in / Give me the scoop",
+                        "example": "Kindly provide more details on the deliverables. / Fill me in on what happened!",
+                        "category": "requests"
+            },
+            {
+                        "id": 34,
+                        "formal": "purchase / acquire",
+                        "informal": "buy / get",
+                        "example": "The firm decided to purchase new equipment. / Let's buy fresh coffee on the way.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 35,
+                        "formal": "obtain / procure",
+                        "informal": "get / pick up",
+                        "example": "You can obtain a certificate after the course. / I'll pick up milk at the store.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 36,
+                        "formal": "commence / initiate",
+                        "informal": "start / kick off",
+                        "example": "The session will commence at 9:00 AM sharp. / Let's kick off the warm-up.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 37,
+                        "formal": "conclude / terminate",
+                        "informal": "end / wrap up",
+                        "example": "We will conclude the review in five minutes. / Let's wrap up for today.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 38,
+                        "formal": "assist / aid",
+                        "informal": "help / give a hand",
+                        "example": "Our team is ready to assist international clients. / Can you help me with this?",
+                        "category": "verbs"
+            },
+            {
+                        "id": 39,
+                        "formal": "request / solicit",
+                        "informal": "ask for",
+                        "example": "Please request a receipt at the front desk. / Just ask for what you need.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 40,
+                        "formal": "inquire / investigate",
+                        "informal": "ask / look into",
+                        "example": "I'm calling to inquire about the schedule. / I'll look into that bug today.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 41,
+                        "formal": "inform / notify",
+                        "informal": "let know / tell / give a heads-up",
+                        "example": "Please notify us of any schedule changes. / Give me a heads-up before calling.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 42,
+                        "formal": "reside",
+                        "informal": "live",
+                        "example": "They reside in a quiet neighborhood in the interior. / We live near the park now.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 43,
+                        "formal": "depart",
+                        "informal": "leave / head out",
+                        "example": "The train will depart from platform three. / Let's head out before it rains.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 44,
+                        "formal": "arrive / reach",
+                        "informal": "get to / show up",
+                        "example": "We will arrive around noon. / What time did you get home?",
+                        "category": "verbs"
+            },
+            {
+                        "id": 45,
+                        "formal": "construct / assemble",
+                        "informal": "build / put together",
+                        "example": "They constructed a new bridge over the river. / We put together a bookshelf.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 46,
+                        "formal": "demolish",
+                        "informal": "tear down / knock down",
+                        "example": "They plan to demolish the old warehouse. / Be careful not to knock that over.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 47,
+                        "formal": "eliminate / eradicate",
+                        "informal": "get rid of / cut out",
+                        "example": "We need to eliminate unnecessary expenses. / Try to cut out sugary drinks.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 48,
+                        "formal": "tolerate",
+                        "informal": "put up with / deal with",
+                        "example": "I cannot tolerate repeated delays. / I don't know how he puts up with that noise.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 49,
+                        "formal": "discover / ascertain",
+                        "informal": "find out / figure out",
+                        "example": "We need to ascertain the root cause. / I finally figured out the shortcut.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 50,
+                        "formal": "compensate / reimburse",
+                        "informal": "pay back / refund",
+                        "example": "The company will reimburse travel expenses. / I'll pay you back tomorrow.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 51,
+                        "formal": "scrutinize",
+                        "informal": "pick apart / nitpick",
+                        "example": "Let's scrutinize the numbers carefully. / Don't nitpick every small typo.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 52,
+                        "formal": "participate",
+                        "informal": "join in / take part",
+                        "example": "All students are invited to participate. / Come join in the game!",
+                        "category": "verbs"
+            },
+            {
+                        "id": 53,
+                        "formal": "observe / witness",
+                        "informal": "see / watch / spot",
+                        "example": "We observed a sharp drop in latency. / Did you watch that movie?",
+                        "category": "verbs"
+            },
+            {
+                        "id": 54,
+                        "formal": "hesitate / waver",
+                        "informal": "hold back / second-guess",
+                        "example": "Do not hesitate to contact me. / Don't second-guess your gut instinct.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 55,
+                        "formal": "fabricate / invent",
+                        "informal": "make up",
+                        "example": "He didn't make up that story—it really happened.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 56,
+                        "formal": "accumulate / amass",
+                        "informal": "pile up / rack up",
+                        "example": "Unpaid tasks pile up fast if ignored. / She racked up great scores.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 57,
+                        "formal": "diminish / reduce",
+                        "informal": "cut down / bring down",
+                        "example": "We want to bring down fixed monthly costs. / Cut down on screen time at night.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 58,
+                        "formal": "escalate / intensify",
+                        "informal": "ramp up / heat up",
+                        "example": "Let's ramp up practice before the exam. / The debate really heated up.",
+                        "category": "verbs"
+            },
+            {
+                        "id": 59,
+                        "formal": "comprehend / grasp",
+                        "informal": "get / understand",
+                        "example": "It took a minute to grasp the metaphor. / I get what you're saying.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 60,
+                        "formal": "however / nevertheless",
+                        "informal": "but / still / yet",
+                        "example": "However, results vary from person to person. / Still, it's worth trying.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 61,
+                        "formal": "therefore / consequently",
+                        "informal": "so / that's why",
+                        "example": "Therefore, we adjusted the timeline. / That's why we moved earlier.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 62,
+                        "formal": "moreover / furthermore",
+                        "informal": "plus / also / what's more",
+                        "example": "Furthermore, the tool works offline. / Plus, it saves a lot of time.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 63,
+                        "formal": "regarding / concerning",
+                        "informal": "about / as for",
+                        "example": "I'm writing regarding our upcoming class. / As for the budget, we're on track.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 64,
+                        "formal": "prior to",
+                        "informal": "before",
+                        "example": "Prior to signing, review every clause. / Review your notes before class.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 65,
+                        "formal": "subsequently",
+                        "informal": "after / later / then",
+                        "example": "Subsequently, the policy was updated. / We had lunch, then went for a walk.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 66,
+                        "formal": "in addition",
+                        "informal": "also / besides",
+                        "example": "In addition to English, she speaks Spanish. / Besides, it's way cheaper.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 67,
+                        "formal": "although / even though",
+                        "informal": "though / even though",
+                        "example": "Although it rained, we went walking. / Even though it's tough, keep going.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 68,
+                        "formal": "sufficient / adequate",
+                        "informal": "enough",
+                        "example": "Is that explanation sufficient? / Do we have enough time left?",
+                        "category": "transitions"
+            },
+            {
+                        "id": 69,
+                        "formal": "excessive",
+                        "informal": "too much / way too",
+                        "example": "Avoid excessive jargon in beginner lessons. / That's way too expensive.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 70,
+                        "formal": "approximately",
+                        "informal": "about / around / -ish",
+                        "example": "The drive takes approximately fifty minutes. / It takes about fifty minutes.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 71,
+                        "formal": "immediately",
+                        "informal": "right away / straight away",
+                        "example": "Please reply immediately upon arrival. / I'll fix that right away.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 72,
+                        "formal": "frequently",
+                        "informal": "often / a lot",
+                        "example": "This pattern appears frequently in speech. / We see this a lot in conversation.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 73,
+                        "formal": "occasionally",
+                        "informal": "sometimes / once in a while",
+                        "example": "I occasionally drink diet soda. / I have soda once in a while.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 74,
+                        "formal": "currently / at present",
+                        "informal": "right now / these days",
+                        "example": "She is currently working remotely. / She's working from home right now.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 75,
+                        "formal": "in my opinion",
+                        "informal": "I think / if you ask me",
+                        "example": "In my opinion, context is key. / If you ask me, simpler is better.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 76,
+                        "formal": "to summarize / in conclusion",
+                        "informal": "to wrap up / long story short",
+                        "example": "In conclusion, consistency wins. / Long story short, it worked great.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 77,
+                        "formal": "with reference to",
+                        "informal": "on / regarding",
+                        "example": "With reference to pricing, see the attachment. / Questions on pricing?",
+                        "category": "transitions"
+            },
+            {
+                        "id": 78,
+                        "formal": "accordingly",
+                        "informal": "so / as a result",
+                        "example": "Demand rose; accordingly, we added slots. / Demand rose, so we added slots.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 79,
+                        "formal": "nonetheless",
+                        "informal": "anyway / even so",
+                        "example": "It was raining; nonetheless, we walked. / It was raining, but we walked anyway.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 80,
+                        "formal": "specifically",
+                        "informal": "in particular / mainly",
+                        "example": "This tip applies specifically to beginners. / This tip is mainly for beginners.",
+                        "category": "transitions"
+            },
+            {
+                        "id": 81,
+                        "formal": "children",
+                        "informal": "kids",
+                        "example": "The children attend school on different schedules. / The kids love playing outside.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 82,
+                        "formal": "man / woman",
+                        "informal": "guy / gal",
+                        "example": "That man leads the engineering team. / That guy is super helpful.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 83,
+                        "formal": "beverage",
+                        "informal": "drink",
+                        "example": "Complimentary beverages are served on board. / Would you like a cold drink?",
+                        "category": "everyday"
+            },
+            {
+                        "id": 84,
+                        "formal": "residence / domicile",
+                        "informal": "place / home",
+                        "example": "Our new residence is in a quiet condo. / Come over to my place!",
+                        "category": "everyday"
+            },
+            {
+                        "id": 85,
+                        "formal": "vehicle / automobile",
+                        "informal": "car / ride",
+                        "example": "Please park your vehicle in the designated bay. / Nice ride!",
+                        "category": "everyday"
+            },
+            {
+                        "id": 86,
+                        "formal": "compensation / remuneration",
+                        "informal": "pay / salary",
+                        "example": "Compensation is reviewed annually. / Good pay matters for remote work.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 87,
+                        "formal": "employment / occupation",
+                        "informal": "job / gig",
+                        "example": "She is seeking full-time remote employment. / He picked up a freelance gig.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 88,
+                        "formal": "colleague / associate",
+                        "informal": "coworker / teammate",
+                        "example": "I have a sync with a colleague at noon. / My teammate shared the notes.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 89,
+                        "formal": "individual / person",
+                        "informal": "person / someone / folks",
+                        "example": "Each individual learns at a different pace. / Folks here are really welcoming.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 90,
+                        "formal": "assistance / aid",
+                        "informal": "help",
+                        "example": "Thank you for your prompt assistance. / Thanks for the help!",
+                        "category": "everyday"
+            },
+            {
+                        "id": 91,
+                        "formal": "correspondence",
+                        "informal": "emails / messages",
+                        "example": "Keep all project correspondence in one thread. / Shoot me a quick message.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 92,
+                        "formal": "inquiry",
+                        "informal": "question / ask",
+                        "example": "Direct billing inquiries to accounting. / Feel free to ask anything.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 93,
+                        "formal": "error / mistake",
+                        "informal": "mistake / slip-up / goof",
+                        "example": "Correct any factual error before publishing. / Sorry about that slip-up!",
+                        "category": "everyday"
+            },
+            {
+                        "id": 94,
+                        "formal": "difficulty / obstacle",
+                        "informal": "trouble / snag / hiccup",
+                        "example": "Let me know if you encounter any difficulty. / We hit a minor snag.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 95,
+                        "formal": "opportunity",
+                        "informal": "chance / shot",
+                        "example": "This role is a great career opportunity. / Give it a shot!",
+                        "category": "everyday"
+            },
+            {
+                        "id": 96,
+                        "formal": "exhausted / fatigued",
+                        "informal": "wiped out / beat / pooped",
+                        "example": "After moving all day, we were exhausted. / I'm totally wiped out tonight.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 97,
+                        "formal": "intoxicated",
+                        "informal": "drunk / tipsy / buzzed",
+                        "example": "Never drive when intoxicated. / He had one drink and felt a bit buzzed.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 98,
+                        "formal": "wealthy / affluent",
+                        "informal": "rich / loaded",
+                        "example": "The region attracts wealthy weekend visitors. / You don't need to be rich to travel.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 99,
+                        "formal": "indigent / impoverished",
+                        "informal": "broke / skint",
+                        "example": "Avoid risky bets when you're already broke. / I'm a bit broke this week.",
+                        "category": "everyday"
+            },
+            {
+                        "id": 100,
+                        "formal": "excellent / superior",
+                        "informal": "awesome / killer / top-notch",
+                        "example": "Your English has become top-notch. / That blues track is killer!",
+                        "category": "everyday"
+            }
+];
 
-            // ========== PALAVRAS (16-55) ==========
-            { id: 16, formal: 'assist', informal: 'help', category: 'words', example: 'Formal: I will assist you. / Informal: I can help you.' },
-            { id: 17, formal: 'purchase', informal: 'buy', category: 'words', example: 'Formal: I purchased a new car. / Informal: I bought a new car.' },
-            { id: 18, formal: 'depart', informal: 'leave', category: 'words', example: 'Formal: We will depart at 3 PM. / Informal: We\'ll leave at 3 PM.' },
-            { id: 19, formal: 'arrive', informal: 'get to', category: 'words', example: 'Formal: We arrived at the airport. / Informal: We got to the airport.' },
-            { id: 20, formal: 'inform', informal: 'tell', category: 'words', example: 'Formal: Please inform me. / Informal: Please tell me.' },
-            { id: 21, formal: 'request', informal: 'ask for', category: 'words', example: 'Formal: I request your assistance. / Informal: I\'m asking for your help.' },
-            { id: 22, formal: 'require', informal: 'need', category: 'words', example: 'Formal: We require your signature. / Informal: We need your signature.' },
-            { id: 23, formal: 'examine', informal: 'check', category: 'words', example: 'Formal: We will examine the documents. / Informal: We\'ll check the docs.' },
-            { id: 24, formal: 'investigate', informal: 'look into', category: 'words', example: 'Formal: We need to investigate. / Informal: We need to look into it.' },
-            { id: 25, formal: 'demonstrate', informal: 'show', category: 'words', example: 'Formal: Let me demonstrate. / Informal: Let me show you.' },
-            { id: 26, formal: 'obtain', informal: 'get', category: 'words', example: 'Formal: We obtained the results. / Informal: We got the results.' },
-            { id: 27, formal: 'consider', informal: 'think about', category: 'words', example: 'Formal: I will consider your offer. / Informal: I\'ll think about your offer.' },
-            { id: 28, formal: 'determine', informal: 'find out', category: 'words', example: 'Formal: We need to determine the cause. / Informal: We need to find out why.' },
-            { id: 29, formal: 'attempt', informal: 'try', category: 'words', example: 'Formal: I will attempt to solve it. / Informal: I\'ll try to solve it.' },
-            { id: 30, formal: 'utilize', informal: 'use', category: 'words', example: 'Formal: We utilize modern technology. / Informal: We use modern tech.' },
-            { id: 31, formal: 'commence', informal: 'start / begin', category: 'words', example: 'Formal: We will commence the project. / Informal: We\'ll start the project.' },
-            { id: 32, formal: 'cease', informal: 'stop / quit', category: 'words', example: 'Formal: We must cease production. / Informal: We need to stop production.' },
-            { id: 33, formal: 'locate', informal: 'find', category: 'words', example: 'Formal: We located the documents. / Informal: We found the documents.' },
-            { id: 34, formal: 'proceed', informal: 'go ahead', category: 'words', example: 'Formal: We will proceed with the plan. / Informal: We\'ll go ahead with the plan.' },
-            { id: 35, formal: 'inquire', informal: 'ask', category: 'words', example: 'Formal: I would like to inquire about... / Informal: I want to ask about...' },
-            { id: 36, formal: 'respond', informal: 'answer', category: 'words', example: 'Formal: Please respond to my email. / Informal: Please answer my email.' },
-            { id: 37, formal: 'resolve', informal: 'sort out', category: 'words', example: 'Formal: We resolved the issue. / Informal: We sorted out the issue.' },
-            { id: 38, formal: 'construct', informal: 'build', category: 'words', example: 'Formal: They constructed a new bridge. / Informal: They built a new bridge.' },
-            { id: 39, formal: 'consume', informal: 'eat / drink', category: 'words', example: 'Formal: I consume coffee daily. / Informal: I drink coffee every day.' },
-            { id: 40, formal: 'disclose', informal: 'reveal', category: 'words', example: 'Formal: We cannot disclose the information. / Informal: We can\'t reveal the info.' },
-            { id: 41, formal: 'encounter', informal: 'run into', category: 'words', example: 'Formal: We encountered a problem. / Informal: We ran into a problem.' },
-            { id: 42, formal: 'evaluate', informal: 'check out', category: 'words', example: 'Formal: We need to evaluate the results. / Informal: We need to check out the results.' },
-            { id: 43, formal: 'facilitate', informal: 'make easier', category: 'words', example: 'Formal: We facilitate the process. / Informal: We make the process easier.' },
-            { id: 44, formal: 'implement', informal: 'put in place', category: 'words', example: 'Formal: We will implement the plan. / Informal: We\'ll put the plan in place.' },
-            { id: 45, formal: 'eliminate', informal: 'get rid of', category: 'words', example: 'Formal: We need to eliminate waste. / Informal: We need to get rid of waste.' },
-            { id: 46, formal: 'comprehend', informal: 'understand', category: 'words', example: 'Formal: I cannot comprehend this. / Informal: I can\'t understand this.' },
-            { id: 47, formal: 'acquire', informal: 'get / buy', category: 'words', example: 'Formal: We acquired a new company. / Informal: We bought a new company.' },
-            { id: 48, formal: 'reside', informal: 'live', category: 'words', example: 'Formal: I reside in New York. / Informal: I live in New York.' },
-            { id: 49, formal: 'announce', informal: 'say / tell', category: 'words', example: 'Formal: We announce the winner. / Informal: We\'ll say the winner.' },
-            { id: 50, formal: 'appreciate', informal: 'thank', category: 'words', example: 'Formal: I appreciate your help. / Informal: Thanks for your help.' },
-            { id: 51, formal: 'convey', informal: 'send / give', category: 'words', example: 'Formal: Please convey my message. / Informal: Please give my message.' },
-            { id: 52, formal: 'distribute', informal: 'hand out', category: 'words', example: 'Formal: We will distribute the materials. / Informal: We\'ll hand out the materials.' },
-            { id: 53, formal: 'observe', informal: 'watch / see', category: 'words', example: 'Formal: We observed the phenomenon. / Informal: We saw what happened.' },
-            { id: 54, formal: 'remove', informal: 'take off', category: 'words', example: 'Formal: Please remove your shoes. / Informal: Please take off your shoes.' },
-            { id: 55, formal: 'submit', informal: 'send in', category: 'words', example: 'Formal: Please submit your application. / Informal: Please send in your application.' },
+        const categoryLabels = {
+            "greetings": "Saudações",
+            "requests": "Pedidos",
+            "verbs": "Verbos",
+            "transitions": "Conectivos",
+            "everyday": "Dia a Dia"
+        };
 
-            // ========== FRASES (56-80) ==========
-            { id: 56, formal: 'I would like', informal: 'I want', category: 'phrases', example: 'Formal: I would like a coffee. / Informal: I want a coffee.' },
-            { id: 57, formal: 'I am afraid that', informal: 'I\'m sorry but', category: 'phrases', example: 'Formal: I am afraid I cannot go. / Informal: I\'m sorry, I can\'t go.' },
-            { id: 58, formal: 'In my opinion', informal: 'I think', category: 'phrases', example: 'Formal: In my opinion, this is wrong. / Informal: I think this is wrong.' },
-            { id: 59, formal: 'Furthermore', informal: 'Also / Plus', category: 'phrases', example: 'Formal: Furthermore, we need more data. / Informal: Also, we need more data.' },
-            { id: 60, formal: 'However', informal: 'But', category: 'phrases', example: 'Formal: However, we must be careful. / Informal: But we must be careful.' },
-            { id: 61, formal: 'Therefore', informal: 'So', category: 'phrases', example: 'Formal: Therefore, we made a decision. / Informal: So we made a decision.' },
-            { id: 62, formal: 'In addition', informal: 'Also / And', category: 'phrases', example: 'Formal: In addition, we need more time. / Informal: Also, we need more time.' },
-            { id: 63, formal: 'I would suggest', informal: 'Maybe we should', category: 'phrases', example: 'Formal: I would suggest we wait. / Informal: Maybe we should wait.' },
-            { id: 64, formal: 'It is necessary to', informal: 'We need to', category: 'phrases', example: 'Formal: It is necessary to act. / Informal: We need to act.' },
-            { id: 65, formal: 'I would like to request', informal: 'Can I ask', category: 'phrases', example: 'Formal: I would like to request your help. / Informal: Can I ask for your help?' },
-            { id: 66, formal: 'I am writing to inform you', informal: 'Just a quick note', category: 'phrases', example: 'Formal: I am writing to inform you of the changes. / Informal: Just a quick note about the changes.' },
-            { id: 67, formal: 'Please be advised', informal: 'Just so you know', category: 'phrases', example: 'Formal: Please be advised that we are closed. / Informal: Just so you know, we\'re closed.' },
-            { id: 68, formal: 'I would appreciate it if', informal: 'It would be great if', category: 'phrases', example: 'Formal: I would appreciate it if you could help. / Informal: It would be great if you could help.' },
-            { id: 69, formal: 'Could you please', informal: 'Can you', category: 'phrases', example: 'Formal: Could you please send me the report? / Informal: Can you send me the report?' },
-            { id: 70, formal: 'I am writing in reference to', informal: 'I\'m writing about', category: 'phrases', example: 'Formal: I am writing in reference to your email. / Informal: I\'m writing about your email.' },
-            { id: 71, formal: 'I look forward to', informal: 'Can\'t wait to', category: 'phrases', example: 'Formal: I look forward to meeting you. / Informal: Can\'t wait to meet you.' },
-            { id: 72, formal: 'It has come to my attention', informal: 'I heard that', category: 'phrases', example: 'Formal: It has come to my attention that... / Informal: I heard that...' },
-            { id: 73, formal: 'Please do not hesitate to', informal: 'Feel free to', category: 'phrases', example: 'Formal: Please do not hesitate to contact me. / Informal: Feel free to call me.' },
-            { id: 74, formal: 'I trust this is acceptable', informal: 'I hope that\'s ok', category: 'phrases', example: 'Formal: I trust this is acceptable to you. / Informal: I hope that\'s ok with you.' },
-            { id: 75, formal: 'At your earliest convenience', informal: 'As soon as you can', category: 'phrases', example: 'Formal: Please respond at your earliest convenience. / Informal: Please respond as soon as you can.' },
-            { id: 76, formal: 'I would be grateful if', informal: 'I\'d really appreciate it if', category: 'phrases', example: 'Formal: I would be grateful if you could attend. / Informal: I\'d really appreciate it if you could come.' },
-            { id: 77, formal: 'It is my understanding that', informal: 'As I understand it', category: 'phrases', example: 'Formal: It is my understanding that you are leaving. / Informal: As I understand it, you\'re leaving.' },
-            { id: 78, formal: 'Please be mindful of', informal: 'Please remember', category: 'phrases', example: 'Formal: Please be mindful of the rules. / Informal: Please remember the rules.' },
-            { id: 79, formal: 'In accordance with', informal: 'According to', category: 'phrases', example: 'Formal: In accordance with the policy... / Informal: According to the policy...' },
-            { id: 80, formal: 'With regard to', informal: 'About / Regarding', category: 'phrases', example: 'Formal: With regard to your inquiry... / Informal: About your question...' },
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
 
-            // ========== CONTRAÇÕES (81-100) ==========
-            { id: 81, formal: 'I am', informal: 'I\'m', category: 'contractions', example: 'Formal: I am happy. / Informal: I\'m happy.' },
-            { id: 82, formal: 'you are', informal: 'you\'re', category: 'contractions', example: 'Formal: You are right. / Informal: You\'re right.' },
-            { id: 83, formal: 'he is', informal: 'he\'s', category: 'contractions', example: 'Formal: He is here. / Informal: He\'s here.' },
-            { id: 84, formal: 'she is', informal: 'she\'s', category: 'contractions', example: 'Formal: She is nice. / Informal: She\'s nice.' },
-            { id: 85, formal: 'it is', informal: 'it\'s', category: 'contractions', example: 'Formal: It is raining. / Informal: It\'s raining.' },
-            { id: 86, formal: 'we are', informal: 'we\'re', category: 'contractions', example: 'Formal: We are going. / Informal: We\'re going.' },
-            { id: 87, formal: 'they are', informal: 'they\'re', category: 'contractions', example: 'Formal: They are coming. / Informal: They\'re coming.' },
-            { id: 88, formal: 'I will', informal: 'I\'ll', category: 'contractions', example: 'Formal: I will go. / Informal: I\'ll go.' },
-            { id: 89, formal: 'you will', informal: 'you\'ll', category: 'contractions', example: 'Formal: You will see. / Informal: You\'ll see.' },
-            { id: 90, formal: 'he will', informal: 'he\'ll', category: 'contractions', example: 'Formal: He will call. / Informal: He\'ll call.' },
-            { id: 91, formal: 'she will', informal: 'she\'ll', category: 'contractions', example: 'Formal: She will come. / Informal: She\'ll come.' },
-            { id: 92, formal: 'we will', informal: 'we\'ll', category: 'contractions', example: 'Formal: We will wait. / Informal: We\'ll wait.' },
-            { id: 93, formal: 'they will', informal: 'they\'ll', category: 'contractions', example: 'Formal: They will arrive. / Informal: They\'ll arrive.' },
-            { id: 94, formal: 'I have', informal: 'I\'ve', category: 'contractions', example: 'Formal: I have seen it. / Informal: I\'ve seen it.' },
-            { id: 95, formal: 'you have', informal: 'you\'ve', category: 'contractions', example: 'Formal: You have finished. / Informal: You\'ve finished.' },
-            { id: 96, formal: 'we have', informal: 'we\'ve', category: 'contractions', example: 'Formal: We have arrived. / Informal: We\'ve arrived.' },
-            { id: 97, formal: 'they have', informal: 'they\'ve', category: 'contractions', example: 'Formal: They have left. / Informal: They\'ve left.' },
-            { id: 98, formal: 'I would', informal: 'I\'d', category: 'contractions', example: 'Formal: I would like that. / Informal: I\'d like that.' },
-            { id: 99, formal: 'you would', informal: 'you\'d', category: 'contractions', example: 'Formal: You would like it. / Informal: You\'d like it.' },
-            { id: 100, formal: 'he would', informal: 'he\'d', category: 'contractions', example: 'Formal: He would love it. / Informal: He\'d love it.' },
-
-            // ========== ESCRITA (101-120) ==========
-            { id: 101, formal: 'Dear Sir or Madam', informal: 'Hey / Hi there', category: 'writing', example: 'Formal: Dear Sir or Madam, / Informal: Hey John,' },
-            { id: 102, formal: 'Yours sincerely', informal: 'Best / Cheers', category: 'writing', example: 'Formal: Yours sincerely, John Smith / Informal: Cheers, John' },
-            { id: 103, formal: 'I am writing to inform you', informal: 'Just writing to let you know', category: 'writing', example: 'Formal: I am writing to inform you of our decision. / Informal: Just writing to let you know our decision.' },
-            { id: 104, formal: 'Please find attached', informal: 'I\'ve attached', category: 'writing', example: 'Formal: Please find attached the report. / Informal: I\'ve attached the report.' },
-            { id: 105, formal: 'For the attention of', informal: 'For', category: 'writing', example: 'Formal: For the attention of the Manager. / Informal: For John.' },
-            { id: 106, formal: 'Enclosed please find', informal: 'I\'ve enclosed', category: 'writing', example: 'Formal: Enclosed please find the documents. / Informal: I\'ve enclosed the documents.' },
-            { id: 107, formal: 'As per your request', informal: 'As you asked', category: 'writing', example: 'Formal: As per your request, I have sent the files. / Informal: As you asked, I sent the files.' },
-            { id: 108, formal: 'With reference to', informal: 'Regarding', category: 'writing', example: 'Formal: With reference to your email... / Informal: Regarding your email...' },
-            { id: 109, formal: 'I trust this finds you well', informal: 'Hope you\'re doing well', category: 'writing', example: 'Formal: I trust this finds you well. / Informal: Hope you\'re doing well.' },
-            { id: 110, formal: 'Further to our conversation', informal: 'Following up on our chat', category: 'writing', example: 'Formal: Further to our conversation, I... / Informal: Following up on our chat, I...' },
-            { id: 111, formal: 'I would like to bring to your attention', informal: 'I want to point out', category: 'writing', example: 'Formal: I would like to bring to your attention an issue. / Informal: I want to point out an issue.' },
-            { id: 112, formal: 'Please accept my apologies', informal: 'Sorry about that', category: 'writing', example: 'Formal: Please accept my apologies for the delay. / Informal: Sorry about the delay.' },
-            { id: 113, formal: 'I look forward to hearing from you', informal: 'Talk soon / Hope to hear from you', category: 'writing', example: 'Formal: I look forward to hearing from you. / Informal: Talk soon!' },
-            { id: 114, formal: 'Should you require any further information', informal: 'If you need anything else', category: 'writing', example: 'Formal: Should you require any further information, please contact me. / Informal: If you need anything else, just ask.' },
-            { id: 115, formal: 'We are in receipt of', informal: 'We have received', category: 'writing', example: 'Formal: We are in receipt of your payment. / Informal: We have received your payment.' },
-            { id: 116, formal: 'Prior to', informal: 'Before', category: 'writing', example: 'Formal: Prior to the meeting... / Informal: Before the meeting...' },
-            { id: 117, formal: 'Subsequently', informal: 'After that / Then', category: 'writing', example: 'Formal: Subsequently, we decided... / Informal: After that, we decided...' },
-            { id: 118, formal: 'In the event that', informal: 'If', category: 'writing', example: 'Formal: In the event that you need help... / Informal: If you need help...' },
-            { id: 119, formal: 'Please note that', informal: 'FYI / Just so you know', category: 'writing', example: 'Formal: Please note that the office is closed. / Informal: Just so you know, the office is closed.' },
-            { id: 120, formal: 'I trust this clarifies', informal: 'I hope that makes sense', category: 'writing', example: 'Formal: I trust this clarifies the situation. / Informal: I hope that makes sense.' }
-        ];
-
-        // ============================================================
-        // LÓGICA DE RENDERIZAÇÃO
-        // ============================================================
-
-        let currentFilter = 'all';
-        let currentSearch = '';
-
-        function getCategoryBadge(category) {
-            const map = {
-                'greetings': 'greetings',
-                'words': 'words',
-                'phrases': 'phrases',
-                'contractions': 'contractions',
-                'writing': 'writing'
-            };
-            const labels = {
-                'greetings': 'Saudações',
-                'words': 'Palavras',
-                'phrases': 'Frases',
-                'contractions': 'Contrações',
-                'writing': 'Escrita'
-            };
-            return `<span class="category-badge ${map[category] || 'words'}">${labels[category] || 'Palavras'}</span>`;
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catGreetings").textContent = list.filter(i => i.category === "greetings").length;
+            document.getElementById("catRequests").textContent = list.filter(i => i.category === "requests").length;
+            document.getElementById("catVerbs").textContent = list.filter(i => i.category === "verbs").length;
+            document.getElementById("catTransitions").textContent = list.filter(i => i.category === "transitions").length;
+            document.getElementById("catEveryday").textContent = list.filter(i => i.category === "everyday").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${pairs.length} pares`;
         }
 
-        function renderTable(filteredPairs) {
-            const tbody = document.getElementById('styleTable');
-            tbody.innerHTML = '';
-            if (filteredPairs.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:#7f8c8d;">Nenhum par encontrado.</td></tr>';
+        function renderTable() {
+            let filtered = pairs.filter(item => {
+                const catMatch = activeCat === "all" || item.category === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.formal} ${item.informal} ${item.example}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Nenhuma expressão encontrada para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
                 return;
             }
-            filteredPairs.forEach(pair => {
-                const tr = document.createElement('tr');
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
                 tr.innerHTML = `
-                    <td>${pair.id}</td>
-                    <td class="formal">${pair.formal}</td>
-                    <td class="informal">${pair.informal}</td>
-                    <td class="example-text">${pair.example}</td>
-                    <td>${getCategoryBadge(pair.category)}</td>
+                    <td class="col-id">${item.id}</td>
+                    <td class="col-formal">${item.formal}</td>
+                    <td class="col-informal">${item.informal}</td>
+                    <td class="example-cell">${item.example}</td>
+                    <td><span class="cat-tag cat-${item.category}">${categoryLabels[item.category]}</span></td>
                 `;
-                tbody.appendChild(tr);
+                fragment.appendChild(tr);
             });
-            updateStats(filteredPairs);
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
         }
 
-        function updateStats(pairsList) {
-            const greetings = pairsList.filter(p => p.category === 'greetings').length;
-            const words = pairsList.filter(p => p.category === 'words').length;
-            const phrases = pairsList.filter(p => p.category === 'phrases').length;
-            
-            document.getElementById('greetingsCount').textContent = greetings;
-            document.getElementById('wordsCount').textContent = words;
-            document.getElementById('phrasesCount').textContent = phrases;
-        }
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
 
-        // ============================================================
-        // FILTROS
-        // ============================================================
-
-        function filterCategory(category) {
-            currentFilter = category;
-            document.querySelectorAll('.category-filter button').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            const buttons = document.querySelectorAll('.category-filter button');
-            const index = ['all', 'greetings', 'words', 'phrases', 'contractions', 'writing'].indexOf(category);
-            if (buttons[index]) buttons[index].classList.add('active');
-            applyFilters();
-        }
-
-        function resetFilter() {
-            currentFilter = 'all';
-            document.getElementById('searchInput').value = '';
-            currentSearch = '';
-            document.querySelectorAll('.category-filter button').forEach(btn => btn.classList.remove('active'));
-            document.querySelector('.category-filter .btn-all').classList.add('active');
-            applyFilters();
-        }
-
-        function searchPair() {
-            const input = document.getElementById('searchInput');
-            currentSearch = input.value.toLowerCase().trim();
-            applyFilters();
-        }
-
-        function applyFilters() {
-            let filtered = [...stylePairs];
-
-            if (currentFilter !== 'all') {
-                filtered = filtered.filter(p => p.category === currentFilter);
-            }
-
-            if (currentSearch) {
-                filtered = filtered.filter(p => 
-                    p.formal.toLowerCase().includes(currentSearch) ||
-                    p.informal.toLowerCase().includes(currentSearch) ||
-                    p.example.toLowerCase().includes(currentSearch)
-                );
-            }
-
-            renderTable(filtered);
-        }
-
-        // ============================================================
-        // ORDENAÇÃO
-        // ============================================================
-
-        document.querySelectorAll('thead th').forEach((th, index) => {
-            if (index === 0) return;
-            th.addEventListener('click', () => {
-                const tbody = document.getElementById('styleTable');
-                const rows = Array.from(tbody.querySelectorAll('tr'));
-                if (rows.length === 1 && rows[0].querySelector('td[colspan]')) return;
-                
-                const direction = th.dataset.direction === 'asc' ? 'desc' : 'asc';
-                th.dataset.direction = direction;
-
-                rows.sort((a, b) => {
-                    const aText = a.children[index].textContent.trim().toLowerCase();
-                    const bText = b.children[index].textContent.trim().toLowerCase();
-                    if (aText < bText) return direction === 'asc' ? -1 : 1;
-                    if (aText > bText) return direction === 'asc' ? 1 : -1;
-                    return 0;
-                });
-
-                rows.forEach(row => tbody.appendChild(row));
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
             });
         });
 
-        // ============================================================
-        // INICIALIZAÇÃO
-        // ============================================================
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
 
-        renderTable(stylePairs);
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
-            document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
-            if (theme !== 'light') {
-                document.body.classList.add(theme + '-mode');
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
             }
-            
-            // Salva a escolha do aluno no navegador
-            localStorage.setItem('preferredEnglishTheme', theme);
+            localStorage.setItem("preferredEnglishTheme", theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
-            document.getElementById('themeSelect').value = savedTheme;
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
             changeTheme(savedTheme);
+            renderTable();
         });
     </script>
 </body>

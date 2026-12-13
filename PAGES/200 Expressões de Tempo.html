@@ -3,860 +3,2152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 200 Expressões de Tempo em Inglês</title>
+    <title>200 Expressões de Tempo · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --teal-strong: #0D9488;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f4f8;
-            padding: 20px;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        .container {
-            max-width: 1300px;
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-            font-size: 1.1em;
-        }
-        
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin: 20px 0 30px;
-        }
-        .stat-card {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .stat-card .number {
-            font-size: 2em;
-            font-weight: 700;
-        }
-        .stat-card .label {
-            color: #7f8c8d;
-            font-size: 0.9em;
-        }
-        .stat-card .number.purple { color: #8e44ad; }
-        .stat-card .number.blue { color: #2980b9; }
-        .stat-card .number.green { color: #27ae60; }
-        .stat-card .number.orange { color: #f39c12; }
-        .stat-card .number.red { color: #e74c3c; }
-
-        .search-box {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-        .search-box input {
-            padding: 12px 20px;
-            width: 100%;
-            max-width: 500px;
-            border: 2px solid #ddd;
-            border-radius: 25px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-        .search-box input:focus {
-            outline: none;
-            border-color: #3498db;
         }
 
-        .category-filter {
+        .topbar {
             display: flex;
-            justify-content: center;
-            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
         }
-        .category-filter button {
-            padding: 8px 20px;
-            border: none;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            background: #ecf0f1;
-            color: #2c3e50;
-        }
-        .category-filter button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-        }
-        .category-filter button.active {
-            background: #3498db;
-            color: white;
-        }
-        .category-filter button.btn-all { background: #3498db; color: white; }
-        .category-filter button.btn-all:hover { background: #2980b9; }
 
-        .legend {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 10px;
-        }
-        .legend-item {
-            display: flex;
+        .btn-top {
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
             font-size: 14px;
-        }
-        .legend-item .color-box {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-        }
-        .legend-item .color-box.general { background: #3498db; }
-        .legend-item .color-box.duration { background: #2ecc71; }
-        .legend-item .color-box.frequency { background: #e74c3c; }
-        .legend-item .color-box.sequence { background: #f39c12; }
-        .legend-item .color-box.point { background: #8e44ad; }
-        .legend-item .color-box.prepositions { background: #e67e22; }
-
-        .table-wrapper {
-            overflow-x: auto;
+            padding: 9px 15px;
             border-radius: 10px;
-            border: 1px solid #ecf0f1;
-            max-height: 600px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 740px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-blue { background-color: var(--blue-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-teal { background-color: var(--teal-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 440px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
             overflow-y: auto;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 13px;
+            background-color: var(--surface);
+            min-width: 760px;
         }
+
         thead {
-            background: #2c3e50;
-            color: white;
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 5;
         }
-        thead th {
-            padding: 12px 10px;
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
             text-align: left;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             cursor: pointer;
             user-select: none;
             white-space: nowrap;
         }
-        thead th:hover {
-            background: #34495e;
-        }
-        thead th:nth-child(1) { width: 5%; }
-        thead th:nth-child(2) { width: 20%; }
-        thead th:nth-child(3) { width: 30%; }
-        thead th:nth-child(4) { width: 30%; }
-        thead th:nth-child(5) { width: 15%; }
 
-        tbody tr {
-            border-bottom: 1px solid #ecf0f1;
-            transition: background 0.2s;
+        th:hover {
+            background-color: #27272A;
         }
-        tbody tr:hover {
-            background: #f8f9fa;
-        }
-        tbody td {
-            padding: 10px 10px;
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
             vertical-align: middle;
         }
-        tbody td:first-child {
-            font-weight: 600;
-            color: #7f8c8d;
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
         }
-        .expression-en {
-            font-weight: 600;
-            color: #2c3e50;
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 48px;
         }
-        .expression-pt {
-            color: #7f8c8d;
-        }
-        .example-text {
-            color: #666;
-            font-style: italic;
-            font-size: 0.85em;
-        }
-        .category-badge {
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
+
+        .word-en {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
             white-space: nowrap;
         }
-        .category-badge.general { background: #cce5ff; color: #004085; }
-        .category-badge.duration { background: #d4edda; color: #155724; }
-        .category-badge.frequency { background: #f8d7da; color: #721c24; }
-        .category-badge.sequence { background: #fff3cd; color: #856404; }
-        .category-badge.point { background: #e8d5f5; color: #6c3483; }
-        .category-badge.prepositions { background: #fdebd0; color: #935e38; }
 
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            color: #7f8c8d;
-            font-size: 0.9em;
+        .word-pt {
+            font-weight: 700;
+            color: var(--ink);
         }
-        .loading {
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .cat-general { background-color: var(--blue-bg); }
+        .cat-duration { background-color: var(--green-bg); }
+        .cat-frequency { background-color: var(--pink-bg); }
+        .cat-sequence { background-color: var(--orange-bg); }
+        .cat-point { background-color: var(--purple-bg); }
+        .cat-prepositions { background-color: var(--teal-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
             text-align: center;
-            padding: 40px;
-            font-size: 1.2em;
-            color: #7f8c8d;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .col-id { color: #A1A1AA; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag { box-shadow: none; }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
         }
 
         @media (max-width: 768px) {
-            .container { padding: 15px; }
-            h1 { font-size: 1.8em; }
-            table { font-size: 11px; }
-            thead th, tbody td { padding: 6px 5px; }
-            .category-badge { font-size: 8px; padding: 2px 6px; }
-            .stats { grid-template-columns: repeat(2, 1fr); }
-            .category-filter button { padding: 6px 12px; font-size: 11px; }
-            thead th:nth-child(4) { display: none; }
-            tbody td:nth-child(4) { display: none; }
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        @media (max-width: 480px) {
-            table { font-size: 9px; }
-            thead th, tbody td { padding: 4px 3px; }
-            .legend { gap: 10px; font-size: 11px; }
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        /* Fundos Principais (Ecrã e Secções Maiores) */
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        /* Caixas Internas, Cartões, Listas e Destaques */
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        /* Títulos, Nomes em Destaque e Textos Escuros Antigos */
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        /* Textos Secundários, Traduções e Contextos */
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        /* Campos de Preenchimento, Pesquisa e Botões de Filtro */
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* Tabelas */
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* Destaques de Cor Suave (Highlights) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        
-        /* Rodapé */
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>⏰ 200 Expressões de Tempo</h1>
-        <p class="subtitle">As expressões temporais mais comuns do inglês com tradução e exemplos</p>
 
-        <div class="stats">
-            <div class="stat-card">
-                <div class="number purple">200</div>
-                <div class="label">Total de expressões</div>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>200 Expressões de Tempo</h1>
+            <p class="subtitle">Expressões temporais essenciais para situar ações no passado, presente e futuro, falar de frequência, duração e prazos com naturalidade.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-clock"></i></span>
+                A pirâmide IN / ON / AT para tempo
+            </h2>
+            <p>Use <span class="highlight">IN</span> para períodos longos (<em>in 2026, in December, in summer, in the morning</em>), <span class="highlight">ON</span> para dias e datas específicas (<em>on Monday, on October 16th</em>) e <span class="highlight">AT</span> para horários exatos e momentos pontuais (<em>at 8 AM, at noon, at night</em>). E lembre: <span class="highlight">on time</span> = pontual; <span class="highlight">in time</span> = a tempo (antes que seja tarde).</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">200</div>
+                <div class="stat-label">Exibidas</div>
             </div>
-            <div class="stat-card">
-                <div class="number blue" id="generalCount">0</div>
-                <div class="label">Geral</div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catGeneral">0</div>
+                <div class="stat-label">Geral</div>
             </div>
-            <div class="stat-card">
-                <div class="number green" id="durationCount">0</div>
-                <div class="label">Duração</div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catDuration">0</div>
+                <div class="stat-label">Duração</div>
             </div>
-            <div class="stat-card">
-                <div class="number red" id="frequencyCount">0</div>
-                <div class="label">Frequência</div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catFrequency">0</div>
+                <div class="stat-label">Frequência</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catSequence">0</div>
+                <div class="stat-label">Sequência</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catPoint">0</div>
+                <div class="stat-label">Ponto no Tempo</div>
+            </div>
+            <div class="stat-card c-teal">
+                <div class="stat-num" id="catPrep">0</div>
+                <div class="stat-label">Preposições</div>
             </div>
         </div>
 
-        <div class="legend">
-            <div class="legend-item"><div class="color-box general"></div> Geral</div>
-            <div class="legend-item"><div class="color-box duration"></div> Duração</div>
-            <div class="legend-item"><div class="color-box frequency"></div> Frequência</div>
-            <div class="legend-item"><div class="color-box sequence"></div> Sequência</div>
-            <div class="legend-item"><div class="color-box point"></div> Ponto no Tempo</div>
-            <div class="legend-item"><div class="color-box prepositions"></div> Preposições</div>
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar expressão em inglês ou português (ex.: on time, raramente, prazo)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (200)</button>
+                <button class="filter-btn" data-cat="general">Geral</button>
+                <button class="filter-btn" data-cat="duration">Duração</button>
+                <button class="filter-btn" data-cat="frequency">Frequência</button>
+                <button class="filter-btn" data-cat="sequence">Sequência</button>
+                <button class="filter-btn" data-cat="point">Ponto no Tempo</button>
+                <button class="filter-btn" data-cat="prepositions">Preposições</button>
+            </div>
         </div>
 
-        <div class="category-filter">
-            <button class="btn-all active" onclick="filterCategory('all')">📋 Todos</button>
-            <button onclick="filterCategory('general')">📌 Geral</button>
-            <button onclick="filterCategory('duration')">⏱️ Duração</button>
-            <button onclick="filterCategory('frequency')">🔄 Frequência</button>
-            <button onclick="filterCategory('sequence')">🔢 Sequência</button>
-            <button onclick="filterCategory('point')">🎯 Ponto no Tempo</button>
-            <button onclick="filterCategory('prepositions')">📐 Preposições</button>
-            <button onclick="resetFilter()">🔄 Resetar</button>
-        </div>
-
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="🔍 Buscar expressão... (inglês ou português)" onkeyup="searchExpression()">
-        </div>
-
-        <div class="table-wrapper">
+        <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>#</th>
-                        <th>Expression</th>
-                        <th>Português</th>
+                        <th data-sort="id">#</th>
+                        <th data-sort="en">Expressão <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="pt">Português <i class="fa-solid fa-sort"></i></th>
                         <th>Exemplo</th>
-                        <th>Categoria</th>
+                        <th data-sort="category">Categoria <i class="fa-solid fa-sort"></i></th>
                     </tr>
                 </thead>
-                <tbody id="timeTable">
-                    <tr><td colspan="5" class="loading">Carregando 200 expressões de tempo...</td></tr>
-                </tbody>
+                <tbody id="tableBody"></tbody>
             </table>
         </div>
 
-        <div class="footer">
-            <p style="margin-bottom: 10px;">💡 Clique no cabeçalho para ordenar • Use a busca para encontrar itens específicos</p>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 200 de 200 expressões</span>
         </div>
-    </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
-        // ============================================================
-        // 200 EXPRESSÕES DE TEMPO
-        // ============================================================
         const timeExpressions = [
-            // ========== EXPRESSÕES GERAIS (1-35) ==========
-            { id: 1, en: 'now', pt: 'agora', category: 'general', example: 'I am busy now.' },
-            { id: 2, en: 'right now', pt: 'agora mesmo', category: 'general', example: 'I need you right now.' },
-            { id: 3, en: 'at the moment', pt: 'no momento', category: 'general', example: 'She is studying at the moment.' },
-            { id: 4, en: 'currently', pt: 'atualmente', category: 'general', example: 'I am currently working on a project.' },
-            { id: 5, en: 'today', pt: 'hoje', category: 'general', example: 'I have a meeting today.' },
-            { id: 6, en: 'tomorrow', pt: 'amanhã', category: 'general', example: 'I will see you tomorrow.' },
-            { id: 7, en: 'yesterday', pt: 'ontem', category: 'general', example: 'I went to the store yesterday.' },
-            { id: 8, en: 'the day before yesterday', pt: 'anteontem', category: 'general', example: 'She arrived the day before yesterday.' },
-            { id: 9, en: 'the day after tomorrow', pt: 'depois de amanhã', category: 'general', example: 'We will leave the day after tomorrow.' },
-            { id: 10, en: 'this morning', pt: 'esta manhã', category: 'general', example: 'I woke up late this morning.' },
-            { id: 11, en: 'this afternoon', pt: 'esta tarde', category: 'general', example: 'I have a meeting this afternoon.' },
-            { id: 12, en: 'this evening', pt: 'esta noite', category: 'general', example: 'We are going out this evening.' },
-            { id: 13, en: 'tonight', pt: 'hoje à noite', category: 'general', example: 'I will call you tonight.' },
-            { id: 14, en: 'yesterday morning', pt: 'ontem de manhã', category: 'general', example: 'I went to the gym yesterday morning.' },
-            { id: 15, en: 'yesterday afternoon', pt: 'ontem à tarde', category: 'general', example: 'We had a meeting yesterday afternoon.' },
-            { id: 16, en: 'yesterday evening', pt: 'ontem à noite', category: 'general', example: 'She arrived yesterday evening.' },
-            { id: 17, en: 'last night', pt: 'ontem à noite', category: 'general', example: 'I slept well last night.' },
-            { id: 18, en: 'tomorrow morning', pt: 'amanhã de manhã', category: 'general', example: 'I will go to the doctor tomorrow morning.' },
-            { id: 19, en: 'tomorrow afternoon', pt: 'amanhã à tarde', category: 'general', example: 'We have a test tomorrow afternoon.' },
-            { id: 20, en: 'tomorrow evening', pt: 'amanhã à noite', category: 'general', example: 'I will call you tomorrow evening.' },
-            { id: 21, en: 'tomorrow night', pt: 'amanhã à noite', category: 'general', example: 'We are going out tomorrow night.' },
-            { id: 22, en: 'soon', pt: 'em breve', category: 'general', example: 'I will come soon.' },
-            { id: 23, en: 'later', pt: 'mais tarde', category: 'general', example: 'I will do it later.' },
-            { id: 24, en: 'earlier', pt: 'mais cedo', category: 'general', example: 'I arrived earlier.' },
-            { id: 25, en: 'early', pt: 'cedo', category: 'general', example: 'I wake up early.' },
-            { id: 26, en: 'late', pt: 'tarde', category: 'general', example: 'I arrived late.' },
-            { id: 27, en: 'before', pt: 'antes', category: 'general', example: 'I will see you before.' },
-            { id: 28, en: 'after', pt: 'depois', category: 'general', example: 'I will see you after.' },
-            { id: 29, en: 'meanwhile', pt: 'enquanto isso', category: 'general', example: 'I will work meanwhile.' },
-            { id: 30, en: 'in the meantime', pt: 'entretanto', category: 'general', example: 'In the meantime, I will wait.' },
-            { id: 31, en: 'at the same time', pt: 'ao mesmo tempo', category: 'general', example: 'We arrived at the same time.' },
-            { id: 32, en: 'at once', pt: 'imediatamente', category: 'general', example: 'Come here at once!' },
-            { id: 33, en: 'immediately', pt: 'imediatamente', category: 'general', example: 'I will do it immediately.' },
-            { id: 34, en: 'instantly', pt: 'instantaneamente', category: 'general', example: 'The water froze instantly.' },
-            { id: 35, en: 'eventually', pt: 'finalmente', category: 'general', example: 'We will get there eventually.' },
+            {
+                        "id": 1,
+                        "en": "now",
+                        "pt": "agora",
+                        "example": "I'm ready to start the lesson now.",
+                        "category": "general"
+            },
+            {
+                        "id": 2,
+                        "en": "right now",
+                        "pt": "agora mesmo / neste exato momento",
+                        "example": "Can you check your email right now?",
+                        "category": "general"
+            },
+            {
+                        "id": 3,
+                        "en": "at the moment",
+                        "pt": "no momento",
+                        "example": "She is working remotely at the moment.",
+                        "category": "general"
+            },
+            {
+                        "id": 4,
+                        "en": "currently",
+                        "pt": "atualmente",
+                        "example": "I am currently reading two graphic novels.",
+                        "category": "general"
+            },
+            {
+                        "id": 5,
+                        "en": "nowadays",
+                        "pt": "hoje em dia",
+                        "example": "Nowadays, almost everyone uses cloud storage.",
+                        "category": "general"
+            },
+            {
+                        "id": 6,
+                        "en": "these days",
+                        "pt": "ultimamente / nos dias de hoje",
+                        "example": "These days, I prefer walking outdoors.",
+                        "category": "general"
+            },
+            {
+                        "id": 7,
+                        "en": "for the time being",
+                        "pt": "por enquanto",
+                        "example": "Let's use the 4G hotspot for the time being.",
+                        "category": "general"
+            },
+            {
+                        "id": 8,
+                        "en": "today",
+                        "pt": "hoje",
+                        "example": "We have a conversation class today.",
+                        "category": "general"
+            },
+            {
+                        "id": 9,
+                        "en": "tonight",
+                        "pt": "hoje à noite",
+                        "example": "Are you watching the game tonight?",
+                        "category": "general"
+            },
+            {
+                        "id": 10,
+                        "en": "this morning",
+                        "pt": "esta manhã",
+                        "example": "I woke up early this morning.",
+                        "category": "general"
+            },
+            {
+                        "id": 11,
+                        "en": "this afternoon",
+                        "pt": "esta tarde",
+                        "example": "I have two open slots this afternoon.",
+                        "category": "general"
+            },
+            {
+                        "id": 12,
+                        "en": "this evening",
+                        "pt": "hoje à noite (início da noite)",
+                        "example": "Let's review the quiz this evening.",
+                        "category": "general"
+            },
+            {
+                        "id": 13,
+                        "en": "yesterday",
+                        "pt": "ontem",
+                        "example": "Yesterday's class flew by.",
+                        "category": "general"
+            },
+            {
+                        "id": 14,
+                        "en": "last night",
+                        "pt": "ontem à noite",
+                        "example": "It rained heavily last night.",
+                        "category": "general"
+            },
+            {
+                        "id": 15,
+                        "en": "the day before yesterday",
+                        "pt": "anteontem",
+                        "example": "We finished unpacking the day before yesterday.",
+                        "category": "general"
+            },
+            {
+                        "id": 16,
+                        "en": "the other day",
+                        "pt": "outro dia / dias atrás",
+                        "example": "I ran into an old friend the other day.",
+                        "category": "general"
+            },
+            {
+                        "id": 17,
+                        "en": "recently",
+                        "pt": "recentemente",
+                        "example": "Have you watched any good series recently?",
+                        "category": "general"
+            },
+            {
+                        "id": 18,
+                        "en": "lately",
+                        "pt": "ultimamente",
+                        "example": "I've been sleeping much better lately.",
+                        "category": "general"
+            },
+            {
+                        "id": 19,
+                        "en": "back then",
+                        "pt": "naquela época / antigamente",
+                        "example": "Back then, we didn't have smartphones.",
+                        "category": "general"
+            },
+            {
+                        "id": 20,
+                        "en": "in the past",
+                        "pt": "no passado",
+                        "example": "In the past, I used to train at the gym.",
+                        "category": "general"
+            },
+            {
+                        "id": 21,
+                        "en": "a while ago",
+                        "pt": "há algum tempo / um tempo atrás",
+                        "example": "We switched our car lease a while ago.",
+                        "category": "general"
+            },
+            {
+                        "id": 22,
+                        "en": "just now",
+                        "pt": "agora há pouco / agorinha",
+                        "example": "I sent you the PDF link just now.",
+                        "category": "general"
+            },
+            {
+                        "id": 23,
+                        "en": "so far",
+                        "pt": "até agora / até o momento",
+                        "example": "So far, we have updated six reference pages.",
+                        "category": "general"
+            },
+            {
+                        "id": 24,
+                        "en": "up until now",
+                        "pt": "até hoje / até o presente",
+                        "example": "Up until now, everything has worked smoothly.",
+                        "category": "general"
+            },
+            {
+                        "id": 25,
+                        "en": "tomorrow",
+                        "pt": "amanhã",
+                        "example": "I'll send the updated files tomorrow.",
+                        "category": "general"
+            },
+            {
+                        "id": 26,
+                        "en": "the day after tomorrow",
+                        "pt": "depois de amanhã",
+                        "example": "The package arrives the day after tomorrow.",
+                        "category": "general"
+            },
+            {
+                        "id": 27,
+                        "en": "soon",
+                        "pt": "em breve / logo",
+                        "example": "See you soon!",
+                        "category": "general"
+            },
+            {
+                        "id": 28,
+                        "en": "shortly",
+                        "pt": "em breve / dentro de instantes",
+                        "example": "The webinar will begin shortly.",
+                        "category": "general"
+            },
+            {
+                        "id": 29,
+                        "en": "later",
+                        "pt": "mais tarde / depois",
+                        "example": "I'll call you back later today.",
+                        "category": "general"
+            },
+            {
+                        "id": 30,
+                        "en": "earlier",
+                        "pt": "mais cedo / antes",
+                        "example": "I arrived ten minutes earlier to test the audio.",
+                        "category": "general"
+            },
+            {
+                        "id": 31,
+                        "en": "right away",
+                        "pt": "imediatamente / na hora",
+                        "example": "I'll fix that typo right away.",
+                        "category": "general"
+            },
+            {
+                        "id": 32,
+                        "en": "at once",
+                        "pt": "imediatamente / de uma só vez",
+                        "example": "Don't try to memorize 500 words at once.",
+                        "category": "general"
+            },
+            {
+                        "id": 33,
+                        "en": "in a moment",
+                        "pt": "em um instante / já já",
+                        "example": "I'll be with you in a moment.",
+                        "category": "general"
+            },
+            {
+                        "id": 34,
+                        "en": "in no time",
+                        "pt": "num piscar de olhos / rapidinho",
+                        "example": "With daily practice, you'll improve in no time.",
+                        "category": "general"
+            },
+            {
+                        "id": 35,
+                        "en": "in the near future",
+                        "pt": "em um futuro próximo",
+                        "example": "We plan to visit the coast in the near future.",
+                        "category": "general"
+            },
+            {
+                        "id": 36,
+                        "en": "in the long run",
+                        "pt": "a longo prazo",
+                        "example": "Consistent habits pay off in the long run.",
+                        "category": "general"
+            },
+            {
+                        "id": 37,
+                        "en": "in the short term",
+                        "pt": "a curto prazo",
+                        "example": "In the short term, focus on the top 100 verbs.",
+                        "category": "general"
+            },
+            {
+                        "id": 38,
+                        "en": "someday",
+                        "pt": "algum dia",
+                        "example": "I'd love to travel across Europe someday.",
+                        "category": "general"
+            },
+            {
+                        "id": 39,
+                        "en": "eventually",
+                        "pt": "finalmente / com o tempo (não é 'eventualmente')",
+                        "example": "Keep practicing and it will eventually click.",
+                        "category": "general"
+            },
+            {
+                        "id": 40,
+                        "en": "sooner or later",
+                        "pt": "mais cedo ou mais tarde",
+                        "example": "Sooner or later, you'll need to speak on the phone.",
+                        "category": "general"
+            },
+            {
+                        "id": 41,
+                        "en": "for a second",
+                        "pt": "por um segundo",
+                        "example": "Hold this cable for a second, please.",
+                        "category": "duration"
+            },
+            {
+                        "id": 42,
+                        "en": "for a moment",
+                        "pt": "por um momento",
+                        "example": "Pause for a moment and think in English.",
+                        "category": "duration"
+            },
+            {
+                        "id": 43,
+                        "en": "for a while",
+                        "pt": "por um tempo",
+                        "example": "Let's sit on the porch and relax for a while.",
+                        "category": "duration"
+            },
+            {
+                        "id": 44,
+                        "en": "for a short time",
+                        "pt": "por pouco tempo",
+                        "example": "He lived in Ireland for a short time.",
+                        "category": "duration"
+            },
+            {
+                        "id": 45,
+                        "en": "for a long time",
+                        "pt": "por muito tempo",
+                        "example": "I've been teaching online for a long time.",
+                        "category": "duration"
+            },
+            {
+                        "id": 46,
+                        "en": "for ages",
+                        "pt": "há séculos / faz tempo (informal)",
+                        "example": "I haven't seen my cousin for ages!",
+                        "category": "duration"
+            },
+            {
+                        "id": 47,
+                        "en": "for hours",
+                        "pt": "por horas",
+                        "example": "They talked for hours after dinner.",
+                        "category": "duration"
+            },
+            {
+                        "id": 48,
+                        "en": "for days",
+                        "pt": "por dias",
+                        "example": "It rained nonstop for days last week.",
+                        "category": "duration"
+            },
+            {
+                        "id": 49,
+                        "en": "for weeks",
+                        "pt": "por semanas",
+                        "example": "She prepared for weeks before the TOEIC.",
+                        "category": "duration"
+            },
+            {
+                        "id": 50,
+                        "en": "for months",
+                        "pt": "por meses",
+                        "example": "We researched interior cities for months.",
+                        "category": "duration"
+            },
+            {
+                        "id": 51,
+                        "en": "for years",
+                        "pt": "por anos",
+                        "example": "He has collected comic books for years.",
+                        "category": "duration"
+            },
+            {
+                        "id": 52,
+                        "en": "for good",
+                        "pt": "para sempre / de vez",
+                        "example": "They moved to the countryside for good.",
+                        "category": "duration"
+            },
+            {
+                        "id": 53,
+                        "en": "since then",
+                        "pt": "desde então",
+                        "example": "We moved in December and have loved it since then.",
+                        "category": "duration"
+            },
+            {
+                        "id": 54,
+                        "en": "ever since",
+                        "pt": "desde então / desde que",
+                        "example": "I started growing my beard in September and kept it ever since.",
+                        "category": "duration"
+            },
+            {
+                        "id": 55,
+                        "en": "all day",
+                        "pt": "o dia todo",
+                        "example": "I teach live video lessons almost all day.",
+                        "category": "duration"
+            },
+            {
+                        "id": 56,
+                        "en": "all day long",
+                        "pt": "durante o dia inteiro",
+                        "example": "The kittens slept on the sofa all day long.",
+                        "category": "duration"
+            },
+            {
+                        "id": 57,
+                        "en": "all night",
+                        "pt": "a noite toda",
+                        "example": "We stayed up all night finishing the puzzle.",
+                        "category": "duration"
+            },
+            {
+                        "id": 58,
+                        "en": "all week",
+                        "pt": "a semana toda",
+                        "example": "I've been busy with translations all week.",
+                        "category": "duration"
+            },
+            {
+                        "id": 59,
+                        "en": "all month",
+                        "pt": "o mês todo",
+                        "example": "It has been unusually cool all month.",
+                        "category": "duration"
+            },
+            {
+                        "id": 60,
+                        "en": "all year round",
+                        "pt": "o ano inteiro",
+                        "example": "The valley has pleasant weather all year round.",
+                        "category": "duration"
+            },
+            {
+                        "id": 61,
+                        "en": "all my life",
+                        "pt": "toda a minha vida",
+                        "example": "I've loved puzzles all my life.",
+                        "category": "duration"
+            },
+            {
+                        "id": 62,
+                        "en": "overnight",
+                        "pt": "durante a noite / da noite para o dia",
+                        "example": "Fluency doesn't happen overnight.",
+                        "category": "duration"
+            },
+            {
+                        "id": 63,
+                        "en": "around the clock",
+                        "pt": "24 horas por dia / sem parar",
+                        "example": "Emergency services operate around the clock.",
+                        "category": "duration"
+            },
+            {
+                        "id": 64,
+                        "en": "day and night",
+                        "pt": "dia e noite",
+                        "example": "They worked day and night before the launch.",
+                        "category": "duration"
+            },
+            {
+                        "id": 65,
+                        "en": "from morning till night",
+                        "pt": "de manhã até a noite",
+                        "example": "The house stays lively from morning till night.",
+                        "category": "duration"
+            },
+            {
+                        "id": 66,
+                        "en": "from... to...",
+                        "pt": "de... até...",
+                        "example": "My classes run from 8 AM to 6 PM.",
+                        "category": "duration"
+            },
+            {
+                        "id": 67,
+                        "en": "from... until...",
+                        "pt": "de... até...",
+                        "example": "The condo pool is open from Tuesday until Sunday.",
+                        "category": "duration"
+            },
+            {
+                        "id": 68,
+                        "en": "up to",
+                        "pt": "até (limite máximo)",
+                        "example": "Each private lesson lasts up to sixty minutes.",
+                        "category": "duration"
+            },
+            {
+                        "id": 69,
+                        "en": "throughout",
+                        "pt": "durante todo(a) / ao longo de",
+                        "example": "She stayed calm throughout the entire interview.",
+                        "category": "duration"
+            },
+            {
+                        "id": 70,
+                        "en": "over the weekend",
+                        "pt": "durante o fim de semana",
+                        "example": "We're going to rest over the weekend.",
+                        "category": "duration"
+            },
+            {
+                        "id": 71,
+                        "en": "over the years",
+                        "pt": "ao longo dos anos",
+                        "example": "My teaching style evolved a lot over the years.",
+                        "category": "duration"
+            },
+            {
+                        "id": 72,
+                        "en": "in the meantime",
+                        "pt": "nesse meio tempo / enquanto isso",
+                        "example": "The file is uploading; in the meantime, grab some coffee.",
+                        "category": "duration"
+            },
+            {
+                        "id": 73,
+                        "en": "meanwhile",
+                        "pt": "enquanto isso",
+                        "example": "You start the quiz; meanwhile, I'll check the audio.",
+                        "category": "duration"
+            },
+            {
+                        "id": 74,
+                        "en": "for now",
+                        "pt": "por enquanto / por ora",
+                        "example": "That's all for now—see you next class!",
+                        "category": "duration"
+            },
+            {
+                        "id": 75,
+                        "en": "until further notice",
+                        "pt": "até segunda ordem / até novo aviso",
+                        "example": "The gate remains closed until further notice.",
+                        "category": "duration"
+            },
+            {
+                        "id": 76,
+                        "en": "always",
+                        "pt": "sempre",
+                        "example": "I always drink my coffee unsweetened.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 77,
+                        "en": "almost always",
+                        "pt": "quase sempre",
+                        "example": "She almost always arrives five minutes early.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 78,
+                        "en": "usually",
+                        "pt": "geralmente / normalmente",
+                        "example": "We usually have lunch around noon.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 79,
+                        "en": "normally",
+                        "pt": "normalmente",
+                        "example": "Normally, we review homework at the start.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 80,
+                        "en": "generally",
+                        "pt": "geralmente / em geral",
+                        "example": "I generally prefer studying in the morning.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 81,
+                        "en": "often",
+                        "pt": "frequentemente / muitas vezes",
+                        "example": "How often do you practice speaking aloud?",
+                        "category": "frequency"
+            },
+            {
+                        "id": 82,
+                        "en": "frequently",
+                        "pt": "frequentemente",
+                        "example": "This mistake occurs frequently among Brazilians.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 83,
+                        "en": "regularly",
+                        "pt": "regularmente",
+                        "example": "Reviewing vocabulary regularly prevents forgetting.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 84,
+                        "en": "constantly",
+                        "pt": "constantemente",
+                        "example": "Languages are constantly evolving.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 85,
+                        "en": "sometimes",
+                        "pt": "às vezes",
+                        "example": "Sometimes a literal translation just doesn't work.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 86,
+                        "en": "occasionally",
+                        "pt": "ocasionalmente / de vez em quando",
+                        "example": "I occasionally drink zero-calorie soda on weekends.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 87,
+                        "en": "from time to time",
+                        "pt": "de tempos em tempos",
+                        "example": "We play StopotS from time to time in class.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 88,
+                        "en": "now and then",
+                        "pt": "de vez em quando",
+                        "example": "We like driving up to the mountains now and then.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 89,
+                        "en": "every now and again",
+                        "pt": "de vez em quando / vez ou outra",
+                        "example": "Every now and again, a word catches me off guard.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 90,
+                        "en": "once in a while",
+                        "pt": "uma vez ou outra / de vez em quando",
+                        "example": "Treat yourself to a good movie once in a while.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 91,
+                        "en": "once in a blue moon",
+                        "pt": "muito raramente / quase nunca",
+                        "example": "It snows in southern Brazil once in a blue moon.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 92,
+                        "en": "rarely",
+                        "pt": "raramente",
+                        "example": "I rarely watch broadcast TV anymore.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 93,
+                        "en": "seldom",
+                        "pt": "raramente (mais formal)",
+                        "example": "He seldom complains, even on tough days.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 94,
+                        "en": "hardly ever",
+                        "pt": "quase nunca",
+                        "example": "We hardly ever eat fast food during the week.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 95,
+                        "en": "never",
+                        "pt": "nunca",
+                        "example": "Never be afraid to make mistakes while speaking.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 96,
+                        "en": "every day",
+                        "pt": "todos os dias",
+                        "example": "Read at least five pages in English every day.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 97,
+                        "en": "every other day",
+                        "pt": "dia sim, dia não",
+                        "example": "He goes for a 35-minute walk every other day.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 98,
+                        "en": "every week",
+                        "pt": "toda semana",
+                        "example": "Students receive a new study guide every week.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 99,
+                        "en": "every two weeks",
+                        "pt": "a cada duas semanas / quinzenalmente",
+                        "example": "We hold a review session every two weeks.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 100,
+                        "en": "every month",
+                        "pt": "todo mês",
+                        "example": "Track your fixed expenses every month.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 101,
+                        "en": "every year",
+                        "pt": "todo ano",
+                        "example": "We do a health check-up every year.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 102,
+                        "en": "every morning",
+                        "pt": "toda manhã",
+                        "example": "I walk around the neighborhood every morning.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 103,
+                        "en": "every weekend",
+                        "pt": "todo fim de semana",
+                        "example": "Families gather at the park every weekend.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 104,
+                        "en": "once a day",
+                        "pt": "uma vez por dia",
+                        "example": "Practice shadowing at least once a day.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 105,
+                        "en": "twice a day",
+                        "pt": "duas vezes por dia",
+                        "example": "Brush your teeth at least twice a day.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 106,
+                        "en": "three times a week",
+                        "pt": "três vezes por semana",
+                        "example": "She has private English classes three times a week.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 107,
+                        "en": "once a month",
+                        "pt": "uma vez por mês",
+                        "example": "We update the portal layout once a month.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 108,
+                        "en": "daily",
+                        "pt": "diariamente",
+                        "example": "Listening to podcasts daily trains your ear.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 109,
+                        "en": "weekly",
+                        "pt": "semanalmente",
+                        "example": "We send out weekly study links.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 110,
+                        "en": "monthly",
+                        "pt": "mensalmente",
+                        "example": "Subscriptions are billed monthly.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 111,
+                        "en": "annually",
+                        "pt": "anualmente",
+                        "example": "The conference takes place annually in October.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 112,
+                        "en": "on weekdays",
+                        "pt": "nos dias de semana (seg–sex)",
+                        "example": "I teach full-time on weekdays.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 113,
+                        "en": "on weekends",
+                        "pt": "nos fins de semana",
+                        "example": "We take it easy on weekends.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 114,
+                        "en": "time and again",
+                        "pt": "repetidas vezes / várias vezes",
+                        "example": "Consistency has proven itself time and again.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 115,
+                        "en": "day after day",
+                        "pt": "dia após dia",
+                        "example": "Small efforts day after day lead to fluency.",
+                        "category": "frequency"
+            },
+            {
+                        "id": 116,
+                        "en": "first",
+                        "pt": "primeiro",
+                        "example": "First, read the entire dialogue without stopping.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 117,
+                        "en": "first of all",
+                        "pt": "antes de tudo / em primeiro lugar",
+                        "example": "First of all, thank you for joining today's call.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 118,
+                        "en": "at first",
+                        "pt": "a princípio / no começo",
+                        "example": "At first, irregular verbs seem hard, then they click.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 119,
+                        "en": "to begin with",
+                        "pt": "para começar",
+                        "example": "To begin with, let's check your homework.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 120,
+                        "en": "second",
+                        "pt": "em segundo lugar / segundo",
+                        "example": "Second, pay attention to the verb tense.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 121,
+                        "en": "third",
+                        "pt": "em terceiro lugar / terceiro",
+                        "example": "Third, read the sentences aloud.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 122,
+                        "en": "next",
+                        "pt": "em seguida / próximo",
+                        "example": "Next, click the button to check your answers.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 123,
+                        "en": "then",
+                        "pt": "então / depois",
+                        "example": "Listen once, then repeat each phrase.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 124,
+                        "en": "after that",
+                        "pt": "depois disso",
+                        "example": "We reviewed grammar; after that, we practiced speaking.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 125,
+                        "en": "afterwards",
+                        "pt": "depois / posteriormente",
+                        "example": "We had lunch and went for a walk afterwards.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 126,
+                        "en": "later on",
+                        "pt": "mais tarde / depois",
+                        "example": "I'll email you the recording later on.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 127,
+                        "en": "soon after",
+                        "pt": "logo depois",
+                        "example": "The sun came out soon after the storm passed.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 128,
+                        "en": "shortly after",
+                        "pt": "pouco depois",
+                        "example": "Shortly after moving, we found a great bakery nearby.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 129,
+                        "en": "immediately after",
+                        "pt": "imediatamente após",
+                        "example": "Stretch immediately after your workout.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 130,
+                        "en": "before that",
+                        "pt": "antes disso",
+                        "example": "I lived in São Paulo; before that, I rarely drove highways.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 131,
+                        "en": "previously",
+                        "pt": "anteriormente",
+                        "example": "As I previously mentioned, context is everything.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 132,
+                        "en": "beforehand",
+                        "pt": "antecipadamente / antes",
+                        "example": "Test your microphone beforehand.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 133,
+                        "en": "in advance",
+                        "pt": "com antecedência",
+                        "example": "Please let me know 24 hours in advance to reschedule.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 134,
+                        "en": "at the same time",
+                        "pt": "ao mesmo tempo",
+                        "example": "It's tough to listen and translate at the same time.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 135,
+                        "en": "simultaneously",
+                        "pt": "simultaneamente",
+                        "example": "Both teams launched the update simultaneously.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 136,
+                        "en": "subsequently",
+                        "pt": "subsequentemente / depois",
+                        "example": "The draft was reviewed and subsequently published.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 137,
+                        "en": "thereafter",
+                        "pt": "a partir de então / depois disso",
+                        "example": "They signed the contract and started work shortly thereafter.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 138,
+                        "en": "by the time",
+                        "pt": "quando / até o momento em que",
+                        "example": "By the time we arrived, the movie had already started.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 139,
+                        "en": "by then",
+                        "pt": "até lá / nesse momento",
+                        "example": "Come back at 5 PM—I'll be ready by then.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 140,
+                        "en": "from then on",
+                        "pt": "dali em diante / a partir de então",
+                        "example": "From then on, she spoke English with total confidence.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 141,
+                        "en": "as soon as",
+                        "pt": "assim que",
+                        "example": "Text me as soon as you land.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 142,
+                        "en": "once",
+                        "pt": "uma vez que / assim que",
+                        "example": "Once you learn the pattern, prefixes are easy.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 143,
+                        "en": "finally",
+                        "pt": "finalmente / por fim",
+                        "example": "Finally, review the ones you missed.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 144,
+                        "en": "lastly",
+                        "pt": "por último",
+                        "example": "Lastly, don't forget to save your progress.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 145,
+                        "en": "in the end",
+                        "pt": "no final das contas / no fim",
+                        "example": "In the end, moving to Tremembé was the best choice.",
+                        "category": "sequence"
+            },
+            {
+                        "id": 146,
+                        "en": "at dawn",
+                        "pt": "ao amanhecer",
+                        "example": "Birds start singing right at dawn.",
+                        "category": "point"
+            },
+            {
+                        "id": 147,
+                        "en": "at sunrise",
+                        "pt": "ao nascer do sol",
+                        "example": "The mountains look incredible at sunrise.",
+                        "category": "point"
+            },
+            {
+                        "id": 148,
+                        "en": "in the morning",
+                        "pt": "de manhã / pela manhã",
+                        "example": "I get my deepest work done in the morning.",
+                        "category": "point"
+            },
+            {
+                        "id": 149,
+                        "en": "at noon",
+                        "pt": "ao meio-dia",
+                        "example": "We usually break for lunch at noon.",
+                        "category": "point"
+            },
+            {
+                        "id": 150,
+                        "en": "in the afternoon",
+                        "pt": "à tarde",
+                        "example": "I have three classes in the afternoon.",
+                        "category": "point"
+            },
+            {
+                        "id": 151,
+                        "en": "at sunset",
+                        "pt": "ao pôr do sol",
+                        "example": "We love walking around the condo at sunset.",
+                        "category": "point"
+            },
+            {
+                        "id": 152,
+                        "en": "at dusk",
+                        "pt": "ao anoitecer / no crepúsculo",
+                        "example": "Streetlights turn on automatically at dusk.",
+                        "category": "point"
+            },
+            {
+                        "id": 153,
+                        "en": "in the evening",
+                        "pt": "à noite (início da noite)",
+                        "example": "We like reading together in the evening.",
+                        "category": "point"
+            },
+            {
+                        "id": 154,
+                        "en": "at night",
+                        "pt": "à noite",
+                        "example": "The neighborhood is super quiet at night.",
+                        "category": "point"
+            },
+            {
+                        "id": 155,
+                        "en": "at midnight",
+                        "pt": "à meia-noite",
+                        "example": "Try to be asleep well before midnight.",
+                        "category": "point"
+            },
+            {
+                        "id": 156,
+                        "en": "at the beginning",
+                        "pt": "no começo / no início",
+                        "example": "At the beginning, speaking for an hour felt tiring.",
+                        "category": "point"
+            },
+            {
+                        "id": 157,
+                        "en": "at the start",
+                        "pt": "no início",
+                        "example": "We do a quick warm-up at the start of class.",
+                        "category": "point"
+            },
+            {
+                        "id": 158,
+                        "en": "in the middle of",
+                        "pt": "no meio de",
+                        "example": "The Wi-Fi dropped right in the middle of the call.",
+                        "category": "point"
+            },
+            {
+                        "id": 159,
+                        "en": "at the end",
+                        "pt": "no fim / no final",
+                        "example": "Check your total score at the end of the page.",
+                        "category": "point"
+            },
+            {
+                        "id": 160,
+                        "en": "at the last minute",
+                        "pt": "na última hora / aos 45 do segundo tempo",
+                        "example": "Try not to pack your bags at the last minute.",
+                        "category": "point"
+            },
+            {
+                        "id": 161,
+                        "en": "on time",
+                        "pt": "na hora certa / pontualmente",
+                        "example": "The flight departed right on time.",
+                        "category": "point"
+            },
+            {
+                        "id": 162,
+                        "en": "in time",
+                        "pt": "a tempo (antes que seja tarde)",
+                        "example": "We got to the gate just in time for boarding.",
+                        "category": "point"
+            },
+            {
+                        "id": 163,
+                        "en": "just in time",
+                        "pt": "bem a tempo / em cima da hora",
+                        "example": "You arrived just in time for fresh coffee!",
+                        "category": "point"
+            },
+            {
+                        "id": 164,
+                        "en": "ahead of time",
+                        "pt": "antes do prazo / adiantado",
+                        "example": "We finished the translation ahead of time.",
+                        "category": "point"
+            },
+            {
+                        "id": 165,
+                        "en": "ahead of schedule",
+                        "pt": "adiantado em relação ao cronograma",
+                        "example": "The apartment repairs finished ahead of schedule.",
+                        "category": "point"
+            },
+            {
+                        "id": 166,
+                        "en": "behind schedule",
+                        "pt": "atrasado em relação ao cronograma",
+                        "example": "Heavy rain put the roadwork behind schedule.",
+                        "category": "point"
+            },
+            {
+                        "id": 167,
+                        "en": "on the dot",
+                        "pt": "em ponto (horário exato)",
+                        "example": "Our meeting starts at 9:00 AM on the dot.",
+                        "category": "point"
+            },
+            {
+                        "id": 168,
+                        "en": "sharp",
+                        "pt": "em ponto (após o horário)",
+                        "example": "Be there at 3 PM sharp!",
+                        "category": "point"
+            },
+            {
+                        "id": 169,
+                        "en": "around (time)",
+                        "pt": "por volta de (horário)",
+                        "example": "Let's meet around 7:30 PM.",
+                        "category": "point"
+            },
+            {
+                        "id": 170,
+                        "en": "in spring",
+                        "pt": "na primavera",
+                        "example": "Flowers bloom everywhere in spring.",
+                        "category": "point"
+            },
+            {
+                        "id": 171,
+                        "en": "in summer",
+                        "pt": "no verão",
+                        "example": "Summer afternoons often bring quick rainstorms.",
+                        "category": "point"
+            },
+            {
+                        "id": 172,
+                        "en": "in autumn / fall",
+                        "pt": "no outono",
+                        "example": "The air gets crisp and cool in autumn.",
+                        "category": "point"
+            },
+            {
+                        "id": 173,
+                        "en": "in winter",
+                        "pt": "no inverno",
+                        "example": "Mornings can be chilly in winter.",
+                        "category": "point"
+            },
+            {
+                        "id": 174,
+                        "en": "on Monday",
+                        "pt": "na segunda-feira (dias da semana usam 'on')",
+                        "example": "Our next session is on Monday.",
+                        "category": "point"
+            },
+            {
+                        "id": 175,
+                        "en": "on my birthday",
+                        "pt": "no meu aniversário (datas especiais usam 'on')",
+                        "example": "We always go out for dinner on my birthday.",
+                        "category": "point"
+            },
+            {
+                        "id": 176,
+                        "en": "on Christmas Day",
+                        "pt": "no dia de Natal",
+                        "example": "Families gather for lunch on Christmas Day.",
+                        "category": "point"
+            },
+            {
+                        "id": 177,
+                        "en": "at Christmas",
+                        "pt": "no Natal (período festivo)",
+                        "example": "The mall gets crowded at Christmas.",
+                        "category": "point"
+            },
+            {
+                        "id": 178,
+                        "en": "in January",
+                        "pt": "em janeiro (meses usam 'in')",
+                        "example": "Many people set new fitness goals in January.",
+                        "category": "point"
+            },
+            {
+                        "id": 179,
+                        "en": "in the 21st century",
+                        "pt": "no século XXI (séculos/décadas usam 'in')",
+                        "example": "Remote work transformed careers in the 21st century.",
+                        "category": "point"
+            },
+            {
+                        "id": 180,
+                        "en": "at present",
+                        "pt": "atualmente / no presente (formal)",
+                        "example": "At present, all morning slots are booked.",
+                        "category": "point"
+            },
+            {
+                        "id": 181,
+                        "en": "at (horas)",
+                        "pt": "às / em (horas exatas e momentos específicos)",
+                        "example": "Class starts at 8:30 AM.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 182,
+                        "en": "on (dias/datas)",
+                        "pt": "em / na / no (dias da semana e datas completas)",
+                        "example": "The exam is on October 16th.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 183,
+                        "en": "in (meses/anos)",
+                        "pt": "em (meses, anos, estações e partes do dia)",
+                        "example": "We moved to Tremembé in December 2026.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 184,
+                        "en": "by",
+                        "pt": "até (prazo limite)",
+                        "example": "Please submit the essay by Friday at 5 PM.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 185,
+                        "en": "until / till",
+                        "pt": "até (ação contínua até um ponto)",
+                        "example": "I'll wait here until you finish.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 186,
+                        "en": "during",
+                        "pt": "durante (+ substantivo)",
+                        "example": "Keep your phone on silent during the meeting.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 187,
+                        "en": "while",
+                        "pt": "enquanto (+ sujeito + verbo / -ing)",
+                        "example": "Listen to English podcasts while walking.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 188,
+                        "en": "since",
+                        "pt": "desde (ponto de início no passado)",
+                        "example": "I've been teaching English online since 2018.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 189,
+                        "en": "for",
+                        "pt": "por / durante (quantidade de tempo)",
+                        "example": "I've lived in this house for three months.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 190,
+                        "en": "ago",
+                        "pt": "atrás (sempre no fim da expressão de tempo)",
+                        "example": "We adopted the kittens seven months ago.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 191,
+                        "en": "before",
+                        "pt": "antes / antes de",
+                        "example": "Review your notes ten minutes before class.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 192,
+                        "en": "after",
+                        "pt": "depois / depois de",
+                        "example": "Let's grab coffee after the presentation.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 193,
+                        "en": "within",
+                        "pt": "dentro de (prazo máximo)",
+                        "example": "You'll receive a reply within 24 hours.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 194,
+                        "en": "between... and...",
+                        "pt": "entre... e...",
+                        "example": "Call me anytime between 2 PM and 5 PM.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 195,
+                        "en": "past (horas)",
+                        "pt": "passados de (horas: ten past five = 5:10)",
+                        "example": "It's already half past nine.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 196,
+                        "en": "to (horas)",
+                        "pt": "para as (horas: ten to six = 5:50)",
+                        "example": "It's a quarter to eight—time to leave.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 197,
+                        "en": "as of",
+                        "pt": "a partir de (data oficial)",
+                        "example": "As of Monday, the new schedule is live.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 198,
+                        "en": "prior to",
+                        "pt": "antes de (formal)",
+                        "example": "Check your connection prior to the interview.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 199,
+                        "en": "throughout (prep.)",
+                        "pt": "ao longo de / durante todo(a)",
+                        "example": "Stay hydrated throughout the day.",
+                        "category": "prepositions"
+            },
+            {
+                        "id": 200,
+                        "en": "pending",
+                        "pt": "enquanto aguarda / pendente de",
+                        "example": "The booking is held pending confirmation.",
+                        "category": "prepositions"
+            }
+];
 
-            // ========== DURAÇÃO (36-70) ==========
-            { id: 36, en: 'for a long time', pt: 'por muito tempo', category: 'duration', example: 'I have been here for a long time.' },
-            { id: 37, en: 'for a short time', pt: 'por pouco tempo', category: 'duration', example: 'I lived there for a short time.' },
-            { id: 38, en: 'for a while', pt: 'por um tempo', category: 'duration', example: 'I will stay for a while.' },
-            { id: 39, en: 'for a moment', pt: 'por um momento', category: 'duration', example: 'Wait for a moment.' },
-            { id: 40, en: 'for a second', pt: 'por um segundo', category: 'duration', example: 'Give me a second.' },
-            { id: 41, en: 'for a minute', pt: 'por um minuto', category: 'duration', example: 'Wait for a minute.' },
-            { id: 42, en: 'for an hour', pt: 'por uma hora', category: 'duration', example: 'I waited for an hour.' },
-            { id: 43, en: 'for a day', pt: 'por um dia', category: 'duration', example: 'I stayed there for a day.' },
-            { id: 44, en: 'for a week', pt: 'por uma semana', category: 'duration', example: 'I was on vacation for a week.' },
-            { id: 45, en: 'for a month', pt: 'por um mês', category: 'duration', example: 'I worked there for a month.' },
-            { id: 46, en: 'for a year', pt: 'por um ano', category: 'duration', example: 'I lived in London for a year.' },
-            { id: 47, en: 'for hours', pt: 'por horas', category: 'duration', example: 'I waited for hours.' },
-            { id: 48, en: 'for days', pt: 'por dias', category: 'duration', example: 'It rained for days.' },
-            { id: 49, en: 'for weeks', pt: 'por semanas', category: 'duration', example: 'I was sick for weeks.' },
-            { id: 50, en: 'for months', pt: 'por meses', category: 'duration', example: 'He studied for months.' },
-            { id: 51, en: 'for years', pt: 'por anos', category: 'duration', example: 'I have been teaching for years.' },
-            { id: 52, en: 'since', pt: 'desde', category: 'duration', example: 'I have been here since 2019.' },
-            { id: 53, en: 'since then', pt: 'desde então', category: 'duration', example: 'I have changed since then.' },
-            { id: 54, en: 'ever since', pt: 'desde que', category: 'duration', example: 'I have been happy ever since.' },
-            { id: 55, en: 'from...to...', pt: 'de...até...', category: 'duration', example: 'I work from 9 to 5.' },
-            { id: 56, en: 'from...until...', pt: 'de...até...', category: 'duration', example: 'I will stay from Monday until Friday.' },
-            { id: 57, en: 'up to', pt: 'até', category: 'duration', example: 'I can stay up to 10 days.' },
-            { id: 58, en: 'until', pt: 'até', category: 'duration', example: 'I will wait until you come.' },
-            { id: 59, en: 'till', pt: 'até', category: 'duration', example: 'I will work till 6 PM.' },
-            { id: 60, en: 'through', pt: 'através de', category: 'duration', example: 'I studied through the night.' },
-            { id: 61, en: 'throughout', pt: 'durante todo', category: 'duration', example: 'I worked throughout the day.' },
-            { id: 62, en: 'during', pt: 'durante', category: 'duration', example: 'I slept during the movie.' },
-            { id: 63, en: 'over', pt: 'durante', category: 'duration', example: 'I will think about it over the weekend.' },
-            { id: 64, en: 'overnight', pt: 'durante a noite', category: 'duration', example: 'I stayed overnight.' },
-            { id: 65, en: 'all day', pt: 'o dia todo', category: 'duration', example: 'I worked all day.' },
-            { id: 66, en: 'all night', pt: 'a noite toda', category: 'duration', example: 'I studied all night.' },
-            { id: 67, en: 'all week', pt: 'a semana toda', category: 'duration', example: 'I was sick all week.' },
-            { id: 68, en: 'all month', pt: 'o mês todo', category: 'duration', example: 'It rained all month.' },
-            { id: 69, en: 'all year', pt: 'o ano todo', category: 'duration', example: 'I worked hard all year.' },
-            { id: 70, en: 'all my life', pt: 'toda a minha vida', category: 'duration', example: 'I have lived here all my life.' },
+        const categoryLabels = {
+            "general": "Geral",
+            "duration": "Duração",
+            "frequency": "Frequência",
+            "sequence": "Sequência",
+            "point": "Ponto no Tempo",
+            "prepositions": "Preposições"
+        };
 
-            // ========== FREQUÊNCIA (71-115) ==========
-            { id: 71, en: 'always', pt: 'sempre', category: 'frequency', example: 'I always wake up early.' },
-            { id: 72, en: 'usually', pt: 'geralmente', category: 'frequency', example: 'I usually have coffee in the morning.' },
-            { id: 73, en: 'normally', pt: 'normalmente', category: 'frequency', example: 'I normally go to work by bus.' },
-            { id: 74, en: 'generally', pt: 'geralmente', category: 'frequency', example: 'I generally arrive on time.' },
-            { id: 75, en: 'frequently', pt: 'frequentemente', category: 'frequency', example: 'I frequently visit my grandmother.' },
-            { id: 76, en: 'often', pt: 'frequentemente', category: 'frequency', example: 'I often go to the gym.' },
-            { id: 77, en: 'sometimes', pt: 'às vezes', category: 'frequency', example: 'I sometimes eat pizza.' },
-            { id: 78, en: 'occasionally', pt: 'ocasionalmente', category: 'frequency', example: 'I occasionally travel to Brazil.' },
-            { id: 79, en: 'rarely', pt: 'raramente', category: 'frequency', example: 'I rarely eat fast food.' },
-            { id: 80, en: 'seldom', pt: 'raramente', category: 'frequency', example: 'I seldom go to the movies.' },
-            { id: 81, en: 'hardly ever', pt: 'quase nunca', category: 'frequency', example: 'I hardly ever drink coffee.' },
-            { id: 82, en: 'never', pt: 'nunca', category: 'frequency', example: 'I never eat meat.' },
-            { id: 83, en: 'every day', pt: 'todos os dias', category: 'frequency', example: 'I exercise every day.' },
-            { id: 84, en: 'every week', pt: 'toda semana', category: 'frequency', example: 'I have a meeting every week.' },
-            { id: 85, en: 'every month', pt: 'todo mês', category: 'frequency', example: 'I pay my bills every month.' },
-            { id: 86, en: 'every year', pt: 'todo ano', category: 'frequency', example: 'We travel every year.' },
-            { id: 87, en: 'every weekend', pt: 'todo fim de semana', category: 'frequency', example: 'I go to the beach every weekend.' },
-            { id: 88, en: 'every morning', pt: 'toda manhã', category: 'frequency', example: 'I drink coffee every morning.' },
-            { id: 89, en: 'every afternoon', pt: 'toda tarde', category: 'frequency', example: 'I take a walk every afternoon.' },
-            { id: 90, en: 'every evening', pt: 'toda noite', category: 'frequency', example: 'I watch TV every evening.' },
-            { id: 91, en: 'once a day', pt: 'uma vez por dia', category: 'frequency', example: 'I take this medicine once a day.' },
-            { id: 92, en: 'once a week', pt: 'uma vez por semana', category: 'frequency', example: 'I go to the gym once a week.' },
-            { id: 93, en: 'once a month', pt: 'uma vez por mês', category: 'frequency', example: 'I visit my parents once a month.' },
-            { id: 94, en: 'once a year', pt: 'uma vez por ano', category: 'frequency', example: 'I go to the beach once a year.' },
-            { id: 95, en: 'twice a day', pt: 'duas vezes por dia', category: 'frequency', example: 'I brush my teeth twice a day.' },
-            { id: 96, en: 'twice a week', pt: 'duas vezes por semana', category: 'frequency', example: 'I have piano lessons twice a week.' },
-            { id: 97, en: 'twice a month', pt: 'duas vezes por mês', category: 'frequency', example: 'I get paid twice a month.' },
-            { id: 98, en: 'twice a year', pt: 'duas vezes por ano', category: 'frequency', example: 'I travel twice a year.' },
-            { id: 99, en: 'three times a day', pt: 'três vezes por dia', category: 'frequency', example: 'I eat three times a day.' },
-            { id: 100, en: 'three times a week', pt: 'três vezes por semana', category: 'frequency', example: 'I exercise three times a week.' },
-            { id: 101, en: 'daily', pt: 'diariamente', category: 'frequency', example: 'I do daily exercises.' },
-            { id: 102, en: 'weekly', pt: 'semanalmente', category: 'frequency', example: 'I have a weekly meeting.' },
-            { id: 103, en: 'monthly', pt: 'mensalmente', category: 'frequency', example: 'I receive a monthly salary.' },
-            { id: 104, en: 'yearly', pt: 'anualmente', category: 'frequency', example: 'We have a yearly review.' },
-            { id: 105, en: 'on weekdays', pt: 'nos dias de semana', category: 'frequency', example: 'I work on weekdays.' },
-            { id: 106, en: 'on weekends', pt: 'nos fins de semana', category: 'frequency', example: 'I relax on weekends.' },
-            { id: 107, en: 'on Mondays', pt: 'às segundas-feiras', category: 'frequency', example: 'I have a class on Mondays.' },
-            { id: 108, en: 'on Tuesday mornings', pt: 'às terças-feiras de manhã', category: 'frequency', example: 'I have a meeting on Tuesday mornings.' },
-            { id: 109, en: 'in the morning', pt: 'de manhã', category: 'frequency', example: 'I study in the morning.' },
-            { id: 110, en: 'in the afternoon', pt: 'à tarde', category: 'frequency', example: 'I work in the afternoon.' },
-            { id: 111, en: 'in the evening', pt: 'à noite', category: 'frequency', example: 'I relax in the evening.' },
-            { id: 112, en: 'at night', pt: 'à noite', category: 'frequency', example: 'I sleep at night.' },
-            { id: 113, en: 'at noon', pt: 'ao meio-dia', category: 'frequency', example: 'I have lunch at noon.' },
-            { id: 114, en: 'at midnight', pt: 'à meia-noite', category: 'frequency', example: 'I go to bed at midnight.' },
-            { id: 115, en: 'at dawn', pt: 'ao amanhecer', category: 'frequency', example: 'I wake up at dawn.' },
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
 
-            // ========== SEQUÊNCIA (116-150) ==========
-            { id: 116, en: 'first', pt: 'primeiro', category: 'sequence', example: 'First, I woke up.' },
-            { id: 117, en: 'firstly', pt: 'primeiramente', category: 'sequence', example: 'Firstly, I want to thank everyone.' },
-            { id: 118, en: 'second', pt: 'segundo', category: 'sequence', example: 'Second, I had breakfast.' },
-            { id: 119, en: 'secondly', pt: 'em segundo lugar', category: 'sequence', example: 'Secondly, we need a plan.' },
-            { id: 120, en: 'third', pt: 'terceiro', category: 'sequence', example: 'Third, I went to work.' },
-            { id: 121, en: 'thirdly', pt: 'em terceiro lugar', category: 'sequence', example: 'Thirdly, we need more people.' },
-            { id: 122, en: 'next', pt: 'próximo', category: 'sequence', example: 'Next, I took a shower.' },
-            { id: 123, en: 'then', pt: 'então', category: 'sequence', example: 'I woke up. Then, I had breakfast.' },
-            { id: 124, en: 'after that', pt: 'depois disso', category: 'sequence', example: 'I studied. After that, I went to bed.' },
-            { id: 125, en: 'afterwards', pt: 'depois', category: 'sequence', example: 'We had dinner. Afterwards, we watched TV.' },
-            { id: 126, en: 'later on', pt: 'mais tarde', category: 'sequence', example: 'I will talk to you later on.' },
-            { id: 127, en: 'soon after', pt: 'logo depois', category: 'sequence', example: 'He arrived soon after I left.' },
-            { id: 128, en: 'shortly after', pt: 'pouco depois', category: 'sequence', example: 'Shortly after, she called me.' },
-            { id: 129, en: 'before that', pt: 'antes disso', category: 'sequence', example: 'I had studied before that.' },
-            { id: 130, en: 'previously', pt: 'anteriormente', category: 'sequence', example: 'Previously, I lived in Brazil.' },
-            { id: 131, en: 'previously', pt: 'anteriormente', category: 'sequence', example: 'I had seen that movie previously.' },
-            { id: 132, en: 'finally', pt: 'finalmente', category: 'sequence', example: 'Finally, I went to bed.' },
-            { id: 133, en: 'lastly', pt: 'por último', category: 'sequence', example: 'Lastly, I want to say thank you.' },
-            { id: 134, en: 'eventually', pt: 'eventualmente', category: 'sequence', example: 'Eventually, we arrived.' },
-            { id: 135, en: 'ultimately', pt: 'em última análise', category: 'sequence', example: 'Ultimately, it was my decision.' },
-            { id: 136, en: 'meanwhile', pt: 'enquanto isso', category: 'sequence', example: 'I worked. Meanwhile, she slept.' },
-            { id: 137, en: 'in the meantime', pt: 'no entretanto', category: 'sequence', example: 'I will wait in the meantime.' },
-            { id: 138, en: 'at the same time', pt: 'ao mesmo tempo', category: 'sequence', example: 'They arrived at the same time.' },
-            { id: 139, en: 'simultaneously', pt: 'simultaneamente', category: 'sequence', example: 'The two events happened simultaneously.' },
-            { id: 140, en: 'subsequently', pt: 'subsequentemente', category: 'sequence', example: 'He left, and subsequently, she arrived.' },
-            { id: 141, en: 'consequently', pt: 'consequentemente', category: 'sequence', example: 'It rained; consequently, we stayed home.' },
-            { id: 142, en: 'therefore', pt: 'portanto', category: 'sequence', example: 'I was tired; therefore, I went to bed.' },
-            { id: 143, en: 'thus', pt: 'assim', category: 'sequence', example: 'I studied hard; thus, I passed.' },
-            { id: 144, en: 'hence', pt: 'daí', category: 'sequence', example: 'It was late; hence, I left.' },
-            { id: 145, en: 'in the end', pt: 'no final', category: 'sequence', example: 'In the end, we decided to go.' },
-            { id: 146, en: 'at the end', pt: 'no fim', category: 'sequence', example: 'I went to bed at the end of the night.' },
-            { id: 147, en: 'by the time', pt: 'quando', category: 'sequence', example: 'By the time I arrived, she had left.' },
-            { id: 148, en: 'by then', pt: 'nesse momento', category: 'sequence', example: 'I will be ready by then.' },
-            { id: 149, en: 'from then on', pt: 'desde então', category: 'sequence', example: 'From then on, everything changed.' },
-            { id: 150, en: 'thereafter', pt: 'depois disso', category: 'sequence', example: 'We went home; thereafter, we slept.' },
-
-            // ========== PONTO NO TEMPO (151-180) ==========
-            { id: 151, en: 'at 5 o\'clock', pt: 'às 5 horas', category: 'point', example: 'I wake up at 5 o\'clock.' },
-            { id: 152, en: 'at 8 AM', pt: 'às 8 da manhã', category: 'point', example: 'The meeting starts at 8 AM.' },
-            { id: 153, en: 'at 3 PM', pt: 'às 3 da tarde', category: 'point', example: 'I have a class at 3 PM.' },
-            { id: 154, en: 'at 10:30', pt: 'às 10:30', category: 'point', example: 'I will call you at 10:30.' },
-            { id: 155, en: 'at noon', pt: 'ao meio-dia', category: 'point', example: 'I have lunch at noon.' },
-            { id: 156, en: 'at midnight', pt: 'à meia-noite', category: 'point', example: 'I go to bed at midnight.' },
-            { id: 157, en: 'at dawn', pt: 'ao amanhecer', category: 'point', example: 'I wake up at dawn.' },
-            { id: 158, en: 'at sunrise', pt: 'ao nascer do sol', category: 'point', example: 'I run at sunrise.' },
-            { id: 159, en: 'at sunset', pt: 'ao pôr do sol', category: 'point', example: 'We walked at sunset.' },
-            { id: 160, en: 'at the moment', pt: 'no momento', category: 'point', example: 'I am busy at the moment.' },
-            { id: 161, en: 'at this time', pt: 'neste momento', category: 'point', example: 'I am working at this time.' },
-            { id: 162, en: 'at that time', pt: 'naquele momento', category: 'point', example: 'I was sleeping at that time.' },
-            { id: 163, en: 'at the beginning', pt: 'no começo', category: 'point', example: 'At the beginning, I was nervous.' },
-            { id: 164, en: 'at the start', pt: 'no início', category: 'point', example: 'At the start, everything was fine.' },
-            { id: 165, en: 'at the end', pt: 'no fim', category: 'point', example: 'At the end, we were tired.' },
-            { id: 166, en: 'at the finish', pt: 'no final', category: 'point', example: 'At the finish, we celebrated.' },
-            { id: 167, en: 'on Monday', pt: 'na segunda-feira', category: 'point', example: 'I have a meeting on Monday.' },
-            { id: 168, en: 'on Tuesday', pt: 'na terça-feira', category: 'point', example: 'I will call you on Tuesday.' },
-            { id: 169, en: 'on Wednesday', pt: 'na quarta-feira', category: 'point', example: 'We have a test on Wednesday.' },
-            { id: 170, en: 'on Thursday', pt: 'na quinta-feira', category: 'point', example: 'I travel on Thursday.' },
-            { id: 171, en: 'on Friday', pt: 'na sexta-feira', category: 'point', example: 'I will see you on Friday.' },
-            { id: 172, en: 'on Saturday', pt: 'no sábado', category: 'point', example: 'I go to the gym on Saturday.' },
-            { id: 173, en: 'on Sunday', pt: 'no domingo', category: 'point', example: 'I rest on Sunday.' },
-            { id: 174, en: 'in January', pt: 'em janeiro', category: 'point', example: 'I will travel in January.' },
-            { id: 175, en: 'in February', pt: 'em fevereiro', category: 'point', example: 'She was born in February.' },
-            { id: 176, en: 'in March', pt: 'em março', category: 'point', example: 'We have a holiday in March.' },
-            { id: 177, en: 'in April', pt: 'em abril', category: 'point', example: 'I will finish in April.' },
-            { id: 178, en: 'in May', pt: 'em maio', category: 'point', example: 'I will start in May.' },
-            { id: 179, en: 'in June', pt: 'em junho', category: 'point', example: 'Summer starts in June.' },
-            { id: 180, en: 'in July', pt: 'em julho', category: 'point', example: 'I will travel in July.' },
-            { id: 181, en: 'in August', pt: 'em agosto', category: 'point', example: 'My birthday is in August.' },
-            { id: 182, en: 'in September', pt: 'em setembro', category: 'point', example: 'School starts in September.' },
-            { id: 183, en: 'in October', pt: 'em outubro', category: 'point', example: 'We have a holiday in October.' },
-            { id: 184, en: 'in November', pt: 'em novembro', category: 'point', example: 'I will finish in November.' },
-            { id: 185, en: 'in December', pt: 'em dezembro', category: 'point', example: 'Christmas is in December.' },
-            { id: 186, en: 'in the morning', pt: 'de manhã', category: 'point', example: 'I work in the morning.' },
-            { id: 187, en: 'in the afternoon', pt: 'à tarde', category: 'point', example: 'I rest in the afternoon.' },
-            { id: 188, en: 'in the evening', pt: 'à noite', category: 'point', example: 'I relax in the evening.' },
-            { id: 189, en: 'at night', pt: 'à noite', category: 'point', example: 'I sleep at night.' },
-            { id: 190, en: 'in summer', pt: 'no verão', category: 'point', example: 'I travel in summer.' },
-
-            // ========== PREPOSIÇÕES DE TEMPO (191-200) ==========
-            { id: 191, en: 'at', pt: 'em/às (horas específicas)', category: 'prepositions', example: 'I wake up at 7 AM.' },
-            { id: 192, en: 'in', pt: 'em (meses, anos, partes do dia)', category: 'prepositions', example: 'I work in the morning.' },
-            { id: 193, en: 'on', pt: 'em (dias da semana, datas)', category: 'prepositions', example: 'I work on Monday.' },
-            { id: 194, en: 'by', pt: 'até', category: 'prepositions', example: 'I will be there by 5 PM.' },
-            { id: 195, en: 'until', pt: 'até', category: 'prepositions', example: 'I will stay until 6 PM.' },
-            { id: 196, en: 'during', pt: 'durante', category: 'prepositions', example: 'I slept during the movie.' },
-            { id: 197, en: 'since', pt: 'desde', category: 'prepositions', example: 'I have been here since Monday.' },
-            { id: 198, en: 'for', pt: 'por (duração)', category: 'prepositions', example: 'I have been here for 3 years.' },
-            { id: 199, en: 'from', pt: 'de (início)', category: 'prepositions', example: 'I work from 9 to 5.' },
-            { id: 200, en: 'to', pt: 'até (fim)', category: 'prepositions', example: 'I work from 9 to 5.' }
-        ];
-
-        // ============================================================
-        // LÓGICA DE RENDERIZAÇÃO
-        // ============================================================
-
-        let currentFilter = 'all';
-        let currentSearch = '';
-
-        function getCategoryBadge(category) {
-            const map = {
-                'general': 'general',
-                'duration': 'duration',
-                'frequency': 'frequency',
-                'sequence': 'sequence',
-                'point': 'point',
-                'prepositions': 'prepositions'
-            };
-            const labels = {
-                'general': 'Geral',
-                'duration': 'Duração',
-                'frequency': 'Frequência',
-                'sequence': 'Sequência',
-                'point': 'Ponto no Tempo',
-                'prepositions': 'Preposições'
-            };
-            return `<span class="category-badge ${map[category] || 'general'}">${labels[category] || 'Geral'}</span>`;
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catGeneral").textContent = list.filter(i => i.category === "general").length;
+            document.getElementById("catDuration").textContent = list.filter(i => i.category === "duration").length;
+            document.getElementById("catFrequency").textContent = list.filter(i => i.category === "frequency").length;
+            document.getElementById("catSequence").textContent = list.filter(i => i.category === "sequence").length;
+            document.getElementById("catPoint").textContent = list.filter(i => i.category === "point").length;
+            document.getElementById("catPrep").textContent = list.filter(i => i.category === "prepositions").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${timeExpressions.length} expressões`;
         }
 
-        function renderTable(filteredExpressions) {
-            const tbody = document.getElementById('timeTable');
-            tbody.innerHTML = '';
-            if (filteredExpressions.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:#7f8c8d;">Nenhuma expressão encontrada.</td></tr>';
+        function renderTable() {
+            let filtered = timeExpressions.filter(item => {
+                const catMatch = activeCat === "all" || item.category === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.en} ${item.pt} ${item.example}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Nenhuma expressão encontrada para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
                 return;
             }
-            filteredExpressions.forEach(exp => {
-                const tr = document.createElement('tr');
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
                 tr.innerHTML = `
-                    <td>${exp.id}</td>
-                    <td class="expression-en">${exp.en}</td>
-                    <td class="expression-pt">${exp.pt}</td>
-                    <td class="example-text">${exp.example}</td>
-                    <td>${getCategoryBadge(exp.category)}</td>
+                    <td class="col-id">${item.id}</td>
+                    <td class="word-en">${item.en}</td>
+                    <td class="word-pt">${item.pt}</td>
+                    <td class="example-cell">${item.example}</td>
+                    <td><span class="cat-tag cat-${item.category}">${categoryLabels[item.category]}</span></td>
                 `;
-                tbody.appendChild(tr);
+                fragment.appendChild(tr);
             });
-            updateStats(filteredExpressions);
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
         }
 
-        function updateStats(expressionsList) {
-            const general = expressionsList.filter(e => e.category === 'general').length;
-            const duration = expressionsList.filter(e => e.category === 'duration').length;
-            const frequency = expressionsList.filter(e => e.category === 'frequency').length;
-            
-            document.getElementById('generalCount').textContent = general;
-            document.getElementById('durationCount').textContent = duration;
-            document.getElementById('frequencyCount').textContent = frequency;
-        }
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
 
-        // ============================================================
-        // FILTROS
-        // ============================================================
-
-        function filterCategory(category) {
-            currentFilter = category;
-            document.querySelectorAll('.category-filter button').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            const buttons = document.querySelectorAll('.category-filter button');
-            const index = ['all', 'general', 'duration', 'frequency', 'sequence', 'point', 'prepositions'].indexOf(category);
-            if (buttons[index]) buttons[index].classList.add('active');
-            applyFilters();
-        }
-
-        function resetFilter() {
-            currentFilter = 'all';
-            document.getElementById('searchInput').value = '';
-            currentSearch = '';
-            document.querySelectorAll('.category-filter button').forEach(btn => btn.classList.remove('active'));
-            document.querySelector('.category-filter .btn-all').classList.add('active');
-            applyFilters();
-        }
-
-        function searchExpression() {
-            const input = document.getElementById('searchInput');
-            currentSearch = input.value.toLowerCase().trim();
-            applyFilters();
-        }
-
-        function applyFilters() {
-            let filtered = [...timeExpressions];
-
-            if (currentFilter !== 'all') {
-                filtered = filtered.filter(e => e.category === currentFilter);
-            }
-
-            if (currentSearch) {
-                filtered = filtered.filter(e => 
-                    e.en.toLowerCase().includes(currentSearch) ||
-                    e.pt.toLowerCase().includes(currentSearch)
-                );
-            }
-
-            renderTable(filtered);
-        }
-
-        // ============================================================
-        // ORDENAÇÃO
-        // ============================================================
-
-        document.querySelectorAll('thead th').forEach((th, index) => {
-            if (index === 0) return;
-            th.addEventListener('click', () => {
-                const tbody = document.getElementById('timeTable');
-                const rows = Array.from(tbody.querySelectorAll('tr'));
-                if (rows.length === 1 && rows[0].querySelector('td[colspan]')) return;
-                
-                const direction = th.dataset.direction === 'asc' ? 'desc' : 'asc';
-                th.dataset.direction = direction;
-
-                rows.sort((a, b) => {
-                    const aText = a.children[index].textContent.trim().toLowerCase();
-                    const bText = b.children[index].textContent.trim().toLowerCase();
-                    if (aText < bText) return direction === 'asc' ? -1 : 1;
-                    if (aText > bText) return direction === 'asc' ? 1 : -1;
-                    return 0;
-                });
-
-                rows.forEach(row => tbody.appendChild(row));
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
             });
         });
 
-        // ============================================================
-        // INICIALIZAÇÃO
-        // ============================================================
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
 
-        renderTable(timeExpressions);
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
-            document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
-            if (theme !== 'light') {
-                document.body.classList.add(theme + '-mode');
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
             }
-            
-            // Salva a escolha do aluno no navegador
-            localStorage.setItem('preferredEnglishTheme', theme);
+            localStorage.setItem("preferredEnglishTheme", theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
-            document.getElementById('themeSelect').value = savedTheme;
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
             changeTheme(savedTheme);
+            renderTable();
         });
     </script>
 </body>

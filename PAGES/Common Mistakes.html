@@ -3,739 +3,1392 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 Common Mistakes - Erros Comuns em Inglês</title>
+    <title>Common Mistakes · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f4f8;
-            padding: 20px;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        .container {
-            max-width: 1200px;
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-            font-size: 1.1em;
-        }
-        
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin: 20px 0 30px;
-        }
-        .stat-card {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .stat-card .number {
-            font-size: 2em;
-            font-weight: 700;
-        }
-        .stat-card .label {
-            color: #7f8c8d;
-            font-size: 0.9em;
-        }
-        .stat-card .number.purple { color: #8e44ad; }
-        .stat-card .number.blue { color: #2980b9; }
-        .stat-card .number.green { color: #27ae60; }
-        .stat-card .number.red { color: #e74c3c; }
-
-        .search-box {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-        .search-box input {
-            padding: 12px 20px;
-            width: 100%;
-            max-width: 500px;
-            border: 2px solid #ddd;
-            border-radius: 25px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-        .search-box input:focus {
-            outline: none;
-            border-color: #3498db;
         }
 
-        .category-filter {
+        .topbar {
             display: flex;
-            justify-content: center;
-            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
         }
-        .category-filter button {
-            padding: 8px 20px;
-            border: none;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            background: #ecf0f1;
-            color: #2c3e50;
-        }
-        .category-filter button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-        }
-        .category-filter button.active {
-            background: #3498db;
-            color: white;
-        }
-        .category-filter button.btn-all { background: #3498db; color: white; }
-        .category-filter button.btn-all:hover { background: #2980b9; }
 
-        .legend {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 10px;
-        }
-        .legend-item {
-            display: flex;
+        .btn-top {
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
             font-size: 14px;
-        }
-        .legend-item .color-box {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-        }
-        .legend-item .color-box.grammar { background: #e74c3c; }
-        .legend-item .color-box.vocabulary { background: #3498db; }
-        .legend-item .color-box.preposition { background: #2ecc71; }
-        .legend-item .color-box.pronunciation { background: #f39c12; }
-        .legend-item .color-box.false { background: #8e44ad; }
-
-        .table-wrapper {
-            overflow-x: auto;
+            padding: 9px 15px;
             border-radius: 10px;
-            border: 1px solid #ecf0f1;
-            max-height: 600px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 740px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-coral { background-color: var(--coral); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 440px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
             overflow-y: auto;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 13px;
+            background-color: var(--surface);
+            min-width: 800px;
         }
+
         thead {
-            background: #2c3e50;
-            color: white;
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 5;
         }
-        thead th {
-            padding: 12px 10px;
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
             text-align: left;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             cursor: pointer;
             user-select: none;
             white-space: nowrap;
         }
-        thead th:hover {
-            background: #34495e;
-        }
-        thead th:nth-child(1) { width: 5%; }
-        thead th:nth-child(2) { width: 25%; }
-        thead th:nth-child(3) { width: 25%; }
-        thead th:nth-child(4) { width: 30%; }
-        thead th:nth-child(5) { width: 15%; }
 
-        tbody tr {
-            border-bottom: 1px solid #ecf0f1;
-            transition: background 0.2s;
+        th:hover {
+            background-color: #27272A;
         }
-        tbody tr:hover {
-            background: #f8f9fa;
-        }
-        tbody td {
-            padding: 10px 10px;
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
             vertical-align: middle;
         }
-        tbody td:first-child {
-            font-weight: 600;
-            color: #7f8c8d;
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
         }
-        .mistake {
-            color: #e74c3c;
-            font-weight: 600;
-            text-decoration: line-through;
-            font-style: italic;
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 48px;
         }
-        .correction {
-            color: #27ae60;
-            font-weight: 600;
-        }
-        .explanation {
-            color: #666;
-            font-size: 0.9em;
-        }
-        .example-text {
-            color: #2c3e50;
-            font-style: italic;
-            font-size: 0.9em;
-        }
-        .category-badge {
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: 10px;
+
+        .mistake-wrong {
+            color: #DC2626;
             font-weight: 700;
+            text-decoration: line-through;
+        }
+
+        .mistake-arrow {
+            font-weight: 800;
+            margin: 0 4px;
+        }
+
+        .mistake-right {
+            color: #059669;
+            font-weight: 800;
+        }
+
+        .col-exp {
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
             text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
             white-space: nowrap;
         }
-        .category-badge.grammar { background: #f8d7da; color: #721c24; }
-        .category-badge.vocabulary { background: #cce5ff; color: #004085; }
-        .category-badge.preposition { background: #d4edda; color: #155724; }
-        .category-badge.pronunciation { background: #fff3cd; color: #856404; }
-        .category-badge.false { background: #e8d5f5; color: #6c3483; }
 
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            color: #7f8c8d;
-            font-size: 0.9em;
+        .cat-grammar { background-color: var(--pink-bg); }
+        .cat-vocabulary { background-color: var(--blue-bg); }
+        .cat-preposition { background-color: var(--green-bg); }
+        .cat-pronunciation { background-color: var(--orange-bg); }
+        .cat-false { background-color: var(--purple-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
         }
-        .loading {
+
+        .empty-row {
             text-align: center;
-            padding: 40px;
-            font-size: 1.2em;
-            color: #7f8c8d;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .mistake-wrong { color: #991B1B; }
+        body.reading-mode .mistake-right { color: #166534; }
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .col-id { color: #A1A1AA; }
+        body.dark-mode .mistake-wrong { color: #FCA5A5; }
+        body.dark-mode .mistake-right { color: #6EE7B7; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag { box-shadow: none; }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
         }
 
         @media (max-width: 768px) {
-            .container { padding: 15px; }
-            h1 { font-size: 1.8em; }
-            table { font-size: 11px; }
-            thead th, tbody td { padding: 6px 5px; }
-            .category-badge { font-size: 8px; padding: 2px 6px; }
-            .stats { grid-template-columns: repeat(2, 1fr); }
-            .category-filter button { padding: 6px 12px; font-size: 11px; }
-            thead th:nth-child(4) { display: none; }
-            tbody td:nth-child(4) { display: none; }
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        @media (max-width: 480px) {
-            table { font-size: 9px; }
-            thead th, tbody td { padding: 4px 3px; }
-            .legend { gap: 10px; font-size: 11px; }
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        /* Fundos Principais (Ecrã e Secções Maiores) */
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        /* Caixas Internas, Cartões, Listas e Destaques */
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        /* Títulos, Nomes em Destaque e Textos Escuros Antigos */
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        /* Textos Secundários, Traduções e Contextos */
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        /* Campos de Preenchimento, Pesquisa e Botões de Filtro */
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* Tabelas */
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* Destaques de Cor Suave (Highlights) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        
-        /* Rodapé */
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>⚠️ Common Mistakes</h1>
-        <p class="subtitle">Os erros mais comuns de brasileiros ao falar inglês</p>
 
-        <div class="stats">
-            <div class="stat-card">
-                <div class="number purple">80</div>
-                <div class="label">Total de erros</div>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>Common Mistakes</h1>
+            <p class="subtitle">80 armadilhas clássicas de gramática, vocabulário, preposições, pronúncia e falsos cognatos para quem fala português.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                Por que tantos erros vêm da tradução literal?
+            </h2>
+            <p>Expressões como <span class="highlight">I am agree</span>, <span class="highlight">married with</span>, <span class="highlight">have a doubt</span> e <span class="highlight">actual</span> costumam nascer de um reflexo direto do português. Corrigir esses pontos de alta frequência deixa sua comunicação muito mais natural e segura.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">80</div>
+                <div class="stat-label">Exibidos</div>
             </div>
-            <div class="stat-card">
-                <div class="number red" id="grammarCount">0</div>
-                <div class="label">Gramática</div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catGrammar">0</div>
+                <div class="stat-label">Gramática</div>
             </div>
-            <div class="stat-card">
-                <div class="number blue" id="vocabularyCount">0</div>
-                <div class="label">Vocabulário</div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catVocabulary">0</div>
+                <div class="stat-label">Vocabulário</div>
             </div>
-            <div class="stat-card">
-                <div class="number green" id="prepositionCount">0</div>
-                <div class="label">Preposições</div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catPreposition">0</div>
+                <div class="stat-label">Preposições</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catPronunciation">0</div>
+                <div class="stat-label">Pronúncia</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catFalse">0</div>
+                <div class="stat-label">Falsos Cognatos</div>
             </div>
         </div>
 
-        <div class="legend">
-            <div class="legend-item"><div class="color-box grammar"></div> Gramática</div>
-            <div class="legend-item"><div class="color-box vocabulary"></div> Vocabulário</div>
-            <div class="legend-item"><div class="color-box preposition"></div> Preposições</div>
-            <div class="legend-item"><div class="color-box pronunciation"></div> Pronúncia</div>
-            <div class="legend-item"><div class="color-box false"></div> Falsos Cognatos</div>
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar erro, correção ou explicação (ex.: agree, actual, married)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (80)</button>
+                <button class="filter-btn" data-cat="grammar">Gramática</button>
+                <button class="filter-btn" data-cat="vocabulary">Vocabulário</button>
+                <button class="filter-btn" data-cat="preposition">Preposições</button>
+                <button class="filter-btn" data-cat="pronunciation">Pronúncia</button>
+                <button class="filter-btn" data-cat="false">Falsos Cognatos</button>
+            </div>
         </div>
 
-        <div class="category-filter">
-            <button class="btn-all active" onclick="filterCategory('all')">📋 Todos</button>
-            <button onclick="filterCategory('grammar')">📝 Gramática</button>
-            <button onclick="filterCategory('vocabulary')">📚 Vocabulário</button>
-            <button onclick="filterCategory('preposition')">📍 Preposições</button>
-            <button onclick="filterCategory('pronunciation')">🔊 Pronúncia</button>
-            <button onclick="filterCategory('false')">⚠️ Falsos Cognatos</button>
-            <button onclick="resetFilter()">🔄 Resetar</button>
-        </div>
-
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="🔍 Buscar erro..." onkeyup="searchMistake()">
-        </div>
-
-        <div class="table-wrapper">
+        <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>#</th>
-                        <th>Errado → Correto</th>
-                        <th>Explicação</th>
+                        <th data-sort="id">#</th>
+                        <th data-sort="wrong">Errado &rarr; Correto <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="explanation">Explicação <i class="fa-solid fa-sort"></i></th>
                         <th>Exemplo</th>
-                        <th>Categoria</th>
+                        <th data-sort="category">Categoria <i class="fa-solid fa-sort"></i></th>
                     </tr>
                 </thead>
-                <tbody id="mistakeTable">
-                    <tr><td colspan="5" class="loading">Carregando erros comuns...</td></tr>
-                </tbody>
+                <tbody id="tableBody"></tbody>
             </table>
         </div>
 
-        <div class="footer">
-            <p style="margin-bottom: 10px;">💡 Clique no cabeçalho para ordenar • Use a busca para encontrar itens específicos</p>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 80 de 80 erros comuns</span>
         </div>
-    </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
-        // ============================================================
-        // COMMON MISTAKES
-        // ============================================================
         const mistakes = [
-            // ========== GRAMÁTICA (1-25) ==========
-            { id: 1, wrong: 'I am agree', correct: 'I agree', explanation: '"Agree" é verbo, não adjetivo. Não use "am" com "agree".', example: '❌ I am agree with you. ✅ I agree with you.', category: 'grammar' },
-            { id: 2, wrong: 'I am married with', correct: 'I am married to', explanation: 'Em inglês, casado com = married TO, não "with".', example: '❌ She is married with John. ✅ She is married to John.', category: 'grammar' },
-            { id: 3, wrong: 'I have 25 years old', correct: 'I am 25 years old', explanation: 'Em inglês, usamos "to be" para idade, não "to have".', example: '❌ I have 25 years old. ✅ I am 25 years old.', category: 'grammar' },
-            { id: 4, wrong: 'I am liking', correct: 'I like', explanation: '"Like" é verbo de estado, não usa Present Continuous.', example: '❌ I am liking this book. ✅ I like this book.', category: 'grammar' },
-            { id: 5, wrong: 'I need go', correct: 'I need to go', explanation: 'Após "need", use "to" + verbo base.', example: '❌ I need go now. ✅ I need to go now.', category: 'grammar' },
-            { id: 6, wrong: 'I want study', correct: 'I want to study', explanation: 'Após "want", use "to" + verbo base.', example: '❌ I want study English. ✅ I want to study English.', category: 'grammar' },
-            { id: 7, wrong: 'I go to the home', correct: 'I go home', explanation: '"Home" não usa preposição. Também: "at home", "go home".', example: '❌ I go to home. ✅ I go home.', category: 'grammar' },
-            { id: 8, wrong: 'I have a headache', correct: 'I have a headache', explanation: 'Esta está correta! (Não confundir com "I am headache")', example: '❌ I am headache. ✅ I have a headache.', category: 'grammar' },
-            { id: 9, wrong: 'I don\'t know what is it', correct: 'I don\'t know what it is', explanation: 'Em perguntas indiretas, a ordem é sujeito + verbo.', example: '❌ I don\'t know what is it. ✅ I don\'t know what it is.', category: 'grammar' },
-            { id: 10, wrong: 'I am happy in the moment', correct: 'I am happy at the moment', explanation: '"At the moment" = no momento. "In the moment" = no momento presente (filosofia).', example: '❌ I am busy in the moment. ✅ I am busy at the moment.', category: 'grammar' },
-            { id: 11, wrong: 'I was borned', correct: 'I was born', explanation: '"Born" já é particípio passado, não acrescente "-ed".', example: '❌ I was borned in Brazil. ✅ I was born in Brazil.', category: 'grammar' },
-            { id: 12, wrong: 'She said me', correct: 'She told me / She said to me', explanation: '"Say" não usa objeto direto; "tell" sim.', example: '❌ She said me the news. ✅ She told me the news.', category: 'grammar' },
-            { id: 13, wrong: 'He came to Brazil with airplane', correct: 'He came to Brazil by plane', explanation: 'Meios de transporte usam "by" sem artigo.', example: '❌ I travel with car. ✅ I travel by car.', category: 'grammar' },
-            { id: 14, wrong: 'I will call to you', correct: 'I will call you', explanation: '"Call" é verbo transitivo, não usa preposição "to".', example: '❌ I will call to you. ✅ I will call you.', category: 'grammar' },
-            { id: 15, wrong: 'I am interesting in', correct: 'I am interested in', explanation: '"Interested" = interessado; "interesting" = interessante.', example: '❌ I am interesting in art. ✅ I am interested in art.', category: 'grammar' },
-            { id: 16, wrong: 'I feel myself', correct: 'I feel', explanation: '"Feel" já inclui a ideia de "si mesmo".', example: '❌ I feel myself tired. ✅ I feel tired.', category: 'grammar' },
-            { id: 17, wrong: 'I am going to the church', correct: 'I am going to church', explanation: 'Instituições (church, school, hospital) geralmente sem "the".', example: '❌ I go to the church on Sundays. ✅ I go to church on Sundays.', category: 'grammar' },
-            { id: 18, wrong: 'I am loving you', correct: 'I love you', explanation: '"Love" é verbo de estado, não usa Present Continuous.', example: '❌ I am loving this song. ✅ I love this song.', category: 'grammar' },
-            { id: 19, wrong: 'We are four people', correct: 'There are four of us', explanation: 'Em inglês, não dizemos "we are four" para indicar quantidade de pessoas.', example: '❌ We are four in my family. ✅ There are four in my family.', category: 'grammar' },
-            { id: 20, wrong: 'I am leaving of here', correct: 'I am leaving here', explanation: '"Leave" não usa preposição "of".', example: '❌ I am leaving of this city. ✅ I am leaving this city.', category: 'grammar' },
-            { id: 21, wrong: 'They are doctors', correct: 'They are doctors', explanation: 'Profissões em inglês NÃO usam artigo como em português.', example: '❌ She is an engineer. ✅ She is an engineer. (artigo só com singular)', category: 'grammar' },
-            { id: 22, wrong: 'You need to have patient', correct: 'You need to have patience', explanation: '"Patient" = paciente (pessoa); "patience" = paciência (qualidade).', example: '❌ I need patient. ✅ I need patience.', category: 'grammar' },
-            { id: 23, wrong: 'I am used with the heat', correct: 'I am used to the heat', explanation: '"Used to" é a expressão correta, não "used with".', example: '❌ I am used with the heat. ✅ I am used to the heat.', category: 'grammar' },
-            { id: 24, wrong: 'I was at the office in the morning', correct: 'I was at the office in the morning', explanation: 'Esta está correta! "In the morning", "at the office" estão corretos.', example: '✅ I was at the office in the morning.', category: 'grammar' },
-            { id: 25, wrong: 'We can to travel', correct: 'We can travel', explanation: 'Após verbos modais (can, could, should, must, may), use o verbo base sem "to".', example: '❌ We can to go. ✅ We can go.', category: 'grammar' },
+            {
+                        "id": 1,
+                        "wrong": "I am agree",
+                        "correct": "I agree",
+                        "explanation": "Agree é verbo em inglês, não adjetivo; nunca use 'am' antes.",
+                        "example": "❌ I am agree with you. / ✅ I agree with you.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 2,
+                        "wrong": "I have 25 years old",
+                        "correct": "I am 25 years old",
+                        "explanation": "Para idade, o inglês usa o verbo 'to be', não 'to have'.",
+                        "example": "❌ I have 25 years old. / ✅ I am 25 years old.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 3,
+                        "wrong": "I am liking this",
+                        "correct": "I like this",
+                        "explanation": "Verbos de estado como 'like', 'love' e 'know' normalmente não vão no -ing.",
+                        "example": "❌ I am liking this song. / ✅ I like this song.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 4,
+                        "wrong": "I need go",
+                        "correct": "I need to go",
+                        "explanation": "Após 'need' e 'want' seguidos de outro verbo, use 'to' + verbo base.",
+                        "example": "❌ I need go now. / ✅ I need to go now.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 5,
+                        "wrong": "She said me the truth",
+                        "correct": "She told me the truth",
+                        "explanation": "Use 'tell' com objeto direto ('me') ou 'say to me'.",
+                        "example": "❌ She said me that. / ✅ She told me that.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 6,
+                        "wrong": "I will call to you",
+                        "correct": "I will call you",
+                        "explanation": "'Call' (ligar para alguém) é transitivo direto e não leva 'to'.",
+                        "example": "❌ I will call to you later. / ✅ I will call you later.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 7,
+                        "wrong": "I don't know what is it",
+                        "correct": "I don't know what it is",
+                        "explanation": "Em perguntas indiretas ou orações encaixadas, mantenha sujeito + verbo.",
+                        "example": "❌ Tell me where is the bank. / ✅ Tell me where the bank is.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 8,
+                        "wrong": "I was borned in 1991",
+                        "correct": "I was born in 1991",
+                        "explanation": "'Born' já é o particípio de 'bear'; não existe 'borned'.",
+                        "example": "❌ I was borned here. / ✅ I was born here.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 9,
+                        "wrong": "We can to travel",
+                        "correct": "We can travel",
+                        "explanation": "Verbos modais (can, could, should, must, would) nunca levam 'to' antes do verbo.",
+                        "example": "❌ We can to go today. / ✅ We can go today.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 10,
+                        "wrong": "I am interesting in art",
+                        "correct": "I am interested in art",
+                        "explanation": "'Interested' descreve quem sente interesse; 'interesting' descreve o que causa interesse.",
+                        "example": "❌ I am interesting in music. / ✅ I am interested in music.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 11,
+                        "wrong": "I feel myself tired",
+                        "correct": "I feel tired",
+                        "explanation": "'Feel' sozinho já expressa como você está; evite 'feel myself' nesse sentido.",
+                        "example": "❌ I feel myself happy. / ✅ I feel happy.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 12,
+                        "wrong": "I go to the home",
+                        "correct": "I go home",
+                        "explanation": "'Home' dispensa preposição quando indica direção ('go home', 'come home').",
+                        "example": "❌ I'm going to home. / ✅ I'm going home.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 13,
+                        "wrong": "I am living here since 2020",
+                        "correct": "I have been living here since 2020",
+                        "explanation": "Ação iniciada no passado e ainda em curso usa Present Perfect Continuous.",
+                        "example": "❌ I live here since 2020. / ✅ I have been living here since 2020.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 14,
+                        "wrong": "She is a teacher / They are teachers",
+                        "correct": "She is a teacher / They are teachers",
+                        "explanation": "No singular, profissões levam 'a/an'; no plural, não levam artigo ('they are doctors').",
+                        "example": "❌ They are doctors. / ✅ They are doctors (sem 'the' ou 'a').",
+                        "category": "grammar"
+            },
+            {
+                        "id": 15,
+                        "wrong": "My hobby is to read",
+                        "correct": "My hobby is reading",
+                        "explanation": "Ao definir um hobby após 'is', o gerúndio (-ing) soa mais natural.",
+                        "example": "❌ My hobby is to swim. / ✅ My hobby is swimming.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 16,
+                        "wrong": "There have two cats",
+                        "correct": "There are two cats",
+                        "explanation": "'There be' concorda com o substantivo que vem depois ('there is' / 'there are').",
+                        "example": "❌ There has a problem. / ✅ There is a problem.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 17,
+                        "wrong": "I didn't went",
+                        "correct": "I didn't go",
+                        "explanation": "Na negativa ou pergunta com 'did', o verbo principal volta à forma base.",
+                        "example": "❌ Did you went? / ✅ Did you go?",
+                        "category": "grammar"
+            },
+            {
+                        "id": 18,
+                        "wrong": "He don't work here",
+                        "correct": "He doesn't work here",
+                        "explanation": "Na 3ª pessoa do singular (he, she, it) no Present Simple, use 'doesn't'.",
+                        "example": "❌ She don't know. / ✅ She doesn't know.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 19,
+                        "wrong": "More better",
+                        "correct": "Much better / Even better",
+                        "explanation": "Evite dobrar comparativo ('more better'); use 'much better' ou 'even better'.",
+                        "example": "❌ This is more better. / ✅ This is much better.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 20,
+                        "wrong": "I didn't saw him",
+                        "correct": "I didn't see him",
+                        "explanation": "Após 'didn't', use o verbo base 'see', não o passado 'saw'.",
+                        "example": "❌ I didn't saw it. / ✅ I didn't see it.",
+                        "category": "grammar"
+            },
+            {
+                        "id": 21,
+                        "wrong": "I am with hungry",
+                        "correct": "I am hungry",
+                        "explanation": "Em inglês, 'hungry' e 'thirsty' são adjetivos usados com 'to be', não 'with'.",
+                        "example": "❌ I am with hunger. / ✅ I am hungry.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 22,
+                        "wrong": "I am with thirsty",
+                        "correct": "I am thirsty",
+                        "explanation": "Diga 'I'm thirsty' para dizer que está com sede.",
+                        "example": "❌ I am with thirst. / ✅ I am thirsty.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 23,
+                        "wrong": "Make homework",
+                        "correct": "Do homework",
+                        "explanation": "Lição de casa e tarefas rotineiras usam 'do' ('do homework', 'do the dishes').",
+                        "example": "❌ I made my homework. / ✅ I did my homework.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 24,
+                        "wrong": "Make the shopping",
+                        "correct": "Do the shopping",
+                        "explanation": "Fazer compras do dia a dia ou no mercado é 'do the shopping'.",
+                        "example": "❌ We made shopping. / ✅ We did the shopping.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 25,
+                        "wrong": "Make a photo",
+                        "correct": "Take a photo",
+                        "explanation": "Tirar foto em inglês é 'take a photo' ou 'take a picture'.",
+                        "example": "❌ Let's make a photo. / ✅ Let's take a photo.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 26,
+                        "wrong": "Take a decision",
+                        "correct": "Make a decision",
+                        "explanation": "Tomar uma decisão em inglês é 'make a decision' (não 'take').",
+                        "example": "❌ We took a decision. / ✅ We made a decision.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 27,
+                        "wrong": "Give an advice",
+                        "correct": "Give (some) advice",
+                        "explanation": "'Advice' é incontável; não use 'an advice'. Diga 'some advice' ou 'a piece of advice'.",
+                        "example": "❌ She gave me an advice. / ✅ She gave me some advice.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 28,
+                        "wrong": "I have a good news",
+                        "correct": "I have good news",
+                        "explanation": "'News' é incontável; não use 'a' antes ('some good news' ou 'good news').",
+                        "example": "❌ What a bad news! / ✅ What bad news!",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 29,
+                        "wrong": "I have a doubt",
+                        "correct": "I have a question",
+                        "explanation": "Em português dizemos 'tenho uma dúvida' para perguntar; em inglês, use 'question'.",
+                        "example": "❌ I have a doubt about this. / ✅ I have a question about this.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 30,
+                        "wrong": "Have a party (vs. make)",
+                        "correct": "Have a party / Throw a party",
+                        "explanation": "Dar ou promover uma festa é 'have a party' ou 'throw a party'.",
+                        "example": "❌ We made a party. / ✅ We threw a party.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 31,
+                        "wrong": "Student of English",
+                        "correct": "English student",
+                        "explanation": "O modificador vem antes: 'English student' (estudante de inglês).",
+                        "example": "❌ She is a student of English. / ✅ She is an English student.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 32,
+                        "wrong": "Need to have patience",
+                        "correct": "Need patience / Have patience",
+                        "explanation": "Você 'tem' ou 'precisa de' paciência ('patience'), não 'patient' (paciente).",
+                        "example": "❌ You need patient. / ✅ You need patience.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 33,
+                        "wrong": "Make a call (vs. give a call)",
+                        "correct": "Make a call / Give a call",
+                        "explanation": "Ambos existem, mas 'give me a call' é bem comum para pedir retorno por telefone.",
+                        "example": "❌ Make me a call later. / ✅ Give me a call later.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 34,
+                        "wrong": "Travel with car",
+                        "correct": "Travel by car",
+                        "explanation": "Para meio de transporte geral, use 'by' sem artigo ('by car', 'by bus', 'by plane').",
+                        "example": "❌ I came with train. / ✅ I came by train.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 35,
+                        "wrong": "Borrow vs. lend (trocado)",
+                        "correct": "Borrow (pegar) / Lend (emprestar)",
+                        "explanation": "'Borrow' é pegar emprestado; 'lend' é emprestar para alguém.",
+                        "example": "❌ Can you borrow me a pen? / ✅ Can you lend me a pen?",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 36,
+                        "wrong": "Say vs. tell (confusão)",
+                        "correct": "Say (+ frase/ideia) / Tell (+ pessoa)",
+                        "explanation": "'Tell' normalmente pede quem recebe a informação ('tell me').",
+                        "example": "❌ Tell that it's true. / ✅ Say that it's true.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 37,
+                        "wrong": "Win vs. earn vs. beat",
+                        "correct": "Win (jogo) / Earn (salário) / Beat (adversário)",
+                        "explanation": "Você 'earns' dinheiro, 'wins' um prêmio e 'beats' outro jogador.",
+                        "example": "❌ I won $100 today. / ✅ I earned $100 today.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 38,
+                        "wrong": "Make a mistake (vs. do)",
+                        "correct": "Make a mistake",
+                        "explanation": "Cometer um erro é sempre 'make a mistake' (nunca 'do a mistake').",
+                        "example": "❌ I did a mistake. / ✅ I made a mistake.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 39,
+                        "wrong": "Look vs. watch vs. see",
+                        "correct": "See (ver) / Look at (olhar) / Watch (assistir)",
+                        "explanation": "Use 'watch' para TV, filme ou jogo em movimento.",
+                        "example": "❌ I am seeing a movie. / ✅ I am watching a movie.",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 40,
+                        "wrong": "Do a favor (vs. make)",
+                        "correct": "Do a favor",
+                        "explanation": "Fazer um favor é 'do someone a favor'.",
+                        "example": "❌ Can you make me a favor? / ✅ Can you do me a favor?",
+                        "category": "vocabulary"
+            },
+            {
+                        "id": 41,
+                        "wrong": "Married with someone",
+                        "correct": "Married to someone",
+                        "explanation": "Em inglês, quem é casado é 'married TO' alguém, não 'with'.",
+                        "example": "❌ She is married with Tom. / ✅ She is married to Tom.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 42,
+                        "wrong": "Good in English",
+                        "correct": "Good at English",
+                        "explanation": "Ter habilidade em algo usa 'at': 'good at English', 'bad at math'.",
+                        "example": "❌ I'm not good in sports. / ✅ I'm not good at sports.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 43,
+                        "wrong": "Afraid from spiders",
+                        "correct": "Afraid of spiders",
+                        "explanation": "Ter medo de algo usa 'afraid OF', nunca 'from'.",
+                        "example": "❌ He is afraid from dogs. / ✅ He is afraid of dogs.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 44,
+                        "wrong": "Proud for you",
+                        "correct": "Proud of you",
+                        "explanation": "Ter orgulho de alguém ou algo usa 'proud OF'.",
+                        "example": "❌ I'm proud for your work. / ✅ I'm proud of your work.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 45,
+                        "wrong": "Used with the heat",
+                        "correct": "Used to the heat",
+                        "explanation": "Acostumado a algo é 'used TO' (+ substantivo ou -ing).",
+                        "example": "❌ I'm not used with cold. / ✅ I'm not used to cold.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 46,
+                        "wrong": "In the bus",
+                        "correct": "On the bus",
+                        "explanation": "Em ônibus, trem, metrô e avião, geralmente usamos 'on'.",
+                        "example": "❌ I'm in the bus right now. / ✅ I'm on the bus right now.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 47,
+                        "wrong": "At the morning",
+                        "correct": "In the morning",
+                        "explanation": "Partes do dia usam 'in' ('in the morning', 'in the afternoon'), exceto 'at night'.",
+                        "example": "❌ See you at the morning. / ✅ See you in the morning.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 48,
+                        "wrong": "On night",
+                        "correct": "At night",
+                        "explanation": "Com 'night', a preposição padrão é 'at' ('at night').",
+                        "example": "❌ I study on night. / ✅ I study at night.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 49,
+                        "wrong": "In next week",
+                        "correct": "Next week (sem preposição)",
+                        "explanation": "Expressões com 'next', 'last', 'this' e 'every' dispensam 'in/on/at'.",
+                        "example": "❌ We meet in next week. / ✅ We meet next week.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 50,
+                        "wrong": "Arrive to the airport",
+                        "correct": "Arrive at / in",
+                        "explanation": "Use 'arrive AT' para lugares específicos e 'arrive IN' para cidades e países.",
+                        "example": "❌ We arrived to Brazil. / ✅ We arrived in Brazil.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 51,
+                        "wrong": "In the moment",
+                        "correct": "At the moment",
+                        "explanation": "'No momento' em inglês é 'at the moment' ou 'right now'.",
+                        "example": "❌ I'm busy in the moment. / ✅ I'm busy at the moment.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 52,
+                        "wrong": "Depends of you",
+                        "correct": "Depends on you",
+                        "explanation": "'Depend' pede 'on' (ou 'upon'), nunca 'of'.",
+                        "example": "❌ It depends of the weather. / ✅ It depends on the weather.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 53,
+                        "wrong": "Listen the music",
+                        "correct": "Listen to music",
+                        "explanation": "O verbo 'listen' exige 'to' antes do que você escuta.",
+                        "example": "❌ Listen this song. / ✅ Listen to this song.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 54,
+                        "wrong": "Wait you",
+                        "correct": "Wait for you",
+                        "explanation": "Esperar por alguém ou algo é 'wait FOR'.",
+                        "example": "❌ I'm waiting you. / ✅ I'm waiting for you.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 55,
+                        "wrong": "Interested about",
+                        "correct": "Interested in",
+                        "explanation": "Ter interesse por um assunto usa 'interested IN'.",
+                        "example": "❌ She's interested about tech. / ✅ She's interested in tech.",
+                        "category": "preposition"
+            },
+            {
+                        "id": 56,
+                        "wrong": "Wednesday como 'Wed-nes-day'",
+                        "correct": "Wednesday (/ˈwɛnzdeɪ/)",
+                        "explanation": "O 'd' no meio de 'Wednesday' é mudo; soa como 'Wenz-dei'.",
+                        "example": "❌ Pronunciar 'Wed-nes-day'. / ✅ /ˈwɛnzdeɪ/ ('Wenz-dei').",
+                        "category": "pronunciation"
+            },
+            {
+                        "id": 57,
+                        "wrong": "February sem o primeiro 'r'",
+                        "correct": "February (/ˈfɛbjuˌɛri/)",
+                        "explanation": "Na fala cuidadosa/padrão, o 'r' após o 'b' existe e merece atenção.",
+                        "example": "❌ Engolir o 'r' de 'Feb-u-ary'. / ✅ /ˈfɛbjuˌɛri/.",
+                        "category": "pronunciation"
+            },
+            {
+                        "id": 58,
+                        "wrong": "Comfortable como 'com-for-ta-ble'",
+                        "correct": "Comfortable (/ˈkʌmftəbəl/)",
+                        "explanation": "Geralmente soa em 3 sílabas ('comf-tuh-bul'), com 'for' reduzido.",
+                        "example": "❌ Ler todas as 4 sílabas cheias. / ✅ /ˈkʌmftəbəl/.",
+                        "category": "pronunciation"
+            },
+            {
+                        "id": 59,
+                        "wrong": "Vegetable com 'g' de 'gato'",
+                        "correct": "Vegetable (/ˈvɛdʒtəbəl/)",
+                        "explanation": "O 'g' tem som de 'dj' (/dʒ/) e costuma ter 3 sílabas ('vedj-tuh-bul').",
+                        "example": "❌ /ˈvɛɡətəbəl/. / ✅ /ˈvɛdʒtəbəl/.",
+                        "category": "pronunciation"
+            },
+            {
+                        "id": 60,
+                        "wrong": "Chocolate com 'o' forte no meio",
+                        "correct": "Chocolate (/ˈtʃɑːklət/)",
+                        "explanation": "O 'o' do meio costuma sumir ou virar schwa ('chah-klut').",
+                        "example": "❌ /ˈtʃoʊkoʊleɪt/. / ✅ /ˈtʃɑːklət/.",
+                        "category": "pronunciation"
+            },
+            {
+                        "id": 61,
+                        "wrong": "Know com 'k' inicial",
+                        "correct": "Know (/noʊ/)",
+                        "explanation": "O 'k' antes de 'n' no início da palavra é mudo ('no').",
+                        "example": "❌ /knoʊ/. / ✅ /noʊ/.",
+                        "category": "pronunciation"
+            },
+            {
+                        "id": 62,
+                        "wrong": "Listen com 't' audível",
+                        "correct": "Listen (/ˈlɪsən/)",
+                        "explanation": "O 't' em 'listen' é mudo; soa como 'lis-sun'.",
+                        "example": "❌ /ˈlɪstən/. / ✅ /ˈlɪsən/.",
+                        "category": "pronunciation"
+            },
+            {
+                        "id": 63,
+                        "wrong": "Island com 's' de 'sapo'",
+                        "correct": "Island (/ˈaɪlənd/)",
+                        "explanation": "O 's' em 'island' é mudo; a pronúncia é 'ai-lund'.",
+                        "example": "❌ /ˈɪzlənd/. / ✅ /ˈaɪlənd/.",
+                        "category": "pronunciation"
+            },
+            {
+                        "id": 64,
+                        "wrong": "Hour com 'h' aspirado",
+                        "correct": "Hour (/aʊər/)",
+                        "explanation": "O 'h' inicial em 'hour' (e 'honest') é mudo; soa como 'our'.",
+                        "example": "❌ /haʊər/. / ✅ /aʊər/.",
+                        "category": "pronunciation"
+            },
+            {
+                        "id": 65,
+                        "wrong": "Worked como 'wor-ked' (2 sílabas)",
+                        "correct": "Worked (/wɜːrkt/)",
+                        "explanation": "Em 'worked', o '-ed' tem som de 't' seco e não cria sílaba extra.",
+                        "example": "❌ /ˈwɜːrkɪd/. / ✅ /wɜːrkt/.",
+                        "category": "pronunciation"
+            },
+            {
+                        "id": 66,
+                        "wrong": "Actual = atual",
+                        "correct": "Actual = real / de fato",
+                        "explanation": "'Atual' em inglês é 'current'; 'actual' significa 'real' ou 'efetivo'.",
+                        "example": "❌ The actual price is $10. / ✅ The current price is $10.",
+                        "category": "false"
+            },
+            {
+                        "id": 67,
+                        "wrong": "Pretend = pretender",
+                        "correct": "Pretend = fingir",
+                        "explanation": "'Pretender' é 'intend' ou 'plan'; 'pretend' significa 'fingir'.",
+                        "example": "❌ I pretend to study abroad. / ✅ I intend to study abroad.",
+                        "category": "false"
+            },
+            {
+                        "id": 68,
+                        "wrong": "Sensible = sensível",
+                        "correct": "Sensible = sensato / prudente",
+                        "explanation": "'Sensível' é 'sensitive'; 'sensible' significa 'sensato' ou 'razoável'.",
+                        "example": "❌ She is too sensible to criticism. / ✅ She is too sensitive to criticism.",
+                        "category": "false"
+            },
+            {
+                        "id": 69,
+                        "wrong": "Fabric = fábrica",
+                        "correct": "Fabric = tecido",
+                        "explanation": "'Fábrica' é 'factory'; 'fabric' significa 'tecido' (de roupa).",
+                        "example": "❌ He works in a fabric. / ✅ He works in a factory.",
+                        "category": "false"
+            },
+            {
+                        "id": 70,
+                        "wrong": "Ultimately = ultimamente",
+                        "correct": "Ultimately = por fim / em última análise",
+                        "explanation": "'Ultimamente' é 'lately' ou 'recently'; 'ultimately' significa 'no fim das contas'.",
+                        "example": "❌ I've been tired ultimately. / ✅ I've been tired lately.",
+                        "category": "false"
+            },
+            {
+                        "id": 71,
+                        "wrong": "Assist = assistir (TV/aula)",
+                        "correct": "Assist = ajudar / dar assistência",
+                        "explanation": "'Assistir' a vídeo/aula é 'watch'; 'assist' significa 'ajudar'.",
+                        "example": "❌ I assisted a movie last night. / ✅ I watched a movie last night.",
+                        "category": "false"
+            },
+            {
+                        "id": 72,
+                        "wrong": "Pasta = pasta (de arquivo)",
+                        "correct": "Pasta = massa alimentícia",
+                        "explanation": "'Pasta' é massa (macarrão); pasta de arquivo é 'folder'.",
+                        "example": "❌ Put the file in my pasta. / ✅ Put the file in my folder.",
+                        "category": "false"
+            },
+            {
+                        "id": 73,
+                        "wrong": "Collar = colar (joia)",
+                        "correct": "Collar = gola de camisa ou coleira",
+                        "explanation": "'Colar' é 'necklace'; 'collar' é gola ou coleira.",
+                        "example": "❌ She wore a gold collar. / ✅ She wore a gold necklace.",
+                        "category": "false"
+            },
+            {
+                        "id": 74,
+                        "wrong": "Stranger = estrangeiro",
+                        "correct": "Stranger = desconhecido",
+                        "explanation": "'Estrangeiro' é 'foreigner'; 'stranger' é alguém que você não conhece.",
+                        "example": "❌ He's a stranger from Japan. / ✅ He's a foreigner from Japan.",
+                        "category": "false"
+            },
+            {
+                        "id": 75,
+                        "wrong": "Exit = êxito",
+                        "correct": "Exit = saída",
+                        "explanation": "'Êxito' é 'success'; 'exit' significa 'saída'.",
+                        "example": "❌ The project was a huge exit. / ✅ The project was a huge success.",
+                        "category": "false"
+            },
+            {
+                        "id": 76,
+                        "wrong": "Push vs. pull (confusão)",
+                        "correct": "Push (empurrar) / Pull (puxar)",
+                        "explanation": "Em portas, 'push' é empurrar e 'pull' é puxar.",
+                        "example": "❌ Push the door toward you. / ✅ Pull the door toward you.",
+                        "category": "false"
+            },
+            {
+                        "id": 77,
+                        "wrong": "Parents = parentes",
+                        "correct": "Parents = pai e mãe (pais)",
+                        "explanation": "'Parentes' é 'relatives'; 'parents' significa apenas 'pai e mãe'.",
+                        "example": "❌ All my parents live in Brazil. / ✅ All my relatives live in Brazil.",
+                        "category": "false"
+            },
+            {
+                        "id": 78,
+                        "wrong": "Library = livraria",
+                        "correct": "Library = biblioteca",
+                        "explanation": "'Livraria' é 'bookstore'; 'library' é biblioteca.",
+                        "example": "❌ I bought a book at the library. / ✅ I bought a book at the bookstore.",
+                        "category": "false"
+            },
+            {
+                        "id": 79,
+                        "wrong": "Eventually = eventualmente",
+                        "correct": "Eventually = finalmente / com o tempo",
+                        "explanation": "'Eventualmente' (de vez em quando) é 'occasionally'; 'eventually' é 'finalmente'.",
+                        "example": "❌ We go there eventually. / ✅ We go there occasionally.",
+                        "category": "false"
+            },
+            {
+                        "id": 80,
+                        "wrong": "Lecture = leitura",
+                        "correct": "Lecture = palestra / aula expositiva",
+                        "explanation": "'Leitura' é 'reading'; 'lecture' é palestra ou aula teórica.",
+                        "example": "❌ I enjoyed the lecture of the book. / ✅ I enjoyed reading the book.",
+                        "category": "false"
+            }
+];
 
-            // ========== VOCABULÁRIO (26-45) ==========
-            { id: 26, wrong: 'I am with hungry', correct: 'I am hungry', explanation: 'Em inglês, "hungry" é adjetivo; não use "com" como em português.', example: '❌ I am with hunger. ✅ I am hungry.', category: 'vocabulary' },
-            { id: 27, wrong: 'I am with thirsty', correct: 'I am thirsty', explanation: '"Thirsty" é adjetivo; não use "com" como em português.', example: '❌ I am with thirst. ✅ I am thirsty.', category: 'vocabulary' },
-            { id: 28, wrong: 'I will do the homework', correct: 'I will do the homework', explanation: 'Em inglês se faz a lição de casa: "do homework".', example: '✅ I always do my homework.', category: 'vocabulary' },
-            { id: 29, wrong: 'I will make a cake', correct: 'I will make a cake', explanation: 'Fazer um bolo = "make a cake".', example: '✅ I will make a cake for your birthday.', category: 'vocabulary' },
-            { id: 30, wrong: 'I will make the shopping', correct: 'I will do the shopping', explanation: '"Do the shopping" = fazer compras. "Make the shopping" não existe.', example: '❌ I need to make shopping. ✅ I need to do shopping.', category: 'vocabulary' },
-            { id: 31, wrong: 'I will make a photo', correct: 'I will take a photo', explanation: 'Tirar foto = "take a photo", não "make".', example: '❌ I made a photo of the beach. ✅ I took a photo of the beach.', category: 'vocabulary' },
-            { id: 32, wrong: 'I need a drink', correct: 'I need a drink', explanation: '"A drink" = uma bebida. Também pode ser "I need to drink" = preciso beber.', example: '✅ I\'m thirsty, I need a drink.', category: 'vocabulary' },
-            { id: 33, wrong: 'I want a coffee', correct: 'I want a coffee / I want some coffee', explanation: 'Ambas estão corretas: com artigo (uma xícara) ou sem (um pouco de).', example: '✅ I want a coffee, please.', category: 'vocabulary' },
-            { id: 34, wrong: 'I have a doubt', correct: 'I have a question', explanation: '"Doubt" = dúvida (incerteza, desconfiança). "Question" = pergunta.', example: '❌ I have a doubt about this topic. ✅ I have a question about this topic.', category: 'vocabulary' },
-            { id: 35, wrong: 'I will take a decision', correct: 'I will make a decision', explanation: 'Em inglês: "make a decision" (não "take").', example: '❌ I need to take a decision. ✅ I need to make a decision.', category: 'vocabulary' },
-            { id: 36, wrong: 'I will give a advice', correct: 'I will give advice', explanation: '"Advice" é incontável, não use "a" antes. (A piece of advice)', example: '❌ She gave me an advice. ✅ She gave me advice.', category: 'vocabulary' },
-            { id: 37, wrong: 'I have a news', correct: 'I have news', explanation: '"News" é incontável em inglês. (A piece of news)', example: '❌ I have a good news. ✅ I have good news.', category: 'vocabulary' },
-            { id: 38, wrong: 'I will travel at next month', correct: 'I will travel next month', explanation: '"Next month" não usa "at" ou "in".', example: '❌ I will travel in next month. ✅ I will travel next month.', category: 'vocabulary' },
-            { id: 39, wrong: 'I am living in Brazil since 2019', correct: 'I have been living in Brazil since 2019', explanation: 'Ação que começou no passado e continua no presente = Present Perfect Continuous.', example: '❌ I am living here since 2020. ✅ I have been living here since 2020.', category: 'vocabulary' },
-            { id: 40, wrong: 'I am married with a Brazilian', correct: 'I am married to a Brazilian', explanation: 'Em inglês: married TO (não "with").', example: '❌ She is married with a doctor. ✅ She is married to a doctor.', category: 'vocabulary' },
-            { id: 41, wrong: 'I work in the morning at weekdays', correct: 'I work in the morning on weekdays', explanation: '"On weekdays" = nos dias de semana. "At" para horas, "on" para dias.', example: '❌ I work at weekdays. ✅ I work on weekdays.', category: 'vocabulary' },
-            { id: 42, wrong: 'I am going to travel in the next week', correct: 'I am going to travel next week', explanation: '"Next week" não usa "in the".', example: '❌ I will travel in the next week. ✅ I will travel next week.', category: 'vocabulary' },
-            { id: 43, wrong: 'We made a party', correct: 'We had a party', explanation: 'Dar uma festa = "have a party" (não "make a party").', example: '❌ We made a party last Saturday. ✅ We had a party last Saturday.', category: 'vocabulary' },
-            { id: 44, wrong: 'She is a student of English', correct: 'She is an English student', explanation: 'Posição do adjetivo: "English student" (estudante de inglês).', example: '❌ She is a student of English. ✅ She is an English student.', category: 'vocabulary' },
-            { id: 45, wrong: 'My favorite hobby is to sleep', correct: 'My favorite hobby is sleeping', explanation: 'Após "is" com hobby, use gerúndio (-ing).', example: '❌ My favorite hobby is to read. ✅ My favorite hobby is reading.', category: 'vocabulary' },
+        const categoryLabels = {
+            "grammar": "Gramática",
+            "vocabulary": "Vocabulário",
+            "preposition": "Preposições",
+            "pronunciation": "Pronúncia",
+            "false": "Falsos Cognatos"
+        };
 
-            // ========== PREPOSIÇÕES (46-60) ==========
-            { id: 46, wrong: 'I am in the bus', correct: 'I am on the bus', explanation: 'Para transporte público (bus, train, plane), use "on".', example: '❌ I am in the bus. ✅ I am on the bus.', category: 'preposition' },
-            { id: 47, wrong: 'I am in the car', correct: 'I am in the car', explanation: 'Para carro, use "in" (espaço fechado).', example: '✅ I am in the car, waiting.', category: 'preposition' },
-            { id: 48, wrong: 'I arrived in Brazil', correct: 'I arrived in Brazil', explanation: '"Arrive in" + país/cidade grande. "Arrive at" + lugar específico.', example: '✅ I arrived in São Paulo. ✅ I arrived at the airport.', category: 'preposition' },
-            { id: 49, wrong: 'I am good in English', correct: 'I am good at English', explanation: 'Bom em algo = "good AT" (não "in").', example: '❌ I am good in mathematics. ✅ I am good at mathematics.', category: 'preposition' },
-            { id: 50, wrong: 'I am interested in', correct: 'I am interested in', explanation: '"Interested in" está correto!', example: '✅ I am interested in learning English.', category: 'preposition' },
-            { id: 51, wrong: 'I am going to work', correct: 'I am going to work', explanation: '"Go to work" está correto.', example: '✅ I go to work every day.', category: 'preposition' },
-            { id: 52, wrong: 'I am going to home', correct: 'I am going home', explanation: '"Home" não usa preposição. "Go home", "stay home", "arrive home".', example: '❌ I am going to home. ✅ I am going home.', category: 'preposition' },
-            { id: 53, wrong: 'I work at the morning', correct: 'I work in the morning', explanation: '"In the morning" (partes do dia), "at night" (noite).', example: '❌ I work at the morning. ✅ I work in the morning.', category: 'preposition' },
-            { id: 54, wrong: 'I work on night', correct: 'I work at night', explanation: '"At night" (especificamente à noite).', example: '❌ I work on night. ✅ I work at night.', category: 'preposition' },
-            { id: 55, wrong: 'I will call on you', correct: 'I will call you', explanation: '"Call" não usa "on" no sentido de ligar para alguém.', example: '❌ I will call on you tonight. ✅ I will call you tonight.', category: 'preposition' },
-            { id: 56, wrong: 'We talked about the movie', correct: 'We talked about the movie', explanation: '"Talk about" está correto!', example: '✅ We talked about the movie all night.', category: 'preposition' },
-            { id: 57, wrong: 'I am afraid from spiders', correct: 'I am afraid of spiders', explanation: 'Medo de = "afraid OF" (não "from").', example: '❌ I am afraid from dogs. ✅ I am afraid of dogs.', category: 'preposition' },
-            { id: 58, wrong: 'I am proud for my son', correct: 'I am proud of my son', explanation: 'Orgulhoso de = "proud OF" (não "for").', example: '❌ I am proud for you. ✅ I am proud of you.', category: 'preposition' },
-            { id: 59, wrong: 'I am sorry for being late', correct: 'I am sorry for being late', explanation: '"Sorry for" está correto!', example: '✅ I am sorry for the delay.', category: 'preposition' },
-            { id: 60, wrong: 'I am waiting for you', correct: 'I am waiting for you', explanation: '"Wait for" está correto!', example: '✅ I am waiting for you at the station.', category: 'preposition' },
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
 
-            // ========== PRONÚNCIA (61-68) ==========
-            { id: 61, wrong: 'I am "exited"', correct: 'I am excited', explanation: '"Excited" (animado) tem som de "z" no meio, não "excited" com "x" forte.', example: '❌ I am "exited" for the party. ✅ I am excited for the party.', category: 'pronunciation' },
-            { id: 62, wrong: 'I am "interessed"', correct: 'I am interested', explanation: '"Interested" termina com "ed" (/ɪd/) e tem "es" no meio, não "ess".', example: '❌ I am "interessed" in art. ✅ I am interested in art.', category: 'pronunciation' },
-            { id: 63, wrong: '"Wednesdei"', correct: '"Wensdei"', explanation: '"Wednesday" se pronuncia "Wens-dei" (o "d" é mudo).', example: '❌ I will go on "Wednesdei". ✅ I will go on Wednesday.', category: 'pronunciation' },
-            { id: 64, wrong: '"Februari"', correct: '"Februeri"', explanation: '"February" se pronuncia "Feb-ru-er-ri", com o "r" pronunciado.', example: '❌ I was born in "Februari". ✅ I was born in February.', category: 'pronunciation' },
-            { id: 65, wrong: '"Comfortable" com "fort" forte', correct: '"Comftable"', explanation: '"Comfortable" se pronuncia "Comf-tá-bol", com "for" praticamente mudo.', example: '❌ I am "comfortable". ✅ I am comfortable.', category: 'pronunciation' },
-            { id: 66, wrong: '"Vegetable" com "g" forte', correct: '"Vej-tá-bol"', explanation: '"Vegetable" se pronuncia "Vej-tá-bol", com "g" como "j" e "e" quase mudo.', example: '❌ I eat "vegetables". ✅ I eat vegetables.', category: 'pronunciation' },
-            { id: 67, wrong: '"Chocolate" com "o" longo', correct: '"Choc-lat"', explanation: '"Chocolate" se pronuncia "Choc-lat", com o "o" do meio mudo.', example: '❌ I love "chocolate". ✅ I love chocolate.', category: 'pronunciation' },
-            { id: 68, wrong: '"Diamond" com som de "di"', correct: '"Dai-mond"', explanation: '"Diamond" se pronuncia "Dai-mond" (como "die").', example: '❌ I bought a "diamond". ✅ I bought a diamond.', category: 'pronunciation' },
-
-            // ========== FALSOS COGNATOS (69-80) ==========
-            { id: 69, wrong: '"Actual" = atual', correct: '"Actual" = real/de fato', explanation: '"Actual" não é "atual" (que é "current"). "Atual" = "current/up-to-date".', example: '❌ The "actual" price is high. ✅ The current price is high.', category: 'false' },
-            { id: 70, wrong: '"Pretend" = pretender', correct: '"Pretend" = fingir', explanation: '"Pretend" não é "pretender" (que é "intend" ou "plan").', example: '❌ I pretend to study law. ✅ I intend to study law.', category: 'false' },
-            { id: 71, wrong: '"Sensitive" = sensível', correct: '"Sensitive" = sensível', explanation: '"Sensitive" é "sensível" (emocional ou físico).', example: '✅ She is a sensitive person.', category: 'false' },
-            { id: 72, wrong: '"Sensible" = sensível', correct: '"Sensible" = sensato', explanation: '"Sensible" não é "sensível", é "sensato/razoável".', example: '❌ She is sensible (sensível). ✅ She is sensitive.', category: 'false' },
-            { id: 73, wrong: '"Fabric" = fábrica', correct: '"Fabric" = tecido', explanation: '"Fabric" é tecido. "Factory" é fábrica.', example: '❌ I work in a fabric. ✅ I work in a factory.', category: 'false' },
-            { id: 74, wrong: '"Ultimately" = ultimamente', correct: '"Ultimately" = em última análise', explanation: '"Ultimately" = finalmente/em última análise. "Recently" = ultimamente.', example: '❌ Ultimately I have been tired. ✅ Recently I have been tired.', category: 'false' },
-            { id: 75, wrong: '"Assist" = assistir', correct: '"Assist" = ajudar', explanation: '"Assist" é ajudar (dar assistência). "Watch" é assistir.', example: '❌ I assist TV at night. ✅ I watch TV at night.', category: 'false' },
-            { id: 76, wrong: '"Pasta" = pasta (de arquivo)', correct: '"Pasta" = massa (comida)', explanation: '"Pasta" é massa italiana. "Folder" é pasta de arquivo.', example: '❌ I put papers in a pasta. ✅ I put papers in a folder.', category: 'false' },
-            { id: 77, wrong: '"Collar" = colar', correct: '"Collar" = gola/coleira', explanation: '"Collar" é gola de roupa. "Necklace" é colar de joia.', example: '❌ She is wearing a collar. ✅ She is wearing a necklace.', category: 'false' },
-            { id: 78, wrong: '"Peculiar" = peculiar', correct: '"Peculiar" = peculiar (mas também: específico)', explanation: '"Peculiar" pode ser "peculiar" ou "característico".', example: '✅ This is a peculiar situation.', category: 'false' },
-            { id: 79, wrong: '"Stranger" = estrangeiro', correct: '"Stranger" = estranho/desconhecido', explanation: '"Stranger" é desconhecido. "Foreigner" é estrangeiro.', example: '❌ I am a stranger in Brazil. ✅ I am a foreigner in Brazil.', category: 'false' },
-            { id: 80, wrong: '"Exit" = êxito', correct: '"Exit" = saída', explanation: '"Exit" é saída. "Success" é êxito.', example: '❌ I had great exit. ✅ I had great success.', category: 'false' }
-        ];
-
-        // ============================================================
-        // LÓGICA DE RENDERIZAÇÃO
-        // ============================================================
-
-        let currentFilter = 'all';
-        let currentSearch = '';
-
-        function getCategoryBadge(category) {
-            const map = {
-                'grammar': 'grammar',
-                'vocabulary': 'vocabulary',
-                'preposition': 'preposition',
-                'pronunciation': 'pronunciation',
-                'false': 'false'
-            };
-            const labels = {
-                'grammar': 'Gramática',
-                'vocabulary': 'Vocabulário',
-                'preposition': 'Preposições',
-                'pronunciation': 'Pronúncia',
-                'false': 'Falsos Cognatos'
-            };
-            return `<span class="category-badge ${map[category] || 'grammar'}">${labels[category] || 'Gramática'}</span>`;
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catGrammar").textContent = list.filter(i => i.category === "grammar").length;
+            document.getElementById("catVocabulary").textContent = list.filter(i => i.category === "vocabulary").length;
+            document.getElementById("catPreposition").textContent = list.filter(i => i.category === "preposition").length;
+            document.getElementById("catPronunciation").textContent = list.filter(i => i.category === "pronunciation").length;
+            document.getElementById("catFalse").textContent = list.filter(i => i.category === "false").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${mistakes.length} erros comuns`;
         }
 
-        function renderTable(filteredMistakes) {
-            const tbody = document.getElementById('mistakeTable');
-            tbody.innerHTML = '';
-            if (filteredMistakes.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:#7f8c8d;">Nenhum erro encontrado.</td></tr>';
+        function renderTable() {
+            let filtered = mistakes.filter(item => {
+                const catMatch = activeCat === "all" || item.category === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.wrong} ${item.correct} ${item.explanation} ${item.example}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Nenhum item encontrado para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
                 return;
             }
-            filteredMistakes.forEach(m => {
-                const tr = document.createElement('tr');
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
                 tr.innerHTML = `
-                    <td>${m.id}</td>
-                    <td><span class="mistake">${m.wrong}</span> → <span class="correction">${m.correct}</span></td>
-                    <td class="explanation">${m.explanation}</td>
-                    <td class="example-text">${m.example}</td>
-                    <td>${getCategoryBadge(m.category)}</td>
+                    <td class="col-id">${item.id}</td>
+                    <td><span class="mistake-wrong">${item.wrong}</span><span class="mistake-arrow">&rarr;</span><span class="mistake-right">${item.correct}</span></td>
+                    <td class="col-exp">${item.explanation}</td>
+                    <td class="example-cell">${item.example}</td>
+                    <td><span class="cat-tag cat-${item.category}">${categoryLabels[item.category]}</span></td>
                 `;
-                tbody.appendChild(tr);
+                fragment.appendChild(tr);
             });
-            updateStats(filteredMistakes);
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
         }
 
-        function updateStats(mistakesList) {
-            const grammar = mistakesList.filter(m => m.category === 'grammar').length;
-            const vocabulary = mistakesList.filter(m => m.category === 'vocabulary').length;
-            const preposition = mistakesList.filter(m => m.category === 'preposition').length;
-            
-            document.getElementById('grammarCount').textContent = grammar;
-            document.getElementById('vocabularyCount').textContent = vocabulary;
-            document.getElementById('prepositionCount').textContent = preposition;
-        }
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
 
-        // ============================================================
-        // FILTROS
-        // ============================================================
-
-        function filterCategory(category) {
-            currentFilter = category;
-            document.querySelectorAll('.category-filter button').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            const buttons = document.querySelectorAll('.category-filter button');
-            const index = ['all', 'grammar', 'vocabulary', 'preposition', 'pronunciation', 'false'].indexOf(category);
-            if (buttons[index]) buttons[index].classList.add('active');
-            applyFilters();
-        }
-
-        function resetFilter() {
-            currentFilter = 'all';
-            document.getElementById('searchInput').value = '';
-            currentSearch = '';
-            document.querySelectorAll('.category-filter button').forEach(btn => btn.classList.remove('active'));
-            document.querySelector('.category-filter .btn-all').classList.add('active');
-            applyFilters();
-        }
-
-        function searchMistake() {
-            const input = document.getElementById('searchInput');
-            currentSearch = input.value.toLowerCase().trim();
-            applyFilters();
-        }
-
-        function applyFilters() {
-            let filtered = [...mistakes];
-
-            if (currentFilter !== 'all') {
-                filtered = filtered.filter(m => m.category === currentFilter);
-            }
-
-            if (currentSearch) {
-                filtered = filtered.filter(m => 
-                    m.wrong.toLowerCase().includes(currentSearch) ||
-                    m.correct.toLowerCase().includes(currentSearch) ||
-                    m.explanation.toLowerCase().includes(currentSearch) ||
-                    m.example.toLowerCase().includes(currentSearch)
-                );
-            }
-
-            renderTable(filtered);
-        }
-
-        // ============================================================
-        // ORDENAÇÃO
-        // ============================================================
-
-        document.querySelectorAll('thead th').forEach((th, index) => {
-            if (index === 0) return;
-            th.addEventListener('click', () => {
-                const tbody = document.getElementById('mistakeTable');
-                const rows = Array.from(tbody.querySelectorAll('tr'));
-                if (rows.length === 1 && rows[0].querySelector('td[colspan]')) return;
-                
-                const direction = th.dataset.direction === 'asc' ? 'desc' : 'asc';
-                th.dataset.direction = direction;
-
-                rows.sort((a, b) => {
-                    const aText = a.children[index].textContent.trim().toLowerCase();
-                    const bText = b.children[index].textContent.trim().toLowerCase();
-                    if (aText < bText) return direction === 'asc' ? -1 : 1;
-                    if (aText > bText) return direction === 'asc' ? 1 : -1;
-                    return 0;
-                });
-
-                rows.forEach(row => tbody.appendChild(row));
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
             });
         });
 
-        // ============================================================
-        // INICIALIZAÇÃO
-        // ============================================================
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
 
-        renderTable(mistakes);
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
-            document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
-            if (theme !== 'light') {
-                document.body.classList.add(theme + '-mode');
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
             }
-            
-            // Salva a escolha do aluno no navegador
-            localStorage.setItem('preferredEnglishTheme', theme);
+            localStorage.setItem("preferredEnglishTheme", theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
-            document.getElementById('themeSelect').value = savedTheme;
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
             changeTheme(savedTheme);
+            renderTable();
         });
     </script>
 </body>

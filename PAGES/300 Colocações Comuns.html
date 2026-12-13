@@ -3,972 +3,2852 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 300 Colocações Comuns em Inglês</title>
+    <title>300 Colocações Comuns · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --teal-strong: #0D9488;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f4f8;
-            padding: 20px;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        .container {
-            max-width: 1300px;
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-            font-size: 1.1em;
-        }
-        
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin: 20px 0 30px;
-        }
-        .stat-card {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .stat-card .number {
-            font-size: 2em;
-            font-weight: 700;
-        }
-        .stat-card .label {
-            color: #7f8c8d;
-            font-size: 0.9em;
-        }
-        .stat-card .number.purple { color: #8e44ad; }
-        .stat-card .number.blue { color: #2980b9; }
-        .stat-card .number.green { color: #27ae60; }
-        .stat-card .number.orange { color: #f39c12; }
-        .stat-card .number.red { color: #e74c3c; }
-        .stat-card .number.pink { color: #e84393; }
-
-        .search-box {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-        .search-box input {
-            padding: 12px 20px;
-            width: 100%;
-            max-width: 500px;
-            border: 2px solid #ddd;
-            border-radius: 25px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-        .search-box input:focus {
-            outline: none;
-            border-color: #3498db;
         }
 
-        .category-filter {
+        .topbar {
             display: flex;
-            justify-content: center;
-            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
         }
-        .category-filter button {
-            padding: 8px 20px;
-            border: none;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            background: #ecf0f1;
-            color: #2c3e50;
-        }
-        .category-filter button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-        }
-        .category-filter button.active {
-            background: #3498db;
-            color: white;
-        }
-        .category-filter button.btn-all { background: #3498db; color: white; }
-        .category-filter button.btn-all:hover { background: #2980b9; }
 
-        .legend {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 10px;
-        }
-        .legend-item {
-            display: flex;
+        .btn-top {
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
             font-size: 14px;
-        }
-        .legend-item .color-box {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-        }
-        .legend-item .color-box.make { background: #3498db; }
-        .legend-item .color-box.do { background: #2ecc71; }
-        .legend-item .color-box.have { background: #e74c3c; }
-        .legend-item .color-box.take { background: #f39c12; }
-        .legend-item .color-box.get { background: #8e44ad; }
-        .legend-item .color-box.other { background: #e67e22; }
-
-        .table-wrapper {
-            overflow-x: auto;
+            padding: 9px 15px;
             border-radius: 10px;
-            border: 1px solid #ecf0f1;
-            max-height: 600px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 740px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-teal { background-color: var(--teal-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-teal { background-color: var(--teal-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 440px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
             overflow-y: auto;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 13px;
+            background-color: var(--surface);
+            min-width: 760px;
         }
+
         thead {
-            background: #2c3e50;
-            color: white;
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 5;
         }
-        thead th {
-            padding: 12px 10px;
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
             text-align: left;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             cursor: pointer;
             user-select: none;
             white-space: nowrap;
         }
-        thead th:hover {
-            background: #34495e;
-        }
-        thead th:nth-child(1) { width: 5%; }
-        thead th:nth-child(2) { width: 25%; }
-        thead th:nth-child(3) { width: 30%; }
-        thead th:nth-child(4) { width: 25%; }
-        thead th:nth-child(5) { width: 15%; }
 
-        tbody tr {
-            border-bottom: 1px solid #ecf0f1;
-            transition: background 0.2s;
+        th:hover {
+            background-color: #27272A;
         }
-        tbody tr:hover {
-            background: #f8f9fa;
-        }
-        tbody td {
-            padding: 10px 10px;
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
             vertical-align: middle;
         }
-        tbody td:first-child {
-            font-weight: 600;
-            color: #7f8c8d;
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
         }
-        .collocation-en {
-            font-weight: 600;
-            color: #2c3e50;
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 48px;
         }
-        .collocation-pt {
-            color: #7f8c8d;
-        }
-        .example-text {
-            color: #666;
-            font-style: italic;
-            font-size: 0.85em;
-        }
-        .category-badge {
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
+
+        .word-en {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
             white-space: nowrap;
         }
-        .category-badge.make { background: #cce5ff; color: #004085; }
-        .category-badge.do { background: #d4edda; color: #155724; }
-        .category-badge.have { background: #f8d7da; color: #721c24; }
-        .category-badge.take { background: #fff3cd; color: #856404; }
-        .category-badge.get { background: #e8d5f5; color: #6c3483; }
-        .category-badge.other { background: #fdebd0; color: #935e38; }
 
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            color: #7f8c8d;
-            font-size: 0.9em;
+        .word-pt {
+            font-weight: 700;
+            color: var(--ink);
         }
-        .loading {
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .cat-make { background-color: var(--blue-bg); }
+        .cat-do { background-color: var(--green-bg); }
+        .cat-have { background-color: var(--pink-bg); }
+        .cat-take { background-color: var(--orange-bg); }
+        .cat-get { background-color: var(--purple-bg); }
+        .cat-other { background-color: var(--teal-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
             text-align: center;
-            padding: 40px;
-            font-size: 1.2em;
-            color: #7f8c8d;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .col-id { color: #A1A1AA; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag { box-shadow: none; }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
         }
 
         @media (max-width: 768px) {
-            .container { padding: 15px; }
-            h1 { font-size: 1.8em; }
-            table { font-size: 11px; }
-            thead th, tbody td { padding: 6px 5px; }
-            .category-badge { font-size: 8px; padding: 2px 6px; }
-            .stats { grid-template-columns: repeat(2, 1fr); }
-            .category-filter button { padding: 6px 12px; font-size: 11px; }
-            thead th:nth-child(4) { display: none; }
-            tbody td:nth-child(4) { display: none; }
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        @media (max-width: 480px) {
-            table { font-size: 9px; }
-            thead th, tbody td { padding: 4px 3px; }
-            .legend { gap: 10px; font-size: 11px; }
-        }
-    /* ================= BOTÃO VOLTAR & SELETOR DE TEMAS ================= */
-        .back-button {
-            position: fixed; top: 15px; left: 15px; z-index: 1000;
-            background: white; color: #2c3e50; padding: 8px 15px;
-            border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-decoration: none; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; transition: all 0.3s; border: 1px solid #ddd;
-        }
-        .back-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        
-        .theme-switcher {
-            position: fixed; top: 15px; right: 15px; z-index: 1000;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;
-        }
-        .theme-switcher select {
-            padding: 8px; border: none; background: transparent; color: #2c3e50;
-            cursor: pointer; font-weight: bold; outline: none;
-        }
-
-        /* ================= MODO ESCURO (DARK MODE) COMPLETO ================= */
-        body.dark-mode { background-color: #121212; color: #e0e0e0; }
-
-        /* Fundos Principais (Ecrã e Secções Maiores) */
-        body.dark-mode .container, body.dark-mode .teaching-section, 
-        body.dark-mode .exercise-section, body.dark-mode .exercise { 
-            background-color: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-        }
-        
-        /* Caixas Internas, Cartões, Listas e Destaques */
-        body.dark-mode .grammar-box, body.dark-mode .exercise-item, body.dark-mode .example, 
-        body.dark-mode .rule-card, body.dark-mode .tip-box, body.dark-mode .warning-box, 
-        body.dark-mode .form-card, body.dark-mode .qw-item, body.dark-mode .noun-column, 
-        body.dark-mode .tense-card, body.dark-mode .irregular-list .item, 
-        body.dark-mode .verb-conjugation .item, body.dark-mode .phrasal-list .item, 
-        body.dark-mode .preposition-card, body.dark-mode .time-card, body.dark-mode .visual-guide, 
-        body.dark-mode .rule-card-special, body.dark-mode .examples-column, 
-        body.dark-mode .pronunciation-box, body.dark-mode .comparison-card, 
-        body.dark-mode .usage-card, body.dark-mode .usage-type-card, body.dark-mode .formula-box, 
-        body.dark-mode .word-pair, body.dark-mode .speech-example .direct, 
-        body.dark-mode .speech-example .indirect, body.dark-mode .idiom-card, 
-        body.dark-mode .stat-card, body.dark-mode .legend, body.dark-mode .score-display, 
-        body.dark-mode .question, body.dark-mode .back-button, body.dark-mode .theme-switcher,
-        body.dark-mode .diff-example, body.dark-mode .conditional-card, body.dark-mode .formula { 
-            background-color: #2d2d2d; color: #e0e0e0; border-color: #555; 
-        }
-        
-        /* Títulos, Nomes em Destaque e Textos Escuros Antigos */
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
-        body.dark-mode .word, body.dark-mode .base, body.dark-mode .stat-card .label, 
-        body.dark-mode .legend-item, body.dark-mode .word-en, body.dark-mode .phrasal, 
-        body.dark-mode .idiom, body.dark-mode .word1, body.dark-mode .collocation-en, 
-        body.dark-mode .expression-en, body.dark-mode .tense-name, body.dark-mode .verb,
-        body.dark-mode .rule-en { 
-            color: #bb86fc; 
-        }
-        
-        /* Textos Secundários, Traduções e Contextos */
-        body.dark-mode .subtitle, body.dark-mode .context, body.dark-mode .use, 
-        body.dark-mode .meaning, body.dark-mode .word-pt, body.dark-mode .expression-pt,
-        body.dark-mode .collocation-pt, body.dark-mode .example-text, body.dark-mode .rule-pt { 
-            color: #aaaaaa; 
-        }
-
-        /* Campos de Preenchimento, Pesquisa e Botões de Filtro */
-        body.dark-mode input[type="text"], body.dark-mode select, 
-        body.dark-mode .search-box input { 
-            background-color: #333; color: #fff; border-color: #555; 
-        }
-        body.dark-mode input[type="text"]:focus, body.dark-mode .search-box input:focus { 
-            border-color: #bb86fc; 
-        }
-        body.dark-mode .category-filter button { background-color: #333; color: #ccc; }
-        body.dark-mode .category-filter button:hover { background-color: #444; }
-        body.dark-mode .category-filter button.active { background-color: #bb86fc; color: #121212; }
-        body.dark-mode .theme-switcher select { color: #bb86fc; }
-
-        /* Tabelas */
-        body.dark-mode table tr:nth-child(even), body.dark-mode tbody tr:nth-child(even) { background-color: #252525; }
-        body.dark-mode tbody tr:hover { background-color: #333; }
-        body.dark-mode table td, body.dark-mode .noun-list li { border-color: #444; color: #e0e0e0; }
-        body.dark-mode table th { background-color: #bb86fc; color: #121212; border-color: #bb86fc; }
-        
-        /* Destaques de Cor Suave (Highlights) */
-        body.dark-mode .highlight { background-color: rgba(187, 134, 252, 0.2); color: #bb86fc; }
-        
-        /* Rodapé */
-        body.dark-mode footer, body.dark-mode .footer { background-color: transparent; color: #888; border-top: 1px solid #333; padding-top: 15px; }
-
-
-        /* ================= MODO LEITURA (READING MODE) COMPLETO ================= */
-        body.reading-mode { background-color: #F4F1EA; color: #2A2A2A; }
-
-        body.reading-mode .container, body.reading-mode .teaching-section, 
-        body.reading-mode .exercise-section, body.reading-mode .exercise { 
-            background-color: #FFFCF5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-        }
-
-        body.reading-mode .grammar-box, body.reading-mode .exercise-item, body.reading-mode .example, 
-        body.reading-mode .rule-card, body.reading-mode .tip-box, body.reading-mode .warning-box, 
-        body.reading-mode .form-card, body.reading-mode .qw-item, body.reading-mode .noun-column, 
-        body.reading-mode .tense-card, body.reading-mode .irregular-list .item, 
-        body.reading-mode .verb-conjugation .item, body.reading-mode .phrasal-list .item, 
-        body.reading-mode .preposition-card, body.reading-mode .time-card, body.reading-mode .visual-guide, 
-        body.reading-mode .rule-card-special, body.reading-mode .examples-column, 
-        body.reading-mode .pronunciation-box, body.reading-mode .comparison-card, 
-        body.reading-mode .usage-card, body.reading-mode .usage-type-card, body.reading-mode .formula-box, 
-        body.reading-mode .word-pair, body.reading-mode .speech-example .direct, 
-        body.reading-mode .speech-example .indirect, body.reading-mode .idiom-card, 
-        body.reading-mode .stat-card, body.reading-mode .legend, body.reading-mode .score-display, 
-        body.reading-mode .question, body.reading-mode .back-button, body.reading-mode .theme-switcher,
-        body.reading-mode .diff-example, body.reading-mode .conditional-card, body.reading-mode .formula { 
-            background-color: #F4F1EA; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-
-        body.reading-mode h1, body.reading-mode h2, body.reading-mode h3, body.reading-mode h4,
-        body.reading-mode .word, body.reading-mode .base, body.reading-mode .stat-card .label, 
-        body.reading-mode .legend-item, body.reading-mode .word-en, body.reading-mode .phrasal, 
-        body.reading-mode .idiom, body.reading-mode .word1, body.reading-mode .collocation-en, 
-        body.reading-mode .expression-en, body.reading-mode .tense-name, body.reading-mode .verb,
-        body.reading-mode .rule-en { 
-            color: #5D4037; 
-        }
-
-        body.reading-mode .subtitle, body.reading-mode .context, body.reading-mode .use, 
-        body.reading-mode .meaning, body.reading-mode .word-pt, body.reading-mode .expression-pt,
-        body.reading-mode .collocation-pt, body.reading-mode .example-text, body.reading-mode .rule-pt { 
-            color: #6D4C41; 
-        }
-
-        body.reading-mode input[type="text"], body.reading-mode select, 
-        body.reading-mode .search-box input { 
-            background-color: #FFF; color: #2A2A2A; border-color: #D7CCC8; 
-        }
-        body.reading-mode input[type="text"]:focus, body.reading-mode .search-box input:focus { 
-            border-color: #5D4037; 
-        }
-        
-        body.reading-mode .category-filter button { background-color: #EFEBE1; color: #5D4037; }
-        body.reading-mode .category-filter button:hover { background-color: #D7CCC8; }
-        body.reading-mode .category-filter button.active { background-color: #5D4037; color: #FFF; }
-        body.reading-mode .theme-switcher select { color: #5D4037; }
-
-        body.reading-mode table tr:nth-child(even), body.reading-mode tbody tr:nth-child(even) { background-color: #EFEBE1; }
-        body.reading-mode tbody tr:hover { background-color: #D7CCC8; }
-        body.reading-mode table td, body.reading-mode .noun-list li { border-color: #D7CCC8; color: #2A2A2A; }
-        body.reading-mode table th { background-color: #5D4037; color: #FFF; border-color: #5D4037; }
-
-        body.reading-mode .highlight { background-color: rgba(93, 64, 55, 0.1); color: #5D4037; }
-        
-        body.reading-mode footer, body.reading-mode .footer { background-color: transparent; color: #8b5a2b; border-top: 1px solid #d7ccc8; padding-top: 15px; }    </style>
+    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🔗 300 Colocações Comuns</h1>
-        <p class="subtitle">As combinações de palavras mais usadas em inglês com tradução e exemplos</p>
 
-        <div class="stats">
-            <div class="stat-card">
-                <div class="number purple">300</div>
-                <div class="label">Total de colocações</div>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>300 Colocações Comuns</h1>
+            <p class="subtitle">Combinações naturais de verbo + substantivo em inglês para soar fluente e evitar traduções literais do português.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-teal"><i class="fa-solid fa-link"></i></span>
+                O segredo das Colocações (Collocations)
+            </h2>
+            <p>Em inglês, certas palavras "andam sempre juntas": dizemos <span class="highlight">make a decision</span> (não <em>do a decision</em>), <span class="highlight">do homework</span> (não <em>make homework</em>) e <span class="highlight">pay attention</span> (não <em>lend attention</em>). Aprender o bloco inteiro de uma vez evita hesitar na hora de falar.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">300</div>
+                <div class="stat-label">Exibidas</div>
             </div>
-            <div class="stat-card">
-                <div class="number blue" id="makeCount">0</div>
-                <div class="label">Make</div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catMake">0</div>
+                <div class="stat-label">Make</div>
             </div>
-            <div class="stat-card">
-                <div class="number green" id="doCount">0</div>
-                <div class="label">Do</div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catDo">0</div>
+                <div class="stat-label">Do</div>
             </div>
-            <div class="stat-card">
-                <div class="number red" id="haveCount">0</div>
-                <div class="label">Have</div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catHave">0</div>
+                <div class="stat-label">Have</div>
             </div>
-            <div class="stat-card">
-                <div class="number orange" id="takeCount">0</div>
-                <div class="label">Take</div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catTake">0</div>
+                <div class="stat-label">Take</div>
             </div>
-            <div class="stat-card">
-                <div class="number pink" id="getCount">0</div>
-                <div class="label">Get</div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catGet">0</div>
+                <div class="stat-label">Get</div>
+            </div>
+            <div class="stat-card c-teal">
+                <div class="stat-num" id="catOther">0</div>
+                <div class="stat-label">Outros Verbos</div>
             </div>
         </div>
 
-        <div class="legend">
-            <div class="legend-item"><div class="color-box make"></div> Make</div>
-            <div class="legend-item"><div class="color-box do"></div> Do</div>
-            <div class="legend-item"><div class="color-box have"></div> Have</div>
-            <div class="legend-item"><div class="color-box take"></div> Take</div>
-            <div class="legend-item"><div class="color-box get"></div> Get</div>
-            <div class="legend-item"><div class="color-box other"></div> Other Verbs</div>
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar colocação em inglês ou português (ex.: make a mistake, atenção, break)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (300)</button>
+                <button class="filter-btn" data-cat="make">Make</button>
+                <button class="filter-btn" data-cat="do">Do</button>
+                <button class="filter-btn" data-cat="have">Have</button>
+                <button class="filter-btn" data-cat="take">Take</button>
+                <button class="filter-btn" data-cat="get">Get</button>
+                <button class="filter-btn" data-cat="other">Outros</button>
+            </div>
         </div>
 
-        <div class="category-filter">
-            <button class="btn-all active" onclick="filterCategory('all')">📋 Todos</button>
-            <button onclick="filterCategory('make')">🔨 Make</button>
-            <button onclick="filterCategory('do')">✅ Do</button>
-            <button onclick="filterCategory('have')">💡 Have</button>
-            <button onclick="filterCategory('take')">📸 Take</button>
-            <button onclick="filterCategory('get')">🎯 Get</button>
-            <button onclick="filterCategory('other')">📌 Other</button>
-            <button onclick="resetFilter()">🔄 Resetar</button>
-        </div>
-
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="🔍 Buscar colocação... (inglês ou português)" onkeyup="searchCollocation()">
-        </div>
-
-        <div class="table-wrapper">
+        <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>#</th>
-                        <th>Collocation</th>
-                        <th>Português</th>
+                        <th data-sort="id">#</th>
+                        <th data-sort="en">Collocation <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="pt">Português <i class="fa-solid fa-sort"></i></th>
                         <th>Exemplo</th>
-                        <th>Verbo</th>
+                        <th data-sort="category">Verbo <i class="fa-solid fa-sort"></i></th>
                     </tr>
                 </thead>
-                <tbody id="collocationTable">
-                    <tr><td colspan="5" class="loading">Carregando 300 colocações...</td></tr>
-                </tbody>
+                <tbody id="tableBody"></tbody>
             </table>
         </div>
 
-        <div class="footer">
-            <p style="margin-bottom: 10px;">💡 Clique no cabeçalho para ordenar • Use a busca para encontrar itens específicos</p>
-            <p>Criação por Vinicius Piratelli &copy; Direitos reservados - 2026</p>
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 300 de 300 colocações</span>
         </div>
-    </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
 
     <script>
-        // ============================================================
-        // 300 COLOCAÇÕES COMUNS
-        // ============================================================
         const collocations = [
-            // ========== MAKE (1-60) ==========
-            { id: 1, en: 'make a decision', pt: 'tomar uma decisão', category: 'make', example: 'I need to make a decision.' },
-            { id: 2, en: 'make a mistake', pt: 'cometer um erro', category: 'make', example: 'I made a mistake.' },
-            { id: 3, en: 'make a difference', pt: 'fazer a diferença', category: 'make', example: 'You can make a difference.' },
-            { id: 4, en: 'make a plan', pt: 'fazer um plano', category: 'make', example: 'Let\'s make a plan.' },
-            { id: 5, en: 'make a choice', pt: 'fazer uma escolha', category: 'make', example: 'I made a choice.' },
-            { id: 6, en: 'make a promise', pt: 'fazer uma promessa', category: 'make', example: 'She made a promise.' },
-            { id: 7, en: 'make a call', pt: 'fazer uma ligação', category: 'make', example: 'I need to make a call.' },
-            { id: 8, en: 'make a change', pt: 'fazer uma mudança', category: 'make', example: 'We need to make a change.' },
-            { id: 9, en: 'make an effort', pt: 'fazer um esforço', category: 'make', example: 'He made an effort.' },
-            { id: 10, en: 'make an appointment', pt: 'marcar uma consulta', category: 'make', example: 'I made an appointment.' },
-            { id: 11, en: 'make an excuse', pt: 'dar uma desculpa', category: 'make', example: 'She made an excuse.' },
-            { id: 12, en: 'make a comment', pt: 'fazer um comentário', category: 'make', example: 'He made a comment.' },
-            { id: 13, en: 'make a suggestion', pt: 'fazer uma sugestão', category: 'make', example: 'I made a suggestion.' },
-            { id: 14, en: 'make a complaint', pt: 'fazer uma reclamação', category: 'make', example: 'She made a complaint.' },
-            { id: 15, en: 'make a list', pt: 'fazer uma lista', category: 'make', example: 'I made a list.' },
-            { id: 16, en: 'make a payment', pt: 'fazer um pagamento', category: 'make', example: 'I need to make a payment.' },
-            { id: 17, en: 'make a reservation', pt: 'fazer uma reserva', category: 'make', example: 'I made a reservation.' },
-            { id: 18, en: 'make a profit', pt: 'ter lucro', category: 'make', example: 'The company made a profit.' },
-            { id: 19, en: 'make a loss', pt: 'ter prejuízo', category: 'make', example: 'They made a loss.' },
-            { id: 20, en: 'make a deal', pt: 'fazer um acordo', category: 'make', example: 'We made a deal.' },
-            { id: 21, en: 'make a discovery', pt: 'fazer uma descoberta', category: 'make', example: 'Scientists made a discovery.' },
-            { id: 22, en: 'make a contribution', pt: 'fazer uma contribuição', category: 'make', example: 'She made a contribution.' },
-            { id: 23, en: 'make a choice', pt: 'fazer uma escolha', category: 'make', example: 'I made a choice.' },
-            { id: 24, en: 'make a donation', pt: 'fazer uma doação', category: 'make', example: 'We made a donation.' },
-            { id: 25, en: 'make a noise', pt: 'fazer barulho', category: 'make', example: 'The children made a noise.' },
-            { id: 26, en: 'make a sound', pt: 'fazer um som', category: 'make', example: 'The car made a sound.' },
-            { id: 27, en: 'make a mess', pt: 'fazer bagunça', category: 'make', example: 'The kids made a mess.' },
-            { id: 28, en: 'make a joke', pt: 'fazer uma piada', category: 'make', example: 'He made a joke.' },
-            { id: 29, en: 'make a point', pt: 'fazer um ponto', category: 'make', example: 'You made a good point.' },
-            { id: 30, en: 'make a promise', pt: 'fazer uma promessa', category: 'make', example: 'I made a promise.' },
-            { id: 31, en: 'make a request', pt: 'fazer um pedido', category: 'make', example: 'She made a request.' },
-            { id: 32, en: 'make a move', pt: 'fazer um movimento', category: 'make', example: 'It\'s time to make a move.' },
-            { id: 33, en: 'make a statement', pt: 'fazer uma declaração', category: 'make', example: 'He made a statement.' },
-            { id: 34, en: 'make a decision', pt: 'tomar uma decisão', category: 'make', example: 'I need to make a decision.' },
-            { id: 35, en: 'make an effort', pt: 'fazer um esforço', category: 'make', example: 'We made an effort.' },
-            { id: 36, en: 'make an appointment', pt: 'marcar uma consulta', category: 'make', example: 'I made an appointment.' },
-            { id: 37, en: 'make a difference', pt: 'fazer a diferença', category: 'make', example: 'You can make a difference.' },
-            { id: 38, en: 'make a decision', pt: 'tomar uma decisão', category: 'make', example: 'I made a decision.' },
-            { id: 39, en: 'make a choice', pt: 'fazer uma escolha', category: 'make', example: 'I made a choice.' },
-            { id: 40, en: 'make a mistake', pt: 'cometer um erro', category: 'make', example: 'I made a mistake.' },
-            { id: 41, en: 'make a promise', pt: 'fazer uma promessa', category: 'make', example: 'She made a promise.' },
-            { id: 42, en: 'make a plan', pt: 'fazer um plano', category: 'make', example: 'Let\'s make a plan.' },
-            { id: 43, en: 'make a suggestion', pt: 'fazer uma sugestão', category: 'make', example: 'I made a suggestion.' },
-            { id: 44, en: 'make a complaint', pt: 'fazer uma reclamação', category: 'make', example: 'She made a complaint.' },
-            { id: 45, en: 'make a list', pt: 'fazer uma lista', category: 'make', example: 'I made a list.' },
-            { id: 46, en: 'make a reservation', pt: 'fazer uma reserva', category: 'make', example: 'I made a reservation.' },
-            { id: 47, en: 'make a deal', pt: 'fazer um acordo', category: 'make', example: 'We made a deal.' },
-            { id: 48, en: 'make a donation', pt: 'fazer uma doação', category: 'make', example: 'We made a donation.' },
-            { id: 49, en: 'make a profit', pt: 'ter lucro', category: 'make', example: 'The company made a profit.' },
-            { id: 50, en: 'make a discovery', pt: 'fazer uma descoberta', category: 'make', example: 'Scientists made a discovery.' },
-            { id: 51, en: 'make a statement', pt: 'fazer uma declaração', category: 'make', example: 'He made a statement.' },
-            { id: 52, en: 'make a request', pt: 'fazer um pedido', category: 'make', example: 'She made a request.' },
-            { id: 53, en: 'make a move', pt: 'fazer um movimento', category: 'make', example: 'It\'s time to make a move.' },
-            { id: 54, en: 'make a comment', pt: 'fazer um comentário', category: 'make', example: 'He made a comment.' },
-            { id: 55, en: 'make a payment', pt: 'fazer um pagamento', category: 'make', example: 'I need to make a payment.' },
-            { id: 56, en: 'make a noise', pt: 'fazer barulho', category: 'make', example: 'The children made a noise.' },
-            { id: 57, en: 'make a mess', pt: 'fazer bagunça', category: 'make', example: 'The kids made a mess.' },
-            { id: 58, en: 'make a point', pt: 'fazer um ponto', category: 'make', example: 'You made a good point.' },
-            { id: 59, en: 'make an effort', pt: 'fazer um esforço', category: 'make', example: 'We made an effort.' },
-            { id: 60, en: 'make a difference', pt: 'fazer a diferença', category: 'make', example: 'You can make a difference.' },
+            {
+                        "id": 1,
+                        "en": "make a decision",
+                        "pt": "tomar uma decisão",
+                        "example": "Take your time to make a decision.",
+                        "category": "make"
+            },
+            {
+                        "id": 2,
+                        "en": "make a mistake",
+                        "pt": "cometer um erro",
+                        "example": "Everyone makes mistakes when learning a language.",
+                        "category": "make"
+            },
+            {
+                        "id": 3,
+                        "en": "make a difference",
+                        "pt": "fazer a diferença",
+                        "example": "Fifteen minutes a day can make a huge difference.",
+                        "category": "make"
+            },
+            {
+                        "id": 4,
+                        "en": "make a plan",
+                        "pt": "fazer um plano",
+                        "example": "Let's make a clear study plan for this month.",
+                        "category": "make"
+            },
+            {
+                        "id": 5,
+                        "en": "make a choice",
+                        "pt": "fazer uma escolha",
+                        "example": "You have to make a choice between the two offers.",
+                        "category": "make"
+            },
+            {
+                        "id": 6,
+                        "en": "make a promise",
+                        "pt": "fazer uma promessa",
+                        "example": "Don't make a promise you can't keep.",
+                        "category": "make"
+            },
+            {
+                        "id": 7,
+                        "en": "make a phone call",
+                        "pt": "fazer uma ligação",
+                        "example": "Excuse me, I need to make a quick phone call.",
+                        "category": "make"
+            },
+            {
+                        "id": 8,
+                        "en": "make a change",
+                        "pt": "fazer uma mudança",
+                        "example": "We decided to make a change and move to the interior.",
+                        "category": "make"
+            },
+            {
+                        "id": 9,
+                        "en": "make an effort",
+                        "pt": "fazer um esforço",
+                        "example": "She made a real effort to improve her pronunciation.",
+                        "category": "make"
+            },
+            {
+                        "id": 10,
+                        "en": "make an appointment",
+                        "pt": "marcar uma consulta / horário",
+                        "example": "I need to make an appointment with the dentist.",
+                        "category": "make"
+            },
+            {
+                        "id": 11,
+                        "en": "make an excuse",
+                        "pt": "dar uma desculpa",
+                        "example": "Stop making excuses and start practicing.",
+                        "category": "make"
+            },
+            {
+                        "id": 12,
+                        "en": "make a comment",
+                        "pt": "fazer um comentário",
+                        "example": "He made a helpful comment during the meeting.",
+                        "category": "make"
+            },
+            {
+                        "id": 13,
+                        "en": "make a suggestion",
+                        "pt": "fazer uma sugestão",
+                        "example": "Can I make a suggestion for the next lesson?",
+                        "category": "make"
+            },
+            {
+                        "id": 14,
+                        "en": "make a complaint",
+                        "pt": "fazer uma reclamação",
+                        "example": "She called customer service to make a complaint.",
+                        "category": "make"
+            },
+            {
+                        "id": 15,
+                        "en": "make a list",
+                        "pt": "fazer uma lista",
+                        "example": "Make a list before going to the supermarket.",
+                        "category": "make"
+            },
+            {
+                        "id": 16,
+                        "en": "make a payment",
+                        "pt": "fazer um pagamento",
+                        "example": "You can make a payment using the credit card link.",
+                        "category": "make"
+            },
+            {
+                        "id": 17,
+                        "en": "make a reservation",
+                        "pt": "fazer uma reserva",
+                        "example": "We should make a reservation for Saturday night.",
+                        "category": "make"
+            },
+            {
+                        "id": 18,
+                        "en": "make a profit",
+                        "pt": "ter lucro",
+                        "example": "The small business finally made a profit this quarter.",
+                        "category": "make"
+            },
+            {
+                        "id": 19,
+                        "en": "make a loss",
+                        "pt": "ter prejuízo",
+                        "example": "The store made a loss during the off-season.",
+                        "category": "make"
+            },
+            {
+                        "id": 20,
+                        "en": "make a deal",
+                        "pt": "fazer um acordo / fechar negócio",
+                        "example": "Both companies shook hands to make a deal.",
+                        "category": "make"
+            },
+            {
+                        "id": 21,
+                        "en": "make a discovery",
+                        "pt": "fazer uma descoberta",
+                        "example": "Researchers made an exciting discovery.",
+                        "category": "make"
+            },
+            {
+                        "id": 22,
+                        "en": "make a contribution",
+                        "pt": "fazer uma contribuição",
+                        "example": "Every team member made a valuable contribution.",
+                        "category": "make"
+            },
+            {
+                        "id": 23,
+                        "en": "make a donation",
+                        "pt": "fazer uma doação",
+                        "example": "They make a monthly donation to the animal shelter.",
+                        "category": "make"
+            },
+            {
+                        "id": 24,
+                        "en": "make a noise",
+                        "pt": "fazer barulho",
+                        "example": "Try not to make a noise—the kids are asleep.",
+                        "category": "make"
+            },
+            {
+                        "id": 25,
+                        "en": "make a mess",
+                        "pt": "fazer bagunça",
+                        "example": "The kittens made a mess in the living room.",
+                        "category": "make"
+            },
+            {
+                        "id": 26,
+                        "en": "make a joke",
+                        "pt": "fazer uma piada",
+                        "example": "He made a joke to break the ice.",
+                        "category": "make"
+            },
+            {
+                        "id": 27,
+                        "en": "make a point",
+                        "pt": "destacar um ponto / fazer questão",
+                        "example": "You made a really good point in the debate.",
+                        "category": "make"
+            },
+            {
+                        "id": 28,
+                        "en": "make a request",
+                        "pt": "fazer um pedido / solicitação",
+                        "example": "Please make your request by email.",
+                        "category": "make"
+            },
+            {
+                        "id": 29,
+                        "en": "make a move",
+                        "pt": "tomar uma atitude / fazer uma jogada",
+                        "example": "It's your turn to make a move on the chessboard.",
+                        "category": "make"
+            },
+            {
+                        "id": 30,
+                        "en": "make a statement",
+                        "pt": "fazer uma declaração",
+                        "example": "The company will make an official statement tomorrow.",
+                        "category": "make"
+            },
+            {
+                        "id": 31,
+                        "en": "make progress",
+                        "pt": "fazer progresso / evoluir",
+                        "example": "You are making steady progress in conversation.",
+                        "category": "make"
+            },
+            {
+                        "id": 32,
+                        "en": "make money",
+                        "pt": "ganhar dinheiro",
+                        "example": "He makes money teaching English and Spanish online.",
+                        "category": "make"
+            },
+            {
+                        "id": 33,
+                        "en": "make friends",
+                        "pt": "fazer amigos",
+                        "example": "It's easy to make friends in a welcoming neighborhood.",
+                        "category": "make"
+            },
+            {
+                        "id": 34,
+                        "en": "make sense",
+                        "pt": "fazer sentido",
+                        "example": "Now that grammar rule finally makes sense!",
+                        "category": "make"
+            },
+            {
+                        "id": 35,
+                        "en": "make sure",
+                        "pt": "certificar-se / garantir",
+                        "example": "Make sure your microphone isn't muted.",
+                        "category": "make"
+            },
+            {
+                        "id": 36,
+                        "en": "make time",
+                        "pt": "arranjar tempo",
+                        "example": "Always make time for a 30-minute walk.",
+                        "category": "make"
+            },
+            {
+                        "id": 37,
+                        "en": "make room",
+                        "pt": "abrir espaço",
+                        "example": "Let's move this chair to make room for the desk.",
+                        "category": "make"
+            },
+            {
+                        "id": 38,
+                        "en": "make the bed",
+                        "pt": "arrumar a cama",
+                        "example": "I make the bed as soon as I wake up.",
+                        "category": "make"
+            },
+            {
+                        "id": 39,
+                        "en": "make breakfast",
+                        "pt": "fazer o café da manhã",
+                        "example": "He makes breakfast while the coffee brews.",
+                        "category": "make"
+            },
+            {
+                        "id": 40,
+                        "en": "make dinner",
+                        "pt": "fazer o jantar",
+                        "example": "Who is making dinner tonight?",
+                        "category": "make"
+            },
+            {
+                        "id": 41,
+                        "en": "make coffee",
+                        "pt": "fazer café",
+                        "example": "I'll make fresh unsweetened coffee for us.",
+                        "category": "make"
+            },
+            {
+                        "id": 42,
+                        "en": "make an exception",
+                        "pt": "abrir uma exceção",
+                        "example": "Usually we close at 6, but I'll make an exception today.",
+                        "category": "make"
+            },
+            {
+                        "id": 43,
+                        "en": "make a living",
+                        "pt": "ganhar a vida",
+                        "example": "She makes a living as a freelance translator.",
+                        "category": "make"
+            },
+            {
+                        "id": 44,
+                        "en": "make a speech",
+                        "pt": "fazer um discurso",
+                        "example": "The bride's father made a touching speech.",
+                        "category": "make"
+            },
+            {
+                        "id": 45,
+                        "en": "make a wish",
+                        "pt": "fazer um pedido (aniversário/estrela)",
+                        "example": "Close your eyes, blow out the candles, and make a wish.",
+                        "category": "make"
+            },
+            {
+                        "id": 46,
+                        "en": "make up one's mind",
+                        "pt": "decidir-se",
+                        "example": "Have you made up your mind about which car to rent?",
+                        "category": "make"
+            },
+            {
+                        "id": 47,
+                        "en": "make a good impression",
+                        "pt": "causar uma boa impressão",
+                        "example": "Being punctual helps you make a good impression.",
+                        "category": "make"
+            },
+            {
+                        "id": 48,
+                        "en": "make an inquiry",
+                        "pt": "fazer uma consulta / pergunta formal",
+                        "example": "I'm calling to make an inquiry about fiber internet.",
+                        "category": "make"
+            },
+            {
+                        "id": 49,
+                        "en": "make eye contact",
+                        "pt": "fazer contato visual",
+                        "example": "Make eye contact when speaking to your audience.",
+                        "category": "make"
+            },
+            {
+                        "id": 50,
+                        "en": "make fun of",
+                        "pt": "tirar sarro de / caçoar de",
+                        "example": "Good friends never make fun of your accent.",
+                        "category": "make"
+            },
+            {
+                        "id": 51,
+                        "en": "do homework",
+                        "pt": "fazer lição de casa",
+                        "example": "The kids always do their homework before gaming.",
+                        "category": "do"
+            },
+            {
+                        "id": 52,
+                        "en": "do housework",
+                        "pt": "fazer tarefas domésticas",
+                        "example": "We split the housework every weekend.",
+                        "category": "do"
+            },
+            {
+                        "id": 53,
+                        "en": "do the dishes",
+                        "pt": "lavar a louça",
+                        "example": "I cooked tonight, so you can do the dishes.",
+                        "category": "do"
+            },
+            {
+                        "id": 54,
+                        "en": "do the laundry",
+                        "pt": "lavar a roupa",
+                        "example": "I usually do the laundry on Wednesdays.",
+                        "category": "do"
+            },
+            {
+                        "id": 55,
+                        "en": "do the shopping",
+                        "pt": "fazer as compras (mercado)",
+                        "example": "Let's do the grocery shopping early on Saturday.",
+                        "category": "do"
+            },
+            {
+                        "id": 56,
+                        "en": "do business",
+                        "pt": "fazer negócios",
+                        "example": "It's been a pleasure doing business with you.",
+                        "category": "do"
+            },
+            {
+                        "id": 57,
+                        "en": "do a favor",
+                        "pt": "fazer um favor",
+                        "example": "Could you do me a quick favor?",
+                        "category": "do"
+            },
+            {
+                        "id": 58,
+                        "en": "do exercise",
+                        "pt": "fazer exercício físico",
+                        "example": "I do bodyweight exercise three days on, one day off.",
+                        "category": "do"
+            },
+            {
+                        "id": 59,
+                        "en": "do the gardening",
+                        "pt": "cuidar do jardim",
+                        "example": "My neighbor loves doing the gardening on Sundays.",
+                        "category": "do"
+            },
+            {
+                        "id": 60,
+                        "en": "do the cooking",
+                        "pt": "cozinhar",
+                        "example": "We take turns doing the cooking during the week.",
+                        "category": "do"
+            },
+            {
+                        "id": 61,
+                        "en": "do the cleaning",
+                        "pt": "fazer a limpeza / faxina",
+                        "example": "Putting on music makes doing the cleaning faster.",
+                        "category": "do"
+            },
+            {
+                        "id": 62,
+                        "en": "do the ironing",
+                        "pt": "passar roupa",
+                        "example": "Nobody really enjoys doing the ironing.",
+                        "category": "do"
+            },
+            {
+                        "id": 63,
+                        "en": "do one's best",
+                        "pt": "fazer o seu melhor",
+                        "example": "Just do your best—perfection isn't required.",
+                        "category": "do"
+            },
+            {
+                        "id": 64,
+                        "en": "do research",
+                        "pt": "fazer pesquisa",
+                        "example": "We did a lot of research before choosing a new city.",
+                        "category": "do"
+            },
+            {
+                        "id": 65,
+                        "en": "do a job",
+                        "pt": "fazer um trabalho / serviço",
+                        "example": "The painter did an amazing job on the walls.",
+                        "category": "do"
+            },
+            {
+                        "id": 66,
+                        "en": "do a course",
+                        "pt": "fazer um curso",
+                        "example": "He is doing a course on data engineering.",
+                        "category": "do"
+            },
+            {
+                        "id": 67,
+                        "en": "do an exam",
+                        "pt": "fazer uma prova",
+                        "example": "She's doing her TOEIC exam next month.",
+                        "category": "do"
+            },
+            {
+                        "id": 68,
+                        "en": "do damage",
+                        "pt": "causar dano / estrago",
+                        "example": "The hailstorm did serious damage to the roof.",
+                        "category": "do"
+            },
+            {
+                        "id": 69,
+                        "en": "do harm",
+                        "pt": "fazer mal / prejudicar",
+                        "example": "A short review before bed won't do any harm.",
+                        "category": "do"
+            },
+            {
+                        "id": 70,
+                        "en": "do good",
+                        "pt": "fazer bem",
+                        "example": "Fresh mountain air will do you a lot of good.",
+                        "category": "do"
+            },
+            {
+                        "id": 71,
+                        "en": "do one's hair",
+                        "pt": "arrumar o cabelo",
+                        "example": "She took ten minutes to do her hair.",
+                        "category": "do"
+            },
+            {
+                        "id": 72,
+                        "en": "do one's makeup",
+                        "pt": "fazer a maquiagem",
+                        "example": "She did her makeup right before the wedding.",
+                        "category": "do"
+            },
+            {
+                        "id": 73,
+                        "en": "do one's nails",
+                        "pt": "fazer as unhas",
+                        "example": "She goes to the salon every Friday to do her nails.",
+                        "category": "do"
+            },
+            {
+                        "id": 74,
+                        "en": "do a crossword",
+                        "pt": "fazer palavras cruzadas",
+                        "example": "Doing a crossword in English expands vocabulary.",
+                        "category": "do"
+            },
+            {
+                        "id": 75,
+                        "en": "do a puzzle",
+                        "pt": "montar um quebra-cabeça",
+                        "example": "We did a 2,000-piece puzzle in nine days.",
+                        "category": "do"
+            },
+            {
+                        "id": 76,
+                        "en": "do the math",
+                        "pt": "fazer as contas",
+                        "example": "If you do the math, switching plans saves thousands.",
+                        "category": "do"
+            },
+            {
+                        "id": 77,
+                        "en": "do a report",
+                        "pt": "fazer um relatório",
+                        "example": "I have to do a monthly progress report.",
+                        "category": "do"
+            },
+            {
+                        "id": 78,
+                        "en": "do an experiment",
+                        "pt": "fazer um experimento",
+                        "example": "Students did a chemistry experiment in the lab.",
+                        "category": "do"
+            },
+            {
+                        "id": 79,
+                        "en": "do a survey",
+                        "pt": "fazer uma pesquisa / enquete",
+                        "example": "We did a quick survey to pick the best class time.",
+                        "category": "do"
+            },
+            {
+                        "id": 80,
+                        "en": "do an internship",
+                        "pt": "fazer um estágio",
+                        "example": "He did an internship at a software company.",
+                        "category": "do"
+            },
+            {
+                        "id": 81,
+                        "en": "do overtime",
+                        "pt": "fazer hora extra",
+                        "example": "She had to do overtime to finish the audit.",
+                        "category": "do"
+            },
+            {
+                        "id": 82,
+                        "en": "do paperwork",
+                        "pt": "lidar com papelada / burocracia",
+                        "example": "Moving house always involves doing lots of paperwork.",
+                        "category": "do"
+            },
+            {
+                        "id": 83,
+                        "en": "do one's duty",
+                        "pt": "cumprir o seu dever",
+                        "example": "Every team member did their duty.",
+                        "category": "do"
+            },
+            {
+                        "id": 84,
+                        "en": "do volunteer work",
+                        "pt": "fazer trabalho voluntário",
+                        "example": "They do volunteer work at a local community center.",
+                        "category": "do"
+            },
+            {
+                        "id": 85,
+                        "en": "do yoga",
+                        "pt": "fazer ioga",
+                        "example": "Doing yoga helps relieve lower back tension.",
+                        "category": "do"
+            },
+            {
+                        "id": 86,
+                        "en": "do push-ups",
+                        "pt": "fazer flexões",
+                        "example": "I start my home workout doing three sets of push-ups.",
+                        "category": "do"
+            },
+            {
+                        "id": 87,
+                        "en": "do a presentation",
+                        "pt": "fazer uma apresentação",
+                        "example": "He did a clear presentation in English.",
+                        "category": "do"
+            },
+            {
+                        "id": 88,
+                        "en": "do a test",
+                        "pt": "fazer um teste",
+                        "example": "Let's do a quick audio test before recording.",
+                        "category": "do"
+            },
+            {
+                        "id": 89,
+                        "en": "do a deal",
+                        "pt": "fechar um negócio (informal)",
+                        "example": "They did a deal over lunch.",
+                        "category": "do"
+            },
+            {
+                        "id": 90,
+                        "en": "do the right thing",
+                        "pt": "fazer a coisa certa",
+                        "example": "Even when it's hard, try to do the right thing.",
+                        "category": "do"
+            },
+            {
+                        "id": 91,
+                        "en": "have breakfast",
+                        "pt": "tomar café da manhã",
+                        "example": "I have breakfast at 7:30 AM.",
+                        "category": "have"
+            },
+            {
+                        "id": 92,
+                        "en": "have lunch",
+                        "pt": "almoçar",
+                        "example": "Let's have lunch together after my noon class.",
+                        "category": "have"
+            },
+            {
+                        "id": 93,
+                        "en": "have dinner",
+                        "pt": "jantar",
+                        "example": "We usually have dinner around 8 PM.",
+                        "category": "have"
+            },
+            {
+                        "id": 94,
+                        "en": "have a snack",
+                        "pt": "fazer um lanche",
+                        "example": "I'll have a quick snack between lessons.",
+                        "category": "have"
+            },
+            {
+                        "id": 95,
+                        "en": "have a drink",
+                        "pt": "beber algo / tomar um drinque",
+                        "example": "Let's have a drink to celebrate!",
+                        "category": "have"
+            },
+            {
+                        "id": 96,
+                        "en": "have a meal",
+                        "pt": "fazer uma refeição",
+                        "example": "It's nice to have a calm meal with the whole family.",
+                        "category": "have"
+            },
+            {
+                        "id": 97,
+                        "en": "have a coffee",
+                        "pt": "tomar um café",
+                        "example": "Do you have time to have a coffee?",
+                        "category": "have"
+            },
+            {
+                        "id": 98,
+                        "en": "have a shower",
+                        "pt": "tomar banho (chuveiro)",
+                        "example": "I always have a shower right after my walk.",
+                        "category": "have"
+            },
+            {
+                        "id": 99,
+                        "en": "have a bath",
+                        "pt": "tomar banho de banheira",
+                        "example": "The hotel room was big enough to have a bath.",
+                        "category": "have"
+            },
+            {
+                        "id": 100,
+                        "en": "have a rest",
+                        "pt": "descansar um pouco",
+                        "example": "You've been studying for two hours—have a rest.",
+                        "category": "have"
+            },
+            {
+                        "id": 101,
+                        "en": "have a break",
+                        "pt": "fazer uma pausa",
+                        "example": "Let's have a five-minute break and come back.",
+                        "category": "have"
+            },
+            {
+                        "id": 102,
+                        "en": "have a nap",
+                        "pt": "tirar um cochilo",
+                        "example": "The cats love having a nap in the sun.",
+                        "category": "have"
+            },
+            {
+                        "id": 103,
+                        "en": "have a holiday",
+                        "pt": "tirar férias (UK)",
+                        "example": "We're planning to have a holiday in July.",
+                        "category": "have"
+            },
+            {
+                        "id": 104,
+                        "en": "have a party",
+                        "pt": "dar uma festa",
+                        "example": "They had a small housewarming party.",
+                        "category": "have"
+            },
+            {
+                        "id": 105,
+                        "en": "have a meeting",
+                        "pt": "ter uma reunião",
+                        "example": "I have a meeting with an international client at 3.",
+                        "category": "have"
+            },
+            {
+                        "id": 106,
+                        "en": "have an interview",
+                        "pt": "fazer / ter uma entrevista",
+                        "example": "She has a remote HR interview tomorrow.",
+                        "category": "have"
+            },
+            {
+                        "id": 107,
+                        "en": "have a conversation",
+                        "pt": "ter uma conversa",
+                        "example": "We had a great conversation entirely in English.",
+                        "category": "have"
+            },
+            {
+                        "id": 108,
+                        "en": "have a chat",
+                        "pt": "bater um papo",
+                        "example": "Let's have a quick chat after the workshop.",
+                        "category": "have"
+            },
+            {
+                        "id": 109,
+                        "en": "have a discussion",
+                        "pt": "ter uma discussão / debate",
+                        "example": "The class had a lively discussion about AI.",
+                        "category": "have"
+            },
+            {
+                        "id": 110,
+                        "en": "have an argument",
+                        "pt": "ter uma briga / discussão",
+                        "example": "They had an argument over who forgot the keys.",
+                        "category": "have"
+            },
+            {
+                        "id": 111,
+                        "en": "have a problem",
+                        "pt": "ter um problema",
+                        "example": "Tell me if you have any problem opening the link.",
+                        "category": "have"
+            },
+            {
+                        "id": 112,
+                        "en": "have a question",
+                        "pt": "ter uma pergunta / dúvida",
+                        "example": "Do you have a question about the Past Simple?",
+                        "category": "have"
+            },
+            {
+                        "id": 113,
+                        "en": "have an idea",
+                        "pt": "ter uma ideia",
+                        "example": "I have an idea for a new reference page.",
+                        "category": "have"
+            },
+            {
+                        "id": 114,
+                        "en": "have a dream",
+                        "pt": "ter um sonho",
+                        "example": "I had a strange dream last night.",
+                        "category": "have"
+            },
+            {
+                        "id": 115,
+                        "en": "have a chance",
+                        "pt": "ter uma chance",
+                        "example": "Did you have a chance to review the PDF?",
+                        "category": "have"
+            },
+            {
+                        "id": 116,
+                        "en": "have an opportunity",
+                        "pt": "ter uma oportunidade",
+                        "example": "He had an opportunity to interpret for a US firm.",
+                        "category": "have"
+            },
+            {
+                        "id": 117,
+                        "en": "have a good time",
+                        "pt": "divertir-se",
+                        "example": "We had a really good time at the park.",
+                        "category": "have"
+            },
+            {
+                        "id": 118,
+                        "en": "have fun",
+                        "pt": "divertir-se",
+                        "example": "Have fun practicing with the interactive quiz!",
+                        "category": "have"
+            },
+            {
+                        "id": 119,
+                        "en": "have a nice day",
+                        "pt": "ter um bom dia",
+                        "example": "Thanks for coming to class—have a nice day!",
+                        "category": "have"
+            },
+            {
+                        "id": 120,
+                        "en": "have a safe trip",
+                        "pt": "fazer uma boa viagem",
+                        "example": "Call us when you land—have a safe trip!",
+                        "category": "have"
+            },
+            {
+                        "id": 121,
+                        "en": "have a headache",
+                        "pt": "estar com dor de cabeça",
+                        "example": "Drink some water if you have a headache.",
+                        "category": "have"
+            },
+            {
+                        "id": 122,
+                        "en": "have a cold",
+                        "pt": "estar resfriado",
+                        "example": "I have a slight cold, so my voice sounds raspy.",
+                        "category": "have"
+            },
+            {
+                        "id": 123,
+                        "en": "have a fever",
+                        "pt": "estar com febre",
+                        "example": "Stay in bed if you have a fever.",
+                        "category": "have"
+            },
+            {
+                        "id": 124,
+                        "en": "have a look",
+                        "pt": "dar uma olhada",
+                        "example": "Have a look at these examples side by side.",
+                        "category": "have"
+            },
+            {
+                        "id": 125,
+                        "en": "have a seat",
+                        "pt": "sentar-se",
+                        "example": "Please come in and have a seat.",
+                        "category": "have"
+            },
+            {
+                        "id": 126,
+                        "en": "have a word",
+                        "pt": "dar uma palavrinha (com alguém)",
+                        "example": "Can I have a quick word with you?",
+                        "category": "have"
+            },
+            {
+                        "id": 127,
+                        "en": "have a go",
+                        "pt": "tentar / experimentar",
+                        "example": "Don't be shy—have a go at pronouncing it!",
+                        "category": "have"
+            },
+            {
+                        "id": 128,
+                        "en": "have sympathy",
+                        "pt": "ter compaixão / solidariedade",
+                        "example": "I really have sympathy for anyone moving house.",
+                        "category": "have"
+            },
+            {
+                        "id": 129,
+                        "en": "have patience",
+                        "pt": "ter paciência",
+                        "example": "Have patience with yourself while building fluency.",
+                        "category": "have"
+            },
+            {
+                        "id": 130,
+                        "en": "have confidence",
+                        "pt": "ter confiança",
+                        "example": "Have confidence in what you've practiced.",
+                        "category": "have"
+            },
+            {
+                        "id": 131,
+                        "en": "have an effect on",
+                        "pt": "ter efeito sobre",
+                        "example": "Good sleep has a direct effect on memory.",
+                        "category": "have"
+            },
+            {
+                        "id": 132,
+                        "en": "have trouble",
+                        "pt": "ter dificuldade (com -ing)",
+                        "example": "Many learners have trouble pronouncing 'th'.",
+                        "category": "have"
+            },
+            {
+                        "id": 133,
+                        "en": "have a feeling",
+                        "pt": "ter a sensação / pressentimento",
+                        "example": "I have a feeling today's class will fly by.",
+                        "category": "have"
+            },
+            {
+                        "id": 134,
+                        "en": "have in common",
+                        "pt": "ter em comum",
+                        "example": "Portuguese and Spanish have a lot in common.",
+                        "category": "have"
+            },
+            {
+                        "id": 135,
+                        "en": "have a point",
+                        "pt": "ter razão (em um argumento)",
+                        "example": "Wait—you actually have a very good point.",
+                        "category": "have"
+            },
+            {
+                        "id": 136,
+                        "en": "take a look",
+                        "pt": "dar uma olhada",
+                        "example": "Take a look at the updated layout.",
+                        "category": "take"
+            },
+            {
+                        "id": 137,
+                        "en": "take a photo",
+                        "pt": "tirar uma foto",
+                        "example": "Let's take a photo in front of the mountains.",
+                        "category": "take"
+            },
+            {
+                        "id": 138,
+                        "en": "take a walk",
+                        "pt": "dar uma caminhada / passeio",
+                        "example": "I take a brisk walk outdoors every morning.",
+                        "category": "take"
+            },
+            {
+                        "id": 139,
+                        "en": "take a break",
+                        "pt": "fazer uma pausa",
+                        "example": "Take a break whenever your eyes feel tired.",
+                        "category": "take"
+            },
+            {
+                        "id": 140,
+                        "en": "take a rest",
+                        "pt": "descansar",
+                        "example": "Sit down and take a short rest.",
+                        "category": "take"
+            },
+            {
+                        "id": 141,
+                        "en": "take a shower",
+                        "pt": "tomar banho (US)",
+                        "example": "I'll take a quick shower before dinner.",
+                        "category": "take"
+            },
+            {
+                        "id": 142,
+                        "en": "take a seat",
+                        "pt": "sentar-se",
+                        "example": "Please take a seat anywhere you like.",
+                        "category": "take"
+            },
+            {
+                        "id": 143,
+                        "en": "take a risk",
+                        "pt": "correr um risco",
+                        "example": "Sometimes you have to take a calculated risk.",
+                        "category": "take"
+            },
+            {
+                        "id": 144,
+                        "en": "take a chance",
+                        "pt": "arriscar-se / dar uma chance",
+                        "example": "Take a chance and apply for that remote role.",
+                        "category": "take"
+            },
+            {
+                        "id": 145,
+                        "en": "take a test",
+                        "pt": "fazer um teste / prova",
+                        "example": "He took a placement test before starting.",
+                        "category": "take"
+            },
+            {
+                        "id": 146,
+                        "en": "take an exam",
+                        "pt": "fazer um exame / prova",
+                        "example": "She's preparing to take the TOEIC exam.",
+                        "category": "take"
+            },
+            {
+                        "id": 147,
+                        "en": "take a class",
+                        "pt": "fazer uma aula",
+                        "example": "She takes private English classes twice a week.",
+                        "category": "take"
+            },
+            {
+                        "id": 148,
+                        "en": "take a course",
+                        "pt": "fazer um curso",
+                        "example": "I'm taking a Databricks Fundamentals course.",
+                        "category": "take"
+            },
+            {
+                        "id": 149,
+                        "en": "take notes",
+                        "pt": "fazer anotações",
+                        "example": "Always take notes of new collocations you hear.",
+                        "category": "take"
+            },
+            {
+                        "id": 150,
+                        "en": "take action",
+                        "pt": "tomar uma providência / agir",
+                        "example": "It's time to take action on that project.",
+                        "category": "take"
+            },
+            {
+                        "id": 151,
+                        "en": "take advice",
+                        "pt": "seguir um conselho",
+                        "example": "I took your advice and switched to dark mode.",
+                        "category": "take"
+            },
+            {
+                        "id": 152,
+                        "en": "take care of",
+                        "pt": "cuidar de",
+                        "example": "Who will take care of the cats while we travel?",
+                        "category": "take"
+            },
+            {
+                        "id": 153,
+                        "en": "take control",
+                        "pt": "assumir o controle",
+                        "example": "Take control of your schedule with a weekly tracker.",
+                        "category": "take"
+            },
+            {
+                        "id": 154,
+                        "en": "take advantage of",
+                        "pt": "aproveitar / tirar proveito de",
+                        "example": "Take advantage of free podcasts during your commute.",
+                        "category": "take"
+            },
+            {
+                        "id": 155,
+                        "en": "take part in",
+                        "pt": "participar de",
+                        "example": "Everyone took part in the word game.",
+                        "category": "take"
+            },
+            {
+                        "id": 156,
+                        "en": "take place",
+                        "pt": "acontecer / realizar-se",
+                        "example": "The workshop will take place on Friday at 7 PM.",
+                        "category": "take"
+            },
+            {
+                        "id": 157,
+                        "en": "take time",
+                        "pt": "levar tempo",
+                        "example": "Real fluency takes time and steady practice.",
+                        "category": "take"
+            },
+            {
+                        "id": 158,
+                        "en": "take turns",
+                        "pt": "revezar-se",
+                        "example": "Let's take turns reading the dialogue aloud.",
+                        "category": "take"
+            },
+            {
+                        "id": 159,
+                        "en": "take seriously",
+                        "pt": "levar a sério",
+                        "example": "He takes his fitness routine very seriously.",
+                        "category": "take"
+            },
+            {
+                        "id": 160,
+                        "en": "take personally",
+                        "pt": "levar para o lado pessoal",
+                        "example": "It's just grammar feedback—don't take it personally.",
+                        "category": "take"
+            },
+            {
+                        "id": 161,
+                        "en": "take for granted",
+                        "pt": "dar como garantido / não valorizar",
+                        "example": "Don't take fast, stable internet for granted!",
+                        "category": "take"
+            },
+            {
+                        "id": 162,
+                        "en": "take into account",
+                        "pt": "levar em conta",
+                        "example": "Take traffic into account when leaving for the airport.",
+                        "category": "take"
+            },
+            {
+                        "id": 163,
+                        "en": "take medicine",
+                        "pt": "tomar remédio",
+                        "example": "Remember to take your medicine after lunch.",
+                        "category": "take"
+            },
+            {
+                        "id": 164,
+                        "en": "take a deep breath",
+                        "pt": "respirar fundo",
+                        "example": "Take a deep breath before starting your speech.",
+                        "category": "take"
+            },
+            {
+                        "id": 165,
+                        "en": "take a sip",
+                        "pt": "dar um gole",
+                        "example": "He took a sip of hot coffee.",
+                        "category": "take"
+            },
+            {
+                        "id": 166,
+                        "en": "take a bite",
+                        "pt": "dar uma mordida",
+                        "example": "Take a bite and tell me if it needs more salt.",
+                        "category": "take"
+            },
+            {
+                        "id": 167,
+                        "en": "take a taxi",
+                        "pt": "pegar um táxi",
+                        "example": "It's pouring—let's take a taxi to the station.",
+                        "category": "take"
+            },
+            {
+                        "id": 168,
+                        "en": "take the bus",
+                        "pt": "pegar o ônibus",
+                        "example": "She used to take the bus downtown every day.",
+                        "category": "take"
+            },
+            {
+                        "id": 169,
+                        "en": "take a trip",
+                        "pt": "fazer uma viagem",
+                        "example": "We want to take a weekend trip to Campos do Jordão.",
+                        "category": "take"
+            },
+            {
+                        "id": 170,
+                        "en": "take a nap",
+                        "pt": "tirar um cochilo",
+                        "example": "I rarely take a nap during the week.",
+                        "category": "take"
+            },
+            {
+                        "id": 171,
+                        "en": "take responsibility",
+                        "pt": "assumir a responsabilidade",
+                        "example": "Good leaders take responsibility for mistakes.",
+                        "category": "take"
+            },
+            {
+                        "id": 172,
+                        "en": "take the lead",
+                        "pt": "assumir a liderança",
+                        "example": "She took the lead on organizing the event.",
+                        "category": "take"
+            },
+            {
+                        "id": 173,
+                        "en": "take a step",
+                        "pt": "dar um passo",
+                        "example": "Every lesson is another step—just take the first step.",
+                        "category": "take"
+            },
+            {
+                        "id": 174,
+                        "en": "take a guess",
+                        "pt": "dar um palpite / chutar",
+                        "example": "Not sure? Take a guess based on the context!",
+                        "category": "take"
+            },
+            {
+                        "id": 175,
+                        "en": "take a hint",
+                        "pt": "entender a indireta",
+                        "example": "He finally took the hint and wrapped up the call.",
+                        "category": "take"
+            },
+            {
+                        "id": 176,
+                        "en": "take a shortcut",
+                        "pt": "pegar um atalho",
+                        "example": "We took a shortcut to avoid the highway jam.",
+                        "category": "take"
+            },
+            {
+                        "id": 177,
+                        "en": "take a message",
+                        "pt": "anotar um recado",
+                        "example": "He's in class right now—can I take a message?",
+                        "category": "take"
+            },
+            {
+                        "id": 178,
+                        "en": "take a call",
+                        "pt": "atender uma ligação",
+                        "example": "Sorry, I have to step out and take this call.",
+                        "category": "take"
+            },
+            {
+                        "id": 179,
+                        "en": "take a day off",
+                        "pt": "tirar um dia de folga",
+                        "example": "You worked all week—take a day off on Sunday.",
+                        "category": "take"
+            },
+            {
+                        "id": 180,
+                        "en": "take effect",
+                        "pt": "entrar em vigor / fazer efeito",
+                        "example": "The new schedule takes effect next Monday.",
+                        "category": "take"
+            },
+            {
+                        "id": 181,
+                        "en": "take pride in",
+                        "pt": "orgulhar-se de",
+                        "example": "He takes great pride in his custom study portal.",
+                        "category": "take"
+            },
+            {
+                        "id": 182,
+                        "en": "take shape",
+                        "pt": "tomar forma",
+                        "example": "The new reference section is really taking shape.",
+                        "category": "take"
+            },
+            {
+                        "id": 183,
+                        "en": "take it easy",
+                        "pt": "ir com calma / relaxar",
+                        "example": "Take it easy tonight and get some good sleep.",
+                        "category": "take"
+            },
+            {
+                        "id": 184,
+                        "en": "take a stand",
+                        "pt": "posicionar-se",
+                        "example": "Sometimes you need to take a clear stand.",
+                        "category": "take"
+            },
+            {
+                        "id": 185,
+                        "en": "take notice of",
+                        "pt": "prestar atenção em / notar",
+                        "example": "Employers take notice of clear English communication.",
+                        "category": "take"
+            },
+            {
+                        "id": 186,
+                        "en": "get a job",
+                        "pt": "conseguir um emprego",
+                        "example": "She got a 100% remote job in HR.",
+                        "category": "get"
+            },
+            {
+                        "id": 187,
+                        "en": "get a promotion",
+                        "pt": "conseguir uma promoção",
+                        "example": "He got a promotion after leading the global launch.",
+                        "category": "get"
+            },
+            {
+                        "id": 188,
+                        "en": "get a raise",
+                        "pt": "ganhar um aumento de salário",
+                        "example": "Fluent English helped her get a raise.",
+                        "category": "get"
+            },
+            {
+                        "id": 189,
+                        "en": "get a degree",
+                        "pt": "obter um diploma universitário",
+                        "example": "She got a degree in Human Resources.",
+                        "category": "get"
+            },
+            {
+                        "id": 190,
+                        "en": "get a certificate",
+                        "pt": "obter um certificado",
+                        "example": "You get a certificate after finishing the academy track.",
+                        "category": "get"
+            },
+            {
+                        "id": 191,
+                        "en": "get a driver's license",
+                        "pt": "tirar carteira de motorista",
+                        "example": "He got his driver's license at eighteen.",
+                        "category": "get"
+            },
+            {
+                        "id": 192,
+                        "en": "get married",
+                        "pt": "casar-se",
+                        "example": "My cousin and his fiancée are getting married next year.",
+                        "category": "get"
+            },
+            {
+                        "id": 193,
+                        "en": "get divorced",
+                        "pt": "divorciar-se",
+                        "example": "They got divorced amicably two years ago.",
+                        "category": "get"
+            },
+            {
+                        "id": 194,
+                        "en": "get dressed",
+                        "pt": "vestir-se",
+                        "example": "The kids get dressed for school in ten minutes.",
+                        "category": "get"
+            },
+            {
+                        "id": 195,
+                        "en": "get ready",
+                        "pt": "aprontar-se / preparar-se",
+                        "example": "Get ready—our ride arrives in five minutes.",
+                        "category": "get"
+            },
+            {
+                        "id": 196,
+                        "en": "get started",
+                        "pt": "começar / dar o pontapé inicial",
+                        "example": "Let's get started with today's warm-up.",
+                        "category": "get"
+            },
+            {
+                        "id": 197,
+                        "en": "get lost",
+                        "pt": "perder-se",
+                        "example": "With offline maps, it's hard to get lost.",
+                        "category": "get"
+            },
+            {
+                        "id": 198,
+                        "en": "get stuck",
+                        "pt": "ficar preso / travar",
+                        "example": "Tell me if you get stuck on any exercise.",
+                        "category": "get"
+            },
+            {
+                        "id": 199,
+                        "en": "get tired",
+                        "pt": "ficar cansado",
+                        "example": "Don't study until you get tired—keep sessions short.",
+                        "category": "get"
+            },
+            {
+                        "id": 200,
+                        "en": "get angry",
+                        "pt": "ficar bravo",
+                        "example": "Try not to get angry in heavy traffic.",
+                        "category": "get"
+            },
+            {
+                        "id": 201,
+                        "en": "get excited",
+                        "pt": "ficar empolgado",
+                        "example": "I still get excited when a new comic issue drops.",
+                        "category": "get"
+            },
+            {
+                        "id": 202,
+                        "en": "get worried",
+                        "pt": "ficar preocupado",
+                        "example": "Text your mom when you land so she doesn't get worried.",
+                        "category": "get"
+            },
+            {
+                        "id": 203,
+                        "en": "get bored",
+                        "pt": "ficar entediado",
+                        "example": "Switch activities before you get bored.",
+                        "category": "get"
+            },
+            {
+                        "id": 204,
+                        "en": "get confused",
+                        "pt": "ficar confuso",
+                        "example": "It's easy to get confused between 'borrow' and 'lend'.",
+                        "category": "get"
+            },
+            {
+                        "id": 205,
+                        "en": "get used to",
+                        "pt": "acostumar-se a",
+                        "example": "You'll quickly get used to speaking for a full hour.",
+                        "category": "get"
+            },
+            {
+                        "id": 206,
+                        "en": "get better",
+                        "pt": "melhorar",
+                        "example": "Your listening gets better every single week.",
+                        "category": "get"
+            },
+            {
+                        "id": 207,
+                        "en": "get worse",
+                        "pt": "piorar",
+                        "example": "The rain got worse right as we reached the gate.",
+                        "category": "get"
+            },
+            {
+                        "id": 208,
+                        "en": "get dark",
+                        "pt": "escurecer",
+                        "example": "In winter, it starts to get dark before 6 PM.",
+                        "category": "get"
+            },
+            {
+                        "id": 209,
+                        "en": "get cold",
+                        "pt": "esfriar / ficar com frio",
+                        "example": "Bring a sweater in case it gets cold at night.",
+                        "category": "get"
+            },
+            {
+                        "id": 210,
+                        "en": "get wet",
+                        "pt": "molhar-se",
+                        "example": "Grab an umbrella so you don't get wet.",
+                        "category": "get"
+            },
+            {
+                        "id": 211,
+                        "en": "get home",
+                        "pt": "chegar em casa",
+                        "example": "What time did you get home yesterday?",
+                        "category": "get"
+            },
+            {
+                        "id": 212,
+                        "en": "get to work",
+                        "pt": "chegar ao trabalho / pôr mãos à obra",
+                        "example": "Let's grab coffee and get to work!",
+                        "category": "get"
+            },
+            {
+                        "id": 213,
+                        "en": "get in touch",
+                        "pt": "entrar em contato",
+                        "example": "Feel free to get in touch if you need to reschedule.",
+                        "category": "get"
+            },
+            {
+                        "id": 214,
+                        "en": "get permission",
+                        "pt": "conseguir permissão",
+                        "example": "We got permission from the condo to install the dish.",
+                        "category": "get"
+            },
+            {
+                        "id": 215,
+                        "en": "get a chance",
+                        "pt": "ter a oportunidade / chance",
+                        "example": "Call me if you get a chance this afternoon.",
+                        "category": "get"
+            },
+            {
+                        "id": 216,
+                        "en": "get the message",
+                        "pt": "entender o recado",
+                        "example": "He ignored three hints, then finally got the message.",
+                        "category": "get"
+            },
+            {
+                        "id": 217,
+                        "en": "get the point",
+                        "pt": "entender o ponto / a ideia principal",
+                        "example": "That analogy helped me get the point right away.",
+                        "category": "get"
+            },
+            {
+                        "id": 218,
+                        "en": "get the hang of",
+                        "pt": "pegar o jeito de",
+                        "example": "Once you get the hang of it, manual driving is fun.",
+                        "category": "get"
+            },
+            {
+                        "id": 219,
+                        "en": "get into trouble",
+                        "pt": "meter-se em encrenca",
+                        "example": "The kitten got into trouble for chewing a cable.",
+                        "category": "get"
+            },
+            {
+                        "id": 220,
+                        "en": "get out of hand",
+                        "pt": "sair do controle",
+                        "example": "Monthly expenses can get out of hand without a budget.",
+                        "category": "get"
+            },
+            {
+                        "id": 221,
+                        "en": "get a haircut",
+                        "pt": "cortar o cabelo",
+                        "example": "I need to get a haircut and trim my beard.",
+                        "category": "get"
+            },
+            {
+                        "id": 222,
+                        "en": "get a cold",
+                        "pt": "pegar um resfriado",
+                        "example": "Dress warmly so you don't get a cold.",
+                        "category": "get"
+            },
+            {
+                        "id": 223,
+                        "en": "get a refund",
+                        "pt": "receber um reembolso",
+                        "example": "Keep the receipt if you want to get a refund.",
+                        "category": "get"
+            },
+            {
+                        "id": 224,
+                        "en": "get a discount",
+                        "pt": "conseguir um desconto",
+                        "example": "Paying annually lets you get a 20% discount.",
+                        "category": "get"
+            },
+            {
+                        "id": 225,
+                        "en": "get a ride",
+                        "pt": "pegar uma carona",
+                        "example": "Can I get a ride to the station with you?",
+                        "category": "get"
+            },
+            {
+                        "id": 226,
+                        "en": "get a ticket",
+                        "pt": "levar uma multa / comprar ingresso",
+                        "example": "Slow down—you don't want to get a speeding ticket.",
+                        "category": "get"
+            },
+            {
+                        "id": 227,
+                        "en": "get a seat",
+                        "pt": "conseguir um assento",
+                        "example": "Arrive early to get a good seat.",
+                        "category": "get"
+            },
+            {
+                        "id": 228,
+                        "en": "get the impression",
+                        "pt": "ter a impressão",
+                        "example": "I got the impression that the interview went great.",
+                        "category": "get"
+            },
+            {
+                        "id": 229,
+                        "en": "get paid",
+                        "pt": "receber pagamento / salário",
+                        "example": "Freelancers usually get paid via transfer or link.",
+                        "category": "get"
+            },
+            {
+                        "id": 230,
+                        "en": "get sleep",
+                        "pt": "conseguir dormir",
+                        "example": "Try to get enough sleep before exam day.",
+                        "category": "get"
+            },
+            {
+                        "id": 231,
+                        "en": "give advice",
+                        "pt": "dar conselhos",
+                        "example": "He always gives practical, honest advice.",
+                        "category": "other"
+            },
+            {
+                        "id": 232,
+                        "en": "give an answer",
+                        "pt": "dar uma resposta",
+                        "example": "Take a moment before you give an answer.",
+                        "category": "other"
+            },
+            {
+                        "id": 233,
+                        "en": "give an example",
+                        "pt": "dar um exemplo",
+                        "example": "Can you give an example using that phrasal verb?",
+                        "category": "other"
+            },
+            {
+                        "id": 234,
+                        "en": "give an explanation",
+                        "pt": "dar uma explicação",
+                        "example": "She gave a crystal-clear explanation of the rule.",
+                        "category": "other"
+            },
+            {
+                        "id": 235,
+                        "en": "give an opinion",
+                        "pt": "dar uma opinião",
+                        "example": "Everyone was invited to give an opinion.",
+                        "category": "other"
+            },
+            {
+                        "id": 236,
+                        "en": "give a hand",
+                        "pt": "dar uma mão / ajudar",
+                        "example": "Can you give me a hand moving this sofa?",
+                        "category": "other"
+            },
+            {
+                        "id": 237,
+                        "en": "give a hug",
+                        "pt": "dar um abraço",
+                        "example": "She ran over to give her grandfather a hug.",
+                        "category": "other"
+            },
+            {
+                        "id": 238,
+                        "en": "give a call",
+                        "pt": "dar uma ligada",
+                        "example": "Give me a call once you arrive safely.",
+                        "category": "other"
+            },
+            {
+                        "id": 239,
+                        "en": "give a presentation",
+                        "pt": "fazer uma apresentação",
+                        "example": "He gave a confident presentation to the board.",
+                        "category": "other"
+            },
+            {
+                        "id": 240,
+                        "en": "give permission",
+                        "pt": "dar permissão",
+                        "example": "The school gave permission for the field trip.",
+                        "category": "other"
+            },
+            {
+                        "id": 241,
+                        "en": "give notice",
+                        "pt": "dar aviso prévio",
+                        "example": "Please give 24 hours' notice to reschedule.",
+                        "category": "other"
+            },
+            {
+                        "id": 242,
+                        "en": "give priority to",
+                        "pt": "dar prioridade a",
+                        "example": "Give priority to speaking and listening every day.",
+                        "category": "other"
+            },
+            {
+                        "id": 243,
+                        "en": "pay attention",
+                        "pt": "prestar atenção",
+                        "example": "Pay attention to how natives link words together.",
+                        "category": "other"
+            },
+            {
+                        "id": 244,
+                        "en": "pay a visit",
+                        "pt": "fazer uma visita",
+                        "example": "Let's pay a visit to our uncle this weekend.",
+                        "category": "other"
+            },
+            {
+                        "id": 245,
+                        "en": "pay a bill",
+                        "pt": "pagar uma conta",
+                        "example": "I pay all utility bills on the fifth of the month.",
+                        "category": "other"
+            },
+            {
+                        "id": 246,
+                        "en": "pay a fine",
+                        "pt": "pagar uma multa",
+                        "example": "Return the book on time so you don't pay a fine.",
+                        "category": "other"
+            },
+            {
+                        "id": 247,
+                        "en": "pay by card",
+                        "pt": "pagar com cartão",
+                        "example": "Can I pay by credit card or contactless?",
+                        "category": "other"
+            },
+            {
+                        "id": 248,
+                        "en": "pay in cash",
+                        "pt": "pagar em dinheiro",
+                        "example": "Some street stalls prefer when you pay in cash.",
+                        "category": "other"
+            },
+            {
+                        "id": 249,
+                        "en": "pay a compliment",
+                        "pt": "fazer um elogio",
+                        "example": "He paid her a genuine compliment on her fluency.",
+                        "category": "other"
+            },
+            {
+                        "id": 250,
+                        "en": "pay the price",
+                        "pt": "pagar o preço (consequência)",
+                        "example": "Skip sleep all week and you'll pay the price on Friday.",
+                        "category": "other"
+            },
+            {
+                        "id": 251,
+                        "en": "pay respect",
+                        "pt": "prestar respeito / homenagem",
+                        "example": "The family gathered to pay their respects.",
+                        "category": "other"
+            },
+            {
+                        "id": 252,
+                        "en": "pay interest",
+                        "pt": "pagar juros",
+                        "example": "Paying the full invoice avoids paying interest.",
+                        "category": "other"
+            },
+            {
+                        "id": 253,
+                        "en": "keep a promise",
+                        "pt": "cumprir uma promessa",
+                        "example": "People trust you when you always keep your promises.",
+                        "category": "other"
+            },
+            {
+                        "id": 254,
+                        "en": "keep a secret",
+                        "pt": "guardar um segredo",
+                        "example": "Can you keep a secret until Friday?",
+                        "category": "other"
+            },
+            {
+                        "id": 255,
+                        "en": "keep in touch",
+                        "pt": "manter contato",
+                        "example": "Let's keep in touch even after the course ends.",
+                        "category": "other"
+            },
+            {
+                        "id": 256,
+                        "en": "keep calm",
+                        "pt": "manter a calma",
+                        "example": "Keep calm if you forget a word during a call.",
+                        "category": "other"
+            },
+            {
+                        "id": 257,
+                        "en": "keep quiet",
+                        "pt": "ficar quieto / manter silêncio",
+                        "example": "Please keep quiet while I record the audio.",
+                        "category": "other"
+            },
+            {
+                        "id": 258,
+                        "en": "keep track of",
+                        "pt": "acompanhar / controlar",
+                        "example": "I use a custom HTML page to keep track of my books.",
+                        "category": "other"
+            },
+            {
+                        "id": 259,
+                        "en": "keep in mind",
+                        "pt": "ter em mente / lembrar",
+                        "example": "Keep in mind that adjectives don't take plural in English.",
+                        "category": "other"
+            },
+            {
+                        "id": 260,
+                        "en": "keep fit",
+                        "pt": "manter a forma",
+                        "example": "Bodyweight workouts at home help you keep fit.",
+                        "category": "other"
+            },
+            {
+                        "id": 261,
+                        "en": "keep a diary",
+                        "pt": "manter um diário",
+                        "example": "Keeping a short diary in English builds writing fluency.",
+                        "category": "other"
+            },
+            {
+                        "id": 262,
+                        "en": "keep the change",
+                        "pt": "ficar com o troco",
+                        "example": "Here's twenty dollars—keep the change!",
+                        "category": "other"
+            },
+            {
+                        "id": 263,
+                        "en": "break a habit",
+                        "pt": "quebrar / abandonar um hábito",
+                        "example": "It takes about a month to break an old habit.",
+                        "category": "other"
+            },
+            {
+                        "id": 264,
+                        "en": "break a promise",
+                        "pt": "quebrar uma promessa",
+                        "example": "He hated to break his promise, so he rescheduled.",
+                        "category": "other"
+            },
+            {
+                        "id": 265,
+                        "en": "break the law",
+                        "pt": "infringir a lei",
+                        "example": "Parking in a fire lane is breaking the law.",
+                        "category": "other"
+            },
+            {
+                        "id": 266,
+                        "en": "break a record",
+                        "pt": "bater um recorde",
+                        "example": "She broke her own record on the 5K run.",
+                        "category": "other"
+            },
+            {
+                        "id": 267,
+                        "en": "break the ice",
+                        "pt": "quebrar o gelo",
+                        "example": "A light joke is a great way to break the ice.",
+                        "category": "other"
+            },
+            {
+                        "id": 268,
+                        "en": "break the news",
+                        "pt": "dar a notícia (geralmente difícil)",
+                        "example": "How did you break the news to the team?",
+                        "category": "other"
+            },
+            {
+                        "id": 269,
+                        "en": "break a rule",
+                        "pt": "quebrar uma regra",
+                        "example": "Sometimes creative writing breaks a grammar rule on purpose.",
+                        "category": "other"
+            },
+            {
+                        "id": 270,
+                        "en": "break someone's heart",
+                        "pt": "partir o coração de alguém",
+                        "example": "That movie ending completely broke my heart.",
+                        "category": "other"
+            },
+            {
+                        "id": 271,
+                        "en": "catch a cold",
+                        "pt": "pegar um resfriado",
+                        "example": "I caught a cold after getting caught in the rain.",
+                        "category": "other"
+            },
+            {
+                        "id": 272,
+                        "en": "catch a bus",
+                        "pt": "pegar um ônibus",
+                        "example": "Hurry up or we won't catch the 8 AM bus.",
+                        "category": "other"
+            },
+            {
+                        "id": 273,
+                        "en": "catch a flight",
+                        "pt": "pegar um voo",
+                        "example": "We left early to catch our morning flight.",
+                        "category": "other"
+            },
+            {
+                        "id": 274,
+                        "en": "catch someone's attention",
+                        "pt": "chamar a atenção de alguém",
+                        "example": "The bold yellow header immediately caught my attention.",
+                        "category": "other"
+            },
+            {
+                        "id": 275,
+                        "en": "catch sight of",
+                        "pt": "avistar",
+                        "example": "We caught sight of the mountains from the highway.",
+                        "category": "other"
+            },
+            {
+                        "id": 276,
+                        "en": "catch fire",
+                        "pt": "pegar fogo",
+                        "example": "Dry grass can easily catch fire in winter.",
+                        "category": "other"
+            },
+            {
+                        "id": 277,
+                        "en": "catch one's breath",
+                        "pt": "recuperar o fôlego",
+                        "example": "Let's pause for a minute to catch our breath.",
+                        "category": "other"
+            },
+            {
+                        "id": 278,
+                        "en": "save time",
+                        "pt": "economizar tempo",
+                        "example": "Keyboard shortcuts save a lot of time every day.",
+                        "category": "other"
+            },
+            {
+                        "id": 279,
+                        "en": "save money",
+                        "pt": "economizar dinheiro",
+                        "example": "Cooking at home is the easiest way to save money.",
+                        "category": "other"
+            },
+            {
+                        "id": 280,
+                        "en": "save energy",
+                        "pt": "economizar energia",
+                        "example": "Turn off the monitor when you leave to save energy.",
+                        "category": "other"
+            },
+            {
+                        "id": 281,
+                        "en": "spend time",
+                        "pt": "passar tempo",
+                        "example": "I love spending time reading graphic novels.",
+                        "category": "other"
+            },
+            {
+                        "id": 282,
+                        "en": "spend money",
+                        "pt": "gastar dinheiro",
+                        "example": "Be mindful of how you spend money on subscriptions.",
+                        "category": "other"
+            },
+            {
+                        "id": 283,
+                        "en": "tell the truth",
+                        "pt": "dizer a verdade",
+                        "example": "To tell the truth, I prefer unsweetened coffee.",
+                        "category": "other"
+            },
+            {
+                        "id": 284,
+                        "en": "tell a lie",
+                        "pt": "contar uma mentira",
+                        "example": "Kids are usually terrible at telling lies.",
+                        "category": "other"
+            },
+            {
+                        "id": 285,
+                        "en": "tell a story",
+                        "pt": "contar uma história",
+                        "example": "Narrative tenses help you tell a story smoothly.",
+                        "category": "other"
+            },
+            {
+                        "id": 286,
+                        "en": "tell a joke",
+                        "pt": "contar uma piada",
+                        "example": "He tried telling a joke in English and nailed it.",
+                        "category": "other"
+            },
+            {
+                        "id": 287,
+                        "en": "tell the difference",
+                        "pt": "perceber a diferença",
+                        "example": "Can you tell the difference between 'live' and 'leave'?",
+                        "category": "other"
+            },
+            {
+                        "id": 288,
+                        "en": "miss a flight",
+                        "pt": "perder um voo",
+                        "example": "Heavy traffic nearly made us miss our flight.",
+                        "category": "other"
+            },
+            {
+                        "id": 289,
+                        "en": "miss an opportunity",
+                        "pt": "perder uma oportunidade",
+                        "example": "Don't miss this opportunity to practice speaking.",
+                        "category": "other"
+            },
+            {
+                        "id": 290,
+                        "en": "miss the point",
+                        "pt": "não entender o ponto principal",
+                        "example": "Translating word by word often misses the point.",
+                        "category": "other"
+            },
+            {
+                        "id": 291,
+                        "en": "come to a conclusion",
+                        "pt": "chegar a uma conclusão",
+                        "example": "After comparing the options, we came to a conclusion.",
+                        "category": "other"
+            },
+            {
+                        "id": 292,
+                        "en": "come to an agreement",
+                        "pt": "chegar a um acordo",
+                        "example": "Both teams came to an agreement before noon.",
+                        "category": "other"
+            },
+            {
+                        "id": 293,
+                        "en": "come true",
+                        "pt": "realizar-se (sonho)",
+                        "example": "Living in a quiet house with a yard came true.",
+                        "category": "other"
+            },
+            {
+                        "id": 294,
+                        "en": "go bankrupt",
+                        "pt": "ir à falência",
+                        "example": "Poor cash-flow control made the store go bankrupt.",
+                        "category": "other"
+            },
+            {
+                        "id": 295,
+                        "en": "go crazy",
+                        "pt": "ficar louco / pirar",
+                        "example": "The kittens go crazy whenever I open a cardboard box.",
+                        "category": "other"
+            },
+            {
+                        "id": 296,
+                        "en": "go abroad",
+                        "pt": "ir para o exterior",
+                        "example": "More students are preparing to go abroad for work.",
+                        "category": "other"
+            },
+            {
+                        "id": 297,
+                        "en": "run a business",
+                        "pt": "administrar um negócio",
+                        "example": "Running a business from home requires good discipline.",
+                        "category": "other"
+            },
+            {
+                        "id": 298,
+                        "en": "run out of time",
+                        "pt": "ficar sem tempo",
+                        "example": "We ran out of time, so let's finish the quiz next week.",
+                        "category": "other"
+            },
+            {
+                        "id": 299,
+                        "en": "hold a meeting",
+                        "pt": "realizar uma reunião",
+                        "example": "We hold a quick sync meeting every Monday.",
+                        "category": "other"
+            },
+            {
+                        "id": 300,
+                        "en": "set a goal",
+                        "pt": "definir uma meta / objetivo",
+                        "example": "Set a realistic goal for the next 30 days.",
+                        "category": "other"
+            }
+];
 
-            // ========== DO (61-120) ==========
-            { id: 61, en: 'do homework', pt: 'fazer lição de casa', category: 'do', example: 'I need to do my homework.' },
-            { id: 62, en: 'do housework', pt: 'fazer tarefas domésticas', category: 'do', example: 'She does the housework.' },
-            { id: 63, en: 'do the dishes', pt: 'lavar a louça', category: 'do', example: 'I will do the dishes.' },
-            { id: 64, en: 'do laundry', pt: 'lavar roupa', category: 'do', example: 'I need to do laundry.' },
-            { id: 65, en: 'do the shopping', pt: 'fazer compras', category: 'do', example: 'She does the shopping.' },
-            { id: 66, en: 'do business', pt: 'fazer negócios', category: 'do', example: 'We do business together.' },
-            { id: 67, en: 'do a favor', pt: 'fazer um favor', category: 'do', example: 'Can you do me a favor?' },
-            { id: 68, en: 'do the dishes', pt: 'lavar a louça', category: 'do', example: 'I will do the dishes.' },
-            { id: 69, en: 'do the laundry', pt: 'lavar roupa', category: 'do', example: 'I need to do the laundry.' },
-            { id: 70, en: 'do the shopping', pt: 'fazer compras', category: 'do', example: 'She does the shopping.' },
-            { id: 71, en: 'do business', pt: 'fazer negócios', category: 'do', example: 'We do business together.' },
-            { id: 72, en: 'do a favor', pt: 'fazer um favor', category: 'do', example: 'Can you do me a favor?' },
-            { id: 73, en: 'do exercise', pt: 'fazer exercício', category: 'do', example: 'I need to do exercise.' },
-            { id: 74, en: 'do the housework', pt: 'fazer tarefas domésticas', category: 'do', example: 'She does the housework.' },
-            { id: 75, en: 'do homework', pt: 'fazer lição de casa', category: 'do', example: 'I need to do my homework.' },
-            { id: 76, en: 'do the gardening', pt: 'cuidar do jardim', category: 'do', example: 'He does the gardening.' },
-            { id: 77, en: 'do the cooking', pt: 'cozinhar', category: 'do', example: 'She does the cooking.' },
-            { id: 78, en: 'do the cleaning', pt: 'fazer a limpeza', category: 'do', example: 'We do the cleaning.' },
-            { id: 79, en: 'do the ironing', pt: 'passar roupa', category: 'do', example: 'I do the ironing.' },
-            { id: 80, en: 'do the washing', pt: 'lavar roupa', category: 'do', example: 'She does the washing.' },
-            { id: 81, en: 'do the shopping', pt: 'fazer compras', category: 'do', example: 'I do the shopping.' },
-            { id: 82, en: 'do the laundry', pt: 'lavar roupa', category: 'do', example: 'I need to do the laundry.' },
-            { id: 83, en: 'do the dishes', pt: 'lavar a louça', category: 'do', example: 'I will do the dishes.' },
-            { id: 84, en: 'do the housework', pt: 'fazer tarefas domésticas', category: 'do', example: 'She does the housework.' },
-            { id: 85, en: 'do homework', pt: 'fazer lição de casa', category: 'do', example: 'I need to do my homework.' },
-            { id: 86, en: 'do business', pt: 'fazer negócios', category: 'do', example: 'We do business together.' },
-            { id: 87, en: 'do a favor', pt: 'fazer um favor', category: 'do', example: 'Can you do me a favor?' },
-            { id: 88, en: 'do exercise', pt: 'fazer exercício', category: 'do', example: 'I need to do exercise.' },
-            { id: 89, en: 'do the gardening', pt: 'cuidar do jardim', category: 'do', example: 'He does the gardening.' },
-            { id: 90, en: 'do the cooking', pt: 'cozinhar', category: 'do', example: 'She does the cooking.' },
-            { id: 91, en: 'do the cleaning', pt: 'fazer a limpeza', category: 'do', example: 'We do the cleaning.' },
-            { id: 92, en: 'do the ironing', pt: 'passar roupa', category: 'do', example: 'I do the ironing.' },
-            { id: 93, en: 'do the washing', pt: 'lavar roupa', category: 'do', example: 'She does the washing.' },
-            { id: 94, en: 'do the shopping', pt: 'fazer compras', category: 'do', example: 'I do the shopping.' },
-            { id: 95, en: 'do the laundry', pt: 'lavar roupa', category: 'do', example: 'I need to do the laundry.' },
-            { id: 96, en: 'do the dishes', pt: 'lavar a louça', category: 'do', example: 'I will do the dishes.' },
-            { id: 97, en: 'do the housework', pt: 'fazer tarefas domésticas', category: 'do', example: 'She does the housework.' },
-            { id: 98, en: 'do homework', pt: 'fazer lição de casa', category: 'do', example: 'I need to do my homework.' },
-            { id: 99, en: 'do business', pt: 'fazer negócios', category: 'do', example: 'We do business together.' },
-            { id: 100, en: 'do a favor', pt: 'fazer um favor', category: 'do', example: 'Can you do me a favor?' },
-            { id: 101, en: 'do exercise', pt: 'fazer exercício', category: 'do', example: 'I need to do exercise.' },
-            { id: 102, en: 'do the gardening', pt: 'cuidar do jardim', category: 'do', example: 'He does the gardening.' },
-            { id: 103, en: 'do the cooking', pt: 'cozinhar', category: 'do', example: 'She does the cooking.' },
-            { id: 104, en: 'do the cleaning', pt: 'fazer a limpeza', category: 'do', example: 'We do the cleaning.' },
-            { id: 105, en: 'do the ironing', pt: 'passar roupa', category: 'do', example: 'I do the ironing.' },
-            { id: 106, en: 'do the washing', pt: 'lavar roupa', category: 'do', example: 'She does the washing.' },
-            { id: 107, en: 'do the shopping', pt: 'fazer compras', category: 'do', example: 'I do the shopping.' },
-            { id: 108, en: 'do the laundry', pt: 'lavar roupa', category: 'do', example: 'I need to do the laundry.' },
-            { id: 109, en: 'do the dishes', pt: 'lavar a louça', category: 'do', example: 'I will do the dishes.' },
-            { id: 110, en: 'do the housework', pt: 'fazer tarefas domésticas', category: 'do', example: 'She does the housework.' },
-            { id: 111, en: 'do homework', pt: 'fazer lição de casa', category: 'do', example: 'I need to do my homework.' },
-            { id: 112, en: 'do business', pt: 'fazer negócios', category: 'do', example: 'We do business together.' },
-            { id: 113, en: 'do a favor', pt: 'fazer um favor', category: 'do', example: 'Can you do me a favor?' },
-            { id: 114, en: 'do exercise', pt: 'fazer exercício', category: 'do', example: 'I need to do exercise.' },
-            { id: 115, en: 'do the gardening', pt: 'cuidar do jardim', category: 'do', example: 'He does the gardening.' },
-            { id: 116, en: 'do the cooking', pt: 'cozinhar', category: 'do', example: 'She does the cooking.' },
-            { id: 117, en: 'do the cleaning', pt: 'fazer a limpeza', category: 'do', example: 'We do the cleaning.' },
-            { id: 118, en: 'do the ironing', pt: 'passar roupa', category: 'do', example: 'I do the ironing.' },
-            { id: 119, en: 'do the washing', pt: 'lavar roupa', category: 'do', example: 'She does the washing.' },
-            { id: 120, en: 'do the shopping', pt: 'fazer compras', category: 'do', example: 'I do the shopping.' },
+        const categoryLabels = {
+            "make": "Make",
+            "do": "Do",
+            "have": "Have",
+            "take": "Take",
+            "get": "Get",
+            "other": "Outros"
+        };
 
-            // ========== HAVE (121-180) ==========
-            { id: 121, en: 'have breakfast', pt: 'tomar café da manhã', category: 'have', example: 'I have breakfast at 8 AM.' },
-            { id: 122, en: 'have lunch', pt: 'almoçar', category: 'have', example: 'We have lunch at noon.' },
-            { id: 123, en: 'have dinner', pt: 'jantar', category: 'have', example: 'I have dinner at 7 PM.' },
-            { id: 124, en: 'have a drink', pt: 'beber algo', category: 'have', example: 'Let\'s have a drink.' },
-            { id: 125, en: 'have a meal', pt: 'fazer uma refeição', category: 'have', example: 'We had a meal together.' },
-            { id: 126, en: 'have a snack', pt: 'comer um lanche', category: 'have', example: 'I had a snack.' },
-            { id: 127, en: 'have a coffee', pt: 'tomar um café', category: 'have', example: 'I have a coffee every morning.' },
-            { id: 128, en: 'have a tea', pt: 'tomar um chá', category: 'have', example: 'She had a tea.' },
-            { id: 129, en: 'have a shower', pt: 'tomar banho', category: 'have', example: 'I have a shower every day.' },
-            { id: 130, en: 'have a bath', pt: 'tomar banho de banheira', category: 'have', example: 'She had a bath.' },
-            { id: 131, en: 'have a rest', pt: 'descansar', category: 'have', example: 'I need to have a rest.' },
-            { id: 132, en: 'have a break', pt: 'fazer uma pausa', category: 'have', example: 'Let\'s have a break.' },
-            { id: 133, en: 'have a holiday', pt: 'ter férias', category: 'have', example: 'I\'m having a holiday.' },
-            { id: 134, en: 'have a weekend', pt: 'ter fim de semana', category: 'have', example: 'We had a great weekend.' },
-            { id: 135, en: 'have a party', pt: 'dar uma festa', category: 'have', example: 'We had a party.' },
-            { id: 136, en: 'have a meeting', pt: 'ter uma reunião', category: 'have', example: 'I have a meeting today.' },
-            { id: 137, en: 'have an interview', pt: 'ter uma entrevista', category: 'have', example: 'She has an interview.' },
-            { id: 138, en: 'have a conversation', pt: 'ter uma conversa', category: 'have', example: 'We had a conversation.' },
-            { id: 139, en: 'have a discussion', pt: 'ter uma discussão', category: 'have', example: 'They had a discussion.' },
-            { id: 140, en: 'have an argument', pt: 'ter uma briga', category: 'have', example: 'We had an argument.' },
-            { id: 141, en: 'have a problem', pt: 'ter um problema', category: 'have', example: 'I have a problem.' },
-            { id: 142, en: 'have a question', pt: 'ter uma pergunta', category: 'have', example: 'I have a question.' },
-            { id: 143, en: 'have an idea', pt: 'ter uma ideia', category: 'have', example: 'I have an idea.' },
-            { id: 144, en: 'have a dream', pt: 'ter um sonho', category: 'have', example: 'I had a dream.' },
-            { id: 145, en: 'have a goal', pt: 'ter um objetivo', category: 'have', example: 'I have a goal.' },
-            { id: 146, en: 'have a plan', pt: 'ter um plano', category: 'have', example: 'We have a plan.' },
-            { id: 147, en: 'have a chance', pt: 'ter uma chance', category: 'have', example: 'I have a chance.' },
-            { id: 148, en: 'have an opportunity', pt: 'ter uma oportunidade', category: 'have', example: 'I have an opportunity.' },
-            { id: 149, en: 'have a choice', pt: 'ter uma escolha', category: 'have', example: 'You have a choice.' },
-            { id: 150, en: 'have a responsibility', pt: 'ter uma responsabilidade', category: 'have', example: 'I have a responsibility.' },
-            { id: 151, en: 'have a job', pt: 'ter um emprego', category: 'have', example: 'I have a job.' },
-            { id: 152, en: 'have a family', pt: 'ter uma família', category: 'have', example: 'She has a family.' },
-            { id: 153, en: 'have a friend', pt: 'ter um amigo', category: 'have', example: 'I have a friend.' },
-            { id: 154, en: 'have a partner', pt: 'ter um parceiro', category: 'have', example: 'He has a partner.' },
-            { id: 155, en: 'have a dog', pt: 'ter um cachorro', category: 'have', example: 'I have a dog.' },
-            { id: 156, en: 'have a cat', pt: 'ter um gato', category: 'have', example: 'She has a cat.' },
-            { id: 157, en: 'have a car', pt: 'ter um carro', category: 'have', example: 'I have a car.' },
-            { id: 158, en: 'have a house', pt: 'ter uma casa', category: 'have', example: 'We have a house.' },
-            { id: 159, en: 'have a garden', pt: 'ter um jardim', category: 'have', example: 'They have a garden.' },
-            { id: 160, en: 'have a swimming pool', pt: 'ter uma piscina', category: 'have', example: 'The hotel has a swimming pool.' },
-            { id: 161, en: 'have a good time', pt: 'divertir-se', category: 'have', example: 'We had a good time.' },
-            { id: 162, en: 'have a nice day', pt: 'ter um bom dia', category: 'have', example: 'Have a nice day!' },
-            { id: 163, en: 'have a great day', pt: 'ter um ótimo dia', category: 'have', example: 'Have a great day!' },
-            { id: 164, en: 'have a wonderful day', pt: 'ter um dia maravilhoso', category: 'have', example: 'Have a wonderful day!' },
-            { id: 165, en: 'have a good trip', pt: 'ter uma boa viagem', category: 'have', example: 'Have a good trip!' },
-            { id: 166, en: 'have a safe trip', pt: 'ter uma viagem segura', category: 'have', example: 'Have a safe trip!' },
-            { id: 167, en: 'have a good journey', pt: 'ter uma boa jornada', category: 'have', example: 'Have a good journey!' },
-            { id: 168, en: 'have a nice meal', pt: 'ter uma boa refeição', category: 'have', example: 'Have a nice meal!' },
-            { id: 169, en: 'have a good sleep', pt: 'dormir bem', category: 'have', example: 'I had a good sleep.' },
-            { id: 170, en: 'have a bad day', pt: 'ter um dia ruim', category: 'have', example: 'I had a bad day.' },
-            { id: 171, en: 'have a cold', pt: 'estar resfriado', category: 'have', example: 'I have a cold.' },
-            { id: 172, en: 'have a fever', pt: 'ter febre', category: 'have', example: 'She has a fever.' },
-            { id: 173, en: 'have a headache', pt: 'ter dor de cabeça', category: 'have', example: 'I have a headache.' },
-            { id: 174, en: 'have a pain', pt: 'ter dor', category: 'have', example: 'I have a pain in my back.' },
-            { id: 175, en: 'have a toothache', pt: 'ter dor de dente', category: 'have', example: 'I have a toothache.' },
-            { id: 176, en: 'have a stomachache', pt: 'ter dor de estômago', category: 'have', example: 'I have a stomachache.' },
-            { id: 177, en: 'have a temperature', pt: 'ter febre', category: 'have', example: 'She has a temperature.' },
-            { id: 178, en: 'have an appointment', pt: 'ter uma consulta', category: 'have', example: 'I have an appointment.' },
-            { id: 179, en: 'have a meeting', pt: 'ter uma reunião', category: 'have', example: 'We have a meeting.' },
-            { id: 180, en: 'have an interview', pt: 'ter uma entrevista', category: 'have', example: 'She has an interview.' },
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
 
-            // ========== TAKE (181-230) ==========
-            { id: 181, en: 'take a look', pt: 'dar uma olhada', category: 'take', example: 'Take a look at this.' },
-            { id: 182, en: 'take a picture', pt: 'tirar uma foto', category: 'take', example: 'I took a picture.' },
-            { id: 183, en: 'take a photo', pt: 'tirar uma foto', category: 'take', example: 'She took a photo.' },
-            { id: 184, en: 'take a photograph', pt: 'tirar uma fotografia', category: 'take', example: 'He took a photograph.' },
-            { id: 185, en: 'take a walk', pt: 'dar um passeio', category: 'take', example: 'I take a walk every day.' },
-            { id: 186, en: 'take a break', pt: 'fazer uma pausa', category: 'take', example: 'Let\'s take a break.' },
-            { id: 187, en: 'take a rest', pt: 'descansar', category: 'take', example: 'I need to take a rest.' },
-            { id: 188, en: 'take a shower', pt: 'tomar banho', category: 'take', example: 'I take a shower every day.' },
-            { id: 189, en: 'take a bath', pt: 'tomar banho de banheira', category: 'take', example: 'She takes a bath.' },
-            { id: 190, en: 'take a seat', pt: 'sentar-se', category: 'take', example: 'Please take a seat.' },
-            { id: 191, en: 'take a risk', pt: 'correr um risco', category: 'take', example: 'I took a risk.' },
-            { id: 192, en: 'take a chance', pt: 'arriscar-se', category: 'take', example: 'Take a chance on it.' },
-            { id: 193, en: 'take a decision', pt: 'tomar uma decisão', category: 'take', example: 'I took a decision.' },
-            { id: 194, en: 'take a test', pt: 'fazer um teste', category: 'take', example: 'I took a test.' },
-            { id: 195, en: 'take an exam', pt: 'fazer uma prova', category: 'take', example: 'She took an exam.' },
-            { id: 196, en: 'take a class', pt: 'fazer uma aula', category: 'take', example: 'I take a class.' },
-            { id: 197, en: 'take a course', pt: 'fazer um curso', category: 'take', example: 'He took a course.' },
-            { id: 198, en: 'take a lesson', pt: 'fazer uma lição', category: 'take', example: 'I take a lesson.' },
-            { id: 199, en: 'take a job', pt: 'aceitar um emprego', category: 'take', example: 'I took a job.' },
-            { id: 200, en: 'take a position', pt: 'assumir uma posição', category: 'take', example: 'She took a position.' },
-            { id: 201, en: 'take a role', pt: 'desempenhar um papel', category: 'take', example: 'He took a role.' },
-            { id: 202, en: 'take a responsibility', pt: 'assumir uma responsabilidade', category: 'take', example: 'I took responsibility.' },
-            { id: 203, en: 'take a lead', pt: 'assumir a liderança', category: 'take', example: 'She took the lead.' },
-            { id: 204, en: 'take a step', pt: 'dar um passo', category: 'take', example: 'I took a step forward.' },
-            { id: 205, en: 'take action', pt: 'tomar ação', category: 'take', example: 'We need to take action.' },
-            { id: 206, en: 'take advice', pt: 'seguir um conselho', category: 'take', example: 'I took her advice.' },
-            { id: 207, en: 'take care', pt: 'cuidar-se', category: 'take', example: 'Take care of yourself.' },
-            { id: 208, en: 'take care of', pt: 'cuidar de', category: 'take', example: 'I take care of my children.' },
-            { id: 209, en: 'take control', pt: 'tomar o controle', category: 'take', example: 'She took control.' },
-            { id: 210, en: 'take advantage', pt: 'aproveitar-se', category: 'take', example: 'He took advantage of the situation.' },
-            { id: 211, en: 'take part', pt: 'participar', category: 'take', example: 'I took part in the competition.' },
-            { id: 212, en: 'take place', pt: 'acontecer', category: 'take', example: 'The meeting took place.' },
-            { id: 213, en: 'take time', pt: 'levar tempo', category: 'take', example: 'It takes time.' },
-            { id: 214, en: 'take turns', pt: 'revezar-se', category: 'take', example: 'We took turns.' },
-            { id: 215, en: 'take notes', pt: 'tomar notas', category: 'take', example: 'I take notes.' },
-            { id: 216, en: 'take seriously', pt: 'levar a sério', category: 'take', example: 'Take it seriously.' },
-            { id: 217, en: 'take lightly', pt: 'levar de forma leve', category: 'take', example: 'Don\'t take it lightly.' },
-            { id: 218, en: 'take personally', pt: 'levar para o pessoal', category: 'take', example: 'Don\'t take it personally.' },
-            { id: 219, en: 'take for granted', pt: 'dar como garantido', category: 'take', example: 'Don\'t take it for granted.' },
-            { id: 220, en: 'take into account', pt: 'levar em conta', category: 'take', example: 'Take it into account.' },
-            { id: 221, en: 'take into consideration', pt: 'levar em consideração', category: 'take', example: 'Take it into consideration.' },
-            { id: 222, en: 'take medicine', pt: 'tomar remédio', category: 'take', example: 'I take medicine.' },
-            { id: 223, en: 'take vitamins', pt: 'tomar vitaminas', category: 'take', example: 'She takes vitamins.' },
-            { id: 224, en: 'take pills', pt: 'tomar comprimidos', category: 'take', example: 'I take pills.' },
-            { id: 225, en: 'take a pill', pt: 'tomar um comprimido', category: 'take', example: 'Take a pill.' },
-            { id: 226, en: 'take a tablet', pt: 'tomar um comprimido', category: 'take', example: 'Take a tablet.' },
-            { id: 227, en: 'take a drink', pt: 'beber algo', category: 'take', example: 'Take a drink.' },
-            { id: 228, en: 'take a sip', pt: 'dar um gole', category: 'take', example: 'Take a sip.' },
-            { id: 229, en: 'take a bite', pt: 'dar uma mordida', category: 'take', example: 'Take a bite.' },
-            { id: 230, en: 'take a breath', pt: 'respirar fundo', category: 'take', example: 'Take a breath.' },
-
-            // ========== GET (231-270) ==========
-            { id: 231, en: 'get a job', pt: 'conseguir um emprego', category: 'get', example: 'I got a job.' },
-            { id: 232, en: 'get a promotion', pt: 'conseguir uma promoção', category: 'get', example: 'She got a promotion.' },
-            { id: 233, en: 'get a raise', pt: 'ganhar um aumento', category: 'get', example: 'I got a raise.' },
-            { id: 234, en: 'get a bonus', pt: 'ganhar um bônus', category: 'get', example: 'He got a bonus.' },
-            { id: 235, en: 'get a degree', pt: 'obter um diploma', category: 'get', example: 'I got a degree.' },
-            { id: 236, en: 'get a certificate', pt: 'obter um certificado', category: 'get', example: 'She got a certificate.' },
-            { id: 237, en: 'get a license', pt: 'obter uma licença', category: 'get', example: 'I got a license.' },
-            { id: 238, en: 'get a driver\'s license', pt: 'tirar carteira de motorista', category: 'get', example: 'I got my driver\'s license.' },
-            { id: 239, en: 'get a car', pt: 'comprar um carro', category: 'get', example: 'I got a car.' },
-            { id: 240, en: 'get a house', pt: 'comprar uma casa', category: 'get', example: 'We got a house.' },
-            { id: 241, en: 'get a dog', pt: 'conseguir um cachorro', category: 'get', example: 'We got a dog.' },
-            { id: 242, en: 'get a cat', pt: 'conseguir um gato', category: 'get', example: 'She got a cat.' },
-            { id: 243, en: 'get a ticket', pt: 'comprar um bilhete', category: 'get', example: 'I got a ticket.' },
-            { id: 244, en: 'get a reservation', pt: 'fazer uma reserva', category: 'get', example: 'I got a reservation.' },
-            { id: 245, en: 'get a table', pt: 'conseguir uma mesa', category: 'get', example: 'We got a table.' },
-            { id: 246, en: 'get a meal', pt: 'comer uma refeição', category: 'get', example: 'I got a meal.' },
-            { id: 247, en: 'get a drink', pt: 'conseguir uma bebida', category: 'get', example: 'Let\'s get a drink.' },
-            { id: 248, en: 'get a coffee', pt: 'tomar um café', category: 'get', example: 'I got a coffee.' },
-            { id: 249, en: 'get a chance', pt: 'ter uma chance', category: 'get', example: 'I got a chance.' },
-            { id: 250, en: 'get an opportunity', pt: 'ter uma oportunidade', category: 'get', example: 'I got an opportunity.' },
-            { id: 251, en: 'get an idea', pt: 'ter uma ideia', category: 'get', example: 'I got an idea.' },
-            { id: 252, en: 'get a feeling', pt: 'ter um sentimento', category: 'get', example: 'I got a feeling.' },
-            { id: 253, en: 'get a sense', pt: 'ter uma sensação', category: 'get', example: 'I got a sense.' },
-            { id: 254, en: 'get the message', pt: 'entender a mensagem', category: 'get', example: 'I got the message.' },
-            { id: 255, en: 'get the point', pt: 'entender o ponto', category: 'get', example: 'I got the point.' },
-            { id: 256, en: 'get the idea', pt: 'entender a ideia', category: 'get', example: 'I got the idea.' },
-            { id: 257, en: 'get the news', pt: 'receber a notícia', category: 'get', example: 'I got the news.' },
-            { id: 258, en: 'get the information', pt: 'obter a informação', category: 'get', example: 'I got the information.' },
-            { id: 259, en: 'get the results', pt: 'obter os resultados', category: 'get', example: 'I got the results.' },
-            { id: 260, en: 'get the answer', pt: 'obter a resposta', category: 'get', example: 'I got the answer.' },
-            { id: 261, en: 'get the solution', pt: 'encontrar a solução', category: 'get', example: 'I got the solution.' },
-            { id: 262, en: 'get the chance', pt: 'ter a chance', category: 'get', example: 'I got the chance.' },
-            { id: 263, en: 'get the opportunity', pt: 'ter a oportunidade', category: 'get', example: 'I got the opportunity.' },
-            { id: 264, en: 'get the money', pt: 'receber o dinheiro', category: 'get', example: 'I got the money.' },
-            { id: 265, en: 'get the bill', pt: 'receber a conta', category: 'get', example: 'I got the bill.' },
-            { id: 266, en: 'get the receipt', pt: 'receber o recibo', category: 'get', example: 'I got the receipt.' },
-            { id: 267, en: 'get the package', pt: 'receber o pacote', category: 'get', example: 'I got the package.' },
-            { id: 268, en: 'get the mail', pt: 'receber a correspondência', category: 'get', example: 'I got the mail.' },
-            { id: 269, en: 'get the email', pt: 'receber o e-mail', category: 'get', example: 'I got the email.' },
-            { id: 270, en: 'get the call', pt: 'receber a ligação', category: 'get', example: 'I got the call.' },
-
-            // ========== OTHER VERBS (271-300) ==========
-            { id: 271, en: 'give a present', pt: 'dar um presente', category: 'other', example: 'I gave a present.' },
-            { id: 272, en: 'give a gift', pt: 'dar um presente', category: 'other', example: 'She gave a gift.' },
-            { id: 273, en: 'give advice', pt: 'dar conselho', category: 'other', example: 'He gave advice.' },
-            { id: 274, en: 'give an opinion', pt: 'dar uma opinião', category: 'other', example: 'I gave my opinion.' },
-            { id: 275, en: 'give a answer', pt: 'dar uma resposta', category: 'other', example: 'She gave an answer.' },
-            { id: 276, en: 'give a reason', pt: 'dar uma razão', category: 'other', example: 'He gave a reason.' },
-            { id: 277, en: 'give an explanation', pt: 'dar uma explicação', category: 'other', example: 'I gave an explanation.' },
-            { id: 278, en: 'give a hand', pt: 'dar uma mão (ajudar)', category: 'other', example: 'Can you give me a hand?' },
-            { id: 279, en: 'give a hug', pt: 'dar um abraço', category: 'other', example: 'She gave me a hug.' },
-            { id: 280, en: 'give a kiss', pt: 'dar um beijo', category: 'other', example: 'He gave her a kiss.' },
-            { id: 281, en: 'give a smile', pt: 'dar um sorriso', category: 'other', example: 'She gave a smile.' },
-            { id: 282, en: 'give a call', pt: 'dar uma ligação', category: 'other', example: 'I\'ll give you a call.' },
-            { id: 283, en: 'give a ring', pt: 'dar uma ligação', category: 'other', example: 'I\'ll give you a ring.' },
-            { id: 284, en: 'give a promise', pt: 'fazer uma promessa', category: 'other', example: 'He gave a promise.' },
-            { id: 285, en: 'give a speech', pt: 'fazer um discurso', category: 'other', example: 'She gave a speech.' },
-            { id: 286, en: 'give a presentation', pt: 'fazer uma apresentação', category: 'other', example: 'I gave a presentation.' },
-            { id: 287, en: 'give a report', pt: 'fazer um relatório', category: 'other', example: 'He gave a report.' },
-            { id: 288, en: 'give a demonstration', pt: 'fazer uma demonstração', category: 'other', example: 'She gave a demonstration.' },
-            { id: 289, en: 'give a warning', pt: 'dar um aviso', category: 'other', example: 'I gave a warning.' },
-            { id: 290, en: 'give a notice', pt: 'dar um aviso', category: 'other', example: 'He gave a notice.' },
-            { id: 291, en: 'give a chance', pt: 'dar uma chance', category: 'other', example: 'Give me a chance.' },
-            { id: 292, en: 'give an opportunity', pt: 'dar uma oportunidade', category: 'other', example: 'She gave me an opportunity.' },
-            { id: 293, en: 'give permission', pt: 'dar permissão', category: 'other', example: 'I gave permission.' },
-            { id: 294, en: 'give approval', pt: 'dar aprovação', category: 'other', example: 'He gave approval.' },
-            { id: 295, en: 'give support', pt: 'dar apoio', category: 'other', example: 'She gave support.' },
-            { id: 296, en: 'give help', pt: 'dar ajuda', category: 'other', example: 'I gave help.' },
-            { id: 297, en: 'give information', pt: 'dar informação', category: 'other', example: 'He gave information.' },
-            { id: 298, en: 'give details', pt: 'dar detalhes', category: 'other', example: 'She gave details.' },
-            { id: 299, en: 'give an example', pt: 'dar um exemplo', category: 'other', example: 'I gave an example.' },
-            { id: 300, en: 'give a suggestion', pt: 'dar uma sugestão', category: 'other', example: 'He gave a suggestion.' }
-        ];
-
-        // ============================================================
-        // LÓGICA DE RENDERIZAÇÃO
-        // ============================================================
-
-        let currentFilter = 'all';
-        let currentSearch = '';
-
-        function getCategoryBadge(category) {
-            const map = {
-                'make': 'make',
-                'do': 'do',
-                'have': 'have',
-                'take': 'take',
-                'get': 'get',
-                'other': 'other'
-            };
-            const labels = {
-                'make': 'Make',
-                'do': 'Do',
-                'have': 'Have',
-                'take': 'Take',
-                'get': 'Get',
-                'other': 'Other'
-            };
-            return `<span class="category-badge ${map[category] || 'other'}">${labels[category] || 'Other'}</span>`;
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catMake").textContent = list.filter(i => i.category === "make").length;
+            document.getElementById("catDo").textContent = list.filter(i => i.category === "do").length;
+            document.getElementById("catHave").textContent = list.filter(i => i.category === "have").length;
+            document.getElementById("catTake").textContent = list.filter(i => i.category === "take").length;
+            document.getElementById("catGet").textContent = list.filter(i => i.category === "get").length;
+            document.getElementById("catOther").textContent = list.filter(i => i.category === "other").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${collocations.length} colocações`;
         }
 
-        function renderTable(filteredCollocations) {
-            const tbody = document.getElementById('collocationTable');
-            tbody.innerHTML = '';
-            if (filteredCollocations.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:#7f8c8d;">Nenhuma colocação encontrada.</td></tr>';
+        function renderTable() {
+            let filtered = collocations.filter(item => {
+                const catMatch = activeCat === "all" || item.category === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.en} ${item.pt} ${item.example}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Nenhuma colocação encontrada para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
                 return;
             }
-            filteredCollocations.forEach(coll => {
-                const tr = document.createElement('tr');
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
                 tr.innerHTML = `
-                    <td>${coll.id}</td>
-                    <td class="collocation-en">${coll.en}</td>
-                    <td class="collocation-pt">${coll.pt}</td>
-                    <td class="example-text">${coll.example}</td>
-                    <td>${getCategoryBadge(coll.category)}</td>
+                    <td class="col-id">${item.id}</td>
+                    <td class="word-en">${item.en}</td>
+                    <td class="word-pt">${item.pt}</td>
+                    <td class="example-cell">${item.example}</td>
+                    <td><span class="cat-tag cat-${item.category}">${categoryLabels[item.category]}</span></td>
                 `;
-                tbody.appendChild(tr);
+                fragment.appendChild(tr);
             });
-            updateStats(filteredCollocations);
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
         }
 
-        function updateStats(collocationsList) {
-            const make = collocationsList.filter(c => c.category === 'make').length;
-            const doCount = collocationsList.filter(c => c.category === 'do').length;
-            const have = collocationsList.filter(c => c.category === 'have').length;
-            const take = collocationsList.filter(c => c.category === 'take').length;
-            const get = collocationsList.filter(c => c.category === 'get').length;
-            
-            document.getElementById('makeCount').textContent = make;
-            document.getElementById('doCount').textContent = doCount;
-            document.getElementById('haveCount').textContent = have;
-            document.getElementById('takeCount').textContent = take;
-            document.getElementById('getCount').textContent = get;
-        }
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
 
-        // ============================================================
-        // FILTROS
-        // ============================================================
-
-        function filterCategory(category) {
-            currentFilter = category;
-            document.querySelectorAll('.category-filter button').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            const buttons = document.querySelectorAll('.category-filter button');
-            const index = ['all', 'make', 'do', 'have', 'take', 'get', 'other'].indexOf(category);
-            if (buttons[index]) buttons[index].classList.add('active');
-            applyFilters();
-        }
-
-        function resetFilter() {
-            currentFilter = 'all';
-            document.getElementById('searchInput').value = '';
-            currentSearch = '';
-            document.querySelectorAll('.category-filter button').forEach(btn => btn.classList.remove('active'));
-            document.querySelector('.category-filter .btn-all').classList.add('active');
-            applyFilters();
-        }
-
-        function searchCollocation() {
-            const input = document.getElementById('searchInput');
-            currentSearch = input.value.toLowerCase().trim();
-            applyFilters();
-        }
-
-        function applyFilters() {
-            let filtered = [...collocations];
-
-            if (currentFilter !== 'all') {
-                filtered = filtered.filter(c => c.category === currentFilter);
-            }
-
-            if (currentSearch) {
-                filtered = filtered.filter(c => 
-                    c.en.toLowerCase().includes(currentSearch) ||
-                    c.pt.toLowerCase().includes(currentSearch)
-                );
-            }
-
-            renderTable(filtered);
-        }
-
-        // ============================================================
-        // ORDENAÇÃO
-        // ============================================================
-
-        document.querySelectorAll('thead th').forEach((th, index) => {
-            if (index === 0) return;
-            th.addEventListener('click', () => {
-                const tbody = document.getElementById('collocationTable');
-                const rows = Array.from(tbody.querySelectorAll('tr'));
-                if (rows.length === 1 && rows[0].querySelector('td[colspan]')) return;
-                
-                const direction = th.dataset.direction === 'asc' ? 'desc' : 'asc';
-                th.dataset.direction = direction;
-
-                rows.sort((a, b) => {
-                    const aText = a.children[index].textContent.trim().toLowerCase();
-                    const bText = b.children[index].textContent.trim().toLowerCase();
-                    if (aText < bText) return direction === 'asc' ? -1 : 1;
-                    if (aText > bText) return direction === 'asc' ? 1 : -1;
-                    return 0;
-                });
-
-                rows.forEach(row => tbody.appendChild(row));
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
             });
         });
 
-        // ============================================================
-        // INICIALIZAÇÃO
-        // ============================================================
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
 
-        renderTable(collocations);
-    </script>
-<!-- BOTÕES FLUTUANTES (VOLTAR E TEMA) -->
-    <a href="../index.html" class="back-button">
-        <i class="fa-solid fa-arrow-left"></i> Voltar
-    </a>
-
-    <div class="theme-switcher">
-        <select id="themeSelect" onchange="changeTheme(this.value)">
-            <option value="light">☀️ Modo Claro</option>
-            <option value="reading">📖 Modo Leitura</option>
-            <option value="dark">🌙 Modo Escuro</option>
-        </select>
-    </div>
-
-    <!-- SCRIPT DO TEMA -->
-    <script>
         function changeTheme(theme) {
-            // Remove as classes antigas
-            document.body.classList.remove('dark-mode', 'reading-mode');
-            
-            // Adiciona a nova classe se não for o modo claro
-            if (theme !== 'light') {
-                document.body.classList.add(theme + '-mode');
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
             }
-            
-            // Salva a escolha do aluno no navegador
-            localStorage.setItem('preferredEnglishTheme', theme);
+            localStorage.setItem("preferredEnglishTheme", theme);
         }
 
-        // Quando a página carrega, verifica se o aluno já tinha escolhido um tema antes
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
-            document.getElementById('themeSelect').value = savedTheme;
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
             changeTheme(savedTheme);
+            renderTable();
         });
     </script>
 </body>
