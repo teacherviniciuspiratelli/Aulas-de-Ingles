@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ellipsis & Substitution · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .formula-pill {
+            display: inline-block;
+            background-color: var(--yellow);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 10px 16px;
+            font-weight: 800;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-top: 12px;
+        }
+
+        .example p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .highlight-purple {
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .cards-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+        }
+
+        .c-purple { background-color: var(--purple-bg); }
+        .c-blue { background-color: var(--blue-bg); }
+        .c-green { background-color: var(--green-bg); }
+        .c-pink { background-color: var(--pink-bg); }
+        .c-orange { background-color: var(--orange-bg); }
+        .c-yellow { background-color: var(--yellow); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .question p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question select,
+        .question input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .question select {
+            cursor: pointer;
+        }
+
+        .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 13px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-check:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-check:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            display: none;
+        }
+
+        .result.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .result.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .result ul {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .result li {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .rule-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .formula-pill,
+        body.dark-mode .example,
+        body.dark-mode .question,
+        body.dark-mode .question select,
+        body.dark-mode .question input[type="text"],
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn-check,
+        body.dark-mode .result,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .highlight-purple {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .highlight-purple {
+            background-color: #A78BFA;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .cards-grid-2,
+            .cards-grid-3,
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-mountain-sun"></i>
+                C1 – C2 · Avançado
+            </span>
+            <h1>Ellipsis &amp; Substitution</h1>
+            <p class="subtitle">Evite repetições desnecessárias omitindo ou substituindo partes claras da frase</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-compress"></i></span>
+                O que é Ellipsis e Substitution?
+            </h2>
+            <p>Falantes avançados não repetem palavras ou orações inteiras quando o contexto já deixa tudo claro. Em <strong>ellipsis</strong>, omitimos palavras; em <strong>substitution</strong>, trocamos uma estrutura por um substituto compacto (como <em>do so</em>, <em>one/ones</em>, <em>so</em> ou <em>not</em>).</p>
+
+            <div class="example">
+                <p><strong>Repetitivo:</strong> I didn't send the invoice yet, and she didn't send the invoice yet either.</p>
+                <p><strong>Mais fluido:</strong> I haven't sent the invoice yet, and she <span class="highlight">hasn't either</span>.</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-repeat"></i></span>
+                1. Substituição de Verbos e Orações
+            </h2>
+            <p>Veja como substituir ações e cláusulas sem repetir tudo:</p>
+
+            <div class="formula-pill">
+                Auxiliar sozinho · Do so / Did so · Hope / Think / Suspect + so / not
+            </div>
+
+            <div class="cards-grid-2">
+                <div class="rule-card c-green">
+                    <h3>Auxiliar e "Do so"</h3>
+                    <p>Evita repetir o verbo principal ou a ação completa.</p>
+                    <div class="example">
+                        <p>• "Can you finish today?" – "I <span class="highlight">can</span>."</p>
+                        <p>• They asked us to delay the trip, so we <span class="highlight">did so</span>.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-blue">
+                    <h3>"So" e "Not" com Verbos Mentais</h3>
+                    <p>Com <em>think, hope, expect, suppose, be afraid</em>.</p>
+                    <div class="example">
+                        <p>• "Will it rain?" – "I <span class="highlight">hope not</span>."</p>
+                        <p>• "Is the meeting on?" – "I <span class="highlight">think so</span>."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-table"></i></span>
+                2. Ellipsis e Substituição de Substantivos
+            </h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Recurso</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>One / Ones</td>
+                            <td><em>"I like the blue jacket better than the black <span class="highlight">one</span>."</em></td>
+                        </tr>
+                        <tr>
+                            <td>Omissão após infinitivo (to)</td>
+                            <td><em>"I don't drive much now, though I used <span class="highlight">to</span>."</em></td>
+                        </tr>
+                        <tr>
+                            <td>Omissão após auxiliares</td>
+                            <td><em>"He offered to help, and he <span class="highlight">will</span>."</em></td>
+                        </tr>
+                        <tr>
+                            <td>Omissão em comparativos</td>
+                            <td><em>"She works faster than <span class="highlight">I do</span>."</em> / <em>"...than me."</em></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-ban"></i></span>
+                3. Atenção com "Don't think so" vs. "Think not"
+            </h2>
+            <p>Com <strong>think</strong>, <strong>believe</strong> e <strong>suppose</strong>, a negativa costuma ir para o verbo principal (<em>I don't think so</em>), enquanto <strong>hope not</strong> e <strong>be afraid not</strong> são o padrão natural.</p>
+
+            <div class="rule-card c-pink">
+                <div class="example">
+                    <p>• <span class="highlight">Mais natural:</span> "Do you think he'll come?" – "I <span class="highlight">don't think so</span>."</p>
+                    <p>• <span class="highlight-purple">Mais natural:</span> "Will the train be late?" – "I'm <span class="highlight-purple">afraid not</span>."</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-to-square"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Escolha a forma mais natural para completar cada diálogo ou frase:</p>
+
+            <div class="exercise-grid">
+                <div class="question">
+                    <p>1. "Will the flight be delayed?" – "I __________."</p>
+                    <select id="q1">
+                        <option value="">Selecione</option>
+                        <option value="hope not">hope not</option>
+                        <option value="don't hope">don't hope</option>
+                        <option value="hope no">hope no</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>2. "Are we still meeting at 6?" – "I __________."</p>
+                    <select id="q2">
+                        <option value="">Selecione</option>
+                        <option value="suppose so">suppose so</option>
+                        <option value="suppose it">suppose it</option>
+                        <option value="so suppose">so suppose</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>3. I don't read print books often anymore, though I used __________.</p>
+                    <select id="q3">
+                        <option value="">Selecione</option>
+                        <option value="to">to</option>
+                        <option value="do">do</option>
+                        <option value="so">so</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>4. "Do you think she knows the answer?" – "I __________."</p>
+                    <select id="q4">
+                        <option value="">Selecione</option>
+                        <option value="don't think so">don't think so</option>
+                        <option value="think not so">think not so</option>
+                        <option value="not think so">not think so</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>5. Which slides do you prefer – the minimal __________ or the detailed ones?</p>
+                    <select id="q5">
+                        <option value="">Selecione</option>
+                        <option value="ones">ones</option>
+                        <option value="one">one</option>
+                        <option value="it">it</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>6. The committee asked us to revise the draft, and we __________.</p>
+                    <select id="q6">
+                        <option value="">Selecione</option>
+                        <option value="did so">did so</option>
+                        <option value="did it so">did it so</option>
+                        <option value="made so">made so</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>7. "Can you join the call at 3?" – "Sorry, I __________."</p>
+                    <select id="q7">
+                        <option value="">Selecione</option>
+                        <option value="can't">can't</option>
+                        <option value="can't join">can't join it</option>
+                        <option value="don't can">don't can</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>8. "Is the lab open on Sundays?" – "I'm __________."</p>
+                    <select id="q8">
+                        <option value="">Selecione</option>
+                        <option value="afraid not">afraid not</option>
+                        <option value="afraid don't">afraid don't</option>
+                        <option value="not afraid">not afraid</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>9. He promised to send the files today, and I'm sure he __________.</p>
+                    <select id="q9">
+                        <option value="">Selecione</option>
+                        <option value="will">will</option>
+                        <option value="does">does</option>
+                        <option value="is">is</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>10. She speaks Spanish much better than I __________.</p>
+                    <select id="q10">
+                        <option value="">Selecione</option>
+                        <option value="do">do</option>
+                        <option value="am">am</option>
+                        <option value="have">have</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="checkAnswers" class="btn-check">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Respostas
+            </button>
+
+            <div class="result" id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        document.getElementById('checkAnswers').addEventListener('click', function() {
+            const answers = {
+                q1: 'hope not',
+                q2: 'suppose so',
+                q3: 'to',
+                q4: "don't think so",
+                q5: 'ones',
+                q6: 'did so',
+                q7: "can't",
+                q8: 'afraid not',
+                q9: 'will',
+                q10: 'do'
+            };
+
+            let correctCount = 0;
+            let resultHTML = '<h3>Resultado:</h3><ul>';
+
+            for (let i = 1; i <= 10; i++) {
+                const questionId = 'q' + i;
+                const userAnswer = document.getElementById(questionId).value;
+                const correctAnswer = answers[questionId];
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    resultHTML += `<li>Pergunta ${i}: ✓ Correto!</li>`;
+                } else {
+                    resultHTML += `<li>Pergunta ${i}: ✗ Incorreto. A resposta correta é "${correctAnswer}".</li>`;
+                }
+            }
+
+            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
+
+            const resultDiv = document.getElementById('result');
+
+            if (correctCount >= 8) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Excelente! Você evita repetições com naturalidade de nível C1/C2!</p>';
+            } else if (correctCount >= 5) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Bom trabalho! Pratique essas substituições em diálogos e respostas curtas.</p>';
+            } else {
+                resultDiv.className = 'result incorrect';
+                resultHTML += '<p>Revise os padrões de substituição e elipse e tente novamente.</p>';
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = resultHTML;
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>

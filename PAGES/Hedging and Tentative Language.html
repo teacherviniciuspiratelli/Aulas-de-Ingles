@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hedging & Tentative Language · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .formula-pill {
+            display: inline-block;
+            background-color: var(--yellow);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 10px 16px;
+            font-weight: 800;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-top: 12px;
+        }
+
+        .example p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .highlight-purple {
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .cards-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+        }
+
+        .c-purple { background-color: var(--purple-bg); }
+        .c-blue { background-color: var(--blue-bg); }
+        .c-green { background-color: var(--green-bg); }
+        .c-pink { background-color: var(--pink-bg); }
+        .c-orange { background-color: var(--orange-bg); }
+        .c-yellow { background-color: var(--yellow); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .question p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question select,
+        .question input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .question select {
+            cursor: pointer;
+        }
+
+        .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 13px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-check:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-check:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            display: none;
+        }
+
+        .result.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .result.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .result ul {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .result li {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .rule-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .formula-pill,
+        body.dark-mode .example,
+        body.dark-mode .question,
+        body.dark-mode .question select,
+        body.dark-mode .question input[type="text"],
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn-check,
+        body.dark-mode .result,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .highlight-purple {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .highlight-purple {
+            background-color: #A78BFA;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .cards-grid-2,
+            .cards-grid-3,
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-mountain-sun"></i>
+                C1 – C2 · Avançado
+            </span>
+            <h1>Hedging &amp; Tentative Language</h1>
+            <p class="subtitle">Suavize afirmações, evite generalizações absolutas e soe diplomático ou analítico</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-shield-halved"></i></span>
+                Por que usar Hedging?
+            </h2>
+            <p>Em inglês acadêmico, corporativo e em debates sofisticados, afirmar algo de forma categórica demais pode soar agressivo ou impreciso. <strong>Hedging</strong> é a técnica de calibrar o nível de certeza com verbos, advérbios e expressões cautelosas.</p>
+
+            <div class="example">
+                <p><strong>Direto demais:</strong> Remote work reduces productivity.</p>
+                <p><strong>Com hedging:</strong> <span class="highlight">It appears that</span> remote work <span class="highlight">can sometimes</span> reduce productivity <span class="highlight">in certain roles</span>.</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-sliders"></i></span>
+                1. Recursos Clássicos de Hedging
+            </h2>
+            <p>Combine diferentes recursos para modular a força de um argumento:</p>
+
+            <div class="formula-pill">
+                Verbos de Aparência/Tendência + Advérbios de Frequência/Grau + Estruturas Impessoais
+            </div>
+
+            <div class="cards-grid-3">
+                <div class="rule-card c-green">
+                    <h3>Verbos de Tendência</h3>
+                    <p><em>Tend to, seem to, appear to, indicate</em></p>
+                    <div class="example">
+                        <p>Users <span class="highlight">tend to</span> prefer simpler interfaces.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-blue">
+                    <h3>Advérbios e Modificadores</h3>
+                    <p><em>Arguably, presumably, relatively, broadly</em></p>
+                    <div class="example">
+                        <p>This is <span class="highlight">arguably</span> the best solution available.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-purple">
+                    <h3>Formas Impessoais</h3>
+                    <p><em>It is widely believed that, evidence suggests</em></p>
+                    <div class="example">
+                        <p><span class="highlight">Data suggests</span> demand will rise gradually.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-table"></i></span>
+                2. Escala de Cautela e Expressões Úteis
+            </h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Expressão</th>
+                            <th>Função / Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Arguably</td>
+                            <td>Defende um ponto de vista sem tratá-lo como fato absoluto.</td>
+                        </tr>
+                        <tr>
+                            <td>By no means</td>
+                            <td>Nega algo de forma polida, mas firme: <em>"It is by no means easy."</em></td>
+                        </tr>
+                        <tr>
+                            <td>To some extent / Up to a point</td>
+                            <td>Limita a validade de uma afirmação: <em>"I agree to some extent."</em></td>
+                        </tr>
+                        <tr>
+                            <td>On the face of it</td>
+                            <td>À primeira vista, antes de analisar a fundo.</td>
+                        </tr>
+                        <tr>
+                            <td>Be inclined to</td>
+                            <td>Indica propensão ou inclinação: <em>"I'm inclined to wait."</em></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-comments"></i></span>
+                3. Nuance na Prática
+            </h2>
+            <p>Repare como pequenas escolhas mudam o tom de uma discordância ou conclusão:</p>
+
+            <div class="rule-card c-pink">
+                <div class="example">
+                    <p>• <span class="highlight-purple">Brusco:</span> You are wrong about the timeline.</p>
+                    <p>• <span class="highlight">Diplomático:</span> I'm <span class="highlight">not entirely convinced</span> the timeline is realistic.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-to-square"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Escolha a opção que melhor aplica <em>hedging</em> ou linguagem cautelosa em cada frase:</p>
+
+            <div class="exercise-grid">
+                <div class="question">
+                    <p>1. This is __________ the most practical approach, though not the cheapest.</p>
+                    <select id="q1">
+                        <option value="">Selecione</option>
+                        <option value="arguably">arguably</option>
+                        <option value="definitely">definitely</option>
+                        <option value="undeniably">undeniably</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>2. Young professionals __________ switch jobs more frequently than in the past.</p>
+                    <select id="q2">
+                        <option value="">Selecione</option>
+                        <option value="tend to">tend to</option>
+                        <option value="must">must</option>
+                        <option value="always">always</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>3. Solving legacy technical debt is __________ a quick process.</p>
+                    <select id="q3">
+                        <option value="">Selecione</option>
+                        <option value="by no means">by no means</option>
+                        <option value="by all means">by all means</option>
+                        <option value="at all costs">at all costs</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>4. __________, the proposal looks promising, but we need to check the numbers.</p>
+                    <select id="q4">
+                        <option value="">Selecione</option>
+                        <option value="On the face of it">On the face of it</option>
+                        <option value="In the long run">In the long run</option>
+                        <option value="At any rate">At any rate</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>5. Early results __________ that the new onboarding flow is working.</p>
+                    <select id="q5">
+                        <option value="">Selecione</option>
+                        <option value="suggest">suggest</option>
+                        <option value="prove">prove</option>
+                        <option value="guarantee">guarantee</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>6. I agree with your point __________, especially regarding mobile users.</p>
+                    <select id="q6">
+                        <option value="">Selecione</option>
+                        <option value="to some extent">to some extent</option>
+                        <option value="completely">completely</option>
+                        <option value="without exception">without exception</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>7. Given the current budget, I am __________ postpone the launch.</p>
+                    <select id="q7">
+                        <option value="">Selecione</option>
+                        <option value="inclined to">inclined to</option>
+                        <option value="forced to">forced to</option>
+                        <option value="certain to">certain to</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>8. It __________ that the server issue was caused by a spike in traffic.</p>
+                    <select id="q8">
+                        <option value="">Selecione</option>
+                        <option value="appears">appears</option>
+                        <option value="is a fact">is a fact</option>
+                        <option value="happens">happens</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>9. The system is __________ stable under normal workloads.</p>
+                    <select id="q9">
+                        <option value="">Selecione</option>
+                        <option value="relatively">relatively</option>
+                        <option value="100%">100%</option>
+                        <option value="entirely">entirely</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>10. I'm __________ convinced that rushing the release is worth the risk.</p>
+                    <select id="q10">
+                        <option value="">Selecione</option>
+                        <option value="not entirely">not entirely</option>
+                        <option value="totally">totally</option>
+                        <option value="fully">fully</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="checkAnswers" class="btn-check">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Respostas
+            </button>
+
+            <div class="result" id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        document.getElementById('checkAnswers').addEventListener('click', function() {
+            const answers = {
+                q1: 'arguably',
+                q2: 'tend to',
+                q3: 'by no means',
+                q4: 'On the face of it',
+                q5: 'suggest',
+                q6: 'to some extent',
+                q7: 'inclined to',
+                q8: 'appears',
+                q9: 'relatively',
+                q10: 'not entirely'
+            };
+
+            let correctCount = 0;
+            let resultHTML = '<h3>Resultado:</h3><ul>';
+
+            for (let i = 1; i <= 10; i++) {
+                const questionId = 'q' + i;
+                const userAnswer = document.getElementById(questionId).value;
+                const correctAnswer = answers[questionId];
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    resultHTML += `<li>Pergunta ${i}: ✓ Correto!</li>`;
+                } else {
+                    resultHTML += `<li>Pergunta ${i}: ✗ Incorreto. A resposta correta é "${correctAnswer}".</li>`;
+                }
+            }
+
+            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
+
+            const resultDiv = document.getElementById('result');
+
+            if (correctCount >= 8) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Excelente! Você calibra o tom com precisão de nível C1/C2!</p>';
+            } else if (correctCount >= 5) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Bom trabalho! Continue praticando expressões cautelosas em contextos reais.</p>';
+            } else {
+                resultDiv.className = 'result incorrect';
+                resultHTML += '<p>Revise a tabela de expressões de hedging e tente novamente.</p>';
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = resultHTML;
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>

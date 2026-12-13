@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuanced Prepositions · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .formula-pill {
+            display: inline-block;
+            background-color: var(--yellow);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 10px 16px;
+            font-weight: 800;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-top: 12px;
+        }
+
+        .example p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .highlight-purple {
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .cards-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+        }
+
+        .c-purple { background-color: var(--purple-bg); }
+        .c-blue { background-color: var(--blue-bg); }
+        .c-green { background-color: var(--green-bg); }
+        .c-pink { background-color: var(--pink-bg); }
+        .c-orange { background-color: var(--orange-bg); }
+        .c-yellow { background-color: var(--yellow); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .question p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question select,
+        .question input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .question select {
+            cursor: pointer;
+        }
+
+        .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 13px 24px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-check:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-check:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            display: none;
+        }
+
+        .result.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+        }
+
+        .result.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+        }
+
+        .result ul {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .result li {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .rule-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .formula-pill,
+        body.dark-mode .example,
+        body.dark-mode .question,
+        body.dark-mode .question select,
+        body.dark-mode .question input[type="text"],
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn-check,
+        body.dark-mode .result,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .highlight-purple {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .highlight-purple {
+            background-color: #A78BFA;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .cards-grid-2,
+            .cards-grid-3,
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-mountain-sun"></i>
+                C1 – C2 · Avançado
+            </span>
+            <h1>Nuanced &amp; Dependent Prepositions</h1>
+            <p class="subtitle">Regência avançada e locuções preposicionais que dão precisão ao discurso formal e natural</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-compass"></i></span>
+                Por que Preposições Complexas importam no C1–C2?
+            </h2>
+            <p>Mesmo alunos fluentes tropeçam em preposições porque elas raramente seguem tradução literal do português. No nível avançado, dominar <strong>locuções preposicionais</strong> (<em>in light of, with a view to</em>) e <strong>preposições dependentes</strong> (<em>prone to, abide by</em>) evita erros sutis e eleva muito a precisão.</p>
+
+            <div class="example">
+                <p><strong>Básico:</strong> Because of the new data, we changed the plan to save money.</p>
+                <p><strong>Avançado:</strong> <span class="highlight">In light of</span> the new data, we revised the plan <span class="highlight">with a view to</span> cutting costs.</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-link"></i></span>
+                1. Locuções Preposicionais de Alto Nível
+            </h2>
+            <p>Atenção ao que vem depois: muitas terminam em <strong>to</strong> ou <strong>of</strong>, exigindo <strong>substantivo ou verbo no -ing</strong>:</p>
+
+            <div class="formula-pill">
+                Locução Preposicional + Substantivo / Verbo (-ing)
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Expressão</th>
+                            <th>Significado e Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>In light of</td>
+                            <td>À luz de / considerando: <em>"<span class="highlight">In light of</span> recent events, we postponed the event."</em></td>
+                        </tr>
+                        <tr>
+                            <td>With a view to (+ -ing)</td>
+                            <td>Com o objetivo de: <em>"They invested <span class="highlight">with a view to</span> expanding globally."</em></td>
+                        </tr>
+                        <tr>
+                            <td>On behalf of</td>
+                            <td>Em nome de: <em>"I'm writing <span class="highlight">on behalf of</span> the entire team."</em></td>
+                        </tr>
+                        <tr>
+                            <td>Regardless of</td>
+                            <td>Independentemente de: <em>"All applicants are welcome, <span class="highlight">regardless of</span> age."</em></td>
+                        </tr>
+                        <tr>
+                            <td>In lieu of</td>
+                            <td>Em substituição a / em vez de: <em>"He took two days off <span class="highlight">in lieu of</span> overtime pay."</em></td>
+                        </tr>
+                        <tr>
+                            <td>By virtue of</td>
+                            <td>Em virtude de / por meio de: <em>"She succeeded <span class="highlight">by virtue of</span> sheer persistence."</em></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-puzzle-piece"></i></span>
+                2. Dependent Prepositions (Regência Fixa)
+            </h2>
+            <p>Certos verbos, adjetivos e substantivos exigem sempre uma preposição específica:</p>
+
+            <div class="cards-grid-3">
+                <div class="rule-card c-green">
+                    <h3>Verbos</h3>
+                    <p><em>Abide by, refrain from, attribute to, stem from</em></p>
+                    <div class="example">
+                        <p>Users must <span class="highlight">abide by</span> the safety rules.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-blue">
+                    <h3>Adjetivos</h3>
+                    <p><em>Prone to, oblivious to, adept at, exempt from</em></p>
+                    <div class="example">
+                        <p>Older systems are <span class="highlight">prone to</span> crashes.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card c-purple">
+                    <h3>Substantivos</h3>
+                    <p><em>Aversion to, knack for, insight into, demand for</em></p>
+                    <div class="example">
+                        <p>The study gave us <span class="highlight">insight into</span> user habits.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-shuffle"></i></span>
+                3. Quando a Preposição Muda o Sentido
+            </h2>
+            <p>Trocar a preposição pode alterar completamente o significado da frase:</p>
+
+            <div class="rule-card c-pink">
+                <div class="example">
+                    <p>• <span class="highlight">Agree with</span> (pessoa/opinião) vs. <span class="highlight-purple">Agree to</span> (aceitar uma proposta ou termos).</p>
+                    <p>• <span class="highlight">Consist of</span> (ser composto por) vs. <span class="highlight-purple">Consist in</span> (residir em / ter como essência).</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section" id="practice">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-to-square"></i></span>
+                Exercícios Práticos
+            </h2>
+            <p>Escolha a preposição ou locução correta para completar cada frase no nível C1–C2:</p>
+
+            <div class="exercise-grid">
+                <div class="question">
+                    <p>1. __________ the new regulations, we must update our privacy policy.</p>
+                    <select id="q1">
+                        <option value="">Selecione</option>
+                        <option value="In light of">In light of</option>
+                        <option value="In spite">In spite</option>
+                        <option value="On light of">On light of</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>2. They redesigned the app with a view to __________ user retention.</p>
+                    <select id="q2">
+                        <option value="">Selecione</option>
+                        <option value="improving">improving</option>
+                        <option value="improve">improve</option>
+                        <option value="improved">improved</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>3. All contractors are required to abide __________ the code of conduct.</p>
+                    <select id="q3">
+                        <option value="">Selecione</option>
+                        <option value="by">by</option>
+                        <option value="to">to</option>
+                        <option value="with">with</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>4. Please refrain __________ using mobile phones during the briefing.</p>
+                    <select id="q4">
+                        <option value="">Selecione</option>
+                        <option value="from">from</option>
+                        <option value="of">of</option>
+                        <option value="to">to</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>5. He was completely oblivious __________ the tension in the room.</p>
+                    <select id="q5">
+                        <option value="">Selecione</option>
+                        <option value="to">to</option>
+                        <option value="for">for</option>
+                        <option value="at">at</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>6. I would like to thank you __________ behalf of our entire department.</p>
+                    <select id="q6">
+                        <option value="">Selecione</option>
+                        <option value="on">on</option>
+                        <option value="in">in</option>
+                        <option value="at">at</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>7. The report provides valuable insight __________ customer behavior.</p>
+                    <select id="q7">
+                        <option value="">Selecione</option>
+                        <option value="into">into</option>
+                        <option value="over">over</option>
+                        <option value="for">for</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>8. She has a real knack __________ explaining complex ideas simply.</p>
+                    <select id="q8">
+                        <option value="">Selecione</option>
+                        <option value="for">for</option>
+                        <option value="to">to</option>
+                        <option value="with">with</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>9. Most of the delays stem __________ poor communication between teams.</p>
+                    <select id="q9">
+                        <option value="">Selecione</option>
+                        <option value="from">from</option>
+                        <option value="of">of</option>
+                        <option value="by">by</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <p>10. We will proceed with the launch, regardless __________ the weather.</p>
+                    <select id="q10">
+                        <option value="">Selecione</option>
+                        <option value="of">of</option>
+                        <option value="about">about</option>
+                        <option value="from">from</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="checkAnswers" class="btn-check">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Respostas
+            </button>
+
+            <div class="result" id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        document.getElementById('checkAnswers').addEventListener('click', function() {
+            const answers = {
+                q1: 'In light of',
+                q2: 'improving',
+                q3: 'by',
+                q4: 'from',
+                q5: 'to',
+                q6: 'on',
+                q7: 'into',
+                q8: 'for',
+                q9: 'from',
+                q10: 'of'
+            };
+
+            let correctCount = 0;
+            let resultHTML = '<h3>Resultado:</h3><ul>';
+
+            for (let i = 1; i <= 10; i++) {
+                const questionId = 'q' + i;
+                const userAnswer = document.getElementById(questionId).value;
+                const correctAnswer = answers[questionId];
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    resultHTML += `<li>Pergunta ${i}: ✓ Correto!</li>`;
+                } else {
+                    resultHTML += `<li>Pergunta ${i}: ✗ Incorreto. A resposta correta é "${correctAnswer}".</li>`;
+                }
+            }
+
+            resultHTML += `</ul><p><strong>Total: ${correctCount}/10 acertos</strong></p>`;
+
+            const resultDiv = document.getElementById('result');
+
+            if (correctCount >= 8) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Excelente! Regência e locuções preposicionais no ponto para o C1/C2!</p>';
+            } else if (correctCount >= 5) {
+                resultDiv.className = 'result correct';
+                resultHTML += '<p>Bom trabalho! Revise as preposições dependentes que geraram dúvida e tente novamente.</p>';
+            } else {
+                resultDiv.className = 'result incorrect';
+                resultHTML += '<p>Revise a tabela de locuções e os cards de regência antes de tentar de novo.</p>';
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = resultHTML;
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>
