@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>200 Advérbios Essenciais · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 720px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-blue { background-color: var(--blue-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 440px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 720px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover {
+            background-color: #27272A;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 52px;
+        }
+
+        .word-en {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .word-pt {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .cat-modo { background-color: var(--green-bg); }
+        .cat-grau { background-color: var(--blue-bg); }
+        .cat-frequencia { background-color: var(--purple-bg); }
+        .cat-lugar { background-color: var(--orange-bg); }
+        .cat-opiniao { background-color: var(--pink-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip {
+            color: #5C5248;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .col-id {
+            color: #A1A1AA;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag {
+            box-shadow: none;
+        }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>200 Advérbios Essenciais</h1>
+            <p class="subtitle">Os advérbios mais úteis do inglês para dar precisão, intensidade, ritmo e naturalidade às suas frases.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-bolt"></i></span>
+                Dica rápida sobre Advérbios
+            </h2>
+            <p>Advérbios modificam verbos, adjetivos ou outros advérbios, respondendo a <strong>como</strong>, <strong>quanto</strong>, <strong>quando</strong> ou <strong>onde</strong> algo acontece. Muitos terminam em <span class="highlight">-ly</span> (<em>quick &rarr; quickly</em>), mas fique atento aos irregulares mais comuns: <span class="highlight">well</span> (bem), <span class="highlight">fast</span> (rápido) e <span class="highlight">hard</span> (com esforço — diferente de <em>hardly</em>, que significa "mal / quase não").</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">200</div>
+                <div class="stat-label">Exibidos</div>
+            </div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catModo">0</div>
+                <div class="stat-label">Modo</div>
+            </div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catGrau">0</div>
+                <div class="stat-label">Grau / Intensidade</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catFrequencia">0</div>
+                <div class="stat-label">Tempo &amp; Freq.</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catLugar">0</div>
+                <div class="stat-label">Lugar</div>
+            </div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catOpiniao">0</div>
+                <div class="stat-label">Opinião</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar advérbio em inglês ou português (ex.: barely, sempre, abroad)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (200)</button>
+                <button class="filter-btn" data-cat="modo">Modo</button>
+                <button class="filter-btn" data-cat="grau">Grau</button>
+                <button class="filter-btn" data-cat="frequencia">Tempo &amp; Freq.</button>
+                <button class="filter-btn" data-cat="lugar">Lugar</button>
+                <button class="filter-btn" data-cat="opiniao">Opinião</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="en">Advérbio <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="pt">Tradução <i class="fa-solid fa-sort"></i></th>
+                        <th>Exemplo</th>
+                        <th data-sort="cat">Categoria <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 200 de 200 advérbios</span>
+        </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        const adverbs = [
+            {
+                        "en": "accidentally",
+                        "pt": "acidentalmente / sem querer",
+                        "example": "I accidentally deleted the wrong file.",
+                        "cat": "modo",
+                        "id": 1
+            },
+            {
+                        "en": "angrily",
+                        "pt": "com raiva / furiosamente",
+                        "example": "He slammed the door angrily.",
+                        "cat": "modo",
+                        "id": 2
+            },
+            {
+                        "en": "anxiously",
+                        "pt": "ansiosamente / preocupado",
+                        "example": "They waited anxiously for the exam results.",
+                        "cat": "modo",
+                        "id": 3
+            },
+            {
+                        "en": "awkwardly",
+                        "pt": "sem jeito / desajeitadamente",
+                        "example": "He smiled awkwardly after forgetting her name.",
+                        "cat": "modo",
+                        "id": 4
+            },
+            {
+                        "en": "badly",
+                        "pt": "mal / gravemente",
+                        "example": "The team played badly in the second half.",
+                        "cat": "modo",
+                        "id": 5
+            },
+            {
+                        "en": "beautifully",
+                        "pt": "lindamente / muito bem",
+                        "example": "She sings beautifully.",
+                        "cat": "modo",
+                        "id": 6
+            },
+            {
+                        "en": "bravely",
+                        "pt": "corajosamente",
+                        "example": "The firefighters acted bravely.",
+                        "cat": "modo",
+                        "id": 7
+            },
+            {
+                        "en": "briefly",
+                        "pt": "brevemente / rapidamente",
+                        "example": "Let's review the main points briefly.",
+                        "cat": "modo",
+                        "id": 8
+            },
+            {
+                        "en": "calmly",
+                        "pt": "calmamente",
+                        "example": "She explained the problem calmly.",
+                        "cat": "modo",
+                        "id": 9
+            },
+            {
+                        "en": "carefully",
+                        "pt": "cuidadosamente",
+                        "example": "Read the contract carefully before signing.",
+                        "cat": "modo",
+                        "id": 10
+            },
+            {
+                        "en": "carelessly",
+                        "pt": "descuidadamente",
+                        "example": "He carelessly left his keys on the counter.",
+                        "cat": "modo",
+                        "id": 11
+            },
+            {
+                        "en": "casually",
+                        "pt": "casualmente / despretensiosamente",
+                        "example": "Everyone dressed casually on Friday.",
+                        "cat": "modo",
+                        "id": 12
+            },
+            {
+                        "en": "cautiously",
+                        "pt": "cautelosamente",
+                        "example": "Drive cautiously when the road is wet.",
+                        "cat": "modo",
+                        "id": 13
+            },
+            {
+                        "en": "cheerfully",
+                        "pt": "alegremente",
+                        "example": "She greeted all the students cheerfully.",
+                        "cat": "modo",
+                        "id": 14
+            },
+            {
+                        "en": "closely",
+                        "pt": "de perto / atentamente",
+                        "example": "Watch closely how this verb changes.",
+                        "cat": "modo",
+                        "id": 15
+            },
+            {
+                        "en": "comfortably",
+                        "pt": "confortavelmente",
+                        "example": "Five people can sit comfortably in this car.",
+                        "cat": "modo",
+                        "id": 16
+            },
+            {
+                        "en": "confidently",
+                        "pt": "com confiança",
+                        "example": "He spoke English confidently during the call.",
+                        "cat": "modo",
+                        "id": 17
+            },
+            {
+                        "en": "correctly",
+                        "pt": "corretamente",
+                        "example": "Make sure you pronounce the ending correctly.",
+                        "cat": "modo",
+                        "id": 18
+            },
+            {
+                        "en": "deeply",
+                        "pt": "profundamente",
+                        "example": "Take a moment to breathe deeply.",
+                        "cat": "modo",
+                        "id": 19
+            },
+            {
+                        "en": "deliberately",
+                        "pt": "deliberadamente / de propósito",
+                        "example": "She deliberately avoided answering the question.",
+                        "cat": "modo",
+                        "id": 20
+            },
+            {
+                        "en": "differently",
+                        "pt": "de forma diferente",
+                        "example": "In hindsight, I would handle it differently.",
+                        "cat": "modo",
+                        "id": 21
+            },
+            {
+                        "en": "directly",
+                        "pt": "diretamente",
+                        "example": "You can message me directly if you have questions.",
+                        "cat": "modo",
+                        "id": 22
+            },
+            {
+                        "en": "eagerly",
+                        "pt": "avidamente / com entusiasmo",
+                        "example": "The kids eagerly opened their gifts.",
+                        "cat": "modo",
+                        "id": 23
+            },
+            {
+                        "en": "easily",
+                        "pt": "facilmente",
+                        "example": "You can easily adapt this recipe.",
+                        "cat": "modo",
+                        "id": 24
+            },
+            {
+                        "en": "effectively",
+                        "pt": "eficazmente / com eficiência",
+                        "example": "Good notes help you study more effectively.",
+                        "cat": "modo",
+                        "id": 25
+            },
+            {
+                        "en": "effortlessly",
+                        "pt": "sem esforço",
+                        "example": "She switches between English and Spanish effortlessly.",
+                        "cat": "modo",
+                        "id": 26
+            },
+            {
+                        "en": "enthusiastically",
+                        "pt": "entusiasticamente",
+                        "example": "The crowd applauded enthusiastically.",
+                        "cat": "modo",
+                        "id": 27
+            },
+            {
+                        "en": "equally",
+                        "pt": "igualmente",
+                        "example": "Let's divide the tasks equally.",
+                        "cat": "modo",
+                        "id": 28
+            },
+            {
+                        "en": "fast",
+                        "pt": "rápido / depressa",
+                        "example": "Don't talk so fast—I'm taking notes!",
+                        "cat": "modo",
+                        "id": 29
+            },
+            {
+                        "en": "firmly",
+                        "pt": "firmemente",
+                        "example": "I firmly believe that daily practice works.",
+                        "cat": "modo",
+                        "id": 30
+            },
+            {
+                        "en": "fluently",
+                        "pt": "fluentemente",
+                        "example": "He speaks three languages fluently.",
+                        "cat": "modo",
+                        "id": 31
+            },
+            {
+                        "en": "gently",
+                        "pt": "suavemente / com delicadeza",
+                        "example": "Close the door gently so you don't wake the baby.",
+                        "cat": "modo",
+                        "id": 32
+            },
+            {
+                        "en": "gradually",
+                        "pt": "gradualmente / aos poucos",
+                        "example": "Your listening will gradually improve.",
+                        "cat": "modo",
+                        "id": 33
+            },
+            {
+                        "en": "happily",
+                        "pt": "felizmente / com alegria",
+                        "example": "They lived happily in a quiet town.",
+                        "cat": "modo",
+                        "id": 34
+            },
+            {
+                        "en": "hard",
+                        "pt": "duro / com esforço",
+                        "example": "She worked hard to pass the TOEIC.",
+                        "cat": "modo",
+                        "id": 35
+            },
+            {
+                        "en": "heavily",
+                        "pt": "pesadamente / intensamente",
+                        "example": "It rained heavily all afternoon.",
+                        "cat": "modo",
+                        "id": 36
+            },
+            {
+                        "en": "hurriedly",
+                        "pt": "apressadamente",
+                        "example": "He hurriedly packed his backpack.",
+                        "cat": "modo",
+                        "id": 37
+            },
+            {
+                        "en": "kindly",
+                        "pt": "gentilmente",
+                        "example": "She kindly offered to help us move.",
+                        "cat": "modo",
+                        "id": 38
+            },
+            {
+                        "en": "loudly",
+                        "pt": "alto / ruidosamente",
+                        "example": "He laughed loudly at the joke.",
+                        "cat": "modo",
+                        "id": 39
+            },
+            {
+                        "en": "naturally",
+                        "pt": "naturalmente",
+                        "example": "Try to speak naturally instead of translating word by word.",
+                        "cat": "modo",
+                        "id": 40
+            },
+            {
+                        "en": "neatly",
+                        "pt": "organizadamente / caprichosamente",
+                        "example": "All the cables were neatly arranged.",
+                        "cat": "modo",
+                        "id": 41
+            },
+            {
+                        "en": "nervously",
+                        "pt": "nervosamente",
+                        "example": "He glanced nervously at the clock.",
+                        "cat": "modo",
+                        "id": 42
+            },
+            {
+                        "en": "openly",
+                        "pt": "abertamente",
+                        "example": "We can discuss any doubts openly here.",
+                        "cat": "modo",
+                        "id": 43
+            },
+            {
+                        "en": "patiently",
+                        "pt": "pacientemente",
+                        "example": "The teacher waited patiently for her answer.",
+                        "cat": "modo",
+                        "id": 44
+            },
+            {
+                        "en": "politely",
+                        "pt": "educadamente",
+                        "example": "He politely declined the invitation.",
+                        "cat": "modo",
+                        "id": 45
+            },
+            {
+                        "en": "properly",
+                        "pt": "adequadamente / direito",
+                        "example": "The microphone isn't working properly.",
+                        "cat": "modo",
+                        "id": 46
+            },
+            {
+                        "en": "quickly",
+                        "pt": "rapidamente",
+                        "example": "She quickly figured out the puzzle.",
+                        "cat": "modo",
+                        "id": 47
+            },
+            {
+                        "en": "quietly",
+                        "pt": "silenciosamente / baixo",
+                        "example": "They talked quietly in the library.",
+                        "cat": "modo",
+                        "id": 48
+            },
+            {
+                        "en": "rapidly",
+                        "pt": "rapidamente / aceleradamente",
+                        "example": "Technology is changing rapidly.",
+                        "cat": "modo",
+                        "id": 49
+            },
+            {
+                        "en": "rudely",
+                        "pt": "grosseiramente",
+                        "example": "He interrupted the speaker rudely.",
+                        "cat": "modo",
+                        "id": 50
+            },
+            {
+                        "en": "safely",
+                        "pt": "com segurança",
+                        "example": "Text me when you arrive safely.",
+                        "cat": "modo",
+                        "id": 51
+            },
+            {
+                        "en": "silently",
+                        "pt": "em silêncio",
+                        "example": "The cat walked silently across the room.",
+                        "cat": "modo",
+                        "id": 52
+            },
+            {
+                        "en": "slowly",
+                        "pt": "devagar / lentamente",
+                        "example": "Could you please repeat that more slowly?",
+                        "cat": "modo",
+                        "id": 53
+            },
+            {
+                        "en": "smoothly",
+                        "pt": "tranquilamente / sem problemas",
+                        "example": "Everything went smoothly during the presentation.",
+                        "cat": "modo",
+                        "id": 54
+            },
+            {
+                        "en": "well",
+                        "pt": "bem",
+                        "example": "You did really well on the test!",
+                        "cat": "modo",
+                        "id": 55
+            },
+            {
+                        "en": "absolutely",
+                        "pt": "absolutamente / totalmente",
+                        "example": "You are absolutely right about that.",
+                        "cat": "grau",
+                        "id": 56
+            },
+            {
+                        "en": "almost",
+                        "pt": "quase",
+                        "example": "I almost forgot to send the link.",
+                        "cat": "grau",
+                        "id": 57
+            },
+            {
+                        "en": "altogether",
+                        "pt": "ao todo / completamente",
+                        "example": "That's a different story altogether.",
+                        "cat": "grau",
+                        "id": 58
+            },
+            {
+                        "en": "barely",
+                        "pt": "mal / quase não",
+                        "example": "I could barely hear him over the noise.",
+                        "cat": "grau",
+                        "id": 59
+            },
+            {
+                        "en": "completely",
+                        "pt": "completamente",
+                        "example": "I completely agree with your point.",
+                        "cat": "grau",
+                        "id": 60
+            },
+            {
+                        "en": "considerably",
+                        "pt": "consideravelmente",
+                        "example": "Rent is considerably cheaper in the interior.",
+                        "cat": "grau",
+                        "id": 61
+            },
+            {
+                        "en": "drastically",
+                        "pt": "drasticamente",
+                        "example": "Our monthly expenses dropped drastically.",
+                        "cat": "grau",
+                        "id": 62
+            },
+            {
+                        "en": "enough",
+                        "pt": "suficiente / bastante",
+                        "example": "Is the audio clear enough?",
+                        "cat": "grau",
+                        "id": 63
+            },
+            {
+                        "en": "entirely",
+                        "pt": "inteiramente / totalmente",
+                        "example": "That decision is entirely up to you.",
+                        "cat": "grau",
+                        "id": 64
+            },
+            {
+                        "en": "especially",
+                        "pt": "especialmente / sobretudo",
+                        "example": "I love graphic novels, especially mystery ones.",
+                        "cat": "grau",
+                        "id": 65
+            },
+            {
+                        "en": "even",
+                        "pt": "até mesmo / ainda (comparativo)",
+                        "example": "This version is even better than the first.",
+                        "cat": "grau",
+                        "id": 66
+            },
+            {
+                        "en": "excessively",
+                        "pt": "excessivamente",
+                        "example": "Don't worry excessively about small mistakes.",
+                        "cat": "grau",
+                        "id": 67
+            },
+            {
+                        "en": "extremely",
+                        "pt": "extremamente",
+                        "example": "A stable internet connection is extremely important.",
+                        "cat": "grau",
+                        "id": 68
+            },
+            {
+                        "en": "fairly",
+                        "pt": "razoavelmente / até que bem",
+                        "example": "The grammar rule is fairly simple once you see it.",
+                        "cat": "grau",
+                        "id": 69
+            },
+            {
+                        "en": "fully",
+                        "pt": "plenamente / totalmente",
+                        "example": "I fully understand what you mean.",
+                        "cat": "grau",
+                        "id": 70
+            },
+            {
+                        "en": "greatly",
+                        "pt": "enormemente / muito",
+                        "example": "Your feedback is greatly appreciated.",
+                        "cat": "grau",
+                        "id": 71
+            },
+            {
+                        "en": "hardly",
+                        "pt": "mal / quase nada",
+                        "example": "We hardly had time to eat lunch.",
+                        "cat": "grau",
+                        "id": 72
+            },
+            {
+                        "en": "highly",
+                        "pt": "altamente / muito",
+                        "example": "I highly recommend watching series with English subtitles.",
+                        "cat": "grau",
+                        "id": 73
+            },
+            {
+                        "en": "incredibly",
+                        "pt": "incrivelmente",
+                        "example": "She learned the basics incredibly fast.",
+                        "cat": "grau",
+                        "id": 74
+            },
+            {
+                        "en": "intensely",
+                        "pt": "intensamente",
+                        "example": "He focused intensely on the final step.",
+                        "cat": "grau",
+                        "id": 75
+            },
+            {
+                        "en": "just",
+                        "pt": "apenas / exatamente / acabar de",
+                        "example": "I just need five more minutes.",
+                        "cat": "grau",
+                        "id": 76
+            },
+            {
+                        "en": "largely",
+                        "pt": "em grande parte",
+                        "example": "Success depends largely on consistency.",
+                        "cat": "grau",
+                        "id": 77
+            },
+            {
+                        "en": "literally",
+                        "pt": "literalmente",
+                        "example": "The bus stop is literally across the street.",
+                        "cat": "grau",
+                        "id": 78
+            },
+            {
+                        "en": "mainly",
+                        "pt": "principalmente",
+                        "example": "I use this portal mainly for grammar review.",
+                        "cat": "grau",
+                        "id": 79
+            },
+            {
+                        "en": "merely",
+                        "pt": "meramente / apenas",
+                        "example": "I was merely asking a quick question.",
+                        "cat": "grau",
+                        "id": 80
+            },
+            {
+                        "en": "moderately",
+                        "pt": "moderadamente",
+                        "example": "The hike is moderately challenging.",
+                        "cat": "grau",
+                        "id": 81
+            },
+            {
+                        "en": "mostly",
+                        "pt": "na maior parte / geralmente",
+                        "example": "We spoke mostly in English today.",
+                        "cat": "grau",
+                        "id": 82
+            },
+            {
+                        "en": "nearly",
+                        "pt": "quase / perto de",
+                        "example": "It took nearly two hours to get there.",
+                        "cat": "grau",
+                        "id": 83
+            },
+            {
+                        "en": "only",
+                        "pt": "somente / apenas",
+                        "example": "It only takes ten minutes a day.",
+                        "cat": "grau",
+                        "id": 84
+            },
+            {
+                        "en": "overly",
+                        "pt": "demasiadamente / exageradamente",
+                        "example": "Try not to be overly critical of yourself.",
+                        "cat": "grau",
+                        "id": 85
+            },
+            {
+                        "en": "partly",
+                        "pt": "em parte / parcialmente",
+                        "example": "The delay was partly due to heavy rain.",
+                        "cat": "grau",
+                        "id": 86
+            },
+            {
+                        "en": "particularly",
+                        "pt": "particularmente / especialmente",
+                        "example": "This phrasal verb is particularly useful at work.",
+                        "cat": "grau",
+                        "id": 87
+            },
+            {
+                        "en": "perfectly",
+                        "pt": "perfeitamente",
+                        "example": "That explanation makes perfectly good sense.",
+                        "cat": "grau",
+                        "id": 88
+            },
+            {
+                        "en": "pretty",
+                        "pt": "bem / razoavelmente (informal)",
+                        "example": "That exercise was pretty easy.",
+                        "cat": "grau",
+                        "id": 89
+            },
+            {
+                        "en": "purely",
+                        "pt": "puramente / apenas",
+                        "example": "It was purely a coincidence.",
+                        "cat": "grau",
+                        "id": 90
+            },
+            {
+                        "en": "quite",
+                        "pt": "bastante / bem / completamente",
+                        "example": "The new layout looks quite clean.",
+                        "cat": "grau",
+                        "id": 91
+            },
+            {
+                        "en": "rather",
+                        "pt": "meio / bastante / de preferência",
+                        "example": "It's getting rather late—let's wrap up.",
+                        "cat": "grau",
+                        "id": 92
+            },
+            {
+                        "en": "really",
+                        "pt": "realmente / muito",
+                        "example": "I really enjoyed today's conversation.",
+                        "cat": "grau",
+                        "id": 93
+            },
+            {
+                        "en": "scarcely",
+                        "pt": "mal / quase não",
+                        "example": "I could scarcely believe the news.",
+                        "cat": "grau",
+                        "id": 94
+            },
+            {
+                        "en": "significantly",
+                        "pt": "significativamente",
+                        "example": "Her pronunciation improved significantly.",
+                        "cat": "grau",
+                        "id": 95
+            },
+            {
+                        "en": "slightly",
+                        "pt": "levemente / um pouco",
+                        "example": "The price is slightly higher this year.",
+                        "cat": "grau",
+                        "id": 96
+            },
+            {
+                        "en": "somewhat",
+                        "pt": "um tanto / de certa forma",
+                        "example": "The instructions were somewhat confusing.",
+                        "cat": "grau",
+                        "id": 97
+            },
+            {
+                        "en": "thoroughly",
+                        "pt": "minuciosamente / completamente",
+                        "example": "We thoroughly reviewed every slide.",
+                        "cat": "grau",
+                        "id": 98
+            },
+            {
+                        "en": "too",
+                        "pt": "demais / também",
+                        "example": "This coffee is too hot to drink right now.",
+                        "cat": "grau",
+                        "id": 99
+            },
+            {
+                        "en": "utterly",
+                        "pt": "totalmente / completamente",
+                        "example": "After moving house, we were utterly exhausted.",
+                        "cat": "grau",
+                        "id": 100
+            },
+            {
+                        "en": "again",
+                        "pt": "novamente / de novo",
+                        "example": "Let's try that sentence again.",
+                        "cat": "frequencia",
+                        "id": 101
+            },
+            {
+                        "en": "already",
+                        "pt": "já",
+                        "example": "I have already finished the exercises.",
+                        "cat": "frequencia",
+                        "id": 102
+            },
+            {
+                        "en": "always",
+                        "pt": "sempre",
+                        "example": "She always arrives five minutes early.",
+                        "cat": "frequencia",
+                        "id": 103
+            },
+            {
+                        "en": "annually",
+                        "pt": "anualmente",
+                        "example": "The conference is held annually in October.",
+                        "cat": "frequencia",
+                        "id": 104
+            },
+            {
+                        "en": "constantly",
+                        "pt": "constantemente",
+                        "example": "He is constantly learning new expressions.",
+                        "cat": "frequencia",
+                        "id": 105
+            },
+            {
+                        "en": "continually",
+                        "pt": "continuamente / repetidamente",
+                        "example": "The app kept crashing continually.",
+                        "cat": "frequencia",
+                        "id": 106
+            },
+            {
+                        "en": "currently",
+                        "pt": "atualmente",
+                        "example": "I am currently reading two graphic novels.",
+                        "cat": "frequencia",
+                        "id": 107
+            },
+            {
+                        "en": "daily",
+                        "pt": "diariamente",
+                        "example": "Listening to English daily builds confidence.",
+                        "cat": "frequencia",
+                        "id": 108
+            },
+            {
+                        "en": "early",
+                        "pt": "cedo",
+                        "example": "We woke up early to beat the traffic.",
+                        "cat": "frequencia",
+                        "id": 109
+            },
+            {
+                        "en": "eventually",
+                        "pt": "finalmente / com o tempo",
+                        "example": "Everything will eventually fall into place.",
+                        "cat": "frequencia",
+                        "id": 110
+            },
+            {
+                        "en": "ever",
+                        "pt": "já / alguma vez",
+                        "example": "Have you ever tried shadowing?",
+                        "cat": "frequencia",
+                        "id": 111
+            },
+            {
+                        "en": "finally",
+                        "pt": "finalmente",
+                        "example": "We finally finished unpacking all the boxes.",
+                        "cat": "frequencia",
+                        "id": 112
+            },
+            {
+                        "en": "frequently",
+                        "pt": "frequentemente",
+                        "example": "This mistake happens frequently among Brazilians.",
+                        "cat": "frequencia",
+                        "id": 113
+            },
+            {
+                        "en": "generally",
+                        "pt": "geralmente / em geral",
+                        "example": "I generally prefer studying in the morning.",
+                        "cat": "frequencia",
+                        "id": 114
+            },
+            {
+                        "en": "immediately",
+                        "pt": "imediatamente",
+                        "example": "Please let me know immediately if anything changes.",
+                        "cat": "frequencia",
+                        "id": 115
+            },
+            {
+                        "en": "initially",
+                        "pt": "inicialmente",
+                        "example": "Initially, the subjunctive seems strange, then it clicks.",
+                        "cat": "frequencia",
+                        "id": 116
+            },
+            {
+                        "en": "instantly",
+                        "pt": "instantaneamente",
+                        "example": "She recognized the song instantly.",
+                        "cat": "frequencia",
+                        "id": 117
+            },
+            {
+                        "en": "late",
+                        "pt": "tarde / atrasado",
+                        "example": "Sorry I'm running a few minutes late.",
+                        "cat": "frequencia",
+                        "id": 118
+            },
+            {
+                        "en": "lately",
+                        "pt": "ultimamente",
+                        "example": "I've been sleeping much better lately.",
+                        "cat": "frequencia",
+                        "id": 119
+            },
+            {
+                        "en": "later",
+                        "pt": "mais tarde / depois",
+                        "example": "I'll send you the PDF later today.",
+                        "cat": "frequencia",
+                        "id": 120
+            },
+            {
+                        "en": "meanwhile",
+                        "pt": "enquanto isso",
+                        "example": "You start the quiz; meanwhile, I'll check the audio.",
+                        "cat": "frequencia",
+                        "id": 121
+            },
+            {
+                        "en": "monthly",
+                        "pt": "mensalmente",
+                        "example": "We review your progress monthly.",
+                        "cat": "frequencia",
+                        "id": 122
+            },
+            {
+                        "en": "never",
+                        "pt": "nunca",
+                        "example": "I have never missed a scheduled class.",
+                        "cat": "frequencia",
+                        "id": 123
+            },
+            {
+                        "en": "normally",
+                        "pt": "normalmente",
+                        "example": "Normally, the lesson lasts sixty minutes.",
+                        "cat": "frequencia",
+                        "id": 124
+            },
+            {
+                        "en": "nowadays",
+                        "pt": "hoje em dia",
+                        "example": "Nowadays, almost everyone works with cloud tools.",
+                        "cat": "frequencia",
+                        "id": 125
+            },
+            {
+                        "en": "occasionally",
+                        "pt": "ocasionalmente / de vez em quando",
+                        "example": "We occasionally play word games to warm up.",
+                        "cat": "frequencia",
+                        "id": 126
+            },
+            {
+                        "en": "often",
+                        "pt": "frequentemente / muitas vezes",
+                        "example": "How often do you practice speaking?",
+                        "cat": "frequencia",
+                        "id": 127
+            },
+            {
+                        "en": "previously",
+                        "pt": "anteriormente",
+                        "example": "As I previously mentioned, check the context first.",
+                        "cat": "frequencia",
+                        "id": 128
+            },
+            {
+                        "en": "promptly",
+                        "pt": "prontamente / pontualmente",
+                        "example": "The meeting started promptly at 9 AM.",
+                        "cat": "frequencia",
+                        "id": 129
+            },
+            {
+                        "en": "rarely",
+                        "pt": "raramente",
+                        "example": "I rarely drink soda during the week.",
+                        "cat": "frequencia",
+                        "id": 130
+            },
+            {
+                        "en": "recently",
+                        "pt": "recentemente",
+                        "example": "Have you watched any good movies recently?",
+                        "cat": "frequencia",
+                        "id": 131
+            },
+            {
+                        "en": "regularly",
+                        "pt": "regularmente",
+                        "example": "Reviewing vocabulary regularly prevents forgetting.",
+                        "cat": "frequencia",
+                        "id": 132
+            },
+            {
+                        "en": "seldom",
+                        "pt": "raramente",
+                        "example": "He seldom complains, even on tough days.",
+                        "cat": "frequencia",
+                        "id": 133
+            },
+            {
+                        "en": "shortly",
+                        "pt": "em breve / logo",
+                        "example": "The webinar will begin shortly.",
+                        "cat": "frequencia",
+                        "id": 134
+            },
+            {
+                        "en": "simultaneously",
+                        "pt": "simultaneamente",
+                        "example": "Both teams launched the update simultaneously.",
+                        "cat": "frequencia",
+                        "id": 135
+            },
+            {
+                        "en": "sometimes",
+                        "pt": "às vezes",
+                        "example": "Sometimes a literal translation just doesn't work.",
+                        "cat": "frequencia",
+                        "id": 136
+            },
+            {
+                        "en": "soon",
+                        "pt": "em breve / logo",
+                        "example": "See you soon!",
+                        "cat": "frequencia",
+                        "id": 137
+            },
+            {
+                        "en": "still",
+                        "pt": "ainda",
+                        "example": "Are you still working on that report?",
+                        "cat": "frequencia",
+                        "id": 138
+            },
+            {
+                        "en": "usually",
+                        "pt": "geralmente / costumava",
+                        "example": "I usually drink unsweetened coffee.",
+                        "cat": "frequencia",
+                        "id": 139
+            },
+            {
+                        "en": "yet",
+                        "pt": "ainda (neg.) / já (perg.)",
+                        "example": "Have you checked the new reference page yet?",
+                        "cat": "frequencia",
+                        "id": 140
+            },
+            {
+                        "en": "abroad",
+                        "pt": "no exterior / fora do país",
+                        "example": "She plans to study abroad next year.",
+                        "cat": "lugar",
+                        "id": 141
+            },
+            {
+                        "en": "ahead",
+                        "pt": "à frente / adiante",
+                        "example": "Go straight ahead for two blocks.",
+                        "cat": "lugar",
+                        "id": 142
+            },
+            {
+                        "en": "anywhere",
+                        "pt": "em qualquer lugar / lugar nenhum (neg.)",
+                        "example": "With remote work, you can work from anywhere.",
+                        "cat": "lugar",
+                        "id": 143
+            },
+            {
+                        "en": "apart",
+                        "pt": "separados / à parte",
+                        "example": "Keep the two cables slightly apart.",
+                        "cat": "lugar",
+                        "id": 144
+            },
+            {
+                        "en": "around",
+                        "pt": "por perto / ao redor",
+                        "example": "Stick around—I'll be right back.",
+                        "cat": "lugar",
+                        "id": 145
+            },
+            {
+                        "en": "aside",
+                        "pt": "de lado / à parte",
+                        "example": "Set aside twenty minutes for reading.",
+                        "cat": "lugar",
+                        "id": 146
+            },
+            {
+                        "en": "away",
+                        "pt": "longe / embora",
+                        "example": "The nearest supermarket is ten minutes away.",
+                        "cat": "lugar",
+                        "id": 147
+            },
+            {
+                        "en": "back",
+                        "pt": "de volta / para trás",
+                        "example": "I'll call you back after my lesson.",
+                        "cat": "lugar",
+                        "id": 148
+            },
+            {
+                        "en": "backwards",
+                        "pt": "para trás / ao contrário",
+                        "example": "Can you count backwards from twenty?",
+                        "cat": "lugar",
+                        "id": 149
+            },
+            {
+                        "en": "behind",
+                        "pt": "atrás / para trás",
+                        "example": "Don't leave your notebook behind.",
+                        "cat": "lugar",
+                        "id": 150
+            },
+            {
+                        "en": "below",
+                        "pt": "abaixo / embaixo",
+                        "example": "Check the examples listed below.",
+                        "cat": "lugar",
+                        "id": 151
+            },
+            {
+                        "en": "downstairs",
+                        "pt": "no andar de baixo / escada abaixo",
+                        "example": "The kitchen is downstairs.",
+                        "cat": "lugar",
+                        "id": 152
+            },
+            {
+                        "en": "elsewhere",
+                        "pt": "em outro lugar",
+                        "example": "If it's sold out here, we'll look elsewhere.",
+                        "cat": "lugar",
+                        "id": 153
+            },
+            {
+                        "en": "everywhere",
+                        "pt": "em toda parte",
+                        "example": "I looked everywhere for my glasses.",
+                        "cat": "lugar",
+                        "id": 154
+            },
+            {
+                        "en": "far",
+                        "pt": "longe",
+                        "example": "How far is the condo from downtown?",
+                        "cat": "lugar",
+                        "id": 155
+            },
+            {
+                        "en": "forward",
+                        "pt": "para frente / adiante",
+                        "example": "I'm looking forward to our next class.",
+                        "cat": "lugar",
+                        "id": 156
+            },
+            {
+                        "en": "here",
+                        "pt": "aqui",
+                        "example": "Put your signature right here.",
+                        "cat": "lugar",
+                        "id": 157
+            },
+            {
+                        "en": "home",
+                        "pt": "para casa / em casa",
+                        "example": "Let's head home before it rains.",
+                        "cat": "lugar",
+                        "id": 158
+            },
+            {
+                        "en": "indoors",
+                        "pt": "em ambiente fechado / dentro de casa",
+                        "example": "We stayed indoors during the storm.",
+                        "cat": "lugar",
+                        "id": 159
+            },
+            {
+                        "en": "inside",
+                        "pt": "dentro / para dentro",
+                        "example": "Come inside—it's chilly out there.",
+                        "cat": "lugar",
+                        "id": 160
+            },
+            {
+                        "en": "nearby",
+                        "pt": "por perto / próximo",
+                        "example": "There is a great bakery nearby.",
+                        "cat": "lugar",
+                        "id": 161
+            },
+            {
+                        "en": "nowhere",
+                        "pt": "em lugar nenhum",
+                        "example": "My keys were nowhere to be found.",
+                        "cat": "lugar",
+                        "id": 162
+            },
+            {
+                        "en": "outdoors",
+                        "pt": "ao ar livre",
+                        "example": "I prefer walking outdoors to using a treadmill.",
+                        "cat": "lugar",
+                        "id": 163
+            },
+            {
+                        "en": "outside",
+                        "pt": "fora / lá fora",
+                        "example": "The kittens love watching birds outside.",
+                        "cat": "lugar",
+                        "id": 164
+            },
+            {
+                        "en": "overseas",
+                        "pt": "no exterior / além-mar",
+                        "example": "They ship their products overseas.",
+                        "cat": "lugar",
+                        "id": 165
+            },
+            {
+                        "en": "sideways",
+                        "pt": "de lado / lateralmente",
+                        "example": "Turn the box sideways to fit through the door.",
+                        "cat": "lugar",
+                        "id": 166
+            },
+            {
+                        "en": "somewhere",
+                        "pt": "em algum lugar",
+                        "example": "I know I wrote that password somewhere.",
+                        "cat": "lugar",
+                        "id": 167
+            },
+            {
+                        "en": "there",
+                        "pt": "lá / ali",
+                        "example": "Have you ever been there?",
+                        "cat": "lugar",
+                        "id": 168
+            },
+            {
+                        "en": "underground",
+                        "pt": "no subsolo / subterrâneo",
+                        "example": "The subway runs underground.",
+                        "cat": "lugar",
+                        "id": 169
+            },
+            {
+                        "en": "upstairs",
+                        "pt": "no andar de cima / escada acima",
+                        "example": "My home office is upstairs.",
+                        "cat": "lugar",
+                        "id": 170
+            },
+            {
+                        "en": "actually",
+                        "pt": "na verdade / de fato",
+                        "example": "Actually, that's a very common question.",
+                        "cat": "opiniao",
+                        "id": 171
+            },
+            {
+                        "en": "admittedly",
+                        "pt": "é preciso admitir / reconheço que",
+                        "example": "Admittedly, irregular verbs take some practice.",
+                        "cat": "opiniao",
+                        "id": 172
+            },
+            {
+                        "en": "apparently",
+                        "pt": "aparentemente / pelo visto",
+                        "example": "Apparently, the flight was delayed by an hour.",
+                        "cat": "opiniao",
+                        "id": 173
+            },
+            {
+                        "en": "arguably",
+                        "pt": "possivelmente / pode-se dizer que",
+                        "example": "Watchmen is arguably one of the best graphic novels ever.",
+                        "cat": "opiniao",
+                        "id": 174
+            },
+            {
+                        "en": "basically",
+                        "pt": "basicamente",
+                        "example": "Basically, you just drop the 's' in the negative.",
+                        "cat": "opiniao",
+                        "id": 175
+            },
+            {
+                        "en": "certainly",
+                        "pt": "certamente / com certeza",
+                        "example": "That is certainly worth considering.",
+                        "cat": "opiniao",
+                        "id": 176
+            },
+            {
+                        "en": "clearly",
+                        "pt": "claramente",
+                        "example": "Clearly, we need a backup plan.",
+                        "cat": "opiniao",
+                        "id": 177
+            },
+            {
+                        "en": "curiously",
+                        "pt": "curiosamente",
+                        "example": "Curiously, both words share the same Latin root.",
+                        "cat": "opiniao",
+                        "id": 178
+            },
+            {
+                        "en": "definitely",
+                        "pt": "definitivamente / com certeza",
+                        "example": "I will definitely recommend this book.",
+                        "cat": "opiniao",
+                        "id": 179
+            },
+            {
+                        "en": "evidently",
+                        "pt": "evidentemente",
+                        "example": "Evidently, someone forgot to lock the gate.",
+                        "cat": "opiniao",
+                        "id": 180
+            },
+            {
+                        "en": "fortunately",
+                        "pt": "felizmente",
+                        "example": "Fortunately, we saved a backup copy.",
+                        "cat": "opiniao",
+                        "id": 181
+            },
+            {
+                        "en": "frankly",
+                        "pt": "francamente",
+                        "example": "Frankly, I think the simpler version works better.",
+                        "cat": "opiniao",
+                        "id": 182
+            },
+            {
+                        "en": "honestly",
+                        "pt": "honestamente / sinceramente",
+                        "example": "Honestly, I didn't expect it to be that fast.",
+                        "cat": "opiniao",
+                        "id": 183
+            },
+            {
+                        "en": "hopefully",
+                        "pt": "espero que / tomara que",
+                        "example": "Hopefully, the weather clears up by tomorrow.",
+                        "cat": "opiniao",
+                        "id": 184
+            },
+            {
+                        "en": "ideally",
+                        "pt": "idealmente",
+                        "example": "Ideally, you should review for 15 minutes a day.",
+                        "cat": "opiniao",
+                        "id": 185
+            },
+            {
+                        "en": "ironically",
+                        "pt": "ironicamente",
+                        "example": "Ironically, the shortcut took longer than the main road.",
+                        "cat": "opiniao",
+                        "id": 186
+            },
+            {
+                        "en": "luckily",
+                        "pt": "por sorte / felizmente",
+                        "example": "Luckily, the rain stopped right before we left.",
+                        "cat": "opiniao",
+                        "id": 187
+            },
+            {
+                        "en": "maybe",
+                        "pt": "talvez",
+                        "example": "Maybe we can reschedule for Thursday afternoon.",
+                        "cat": "opiniao",
+                        "id": 188
+            },
+            {
+                        "en": "obviously",
+                        "pt": "obviamente",
+                        "example": "Obviously, context changes the meaning of the verb.",
+                        "cat": "opiniao",
+                        "id": 189
+            },
+            {
+                        "en": "perhaps",
+                        "pt": "talvez (mais formal)",
+                        "example": "Perhaps we should test this approach first.",
+                        "cat": "opiniao",
+                        "id": 190
+            },
+            {
+                        "en": "personally",
+                        "pt": "pessoalmente",
+                        "example": "Personally, I prefer manual transmission.",
+                        "cat": "opiniao",
+                        "id": 191
+            },
+            {
+                        "en": "possibly",
+                        "pt": "possivelmente",
+                        "example": "Could you possibly send that before 5 PM?",
+                        "cat": "opiniao",
+                        "id": 192
+            },
+            {
+                        "en": "presumably",
+                        "pt": "presumivelmente / provavelmente",
+                        "example": "Presumably, they already received our email.",
+                        "cat": "opiniao",
+                        "id": 193
+            },
+            {
+                        "en": "probably",
+                        "pt": "provavelmente",
+                        "example": "It will probably take about twenty minutes.",
+                        "cat": "opiniao",
+                        "id": 194
+            },
+            {
+                        "en": "remarkably",
+                        "pt": "notavelmente / surpreendentemente",
+                        "example": "He stayed remarkably calm under pressure.",
+                        "cat": "opiniao",
+                        "id": 195
+            },
+            {
+                        "en": "sadly",
+                        "pt": "infelizmente / tristemente",
+                        "example": "Sadly, the local bookstore closed last month.",
+                        "cat": "opiniao",
+                        "id": 196
+            },
+            {
+                        "en": "seriously",
+                        "pt": "seriamente / falando sério",
+                        "example": "Seriously, you should be proud of your progress.",
+                        "cat": "opiniao",
+                        "id": 197
+            },
+            {
+                        "en": "supposedly",
+                        "pt": "supostamente",
+                        "example": "This restaurant is supposedly the best in town.",
+                        "cat": "opiniao",
+                        "id": 198
+            },
+            {
+                        "en": "surprisingly",
+                        "pt": "surpreendentemente",
+                        "example": "Surprisingly, the 2,000-piece puzzle only took nine days.",
+                        "cat": "opiniao",
+                        "id": 199
+            },
+            {
+                        "en": "unfortunately",
+                        "pt": "infelizmente",
+                        "example": "Unfortunately, that time slot is already booked.",
+                        "cat": "opiniao",
+                        "id": 200
+            }
+];
+
+        const categoryLabels = {
+            "modo": "Modo",
+            "grau": "Grau",
+            "frequencia": "Tempo & Freq.",
+            "lugar": "Lugar",
+            "opiniao": "Opinião"
+        };
+
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catModo").textContent = list.filter(i => i.cat === "modo").length;
+            document.getElementById("catGrau").textContent = list.filter(i => i.cat === "grau").length;
+            document.getElementById("catFrequencia").textContent = list.filter(i => i.cat === "frequencia").length;
+            document.getElementById("catLugar").textContent = list.filter(i => i.cat === "lugar").length;
+            document.getElementById("catOpiniao").textContent = list.filter(i => i.cat === "opiniao").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${adverbs.length} advérbios`;
+        }
+
+        function renderTable() {
+            let filtered = adverbs.filter(item => {
+                const catMatch = activeCat === "all" || item.cat === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.en} ${item.pt} ${item.example}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Nenhum advérbio encontrado para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="col-id">${item.id}</td>
+                    <td class="word-en">${item.en}</td>
+                    <td class="word-pt">${item.pt}</td>
+                    <td class="example-cell">${item.example}</td>
+                    <td><span class="cat-tag cat-${item.cat}">${categoryLabels[item.cat]}</span></td>
+                `;
+                fragment.appendChild(tr);
+            });
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
+            });
+        });
+
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            renderTable();
+        });
+    </script>
+</body>
+</html>

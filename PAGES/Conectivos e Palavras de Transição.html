@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conectivos e Palavras de Transição · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --teal-strong: #0D9488;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 720px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-purple { background-color: var(--purple-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-teal { background-color: var(--teal-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 420px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 780px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover {
+            background-color: #27272A;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 48px;
+        }
+
+        .word-en {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .word-pt {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .reg-pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .reg-formal { background-color: var(--purple-bg); }
+        .reg-neutro { background-color: var(--surface); }
+        .reg-informal { background-color: var(--yellow); }
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .cat-adicao { background-color: var(--green-bg); }
+        .cat-contraste { background-color: var(--pink-bg); }
+        .cat-causa { background-color: var(--blue-bg); }
+        .cat-sequencia { background-color: var(--purple-bg); }
+        .cat-exemplo { background-color: var(--orange-bg); }
+        .cat-conclusao { background-color: var(--teal-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip {
+            color: #5C5248;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .col-id {
+            color: #A1A1AA;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .reg-pill,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .reg-pill,
+        body.dark-mode .cat-tag {
+            box-shadow: none;
+        }
+
+        body.dark-mode .reg-informal {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>Conectivos e Palavras de Transição</h1>
+            <p class="subtitle">120 linking words organizadas por função e registro (formal, neutro e informal) para dar fluidez a conversas, reuniões e textos.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-link"></i></span>
+                Como elevar o nível das suas frases
+            </h2>
+            <p>Usar só <em>and, but, because</em> e <em>so</em> funciona no básico, mas variações como <span class="highlight">however</span>, <span class="highlight">despite</span>, <span class="highlight">furthermore</span> e <span class="highlight">as a result</span> deixam sua fala e escrita muito mais naturais e persuasivas. Repare na coluna <strong>Registro</strong>: evite <em>moreover</em> num papo casual com amigos e evite <em>plus</em> num relatório executivo.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">120</div>
+                <div class="stat-label">Exibidos</div>
+            </div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catAdicao">0</div>
+                <div class="stat-label">Adição</div>
+            </div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catContraste">0</div>
+                <div class="stat-label">Contraste</div>
+            </div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catCausa">0</div>
+                <div class="stat-label">Causa &amp; Efeito</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catSequencia">0</div>
+                <div class="stat-label">Sequência</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catExemplo">0</div>
+                <div class="stat-label">Exemplo &amp; Ênfase</div>
+            </div>
+            <div class="stat-card c-teal">
+                <div class="stat-num" id="catConclusao">0</div>
+                <div class="stat-label">Cond. &amp; Conclusão</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar conectivo, tradução ou registro (ex.: however, apesar, formal)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (120)</button>
+                <button class="filter-btn" data-cat="adicao">Adição</button>
+                <button class="filter-btn" data-cat="contraste">Contraste</button>
+                <button class="filter-btn" data-cat="causa">Causa &amp; Efeito</button>
+                <button class="filter-btn" data-cat="sequencia">Sequência</button>
+                <button class="filter-btn" data-cat="exemplo">Exemplo</button>
+                <button class="filter-btn" data-cat="conclusao">Cond. &amp; Conclusão</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="en">Conectivo <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="pt">Tradução <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="reg">Registro <i class="fa-solid fa-sort"></i></th>
+                        <th>Exemplo</th>
+                        <th data-sort="cat">Função <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar por nome, registro ou função.</span>
+            <span id="visibleInfo">Mostrando 120 de 120 conectivos</span>
+        </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        const linkingWords = [
+            {
+                        "en": "and",
+                        "pt": "e",
+                        "reg": "Neutro",
+                        "example": "She teaches English and Spanish online.",
+                        "cat": "adicao",
+                        "id": 1
+            },
+            {
+                        "en": "also",
+                        "pt": "também",
+                        "reg": "Neutro",
+                        "example": "He speaks French and also understands Italian.",
+                        "cat": "adicao",
+                        "id": 2
+            },
+            {
+                        "en": "too",
+                        "pt": "também (fim da frase)",
+                        "reg": "Neutro",
+                        "example": "I'd like a cup of coffee, too.",
+                        "cat": "adicao",
+                        "id": 3
+            },
+            {
+                        "en": "as well",
+                        "pt": "também (fim da frase)",
+                        "reg": "Neutro",
+                        "example": "She brought her notes and her laptop as well.",
+                        "cat": "adicao",
+                        "id": 4
+            },
+            {
+                        "en": "as well as",
+                        "pt": "assim como / bem como",
+                        "reg": "Neutro",
+                        "example": "The portal covers grammar as well as vocabulary.",
+                        "cat": "adicao",
+                        "id": 5
+            },
+            {
+                        "en": "besides",
+                        "pt": "além disso / além de",
+                        "reg": "Neutro",
+                        "example": "I'm too tired to go out; besides, it's raining.",
+                        "cat": "adicao",
+                        "id": 6
+            },
+            {
+                        "en": "plus",
+                        "pt": "além disso / e mais",
+                        "reg": "Informal",
+                        "example": "The house is spacious, plus it has a big yard.",
+                        "cat": "adicao",
+                        "id": 7
+            },
+            {
+                        "en": "on top of that",
+                        "pt": "além de tudo isso",
+                        "reg": "Informal",
+                        "example": "He works full-time and, on top of that, studies data engineering.",
+                        "cat": "adicao",
+                        "id": 8
+            },
+            {
+                        "en": "what's more",
+                        "pt": "e o que é mais / além disso",
+                        "reg": "Neutro",
+                        "example": "The tool is free and, what's more, works offline.",
+                        "cat": "adicao",
+                        "id": 9
+            },
+            {
+                        "en": "in addition",
+                        "pt": "além disso",
+                        "reg": "Formal",
+                        "example": "In addition, all students receive weekly study plans.",
+                        "cat": "adicao",
+                        "id": 10
+            },
+            {
+                        "en": "in addition to",
+                        "pt": "além de (+ substantivo/-ing)",
+                        "reg": "Formal",
+                        "example": "In addition to reading, listening daily is essential.",
+                        "cat": "adicao",
+                        "id": 11
+            },
+            {
+                        "en": "furthermore",
+                        "pt": "além disso / ademais",
+                        "reg": "Formal",
+                        "example": "The software is fast; furthermore, it requires no installation.",
+                        "cat": "adicao",
+                        "id": 12
+            },
+            {
+                        "en": "moreover",
+                        "pt": "além do mais / outrossim",
+                        "reg": "Formal",
+                        "example": "Rent is lower here; moreover, the neighborhood is quieter.",
+                        "cat": "adicao",
+                        "id": 13
+            },
+            {
+                        "en": "additionally",
+                        "pt": "adicionalmente",
+                        "reg": "Formal",
+                        "example": "Additionally, you can switch between light and dark modes.",
+                        "cat": "adicao",
+                        "id": 14
+            },
+            {
+                        "en": "not only... but also",
+                        "pt": "não só... mas também",
+                        "reg": "Neutro",
+                        "example": "She not only passed the exam, but also got the highest score.",
+                        "cat": "adicao",
+                        "id": 15
+            },
+            {
+                        "en": "along with",
+                        "pt": "junto com / juntamente com",
+                        "reg": "Neutro",
+                        "example": "Please send your résumé along with a short cover letter.",
+                        "cat": "adicao",
+                        "id": 16
+            },
+            {
+                        "en": "apart from",
+                        "pt": "além de / tirando",
+                        "reg": "Neutro",
+                        "example": "Apart from a few typos, the report is ready.",
+                        "cat": "adicao",
+                        "id": 17
+            },
+            {
+                        "en": "likewise",
+                        "pt": "da mesma forma / igualmente",
+                        "reg": "Formal",
+                        "example": "She welcomed the idea; her team responded likewise.",
+                        "cat": "adicao",
+                        "id": 18
+            },
+            {
+                        "en": "similarly",
+                        "pt": "de modo semelhante",
+                        "reg": "Formal",
+                        "example": "Similarly, phrasal verbs should be learned in context.",
+                        "cat": "adicao",
+                        "id": 19
+            },
+            {
+                        "en": "equally",
+                        "pt": "igualmente / da mesma maneira",
+                        "reg": "Formal",
+                        "example": "Speaking is vital; equally, listening builds natural rhythm.",
+                        "cat": "adicao",
+                        "id": 20
+            },
+            {
+                        "en": "but",
+                        "pt": "mas / porém",
+                        "reg": "Neutro",
+                        "example": "The exercise looked hard, but I finished it quickly.",
+                        "cat": "contraste",
+                        "id": 21
+            },
+            {
+                        "en": "however",
+                        "pt": "no entanto / contudo",
+                        "reg": "Formal",
+                        "example": "The plan seemed simple; however, execution took longer.",
+                        "cat": "contraste",
+                        "id": 22
+            },
+            {
+                        "en": "although",
+                        "pt": "embora / embora que",
+                        "reg": "Neutro",
+                        "example": "Although it was raining, we still went for a walk.",
+                        "cat": "contraste",
+                        "id": 23
+            },
+            {
+                        "en": "though",
+                        "pt": "embora / porém (fim da frase)",
+                        "reg": "Informal",
+                        "example": "The movie was long. I really enjoyed it, though.",
+                        "cat": "contraste",
+                        "id": 24
+            },
+            {
+                        "en": "even though",
+                        "pt": "mesmo que / muito embora",
+                        "reg": "Neutro",
+                        "example": "Even though he was nervous, he nailed the interview.",
+                        "cat": "contraste",
+                        "id": 25
+            },
+            {
+                        "en": "despite",
+                        "pt": "apesar de (+ substantivo/-ing)",
+                        "reg": "Formal",
+                        "example": "Despite the heavy traffic, we arrived on time.",
+                        "cat": "contraste",
+                        "id": 26
+            },
+            {
+                        "en": "in spite of",
+                        "pt": "apesar de (+ substantivo/-ing)",
+                        "reg": "Neutro",
+                        "example": "In spite of being tired, she finished the chapter.",
+                        "cat": "contraste",
+                        "id": 27
+            },
+            {
+                        "en": "nevertheless",
+                        "pt": "no entanto / apesar disso",
+                        "reg": "Formal",
+                        "example": "The odds were against them; nevertheless, they succeeded.",
+                        "cat": "contraste",
+                        "id": 28
+            },
+            {
+                        "en": "nonetheless",
+                        "pt": "ainda assim / todavia",
+                        "reg": "Formal",
+                        "example": "It was a brief trip, yet nonetheless unforgettable.",
+                        "cat": "contraste",
+                        "id": 29
+            },
+            {
+                        "en": "yet",
+                        "pt": "ainda assim / porém / mas",
+                        "reg": "Neutro",
+                        "example": "The explanation is short, yet very clear.",
+                        "cat": "contraste",
+                        "id": 30
+            },
+            {
+                        "en": "still",
+                        "pt": "mesmo assim / ainda assim",
+                        "reg": "Neutro",
+                        "example": "I know it's late; still, I want to finish this task.",
+                        "cat": "contraste",
+                        "id": 31
+            },
+            {
+                        "en": "even so",
+                        "pt": "mesmo assim / ainda assim",
+                        "reg": "Neutro",
+                        "example": "The test is optional. Even so, it's good practice.",
+                        "cat": "contraste",
+                        "id": 32
+            },
+            {
+                        "en": "on the other hand",
+                        "pt": "por outro lado",
+                        "reg": "Neutro",
+                        "example": "Living downtown is convenient; on the other hand, it's noisy.",
+                        "cat": "contraste",
+                        "id": 33
+            },
+            {
+                        "en": "whereas",
+                        "pt": "ao passo que / enquanto",
+                        "reg": "Formal",
+                        "example": "I prefer unsweetened coffee, whereas she likes it sweet.",
+                        "cat": "contraste",
+                        "id": 34
+            },
+            {
+                        "en": "while",
+                        "pt": "enquanto / embora",
+                        "reg": "Neutro",
+                        "example": "While the first version worked, the new one is much cleaner.",
+                        "cat": "contraste",
+                        "id": 35
+            },
+            {
+                        "en": "in contrast",
+                        "pt": "em contraste / por outro lado",
+                        "reg": "Formal",
+                        "example": "In contrast to last year, sales grew steadily.",
+                        "cat": "contraste",
+                        "id": 36
+            },
+            {
+                        "en": "by contrast",
+                        "pt": "em contrapartida / em contraste",
+                        "reg": "Formal",
+                        "example": "Monday was chaotic; by contrast, Tuesday was calm.",
+                        "cat": "contraste",
+                        "id": 37
+            },
+            {
+                        "en": "conversely",
+                        "pt": "inversamente / por outro lado",
+                        "reg": "Formal",
+                        "example": "Too little sleep hurts focus; conversely, good rest boosts memory.",
+                        "cat": "contraste",
+                        "id": 38
+            },
+            {
+                        "en": "instead",
+                        "pt": "em vez disso",
+                        "reg": "Neutro",
+                        "example": "We didn't drive; we walked instead.",
+                        "cat": "contraste",
+                        "id": 39
+            },
+            {
+                        "en": "instead of",
+                        "pt": "em vez de (+ substantivo/-ing)",
+                        "reg": "Neutro",
+                        "example": "Try thinking in English instead of translating literally.",
+                        "cat": "contraste",
+                        "id": 40
+            },
+            {
+                        "en": "rather than",
+                        "pt": "em vez de / ao invés de",
+                        "reg": "Neutro",
+                        "example": "Focus on phrases rather than isolated words.",
+                        "cat": "contraste",
+                        "id": 41
+            },
+            {
+                        "en": "otherwise",
+                        "pt": "caso contrário / senão",
+                        "reg": "Neutro",
+                        "example": "Save your file now; otherwise, you might lose your edits.",
+                        "cat": "contraste",
+                        "id": 42
+            },
+            {
+                        "en": "albeit",
+                        "pt": "embora / ainda que (sem verbo)",
+                        "reg": "Formal",
+                        "example": "He made steady, albeit slow, progress.",
+                        "cat": "contraste",
+                        "id": 43
+            },
+            {
+                        "en": "on the contrary",
+                        "pt": "pelo contrário",
+                        "reg": "Formal",
+                        "example": "It wasn't boring; on the contrary, it was fascinating.",
+                        "cat": "contraste",
+                        "id": 44
+            },
+            {
+                        "en": "unlike",
+                        "pt": "diferente de / ao contrário de",
+                        "reg": "Neutro",
+                        "example": "Unlike Portuguese, English adjectives don't have plural forms.",
+                        "cat": "contraste",
+                        "id": 45
+            },
+            {
+                        "en": "because",
+                        "pt": "porque",
+                        "reg": "Neutro",
+                        "example": "I rescheduled the class because the internet went down.",
+                        "cat": "causa",
+                        "id": 46
+            },
+            {
+                        "en": "because of",
+                        "pt": "por causa de (+ substantivo)",
+                        "reg": "Neutro",
+                        "example": "The flight was delayed because of the storm.",
+                        "cat": "causa",
+                        "id": 47
+            },
+            {
+                        "en": "since",
+                        "pt": "já que / visto que",
+                        "reg": "Neutro",
+                        "example": "Since you're already here, let's review the quiz.",
+                        "cat": "causa",
+                        "id": 48
+            },
+            {
+                        "en": "as",
+                        "pt": "como / visto que",
+                        "reg": "Neutro",
+                        "example": "As it was getting dark, we headed back home.",
+                        "cat": "causa",
+                        "id": 49
+            },
+            {
+                        "en": "due to",
+                        "pt": "devido a (+ substantivo)",
+                        "reg": "Formal",
+                        "example": "The event was postponed due to technical issues.",
+                        "cat": "causa",
+                        "id": 50
+            },
+            {
+                        "en": "owing to",
+                        "pt": "devido a / em razão de",
+                        "reg": "Formal",
+                        "example": "Owing to high demand, new time slots were added.",
+                        "cat": "causa",
+                        "id": 51
+            },
+            {
+                        "en": "thanks to",
+                        "pt": "graças a",
+                        "reg": "Neutro",
+                        "example": "Thanks to daily practice, her confidence grew fast.",
+                        "cat": "causa",
+                        "id": 52
+            },
+            {
+                        "en": "given that",
+                        "pt": "dado que / considerando que",
+                        "reg": "Formal",
+                        "example": "Given that you already know Spanish, French will feel familiar.",
+                        "cat": "causa",
+                        "id": 53
+            },
+            {
+                        "en": "seeing that",
+                        "pt": "visto que / já que",
+                        "reg": "Informal",
+                        "example": "Seeing that nobody objected, we'll go with Plan A.",
+                        "cat": "causa",
+                        "id": 54
+            },
+            {
+                        "en": "now that",
+                        "pt": "agora que",
+                        "reg": "Neutro",
+                        "example": "Now that we moved to a quieter town, sleeping is much easier.",
+                        "cat": "causa",
+                        "id": 55
+            },
+            {
+                        "en": "for this reason",
+                        "pt": "por esta razão",
+                        "reg": "Formal",
+                        "example": "For this reason, we recommend a backup connection.",
+                        "cat": "causa",
+                        "id": 56
+            },
+            {
+                        "en": "so",
+                        "pt": "então / por isso",
+                        "reg": "Neutro",
+                        "example": "I forgot my umbrella, so I got soaked.",
+                        "cat": "causa",
+                        "id": 57
+            },
+            {
+                        "en": "therefore",
+                        "pt": "portanto / logo",
+                        "reg": "Formal",
+                        "example": "The data was incomplete; therefore, we ran the test again.",
+                        "cat": "causa",
+                        "id": 58
+            },
+            {
+                        "en": "thus",
+                        "pt": "assim / portanto",
+                        "reg": "Formal",
+                        "example": "We streamlined the schedule, thus saving three hours a week.",
+                        "cat": "causa",
+                        "id": 59
+            },
+            {
+                        "en": "hence",
+                        "pt": "daí / por conseguinte",
+                        "reg": "Formal",
+                        "example": "The word comes from Latin; hence its similar spelling.",
+                        "cat": "causa",
+                        "id": 60
+            },
+            {
+                        "en": "consequently",
+                        "pt": "consequentemente",
+                        "reg": "Formal",
+                        "example": "He missed two deadlines; consequently, the launch was delayed.",
+                        "cat": "causa",
+                        "id": 61
+            },
+            {
+                        "en": "as a result",
+                        "pt": "como resultado / por consequência",
+                        "reg": "Neutro",
+                        "example": "She practiced speaking daily. As a result, she passed the interview.",
+                        "cat": "causa",
+                        "id": 62
+            },
+            {
+                        "en": "as a consequence",
+                        "pt": "como consequência",
+                        "reg": "Formal",
+                        "example": "Costs rose sharply; as a consequence, we adjusted the budget.",
+                        "cat": "causa",
+                        "id": 63
+            },
+            {
+                        "en": "accordingly",
+                        "pt": "de acordo / consequentemente",
+                        "reg": "Formal",
+                        "example": "The rules changed, so please update your forms accordingly.",
+                        "cat": "causa",
+                        "id": 64
+            },
+            {
+                        "en": "that's why",
+                        "pt": "é por isso que",
+                        "reg": "Informal",
+                        "example": "I teach online all day—that's why I need a good headset.",
+                        "cat": "causa",
+                        "id": 65
+            },
+            {
+                        "en": "so that",
+                        "pt": "para que / de modo que",
+                        "reg": "Neutro",
+                        "example": "I organized the links by level so that students find them fast.",
+                        "cat": "causa",
+                        "id": 66
+            },
+            {
+                        "en": "in order to",
+                        "pt": "a fim de / para (+ verbo)",
+                        "reg": "Formal",
+                        "example": "Take notes in order to remember new collocations.",
+                        "cat": "causa",
+                        "id": 67
+            },
+            {
+                        "en": "so as to",
+                        "pt": "de modo a / para (+ verbo)",
+                        "reg": "Formal",
+                        "example": "Speak clearly so as to avoid misunderstandings.",
+                        "cat": "causa",
+                        "id": 68
+            },
+            {
+                        "en": "lead to",
+                        "pt": "levar a / resultar em",
+                        "reg": "Neutro",
+                        "example": "Skipping warm-ups can lead to muscle strain.",
+                        "cat": "causa",
+                        "id": 69
+            },
+            {
+                        "en": "result in",
+                        "pt": "resultar em",
+                        "reg": "Formal",
+                        "example": "Consistent effort will result in noticeable fluency.",
+                        "cat": "causa",
+                        "id": 70
+            },
+            {
+                        "en": "first / firstly",
+                        "pt": "primeiro / primeiramente",
+                        "reg": "Neutro",
+                        "example": "First, read the dialogue without pausing.",
+                        "cat": "sequencia",
+                        "id": 71
+            },
+            {
+                        "en": "first of all",
+                        "pt": "antes de tudo / em primeiro lugar",
+                        "reg": "Neutro",
+                        "example": "First of all, thank you for joining today's call.",
+                        "cat": "sequencia",
+                        "id": 72
+            },
+            {
+                        "en": "to begin with",
+                        "pt": "para começar",
+                        "reg": "Neutro",
+                        "example": "To begin with, let's check your homework.",
+                        "cat": "sequencia",
+                        "id": 73
+            },
+            {
+                        "en": "second / secondly",
+                        "pt": "em segundo lugar",
+                        "reg": "Neutro",
+                        "example": "Secondly, pay attention to the verb tense.",
+                        "cat": "sequencia",
+                        "id": 74
+            },
+            {
+                        "en": "next",
+                        "pt": "em seguida / próximo",
+                        "reg": "Neutro",
+                        "example": "Next, try answering the ten review questions.",
+                        "cat": "sequencia",
+                        "id": 75
+            },
+            {
+                        "en": "then",
+                        "pt": "então / depois",
+                        "reg": "Neutro",
+                        "example": "Listen to the audio, then repeat each sentence aloud.",
+                        "cat": "sequencia",
+                        "id": 76
+            },
+            {
+                        "en": "after that",
+                        "pt": "depois disso",
+                        "reg": "Neutro",
+                        "example": "We reviewed past tenses; after that, we practiced conversation.",
+                        "cat": "sequencia",
+                        "id": 77
+            },
+            {
+                        "en": "afterwards",
+                        "pt": "depois / posteriormente",
+                        "reg": "Neutro",
+                        "example": "We had lunch and went for a walk afterwards.",
+                        "cat": "sequencia",
+                        "id": 78
+            },
+            {
+                        "en": "subsequently",
+                        "pt": "subsequentemente / depois",
+                        "reg": "Formal",
+                        "example": "The draft was reviewed and subsequently approved.",
+                        "cat": "sequencia",
+                        "id": 79
+            },
+            {
+                        "en": "meanwhile",
+                        "pt": "enquanto isso",
+                        "reg": "Neutro",
+                        "example": "You fill out the form; meanwhile, I'll prepare the slides.",
+                        "cat": "sequencia",
+                        "id": 80
+            },
+            {
+                        "en": "in the meantime",
+                        "pt": "nesse meio tempo / enquanto isso",
+                        "reg": "Neutro",
+                        "example": "The file is uploading. In the meantime, let's grab coffee.",
+                        "cat": "sequencia",
+                        "id": 81
+            },
+            {
+                        "en": "at the same time",
+                        "pt": "ao mesmo tempo",
+                        "reg": "Neutro",
+                        "example": "It's hard to listen and translate at the same time.",
+                        "cat": "sequencia",
+                        "id": 82
+            },
+            {
+                        "en": "prior to",
+                        "pt": "antes de (+ substantivo/-ing)",
+                        "reg": "Formal",
+                        "example": "Please test your microphone prior to the meeting.",
+                        "cat": "sequencia",
+                        "id": 83
+            },
+            {
+                        "en": "as soon as",
+                        "pt": "assim que",
+                        "reg": "Neutro",
+                        "example": "I'll send the recording as soon as the lesson ends.",
+                        "cat": "sequencia",
+                        "id": 84
+            },
+            {
+                        "en": "once",
+                        "pt": "uma vez que / assim que",
+                        "reg": "Neutro",
+                        "example": "Once you learn the pattern, irregular verbs get easier.",
+                        "cat": "sequencia",
+                        "id": 85
+            },
+            {
+                        "en": "until",
+                        "pt": "até / até que",
+                        "reg": "Neutro",
+                        "example": "Keep practicing until the phrase feels natural.",
+                        "cat": "sequencia",
+                        "id": 86
+            },
+            {
+                        "en": "by the time",
+                        "pt": "quando / até o momento em que",
+                        "reg": "Neutro",
+                        "example": "By the time we arrived, the movie had already started.",
+                        "cat": "sequencia",
+                        "id": 87
+            },
+            {
+                        "en": "eventually",
+                        "pt": "finalmente / com o tempo",
+                        "reg": "Neutro",
+                        "example": "After several tries, we eventually solved the bug.",
+                        "cat": "sequencia",
+                        "id": 88
+            },
+            {
+                        "en": "finally",
+                        "pt": "finalmente / por fim",
+                        "reg": "Neutro",
+                        "example": "Finally, click 'Check Answers' to see your score.",
+                        "cat": "sequencia",
+                        "id": 89
+            },
+            {
+                        "en": "lastly",
+                        "pt": "por último",
+                        "reg": "Formal",
+                        "example": "Lastly, remember to review your notes before bed.",
+                        "cat": "sequencia",
+                        "id": 90
+            },
+            {
+                        "en": "for example",
+                        "pt": "por exemplo",
+                        "reg": "Neutro",
+                        "example": "Many words look like Portuguese—for example, 'pretend'.",
+                        "cat": "exemplo",
+                        "id": 91
+            },
+            {
+                        "en": "for instance",
+                        "pt": "por exemplo",
+                        "reg": "Formal",
+                        "example": "Try active hobbies; for instance, solving puzzles in English.",
+                        "cat": "exemplo",
+                        "id": 92
+            },
+            {
+                        "en": "such as",
+                        "pt": "tais como / como",
+                        "reg": "Neutro",
+                        "example": "Avoid common traps such as 'actually' and 'push'.",
+                        "cat": "exemplo",
+                        "id": 93
+            },
+            {
+                        "en": "like",
+                        "pt": "como / tipo",
+                        "reg": "Informal",
+                        "example": "Use short fillers like 'well' or 'you know' when speaking.",
+                        "cat": "exemplo",
+                        "id": 94
+            },
+            {
+                        "en": "namely",
+                        "pt": "a saber / isto é",
+                        "reg": "Formal",
+                        "example": "Two skills matter most here, namely listening and speaking.",
+                        "cat": "exemplo",
+                        "id": 95
+            },
+            {
+                        "en": "in particular",
+                        "pt": "em particular / especialmente",
+                        "reg": "Neutro",
+                        "example": "I love sci-fi movies, Interstellar in particular.",
+                        "cat": "exemplo",
+                        "id": 96
+            },
+            {
+                        "en": "specifically",
+                        "pt": "especificamente",
+                        "reg": "Formal",
+                        "example": "This guide was designed specifically for Brazilian learners.",
+                        "cat": "exemplo",
+                        "id": 97
+            },
+            {
+                        "en": "especially",
+                        "pt": "especialmente",
+                        "reg": "Neutro",
+                        "example": "Pronunciation matters, especially with minimal pairs.",
+                        "cat": "exemplo",
+                        "id": 98
+            },
+            {
+                        "en": "notably",
+                        "pt": "notavelmente / principalmente",
+                        "reg": "Formal",
+                        "example": "Several verbs are irregular, notably 'be', 'go', and 'do'.",
+                        "cat": "exemplo",
+                        "id": 99
+            },
+            {
+                        "en": "to illustrate",
+                        "pt": "para ilustrar",
+                        "reg": "Formal",
+                        "example": "To illustrate this point, compare these two sentences.",
+                        "cat": "exemplo",
+                        "id": 100
+            },
+            {
+                        "en": "in fact",
+                        "pt": "na verdade / de fato",
+                        "reg": "Neutro",
+                        "example": "It looks complex; in fact, it follows one simple rule.",
+                        "cat": "exemplo",
+                        "id": 101
+            },
+            {
+                        "en": "indeed",
+                        "pt": "de fato / realmente",
+                        "reg": "Formal",
+                        "example": "The results were indeed better than we projected.",
+                        "cat": "exemplo",
+                        "id": 102
+            },
+            {
+                        "en": "above all",
+                        "pt": "acima de tudo",
+                        "reg": "Neutro",
+                        "example": "Above all, don't be afraid to make mistakes while speaking.",
+                        "cat": "exemplo",
+                        "id": 103
+            },
+            {
+                        "en": "in other words",
+                        "pt": "em outras palavras",
+                        "reg": "Neutro",
+                        "example": "In other words, consistency beats cramming.",
+                        "cat": "exemplo",
+                        "id": 104
+            },
+            {
+                        "en": "that is (to say)",
+                        "pt": "isto é / ou seja",
+                        "reg": "Formal",
+                        "example": "It's a false friend—that is to say, a misleading word.",
+                        "cat": "exemplo",
+                        "id": 105
+            },
+            {
+                        "en": "if",
+                        "pt": "se",
+                        "reg": "Neutro",
+                        "example": "If you review ten words a day, you'll learn 300 a month.",
+                        "cat": "conclusao",
+                        "id": 106
+            },
+            {
+                        "en": "unless",
+                        "pt": "a menos que / a não ser que",
+                        "reg": "Neutro",
+                        "example": "Don't skip this lesson unless you already master conditionals.",
+                        "cat": "conclusao",
+                        "id": 107
+            },
+            {
+                        "en": "provided that",
+                        "pt": "contanto que / desde que",
+                        "reg": "Formal",
+                        "example": "You can reschedule, provided that you give 24 hours' notice.",
+                        "cat": "conclusao",
+                        "id": 108
+            },
+            {
+                        "en": "as long as",
+                        "pt": "contanto que / enquanto",
+                        "reg": "Neutro",
+                        "example": "As long as you communicate clearly, small accents don't matter.",
+                        "cat": "conclusao",
+                        "id": 109
+            },
+            {
+                        "en": "in case",
+                        "pt": "caso / para o caso de",
+                        "reg": "Neutro",
+                        "example": "Keep a mobile hotspot ready in case the Wi-Fi drops.",
+                        "cat": "conclusao",
+                        "id": 110
+            },
+            {
+                        "en": "even if",
+                        "pt": "mesmo que / mesmo se",
+                        "reg": "Neutro",
+                        "example": "Speak up even if you aren't 100% sure about the grammar.",
+                        "cat": "conclusao",
+                        "id": 111
+            },
+            {
+                        "en": "whether or not",
+                        "pt": "quer... ou não / se... ou não",
+                        "reg": "Neutro",
+                        "example": "We'll practice today whether or not you finished the reading.",
+                        "cat": "conclusao",
+                        "id": 112
+            },
+            {
+                        "en": "in conclusion",
+                        "pt": "em conclusão / concluindo",
+                        "reg": "Formal",
+                        "example": "In conclusion, linking words make your English flow naturally.",
+                        "cat": "conclusao",
+                        "id": 113
+            },
+            {
+                        "en": "to conclude",
+                        "pt": "para concluir",
+                        "reg": "Formal",
+                        "example": "To conclude, let's summarize the three main takeaways.",
+                        "cat": "conclusao",
+                        "id": 114
+            },
+            {
+                        "en": "to sum up",
+                        "pt": "para resumir / em resumo",
+                        "reg": "Neutro",
+                        "example": "To sum up, use 'make' for creating and 'do' for tasks.",
+                        "cat": "conclusao",
+                        "id": 115
+            },
+            {
+                        "en": "in summary",
+                        "pt": "em resumo",
+                        "reg": "Formal",
+                        "example": "In summary, the new layout is faster and easier to read.",
+                        "cat": "conclusao",
+                        "id": 116
+            },
+            {
+                        "en": "in short",
+                        "pt": "em suma / resumindo",
+                        "reg": "Neutro",
+                        "example": "In short, practice a little every day.",
+                        "cat": "conclusao",
+                        "id": 117
+            },
+            {
+                        "en": "overall",
+                        "pt": "no geral / de modo geral",
+                        "reg": "Neutro",
+                        "example": "Overall, your listening comprehension improved a lot.",
+                        "cat": "conclusao",
+                        "id": 118
+            },
+            {
+                        "en": "all in all",
+                        "pt": "no fim das contas / no geral",
+                        "reg": "Informal",
+                        "example": "All in all, it was a very productive week.",
+                        "cat": "conclusao",
+                        "id": 119
+            },
+            {
+                        "en": "ultimately",
+                        "pt": "em última análise / no fim",
+                        "reg": "Formal",
+                        "example": "Ultimately, real conversation is the best test of fluency.",
+                        "cat": "conclusao",
+                        "id": 120
+            }
+];
+
+        const categoryLabels = {
+            "adicao": "Adição",
+            "contraste": "Contraste",
+            "causa": "Causa & Efeito",
+            "sequencia": "Sequência",
+            "exemplo": "Exemplo & Ênfase",
+            "conclusao": "Cond. & Conclusão"
+        };
+
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catAdicao").textContent = list.filter(i => i.cat === "adicao").length;
+            document.getElementById("catContraste").textContent = list.filter(i => i.cat === "contraste").length;
+            document.getElementById("catCausa").textContent = list.filter(i => i.cat === "causa").length;
+            document.getElementById("catSequencia").textContent = list.filter(i => i.cat === "sequencia").length;
+            document.getElementById("catExemplo").textContent = list.filter(i => i.cat === "exemplo").length;
+            document.getElementById("catConclusao").textContent = list.filter(i => i.cat === "conclusao").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${linkingWords.length} conectivos`;
+        }
+
+        function renderTable() {
+            let filtered = linkingWords.filter(item => {
+                const catMatch = activeCat === "all" || item.cat === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.en} ${item.pt} ${item.reg} ${item.example}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="empty-row">Nenhum conectivo encontrado para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const regClass = item.reg.toLowerCase();
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="col-id">${item.id}</td>
+                    <td class="word-en">${item.en}</td>
+                    <td class="word-pt">${item.pt}</td>
+                    <td><span class="reg-pill reg-${regClass}">${item.reg}</span></td>
+                    <td class="example-cell">${item.example}</td>
+                    <td><span class="cat-tag cat-${item.cat}">${categoryLabels[item.cat]}</span></td>
+                `;
+                fragment.appendChild(tr);
+            });
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
+            });
+        });
+
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            renderTable();
+        });
+    </script>
+</body>
+</html>

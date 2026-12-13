@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inglês para Viagens (Survival English) · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --teal-strong: #0D9488;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 740px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-teal { background-color: var(--teal-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-teal { background-color: var(--teal-bg); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 420px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 780px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover {
+            background-color: #27272A;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 48px;
+        }
+
+        .phrase-en {
+            font-weight: 800;
+            font-size: 14.5px;
+            color: var(--ink);
+        }
+
+        .phrase-pt {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .tip-cell {
+            font-size: 13px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .cat-aeroporto { background-color: var(--blue-bg); }
+        .cat-hotel { background-color: var(--purple-bg); }
+        .cat-restaurante { background-color: var(--orange-bg); }
+        .cat-transporte { background-color: var(--teal-bg); }
+        .cat-compras { background-color: var(--green-bg); }
+        .cat-emergencia { background-color: var(--pink-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        body.reading-mode .tip-cell,
+        body.reading-mode .table-tip {
+            color: #5C5248;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .tip-cell,
+        body.dark-mode .table-tip {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .col-id {
+            color: #A1A1AA;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag {
+            box-shadow: none;
+        }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>Inglês para Viagens (Survival English)</h1>
+            <p class="subtitle">120 frases prontas e essenciais para aeroporto, hotel, restaurante, transporte, compras e emergências no exterior.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-teal"><i class="fa-solid fa-plane-departure"></i></span>
+                Fórmulas mágicas para viajar com segurança
+            </h2>
+            <p>Em países de língua inglesa, ser educado faz toda a diferença no atendimento. Comece pedidos com <span class="highlight">Excuse me...</span> (Com licença), use <span class="highlight">Could I have...?</span> (Poderia me dar...?) ou <span class="highlight">I'd like...</span> (Eu gostaria de...) em vez de <em>I want</em>, e finalize sempre com <span class="highlight">please</span> e <span class="highlight">thank you</span>.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">120</div>
+                <div class="stat-label">Exibidas</div>
+            </div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catAeroporto">0</div>
+                <div class="stat-label">Aeroporto</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catHotel">0</div>
+                <div class="stat-label">Hotel</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catRestaurante">0</div>
+                <div class="stat-label">Restaurante</div>
+            </div>
+            <div class="stat-card c-teal">
+                <div class="stat-num" id="catTransporte">0</div>
+                <div class="stat-label">Transporte</div>
+            </div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catCompras">0</div>
+                <div class="stat-label">Compras</div>
+            </div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catEmergencia">0</div>
+                <div class="stat-label">Emergências</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar situação ou frase (ex.: bagagem, conta, passaporte, check-in)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (120)</button>
+                <button class="filter-btn" data-cat="aeroporto">Aeroporto</button>
+                <button class="filter-btn" data-cat="hotel">Hotel</button>
+                <button class="filter-btn" data-cat="restaurante">Restaurante</button>
+                <button class="filter-btn" data-cat="transporte">Transporte</button>
+                <button class="filter-btn" data-cat="compras">Compras</button>
+                <button class="filter-btn" data-cat="emergencia">Emergências</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="en">Frase em Inglês <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="pt">Tradução <i class="fa-solid fa-sort"></i></th>
+                        <th>Dica / Contexto de Uso</th>
+                        <th data-sort="cat">Situação <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 120 de 120 frases</span>
+        </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        const travelPhrases = [
+            {
+                        "en": "Where is the check-in counter for...?",
+                        "pt": "Onde fica o balcão de check-in para...?",
+                        "tip": "Use no saguão do aeroporto seguido do nome da companhia aérea.",
+                        "cat": "aeroporto",
+                        "id": 1
+            },
+            {
+                        "en": "I'd like a window / aisle seat, please.",
+                        "pt": "Eu gostaria de um assento na janela / no corredor, por favor.",
+                        "tip": "Aisle se pronuncia /aɪl/ (o 's' é mudo).",
+                        "cat": "aeroporto",
+                        "id": 2
+            },
+            {
+                        "en": "How many bags am I allowed to check?",
+                        "pt": "Quantas malas eu posso despachar?",
+                        "tip": "Check a bag = despachar mala; carry-on = bagagem de mão.",
+                        "cat": "aeroporto",
+                        "id": 3
+            },
+            {
+                        "en": "Is my flight on time or delayed?",
+                        "pt": "Meu voo está no horário ou atrasado?",
+                        "tip": "On time = pontual; delayed = atrasado; canceled = cancelado.",
+                        "cat": "aeroporto",
+                        "id": 4
+            },
+            {
+                        "en": "Which gate does the flight leave from?",
+                        "pt": "De qual portão o voo sai?",
+                        "tip": "Gate = portão de embarque; boarding pass = cartão de embarque.",
+                        "cat": "aeroporto",
+                        "id": 5
+            },
+            {
+                        "en": "Where is the security checkpoint?",
+                        "pt": "Onde fica o controle de segurança (raio-X)?",
+                        "tip": "Tenha em mãos passaporte, cartão de embarque e retire líquidos/eletrônicos.",
+                        "cat": "aeroporto",
+                        "id": 6
+            },
+            {
+                        "en": "Do I need to take off my shoes and belt?",
+                        "pt": "Preciso tirar os sapatos e o cinto?",
+                        "tip": "Comum nos EUA; agentes costumam pedir laptops fora da mochila.",
+                        "cat": "aeroporto",
+                        "id": 7
+            },
+            {
+                        "en": "I'm here on vacation / for business.",
+                        "pt": "Estou aqui a turismo / a negócios.",
+                        "tip": "Resposta padrão na imigração para 'What is the purpose of your visit?'",
+                        "cat": "aeroporto",
+                        "id": 8
+            },
+            {
+                        "en": "I'm staying for ten days.",
+                        "pt": "Vou ficar por dez dias.",
+                        "tip": "Resposta direta para 'How long will you be staying?'",
+                        "cat": "aeroporto",
+                        "id": 9
+            },
+            {
+                        "en": "Here is my return ticket and hotel booking.",
+                        "pt": "Aqui está minha passagem de volta e a reserva do hotel.",
+                        "tip": "Tenha esses comprovantes impressos ou fáceis no celular para a imigração.",
+                        "cat": "aeroporto",
+                        "id": 10
+            },
+            {
+                        "en": "I have nothing to declare.",
+                        "pt": "Não tenho nada a declarar.",
+                        "tip": "Frase padrão ao passar pela alfândega (customs).",
+                        "cat": "aeroporto",
+                        "id": 11
+            },
+            {
+                        "en": "Where is baggage claim?",
+                        "pt": "Onde fica a retirada de bagagens?",
+                        "tip": "Procure também por 'Baggage Carousel' ou 'Arrivals'.",
+                        "cat": "aeroporto",
+                        "id": 12
+            },
+            {
+                        "en": "My luggage didn't arrive on the belt.",
+                        "pt": "Minha bagagem não chegou na esteira.",
+                        "tip": "Vá ao balcão 'Lost & Found' ou 'Baggage Service' da companhia aérea.",
+                        "cat": "aeroporto",
+                        "id": 13
+            },
+            {
+                        "en": "My suitcase was damaged during the flight.",
+                        "pt": "Minha mala foi danificada durante o voo.",
+                        "tip": "Registre o ocorrido antes de sair da área restrita do aeroporto.",
+                        "cat": "aeroporto",
+                        "id": 14
+            },
+            {
+                        "en": "I missed my connecting flight.",
+                        "pt": "Perdi meu voo de conexão.",
+                        "tip": "Peça remarcação gratuita no balcão da companhia ('Can you rebook me on the next flight?').",
+                        "cat": "aeroporto",
+                        "id": 15
+            },
+            {
+                        "en": "Could you put this in the overhead bin?",
+                        "pt": "Você poderia colocar isso no bagageiro superior?",
+                        "tip": "Overhead bin = compartimento acima dos assentos no avião.",
+                        "cat": "aeroporto",
+                        "id": 16
+            },
+            {
+                        "en": "Excuse me, I think you're in my seat.",
+                        "pt": "Com licença, acho que você está no meu assento.",
+                        "tip": "Educado e direto ao embarcar.",
+                        "cat": "aeroporto",
+                        "id": 17
+            },
+            {
+                        "en": "Could I have a blanket and some water, please?",
+                        "pt": "Poderia me dar um cobertor e um pouco de água, por favor?",
+                        "tip": "Para pedir itens aos comissários de bordo (flight attendants).",
+                        "cat": "aeroporto",
+                        "id": 18
+            },
+            {
+                        "en": "Where can I exchange currency / find an ATM?",
+                        "pt": "Onde posso trocar dinheiro / encontrar um caixa eletrônico?",
+                        "tip": "ATM = caixa eletrônico; exchange bureau = casa de câmbio.",
+                        "cat": "aeroporto",
+                        "id": 19
+            },
+            {
+                        "en": "Where do I catch the airport shuttle?",
+                        "pt": "Onde eu pego o transporte / transfer do aeroporto?",
+                        "tip": "Shuttle = van ou ônibus de traslado entre aeroporto e hotel/estação.",
+                        "cat": "aeroporto",
+                        "id": 20
+            },
+            {
+                        "en": "I have a reservation under the name...",
+                        "pt": "Tenho uma reserva em nome de...",
+                        "tip": "Under the name... = no nome de...",
+                        "cat": "hotel",
+                        "id": 21
+            },
+            {
+                        "en": "Do you have any vacancies for tonight?",
+                        "pt": "Vocês têm quartos vagos para hoje à noite?",
+                        "tip": "Útil quando você chega sem reserva prévia.",
+                        "cat": "hotel",
+                        "id": 22
+            },
+            {
+                        "en": "Is breakfast included in the rate?",
+                        "pt": "O café da manhã está incluído na diária?",
+                        "tip": "Rate = tarifa / valor da diária.",
+                        "cat": "hotel",
+                        "id": 23
+            },
+            {
+                        "en": "What time is check-in and check-out?",
+                        "pt": "Que horas é o check-in e o check-out?",
+                        "tip": "Em muitos hotéis, check-in é às 15h e check-out às 11h.",
+                        "cat": "hotel",
+                        "id": 24
+            },
+            {
+                        "en": "Could we get a late check-out?",
+                        "pt": "Poderíamos fazer um check-out mais tarde?",
+                        "tip": "Muitos hotéis concedem 1 ou 2 horas extras sem custo se você pedir.",
+                        "cat": "hotel",
+                        "id": 25
+            },
+            {
+                        "en": "Can I leave my luggage here until my flight?",
+                        "pt": "Posso deixar minhas malas aqui até o horário do meu voo?",
+                        "tip": "Serviço chamado 'luggage storage' — geralmente gratuito.",
+                        "cat": "hotel",
+                        "id": 26
+            },
+            {
+                        "en": "What's the Wi-Fi password?",
+                        "pt": "Qual é a senha do Wi-Fi?",
+                        "tip": "Muitas vezes vem escrita no envelope do cartão do quarto.",
+                        "cat": "hotel",
+                        "id": 27
+            },
+            {
+                        "en": "The air conditioning / heater isn't working.",
+                        "pt": "O ar-condicionado / aquecedor não está funcionando.",
+                        "tip": "Use para reportar qualquer problema técnico na recepção.",
+                        "cat": "hotel",
+                        "id": 28
+            },
+            {
+                        "en": "There's no hot water in the shower.",
+                        "pt": "Não está saindo água quente no chuveiro.",
+                        "tip": "Importante avisar logo ao entrar no quarto.",
+                        "cat": "hotel",
+                        "id": 29
+            },
+            {
+                        "en": "Could we have some extra towels and pillows?",
+                        "pt": "Poderíamos receber mais toalhas e travesseiros?",
+                        "tip": "Pode pedir na recepção ou ligando para 'Housekeeping'.",
+                        "cat": "hotel",
+                        "id": 30
+            },
+            {
+                        "en": "I locked myself out of my room.",
+                        "pt": "Fiquei trancado para fora do meu quarto.",
+                        "tip": "Acontece quando a porta bate e o cartão ficou lá dentro.",
+                        "cat": "hotel",
+                        "id": 31
+            },
+            {
+                        "en": "Could you call a taxi for us at 7 AM?",
+                        "pt": "Você poderia chamar um táxi para nós às 7h?",
+                        "tip": "A recepção costuma agendar táxis confiáveis com antecedência.",
+                        "cat": "hotel",
+                        "id": 32
+            },
+            {
+                        "en": "Is there a safe in the room?",
+                        "pt": "Tem cofre no quarto?",
+                        "tip": "Safe (substantivo) = cofre.",
+                        "cat": "hotel",
+                        "id": 33
+            },
+            {
+                        "en": "Could we move to a quieter room?",
+                        "pt": "Poderíamos mudar para um quarto mais silencioso?",
+                        "tip": "Educado caso o quarto dê para uma rua muito barulhenta.",
+                        "cat": "hotel",
+                        "id": 34
+            },
+            {
+                        "en": "Where is the elevator / ice machine?",
+                        "pt": "Onde fica o elevador / a máquina de gelo?",
+                        "tip": "No inglês britânico, elevador é 'lift'.",
+                        "cat": "hotel",
+                        "id": 35
+            },
+            {
+                        "en": "Do you have laundry service?",
+                        "pt": "Vocês têm serviço de lavanderia?",
+                        "tip": "Para viagens longas ou roupas sociais.",
+                        "cat": "hotel",
+                        "id": 36
+            },
+            {
+                        "en": "I'd like to check out, please.",
+                        "pt": "Gostaria de fazer o check-out, por favor.",
+                        "tip": "Tenha o cartão-chave do quarto em mãos para devolver.",
+                        "cat": "hotel",
+                        "id": 37
+            },
+            {
+                        "en": "Could I get a copy of the invoice / receipt?",
+                        "pt": "Poderia me dar uma cópia da fatura / recibo?",
+                        "tip": "Essencial para reembolso em viagens a trabalho.",
+                        "cat": "hotel",
+                        "id": 38
+            },
+            {
+                        "en": "I think there's a mistake on my bill.",
+                        "pt": "Acho que há um erro na minha conta.",
+                        "tip": "Use caso apareça algum item de frigobar ou taxa indevida.",
+                        "cat": "hotel",
+                        "id": 39
+            },
+            {
+                        "en": "Can you recommend a good restaurant nearby?",
+                        "pt": "Você pode recomendar um bom restaurante aqui perto?",
+                        "tip": "Recepcionistas locais costumam dar ótimas dicas fora da rota turística.",
+                        "cat": "hotel",
+                        "id": 40
+            },
+            {
+                        "en": "A table for two, please.",
+                        "pt": "Uma mesa para dois, por favor.",
+                        "tip": "Basta trocar o número conforme o grupo.",
+                        "cat": "restaurante",
+                        "id": 41
+            },
+            {
+                        "en": "Do we need a reservation?",
+                        "pt": "Precisamos de reserva?",
+                        "tip": "Em lugares cheios, podem dizer 'There's a 20-minute wait'.",
+                        "cat": "restaurante",
+                        "id": 42
+            },
+            {
+                        "en": "Could we see the menu, please?",
+                        "pt": "Poderíamos ver o cardápio, por favor?",
+                        "tip": "Menu = cardápio; wine list = carta de vinhos.",
+                        "cat": "restaurante",
+                        "id": 43
+            },
+            {
+                        "en": "What do you recommend?",
+                        "pt": "O que você recomenda?",
+                        "tip": "Ótimo para descobrir o prato mais pedido da casa.",
+                        "cat": "restaurante",
+                        "id": 44
+            },
+            {
+                        "en": "Does this dish contain nuts / dairy / gluten?",
+                        "pt": "Este prato contém nozes / laticínios / glúten?",
+                        "tip": "Essencial para alergias e restrições alimentares.",
+                        "cat": "restaurante",
+                        "id": 45
+            },
+            {
+                        "en": "I'm allergic to shellfish / peanuts.",
+                        "pt": "Sou alérgico(a) a frutos do mar / amendoim.",
+                        "tip": "Avise o garçom antes de fazer o pedido.",
+                        "cat": "restaurante",
+                        "id": 46
+            },
+            {
+                        "en": "Do you have vegetarian / vegan options?",
+                        "pt": "Vocês têm opções vegetarianas / veganas?",
+                        "tip": "Quase todos os cardápios hoje marcam com (V) ou (VG).",
+                        "cat": "restaurante",
+                        "id": 47
+            },
+            {
+                        "en": "I'll have the grilled chicken, please.",
+                        "pt": "Vou querer o frango grelhado, por favor.",
+                        "tip": "'I'll have...' é a forma mais natural de pedir em restaurantes.",
+                        "cat": "restaurante",
+                        "id": 48
+            },
+            {
+                        "en": "How would you like your steak cooked?",
+                        "pt": "Como você gostaria do ponto da carne?",
+                        "tip": "Respostas: rare (malpassada), medium (ao ponto), well-done (bem passada).",
+                        "cat": "restaurante",
+                        "id": 49
+            },
+            {
+                        "en": "Could I have the dressing on the side?",
+                        "pt": "Poderia mandar o molho à parte?",
+                        "tip": "On the side = separado, no potinho ao lado.",
+                        "cat": "restaurante",
+                        "id": 50
+            },
+            {
+                        "en": "Still or sparkling water?",
+                        "pt": "Água sem gás ou com gás?",
+                        "tip": "Pergunta padrão do garçom; nos EUA, 'tap water' é água filtrada gratuita.",
+                        "cat": "restaurante",
+                        "id": 51
+            },
+            {
+                        "en": "Can I get a refill, please?",
+                        "pt": "Posso pedir um refil, por favor?",
+                        "tip": "Comum para café coado e refrigerantes nos EUA.",
+                        "cat": "restaurante",
+                        "id": 52
+            },
+            {
+                        "en": "Could we get some extra napkins and silverware?",
+                        "pt": "Poderíamos pegar mais guardanapos e talheres?",
+                        "tip": "Silverware (US) ou cutlery (UK) = talheres.",
+                        "cat": "restaurante",
+                        "id": 53
+            },
+            {
+                        "en": "Excuse me, this isn't what I ordered.",
+                        "pt": "Com licença, não foi isso que eu pedi.",
+                        "tip": "Educado e objetivo se o prato vier trocado.",
+                        "cat": "restaurante",
+                        "id": 54
+            },
+            {
+                        "en": "Everything was delicious, thank you!",
+                        "pt": "Estava tudo delicioso, obrigado!",
+                        "tip": "Elogio simples e simpático ao finalizar a refeição.",
+                        "cat": "restaurante",
+                        "id": 55
+            },
+            {
+                        "en": "Could I get this to go / wrapped up?",
+                        "pt": "Poderia embalar isso para viagem?",
+                        "tip": "Nos EUA: 'to go' ou 'a to-go box'; no UK: 'takeaway'.",
+                        "cat": "restaurante",
+                        "id": 56
+            },
+            {
+                        "en": "Check / Bill, please!",
+                        "pt": "A conta, por favor!",
+                        "tip": "Check é mais comum nos EUA; bill é mais comum no Reino Unido.",
+                        "cat": "restaurante",
+                        "id": 57
+            },
+            {
+                        "en": "Can we split the bill?",
+                        "pt": "Podemos dividir a conta?",
+                        "tip": "Separar por pessoa: 'Can we pay separately?'",
+                        "cat": "restaurante",
+                        "id": 58
+            },
+            {
+                        "en": "Is service / tip included?",
+                        "pt": "O serviço / gorjeta já está incluído?",
+                        "tip": "Nos EUA, gorjeta de 15% a 20% costuma ser esperada.",
+                        "cat": "restaurante",
+                        "id": 59
+            },
+            {
+                        "en": "Keep the change!",
+                        "pt": "Pode ficar com o troco!",
+                        "tip": "Usado ao pagar em dinheiro.",
+                        "cat": "restaurante",
+                        "id": 60
+            },
+            {
+                        "en": "Excuse me, how do I get to...?",
+                        "pt": "Com licença, como eu chego até...?",
+                        "tip": "A expressão mais útil para pedir direções na rua.",
+                        "cat": "transporte",
+                        "id": 61
+            },
+            {
+                        "en": "Is it within walking distance?",
+                        "pt": "Dá para ir a pé (é perto)?",
+                        "tip": "Walking distance = distância caminhável.",
+                        "cat": "transporte",
+                        "id": 62
+            },
+            {
+                        "en": "Where is the nearest subway / metro station?",
+                        "pt": "Onde fica a estação de metrô mais próxima?",
+                        "tip": "Subway (EUA), Underground / Tube (Londres), Metro (Europa).",
+                        "cat": "transporte",
+                        "id": 63
+            },
+            {
+                        "en": "Which line goes to downtown / the city center?",
+                        "pt": "Qual linha vai para o centro da cidade?",
+                        "tip": "Downtown (EUA) = city center (UK).",
+                        "cat": "transporte",
+                        "id": 64
+            },
+            {
+                        "en": "A one-way / round-trip ticket to..., please.",
+                        "pt": "Uma passagem só de ida / ida e volta para..., por favor.",
+                        "tip": "No UK: single ticket (ida) e return ticket (ida e volta).",
+                        "cat": "transporte",
+                        "id": 65
+            },
+            {
+                        "en": "Where can I top up my transit card?",
+                        "pt": "Onde posso recarregar meu cartão de transporte?",
+                        "tip": "Top up = colocar créditos (metrô, ônibus ou celular pré-pago).",
+                        "cat": "transporte",
+                        "id": 66
+            },
+            {
+                        "en": "Does this bus stop near the museum?",
+                        "pt": "Este ônibus para perto do museu?",
+                        "tip": "Pergunte ao motorista ao embarcar para confirmar.",
+                        "cat": "transporte",
+                        "id": 67
+            },
+            {
+                        "en": "Could you let me know when we get to...?",
+                        "pt": "Você poderia me avisar quando chegarmos em...?",
+                        "tip": "Ótimo quando você não conhece as paradas da linha.",
+                        "cat": "transporte",
+                        "id": 68
+            },
+            {
+                        "en": "Go straight ahead and turn left at the traffic lights.",
+                        "pt": "Siga reto e vire à esquerda no semáforo.",
+                        "tip": "Resposta típica que você vai ouvir ao pedir caminho.",
+                        "cat": "transporte",
+                        "id": 69
+            },
+            {
+                        "en": "It's right across the street / on the corner.",
+                        "pt": "Fica bem do outro lado da rua / na esquina.",
+                        "tip": "Across the street = atravessando a rua.",
+                        "cat": "transporte",
+                        "id": 70
+            },
+            {
+                        "en": "I'm lost. Could you show me on the map?",
+                        "pt": "Estou perdido(a). Poderia me mostrar no mapa?",
+                        "tip": "Abra o mapa no celular para facilitar a ajuda.",
+                        "cat": "transporte",
+                        "id": 71
+            },
+            {
+                        "en": "How long does it take to get there?",
+                        "pt": "Quanto tempo leva para chegar lá?",
+                        "tip": "Serve para carro, metrô, ônibus ou a pé.",
+                        "cat": "transporte",
+                        "id": 72
+            },
+            {
+                        "en": "Please take me to this address.",
+                        "pt": "Por favor, me leve para este endereço.",
+                        "tip": "Mostre o endereço escrito no celular ao motorista.",
+                        "cat": "transporte",
+                        "id": 73
+            },
+            {
+                        "en": "How much will the fare be roughly?",
+                        "pt": "Quanto vai dar a corrida aproximadamente?",
+                        "tip": "Roughly = mais ou menos / aproximadamente.",
+                        "cat": "transporte",
+                        "id": 74
+            },
+            {
+                        "en": "You can drop me off right here.",
+                        "pt": "Pode me deixar bem aqui.",
+                        "tip": "Drop off = deixar o passageiro no destino.",
+                        "cat": "transporte",
+                        "id": 75
+            },
+            {
+                        "en": "I'd like to rent a car for five days.",
+                        "pt": "Gostaria de alugar um carro por cinco dias.",
+                        "tip": "No Reino Unido, 'hire a car' também é muito usado.",
+                        "cat": "transporte",
+                        "id": 76
+            },
+            {
+                        "en": "Does the rental include full insurance?",
+                        "pt": "O aluguel inclui seguro completo?",
+                        "tip": "Full coverage / CDW = cobertura completa contra danos.",
+                        "cat": "transporte",
+                        "id": 77
+            },
+            {
+                        "en": "Do I need to return the car with a full tank?",
+                        "pt": "Preciso devolver o carro com o tanque cheio?",
+                        "tip": "Regra mais comum ('full-to-full') para evitar taxas extras.",
+                        "cat": "transporte",
+                        "id": 78
+            },
+            {
+                        "en": "Where can I park around here?",
+                        "pt": "Onde posso estacionar por aqui?",
+                        "tip": "Fique atento às placas de 'Permit Only' ou parquímetros.",
+                        "cat": "transporte",
+                        "id": 79
+            },
+            {
+                        "en": "Fill it up with regular, please.",
+                        "pt": "Completa com gasolina comum, por favor.",
+                        "tip": "Nos EUA muitos postos são self-service ('pay at the pump').",
+                        "cat": "transporte",
+                        "id": 80
+            },
+            {
+                        "en": "I'm just browsing / looking around, thanks.",
+                        "pt": "Só estou dando uma olhada, obrigado.",
+                        "tip": "Resposta padrão quando o vendedor pergunta 'Can I help you?'",
+                        "cat": "compras",
+                        "id": 81
+            },
+            {
+                        "en": "How much is this?",
+                        "pt": "Quanto custa isso?",
+                        "tip": "Para plural: 'How much are these?'",
+                        "cat": "compras",
+                        "id": 82
+            },
+            {
+                        "en": "Do you have this in a larger / smaller size?",
+                        "pt": "Vocês têm isso em um tamanho maior / menor?",
+                        "tip": "Tamanhos comuns: S (small), M (medium), L (large), XL.",
+                        "cat": "compras",
+                        "id": 83
+            },
+            {
+                        "en": "Where are the fitting rooms?",
+                        "pt": "Onde ficam os provadores?",
+                        "tip": "Fitting rooms (US) ou changing rooms (UK).",
+                        "cat": "compras",
+                        "id": 84
+            },
+            {
+                        "en": "Can I try this on?",
+                        "pt": "Posso experimentar isso?",
+                        "tip": "Try on = experimentar roupa ou calçado.",
+                        "cat": "compras",
+                        "id": 85
+            },
+            {
+                        "en": "It doesn't fit quite right.",
+                        "pt": "Não serviu muito bem.",
+                        "tip": "Too tight = apertado demais; too loose = largo demais.",
+                        "cat": "compras",
+                        "id": 86
+            },
+            {
+                        "en": "Do you have it in another color?",
+                        "pt": "Vocês têm em outra cor?",
+                        "tip": "Pode especificar: 'in black / in navy blue'.",
+                        "cat": "compras",
+                        "id": 87
+            },
+            {
+                        "en": "Is this on sale?",
+                        "pt": "Isso está em promoção?",
+                        "tip": "On sale = em liquidação/desconto; for sale = à venda.",
+                        "cat": "compras",
+                        "id": 88
+            },
+            {
+                        "en": "Is tax included in the price?",
+                        "pt": "O imposto já está incluído no preço?",
+                        "tip": "Nos EUA e Canadá, o imposto estadual é somado só no caixa.",
+                        "cat": "compras",
+                        "id": 89
+            },
+            {
+                        "en": "Do you take credit cards / contactless payment?",
+                        "pt": "Vocês aceitam cartão de crédito / aproximação?",
+                        "tip": "Tap to pay / contactless = pagamento por aproximação.",
+                        "cat": "compras",
+                        "id": 90
+            },
+            {
+                        "en": "Can I pay in cash?",
+                        "pt": "Posso pagar em dinheiro?",
+                        "tip": "Algumas lojas no exterior hoje são 'card-only' (só cartão).",
+                        "cat": "compras",
+                        "id": 91
+            },
+            {
+                        "en": "My card was declined—let me try another one.",
+                        "pt": "Meu cartão foi recusado — deixa eu tentar outro.",
+                        "tip": "Acontece quando o banco bloqueia compra internacional por segurança.",
+                        "cat": "compras",
+                        "id": 92
+            },
+            {
+                        "en": "Could I have a bag, please?",
+                        "pt": "Poderia me dar uma sacola, por favor?",
+                        "tip": "Em muitos países cobram uma pequena taxa pela sacola.",
+                        "cat": "compras",
+                        "id": 93
+            },
+            {
+                        "en": "What is your return / exchange policy?",
+                        "pt": "Qual é a política de devolução / troca de vocês?",
+                        "tip": "Pergunte antes de comprar eletrônicos ou roupas de presente.",
+                        "cat": "compras",
+                        "id": 94
+            },
+            {
+                        "en": "I'd like to return this item for a refund.",
+                        "pt": "Gostaria de devolver este item e pedir reembolso.",
+                        "tip": "Refund = estorno / devolução do dinheiro.",
+                        "cat": "compras",
+                        "id": 95
+            },
+            {
+                        "en": "Can I get a gift receipt?",
+                        "pt": "Posso pegar um recibo para presente (sem o preço)?",
+                        "tip": "Permite que a pessoa troque o presente sem ver quanto custou.",
+                        "cat": "compras",
+                        "id": 96
+            },
+            {
+                        "en": "Do you offer tax-free shopping for tourists?",
+                        "pt": "Vocês oferecem reembolso de imposto (Tax-Free) para turistas?",
+                        "tip": "Muito comum na Europa; exige passaporte na hora da compra.",
+                        "cat": "compras",
+                        "id": 97
+            },
+            {
+                        "en": "That's a bit out of my budget.",
+                        "pt": "Isso está um pouco fora do meu orçamento.",
+                        "tip": "Maneira educada de recusar um produto caro.",
+                        "cat": "compras",
+                        "id": 98
+            },
+            {
+                        "en": "Do you have a SIM card / eSIM with mobile data?",
+                        "pt": "Vocês têm chip / eSIM com internet móvel?",
+                        "tip": "Prepaid SIM card = chip pré-pago para turistas.",
+                        "cat": "compras",
+                        "id": 99
+            },
+            {
+                        "en": "Where can I buy a plug adapter?",
+                        "pt": "Onde posso comprar um adaptador de tomada?",
+                        "tip": "Universal travel adapter = adaptador universal.",
+                        "cat": "compras",
+                        "id": 100
+            },
+            {
+                        "en": "Help! Call an ambulance / the police!",
+                        "pt": "Socorro! Chamem uma ambulância / a polícia!",
+                        "tip": "Número de emergência: 911 (EUA/Canadá), 999 (UK), 112 (União Europeia).",
+                        "cat": "emergencia",
+                        "id": 101
+            },
+            {
+                        "en": "I need a doctor right away.",
+                        "pt": "Preciso de um médico imediatamente.",
+                        "tip": "Urgent care = pronto-atendimento para casos sem risco de vida.",
+                        "cat": "emergencia",
+                        "id": 102
+            },
+            {
+                        "en": "Where is the nearest hospital / pharmacy?",
+                        "pt": "Onde fica o hospital / farmácia mais próxima?",
+                        "tip": "Nos EUA: pharmacy / drugstore; no UK: chemist / pharmacy.",
+                        "cat": "emergencia",
+                        "id": 103
+            },
+            {
+                        "en": "I don't feel well. I have a fever and a headache.",
+                        "pt": "Não estou me sentindo bem. Estou com febre e dor de cabeça.",
+                        "tip": "Descreva os sintomas de forma simples e direta.",
+                        "cat": "emergencia",
+                        "id": 104
+            },
+            {
+                        "en": "I have a stomachache / sore throat.",
+                        "pt": "Estou com dor de estômago / dor de garganta.",
+                        "tip": "Sore throat = garganta inflamada/doendo.",
+                        "cat": "emergencia",
+                        "id": 105
+            },
+            {
+                        "en": "Do you have something for a cold / allergies / pain?",
+                        "pt": "Vocês têm algo para resfriado / alergia / dor?",
+                        "tip": "Over-the-counter (OTC) = remédios vendidos sem receita.",
+                        "cat": "emergencia",
+                        "id": 106
+            },
+            {
+                        "en": "I'm allergic to penicillin.",
+                        "pt": "Sou alérgico(a) à penicilina.",
+                        "tip": "Adapte para qualquer medicamento a que você tenha alergia.",
+                        "cat": "emergencia",
+                        "id": 107
+            },
+            {
+                        "en": "I have travel health insurance.",
+                        "pt": "Eu tenho seguro-saúde de viagem.",
+                        "tip": "Tenha a apólice e o telefone da seguradora salvos no celular.",
+                        "cat": "emergencia",
+                        "id": 108
+            },
+            {
+                        "en": "My wallet / phone / passport was stolen.",
+                        "pt": "Minha carteira / celular / passaporte foi roubado.",
+                        "tip": "Peça um boletim de ocorrência ('police report') para o seguro e consulado.",
+                        "cat": "emergencia",
+                        "id": 109
+            },
+            {
+                        "en": "I lost my passport. Where is the Brazilian embassy?",
+                        "pt": "Perdi meu passaporte. Onde fica a embaixada do Brasil?",
+                        "tip": "Embaixada (capital) ou consulado (outras grandes cidades) emitem ARB/novo passaporte.",
+                        "cat": "emergencia",
+                        "id": 110
+            },
+            {
+                        "en": "I need to file a police report.",
+                        "pt": "Preciso registrar um boletim de ocorrência.",
+                        "tip": "Obrigatório para acionar seguro de bagagem ou furto.",
+                        "cat": "emergencia",
+                        "id": 111
+            },
+            {
+                        "en": "Could I use your phone? Mine died / was lost.",
+                        "pt": "Poderia usar seu telefone? O meu descarregou / foi perdido.",
+                        "tip": "Peça ajuda em recepções de hotel, lojas ou policiais.",
+                        "cat": "emergencia",
+                        "id": 112
+            },
+            {
+                        "en": "My phone battery is dead. Can I charge it here?",
+                        "pt": "A bateria do meu celular acabou. Posso carregar aqui?",
+                        "tip": "Phone charger = carregador; outlet / socket = tomada.",
+                        "cat": "emergencia",
+                        "id": 113
+            },
+            {
+                        "en": "I don't speak English very well. Could you speak slowly?",
+                        "pt": "Não falo inglês muito bem. Poderia falar devagar?",
+                        "tip": "Nunca tenha vergonha de pedir para repetirem mais devagar.",
+                        "cat": "emergencia",
+                        "id": 114
+            },
+            {
+                        "en": "Could you write that down for me, please?",
+                        "pt": "Você poderia anotar isso para mim, por favor?",
+                        "tip": "Ajuda muito com nomes de ruas, remédios ou horários.",
+                        "cat": "emergencia",
+                        "id": 115
+            },
+            {
+                        "en": "Do you have a Portuguese / Spanish interpreter?",
+                        "pt": "Vocês têm um intérprete de português / espanhol?",
+                        "tip": "Hospitais e aeroportos grandes costumam ter linha de tradução por telefone.",
+                        "cat": "emergencia",
+                        "id": 116
+            },
+            {
+                        "en": "I got separated from my group / family.",
+                        "pt": "Me perdi do meu grupo / da minha família.",
+                        "tip": "Combine sempre um ponto de encontro ('meeting point') antes de passear.",
+                        "cat": "emergencia",
+                        "id": 117
+            },
+            {
+                        "en": "Is this area safe to walk around at night?",
+                        "pt": "Esta região é segura para andar à noite?",
+                        "tip": "Pergunte no hotel antes de sair a pé à noite em cidades desconhecidas.",
+                        "cat": "emergencia",
+                        "id": 118
+            },
+            {
+                        "en": "I need to cancel my credit card immediately.",
+                        "pt": "Preciso cancelar meu cartão de crédito imediatamente.",
+                        "tip": "Ligue para o número internacional no verso do cartão ou bloqueie pelo app.",
+                        "cat": "emergencia",
+                        "id": 119
+            },
+            {
+                        "en": "Thank you so much for your help!",
+                        "pt": "Muito obrigado pela sua ajuda!",
+                        "tip": "Gratidão abre portas em qualquer lugar do mundo.",
+                        "cat": "emergencia",
+                        "id": 120
+            }
+];
+
+        const categoryLabels = {
+            "aeroporto": "Aeroporto",
+            "hotel": "Hotel",
+            "restaurante": "Restaurante",
+            "transporte": "Transporte",
+            "compras": "Compras",
+            "emergencia": "Emergências"
+        };
+
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catAeroporto").textContent = list.filter(i => i.cat === "aeroporto").length;
+            document.getElementById("catHotel").textContent = list.filter(i => i.cat === "hotel").length;
+            document.getElementById("catRestaurante").textContent = list.filter(i => i.cat === "restaurante").length;
+            document.getElementById("catTransporte").textContent = list.filter(i => i.cat === "transporte").length;
+            document.getElementById("catCompras").textContent = list.filter(i => i.cat === "compras").length;
+            document.getElementById("catEmergencia").textContent = list.filter(i => i.cat === "emergencia").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${travelPhrases.length} frases`;
+        }
+
+        function renderTable() {
+            let filtered = travelPhrases.filter(item => {
+                const catMatch = activeCat === "all" || item.cat === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.en} ${item.pt} ${item.tip}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Nenhuma frase encontrada para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="col-id">${item.id}</td>
+                    <td class="phrase-en">${item.en}</td>
+                    <td class="phrase-pt">${item.pt}</td>
+                    <td class="tip-cell">${item.tip}</td>
+                    <td><span class="cat-tag cat-${item.cat}">${categoryLabels[item.cat]}</span></td>
+                `;
+                fragment.appendChild(tr);
+            });
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
+            });
+        });
+
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            renderTable();
+        });
+    </script>
+</body>
+</html>

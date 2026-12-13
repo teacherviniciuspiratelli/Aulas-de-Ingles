@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prefixos e Formação de Palavras · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --teal-strong: #0D9488;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 740px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-teal { background-color: var(--teal-bg); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 420px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 820px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover {
+            background-color: #27272A;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 48px;
+        }
+
+        .prefix-pill {
+            display: inline-block;
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 3px 10px;
+            font-size: 15px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .meaning-text {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .deriv-cell {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .sentence-cell {
+            font-size: 13px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .cat-negacao { background-color: var(--pink-bg); }
+        .cat-grau { background-color: var(--orange-bg); }
+        .cat-tempo { background-color: var(--blue-bg); }
+        .cat-numeros { background-color: var(--purple-bg); }
+        .cat-espaco { background-color: var(--teal-bg); }
+        .cat-acao { background-color: var(--green-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        body.reading-mode .sentence-cell,
+        body.reading-mode .table-tip {
+            color: #5C5248;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .sentence-cell,
+        body.dark-mode .table-tip {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .col-id {
+            color: #A1A1AA;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .prefix-pill,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .prefix-pill,
+        body.dark-mode .cat-tag {
+            box-shadow: none;
+        }
+
+        body.dark-mode .prefix-pill,
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>Prefixos e Formação de Palavras</h1>
+            <p class="subtitle">60 prefixos essenciais para multiplicar seu vocabulário por lógica e decifrar palavras desconhecidas na leitura e na escuta.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-puzzle-piece"></i></span>
+                Como multiplicar vocabulário por lógica
+            </h2>
+            <p>Enquanto os <em>sufixos</em> geralmente mudam a classe gramatical da palavra (verbo &rarr; substantivo), os <strong>prefixos</strong> entram no começo para alterar o <strong>sentido</strong>: negar (<span class="highlight">un-</span>, <span class="highlight">dis-</span>), repetir (<span class="highlight">re-</span>), indicar excesso (<span class="highlight">over-</span>) ou erro (<span class="highlight">mis-</span>).</p>
+            <p><strong>Atalho de ortografia:</strong> o prefixo negativo <em>in-</em> vira <span class="highlight">im-</span> antes de <em>b, m, p</em> (<em>impossible</em>), vira <span class="highlight">il-</span> antes de <em>l</em> (<em>illegal</em>) e vira <span class="highlight">ir-</span> antes de <em>r</em> (<em>irregular</em>).</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">60</div>
+                <div class="stat-label">Exibidos</div>
+            </div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catNegacao">0</div>
+                <div class="stat-label">Negação</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catGrau">0</div>
+                <div class="stat-label">Grau &amp; Tamanho</div>
+            </div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catTempo">0</div>
+                <div class="stat-label">Tempo &amp; Ordem</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catNumeros">0</div>
+                <div class="stat-label">Números</div>
+            </div>
+            <div class="stat-card c-teal">
+                <div class="stat-num" id="catEspaco">0</div>
+                <div class="stat-label">Espaço &amp; Direção</div>
+            </div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catAcao">0</div>
+                <div class="stat-label">Ação &amp; Relação</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar prefixo, sentido ou exemplo (ex.: mis-, over-, excesso, novamente)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (60)</button>
+                <button class="filter-btn" data-cat="negacao">Negação</button>
+                <button class="filter-btn" data-cat="grau">Grau</button>
+                <button class="filter-btn" data-cat="tempo">Tempo</button>
+                <button class="filter-btn" data-cat="numeros">Números</button>
+                <button class="filter-btn" data-cat="espaco">Espaço</button>
+                <button class="filter-btn" data-cat="acao">Ação &amp; Relação</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="pre">Prefixo <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="meaning">Sentido <i class="fa-solid fa-sort"></i></th>
+                        <th>Exemplos (Base &rarr; Derivada)</th>
+                        <th>Frase de Exemplo</th>
+                        <th data-sort="cat">Categoria <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 60 de 60 prefixos</span>
+        </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        const prefixes = [
+            {
+                        "pre": "un-",
+                        "meaning": "não / oposto / desfazer ação",
+                        "examples": "happy → unhappy · lock → unlock · fair → unfair",
+                        "sentence": "It's unfair to judge a book before reading it.",
+                        "cat": "negacao",
+                        "id": 1
+            },
+            {
+                        "pre": "dis-",
+                        "meaning": "oposto / negação / separar",
+                        "examples": "agree → disagree · appear → disappear · honest → dishonest",
+                        "sentence": "I respectfully disagree with that conclusion.",
+                        "cat": "negacao",
+                        "id": 2
+            },
+            {
+                        "pre": "in-",
+                        "meaning": "não / sem (regra geral latina)",
+                        "examples": "correct → incorrect · visible → invisible · formal → informal",
+                        "sentence": "Your answer is close, just slightly incomplete.",
+                        "cat": "negacao",
+                        "id": 3
+            },
+            {
+                        "pre": "im-",
+                        "meaning": "não (usado antes de b, m, p)",
+                        "examples": "possible → impossible · polite → impolite · balance → imbalance",
+                        "sentence": "Nothing is impossible with consistent practice.",
+                        "cat": "negacao",
+                        "id": 4
+            },
+            {
+                        "pre": "il-",
+                        "meaning": "não (usado antes da letra l)",
+                        "examples": "legal → illegal · logical → illogical · literate → illiterate",
+                        "sentence": "Parking in front of the fire hydrant is illegal.",
+                        "cat": "negacao",
+                        "id": 5
+            },
+            {
+                        "pre": "ir-",
+                        "meaning": "não (usado antes da letra r)",
+                        "examples": "regular → irregular · responsible → irresponsible · relevant → irrelevant",
+                        "sentence": "English has many common irregular verbs.",
+                        "cat": "negacao",
+                        "id": 6
+            },
+            {
+                        "pre": "non-",
+                        "meaning": "não / ausência de / isento de",
+                        "examples": "stop → nonstop · fiction → nonfiction · profit → nonprofit",
+                        "sentence": "We booked a nonstop flight to Lisbon.",
+                        "cat": "negacao",
+                        "id": 7
+            },
+            {
+                        "pre": "de-",
+                        "meaning": "reverter / remover / diminuir",
+                        "examples": "code → decode · frost → defrost · motivate → demotivate",
+                        "sentence": "Prefixes help you decode unfamiliar words quickly.",
+                        "cat": "negacao",
+                        "id": 8
+            },
+            {
+                        "pre": "anti-",
+                        "meaning": "contra / oposto a",
+                        "examples": "virus → antivirus · social → antisocial · biotic → antibiotic",
+                        "sentence": "Make sure your antivirus software is up to date.",
+                        "cat": "negacao",
+                        "id": 9
+            },
+            {
+                        "pre": "counter-",
+                        "meaning": "contra / em oposição / resposta",
+                        "examples": "attack → counterattack · productive → counterproductive · offer → counteroffer",
+                        "sentence": "Studying without sleep can be counterproductive.",
+                        "cat": "negacao",
+                        "id": 10
+            },
+            {
+                        "pre": "over-",
+                        "meaning": "demais / em excesso / acima",
+                        "examples": "sleep → oversleep · think → overthink · charge → overcharge",
+                        "sentence": "Try not to overthink every grammar rule while speaking.",
+                        "cat": "grau",
+                        "id": 11
+            },
+            {
+                        "pre": "under-",
+                        "meaning": "pouco / abaixo do ideal / sob",
+                        "examples": "estimate → underestimate · paid → underpaid · cook → undercook",
+                        "sentence": "Never underestimate the power of 15 minutes a day.",
+                        "cat": "grau",
+                        "id": 12
+            },
+            {
+                        "pre": "super-",
+                        "meaning": "acima / superior / muito grande",
+                        "examples": "market → supermarket · natural → supernatural · hero → superhero",
+                        "sentence": "All-Star Superman is a classic superhero story.",
+                        "cat": "grau",
+                        "id": 13
+            },
+            {
+                        "pre": "hyper-",
+                        "meaning": "excessivo / hiperativo / além",
+                        "examples": "active → hyperactive · link → hyperlink · sensitive → hypersensitive",
+                        "sentence": "Click the hyperlink to open the exercise page.",
+                        "cat": "grau",
+                        "id": 14
+            },
+            {
+                        "pre": "ultra-",
+                        "meaning": "extremo / muito além do normal",
+                        "examples": "modern → ultramodern · sound → ultrasound · marathon → ultramarathon",
+                        "sentence": "The laptop is ultrathin and easy to carry.",
+                        "cat": "grau",
+                        "id": 15
+            },
+            {
+                        "pre": "out-",
+                        "meaning": "superar / fazer mais ou melhor",
+                        "examples": "perform → outperform · grow → outgrow · number → outnumber",
+                        "sentence": "The team outperformed all expectations this quarter.",
+                        "cat": "grau",
+                        "id": 16
+            },
+            {
+                        "pre": "sub-",
+                        "meaning": "abaixo / inferior / secundário",
+                        "examples": "way → subway · title → subtitle · zero → subzero",
+                        "sentence": "Watch series with English subtitles to connect sound and spelling.",
+                        "cat": "grau",
+                        "id": 17
+            },
+            {
+                        "pre": "semi-",
+                        "meaning": "meio / metade / parcialmente",
+                        "examples": "final → semifinal · formal → semiformal · circle → semicircle",
+                        "sentence": "The dress code for the dinner is semiformal.",
+                        "cat": "grau",
+                        "id": 18
+            },
+            {
+                        "pre": "micro-",
+                        "meaning": "muito pequeno / em pequena escala",
+                        "examples": "wave → microwave · phone → microphone · manage → micromanage",
+                        "sentence": "Good leaders trust their team instead of micromanaging.",
+                        "cat": "grau",
+                        "id": 19
+            },
+            {
+                        "pre": "macro-",
+                        "meaning": "grande / em larga escala",
+                        "examples": "economics → macroeconomics · nutrients → macronutrients · view → macroview",
+                        "sentence": "Balancing your macronutrients helps sustain energy.",
+                        "cat": "grau",
+                        "id": 20
+            },
+            {
+                        "pre": "re-",
+                        "meaning": "novamente / de volta / refazer",
+                        "examples": "write → rewrite · schedule → reschedule · view → review",
+                        "sentence": "Can we reschedule Tuesday's class to Thursday?",
+                        "cat": "tempo",
+                        "id": 21
+            },
+            {
+                        "pre": "pre-",
+                        "meaning": "antes / prévio / antecipado",
+                        "examples": "view → preview · paid → prepaid · heat → preheat",
+                        "sentence": "Preheat the oven before mixing the ingredients.",
+                        "cat": "tempo",
+                        "id": 22
+            },
+            {
+                        "pre": "post-",
+                        "meaning": "depois / posterior a",
+                        "examples": "graduate → postgraduate · pone → postpone · war → postwar",
+                        "sentence": "We had to postpone the trip due to heavy rain.",
+                        "cat": "tempo",
+                        "id": 23
+            },
+            {
+                        "pre": "ex-",
+                        "meaning": "antigo / anterior / ex-",
+                        "examples": "president → ex-president · boss → ex-boss · colleague → ex-colleague",
+                        "sentence": "An ex-colleague referred me to the recruiter.",
+                        "cat": "tempo",
+                        "id": 24
+            },
+            {
+                        "pre": "fore-",
+                        "meaning": "antes / antecipadamente / à frente",
+                        "examples": "cast → forecast · see → foresee · head → forehead",
+                        "sentence": "Check the weather forecast before going for a run.",
+                        "cat": "tempo",
+                        "id": 25
+            },
+            {
+                        "pre": "mid-",
+                        "meaning": "no meio de / metade",
+                        "examples": "night → midnight · week → midweek · term → midterm",
+                        "sentence": "Let's take a quick midweek break to recharge.",
+                        "cat": "tempo",
+                        "id": 26
+            },
+            {
+                        "pre": "neo-",
+                        "meaning": "novo / moderno / revivido",
+                        "examples": "classic → neoclassic · natal → neonatal · logism → neologism",
+                        "sentence": "Tech culture creates new neologisms every year.",
+                        "cat": "tempo",
+                        "id": 27
+            },
+            {
+                        "pre": "retro-",
+                        "meaning": "para trás / passado / retrô",
+                        "examples": "active → retroactive · spect → retrospect · fit → retrofit",
+                        "sentence": "In retrospect, moving to a quieter town was the right call.",
+                        "cat": "tempo",
+                        "id": 28
+            },
+            {
+                        "pre": "proto-",
+                        "meaning": "primeiro / original / modelo inicial",
+                        "examples": "type → prototype · col → protocol · star → protostar",
+                        "sentence": "They tested a working prototype before launch.",
+                        "cat": "tempo",
+                        "id": 29
+            },
+            {
+                        "pre": "after-",
+                        "meaning": "depois / consequência posterior",
+                        "examples": "noon → afternoon · effect → aftereffect · math → aftermath",
+                        "sentence": "I have two private lessons this afternoon.",
+                        "cat": "tempo",
+                        "id": 30
+            },
+            {
+                        "pre": "uni-",
+                        "meaning": "um / único / uniforme",
+                        "examples": "form → uniform · lateral → unilateral · cycle → unicycle",
+                        "sentence": "A uniform layout makes the whole website easier to use.",
+                        "cat": "numeros",
+                        "id": 31
+            },
+            {
+                        "pre": "mono-",
+                        "meaning": "um / só / único",
+                        "examples": "lingual → monolingual · logue → monologue · tone → monotone",
+                        "sentence": "Vary your intonation so your speech doesn't sound monotone.",
+                        "cat": "numeros",
+                        "id": 32
+            },
+            {
+                        "pre": "bi-",
+                        "meaning": "dois / duplo / a cada dois",
+                        "examples": "lingual → bilingual · weekly → biweekly · cycle → bicycle",
+                        "sentence": "Growing up bilingual gives you an edge in global careers.",
+                        "cat": "numeros",
+                        "id": 33
+            },
+            {
+                        "pre": "tri-",
+                        "meaning": "três / triplo",
+                        "examples": "angle → triangle · lingual → trilingual · logy → trilogy",
+                        "sentence": "He is trilingual in Portuguese, English, and Spanish.",
+                        "cat": "numeros",
+                        "id": 34
+            },
+            {
+                        "pre": "quad-",
+                        "meaning": "quatro / quádruplo",
+                        "examples": "rangle → quadrangle · ruple → quadruple · bikes → quad bike",
+                        "sentence": "Remote job postings quadrupled in the last decade.",
+                        "cat": "numeros",
+                        "id": 35
+            },
+            {
+                        "pre": "cent- / centi-",
+                        "meaning": "cem / centésimo",
+                        "examples": "ury → century · meter → centimeter · per + cent → percent",
+                        "sentence": "One hundred percent of the exercises have instant feedback.",
+                        "cat": "numeros",
+                        "id": 36
+            },
+            {
+                        "pre": "kilo-",
+                        "meaning": "mil (1.000 unidades)",
+                        "examples": "meter → kilometer · gram → kilogram · byte → kilobyte",
+                        "sentence": "I walked five kilometers around the neighborhood today.",
+                        "cat": "numeros",
+                        "id": 37
+            },
+            {
+                        "pre": "multi-",
+                        "meaning": "muitos / vários / múltiplo",
+                        "examples": "task → multitask · cultural → multicultural · media → multimedia",
+                        "sentence": "Trying to multitask during a lesson reduces retention.",
+                        "cat": "numeros",
+                        "id": 38
+            },
+            {
+                        "pre": "poly-",
+                        "meaning": "vários / muitos (origem grega)",
+                        "examples": "glot → polyglot · gon → polygon · ester → polyester",
+                        "sentence": "A polyglot is someone who speaks several languages.",
+                        "cat": "numeros",
+                        "id": 39
+            },
+            {
+                        "pre": "omni-",
+                        "meaning": "tudo / todos / em todo lugar",
+                        "examples": "present → omnipresent · vore → omnivore · potent → omnipotent",
+                        "sentence": "Smartphones have become omnipresent in daily life.",
+                        "cat": "numeros",
+                        "id": 40
+            },
+            {
+                        "pre": "inter-",
+                        "meaning": "entre / mútuo / internacional",
+                        "examples": "national → international · act → interact · net → internet",
+                        "sentence": "Interactive exercises keep students engaged between classes.",
+                        "cat": "espaco",
+                        "id": 41
+            },
+            {
+                        "pre": "intra-",
+                        "meaning": "dentro de / interno",
+                        "examples": "net → intranet · venous → intravenous · mural → intramural",
+                        "sentence": "Company policies are posted on the internal intranet.",
+                        "cat": "espaco",
+                        "id": 42
+            },
+            {
+                        "pre": "trans-",
+                        "meaning": "através / além / mudança",
+                        "examples": "late → translate · port → transport · form → transform",
+                        "sentence": "Avoid translating idioms word for word.",
+                        "cat": "espaco",
+                        "id": 43
+            },
+            {
+                        "pre": "tele-",
+                        "meaning": "à distância / longe",
+                        "examples": "phone → telephone · commute → telecommute · scope → telescope",
+                        "sentence": "Millions of professionals now telecommute from home.",
+                        "cat": "espaco",
+                        "id": 44
+            },
+            {
+                        "pre": "extra-",
+                        "meaning": "fora de / além de / adicional",
+                        "examples": "ordinary → extraordinary · curricular → extracurricular · terrestrial → extraterrestrial",
+                        "sentence": "She made extraordinary progress in just six months.",
+                        "cat": "espaco",
+                        "id": 45
+            },
+            {
+                        "pre": "intro-",
+                        "meaning": "para dentro / interior",
+                        "examples": "duce → introduce · vert → introvert · spection → introspection",
+                        "sentence": "Let me introduce a quicker way to remember this rule.",
+                        "cat": "espaco",
+                        "id": 46
+            },
+            {
+                        "pre": "circum-",
+                        "meaning": "ao redor de / em volta",
+                        "examples": "stance → circumstance · navigate → circumnavigate · ference → circumference",
+                        "sentence": "Under the circumstances, rescheduling was the best choice.",
+                        "cat": "espaco",
+                        "id": 47
+            },
+            {
+                        "pre": "up-",
+                        "meaning": "para cima / melhorar / atualizar",
+                        "examples": "grade → upgrade · date → update · load → upload",
+                        "sentence": "Don't forget to upload the updated HTML file to GitHub.",
+                        "cat": "espaco",
+                        "id": 48
+            },
+            {
+                        "pre": "down-",
+                        "meaning": "para baixo / reduzir / baixar",
+                        "examples": "load → download · grade → downgrade · town → downtown",
+                        "sentence": "You can download the study sheet for offline review.",
+                        "cat": "espaco",
+                        "id": 49
+            },
+            {
+                        "pre": "cross-",
+                        "meaning": "cruzado / transversal / entre",
+                        "examples": "word → crossword · cultural → cross-cultural · road → crossroads",
+                        "sentence": "Solving crossword puzzles is a fun way to expand vocabulary.",
+                        "cat": "espaco",
+                        "id": 50
+            },
+            {
+                        "pre": "mis-",
+                        "meaning": "errado / mal / incorretamente",
+                        "examples": "understand → misunderstand · spell → misspell · lead → mislead",
+                        "sentence": "False friends can easily mislead Portuguese speakers.",
+                        "cat": "acao",
+                        "id": 51
+            },
+            {
+                        "pre": "mal-",
+                        "meaning": "mau / defeituoso / inadequado",
+                        "examples": "function → malfunction · ware → malware · nutrition → malnutrition",
+                        "sentence": "The webcam had a brief malfunction before the call.",
+                        "cat": "acao",
+                        "id": 52
+            },
+            {
+                        "pre": "co-",
+                        "meaning": "junto / em conjunto / parceiro",
+                        "examples": "worker → coworker · operate → cooperate · author → coauthor",
+                        "sentence": "She practices English daily with her international coworkers.",
+                        "cat": "acao",
+                        "id": 53
+            },
+            {
+                        "pre": "auto-",
+                        "meaning": "próprio / automático / por si só",
+                        "examples": "correct → autocorrect · biography → autobiography · pilot → autopilot",
+                        "sentence": "Turn off autocorrect when practicing English spelling.",
+                        "cat": "acao",
+                        "id": 54
+            },
+            {
+                        "pre": "self-",
+                        "meaning": "próprio / a si mesmo",
+                        "examples": "taught → self-taught · confidence → self-confidence · service → self-service",
+                        "sentence": "Speaking aloud every day builds real self-confidence.",
+                        "cat": "acao",
+                        "id": 55
+            },
+            {
+                        "pre": "en- / em-",
+                        "meaning": "tornar / colocar em / dar poder",
+                        "examples": "able → enable · courage → encourage · power → empower",
+                        "sentence": "Good analogies encourage students to think in English.",
+                        "cat": "acao",
+                        "id": 56
+            },
+            {
+                        "pre": "pro-",
+                        "meaning": "a favor de / adiante / profissional",
+                        "examples": "active → proactive · mote → promote · gress → progress",
+                        "sentence": "Being proactive in meetings makes a great impression.",
+                        "cat": "acao",
+                        "id": 57
+            },
+            {
+                        "pre": "pseudo-",
+                        "meaning": "falso / aparente / imitação",
+                        "examples": "nym → pseudonym · science → pseudoscience · code → pseudocode",
+                        "sentence": "Several famous authors published under a pseudonym.",
+                        "cat": "acao",
+                        "id": 58
+            },
+            {
+                        "pre": "bio-",
+                        "meaning": "vida / biológico",
+                        "examples": "graphy → biography · degradable → biodegradable · diversity → biodiversity",
+                        "sentence": "I just started reading a biography of a famous musician.",
+                        "cat": "acao",
+                        "id": 59
+            },
+            {
+                        "pre": "eco-",
+                        "meaning": "ecológico / ambiente / casa",
+                        "examples": "friendly → eco-friendly · system → ecosystem · tourism → ecotourism",
+                        "sentence": "The region is known for ecotourism and mountain trails.",
+                        "cat": "acao",
+                        "id": 60
+            }
+];
+
+        const categoryLabels = {
+            "negacao": "Negação",
+            "grau": "Grau & Tamanho",
+            "tempo": "Tempo & Ordem",
+            "numeros": "Números",
+            "espaco": "Espaço & Direção",
+            "acao": "Ação & Relação"
+        };
+
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catNegacao").textContent = list.filter(i => i.cat === "negacao").length;
+            document.getElementById("catGrau").textContent = list.filter(i => i.cat === "grau").length;
+            document.getElementById("catTempo").textContent = list.filter(i => i.cat === "tempo").length;
+            document.getElementById("catNumeros").textContent = list.filter(i => i.cat === "numeros").length;
+            document.getElementById("catEspaco").textContent = list.filter(i => i.cat === "espaco").length;
+            document.getElementById("catAcao").textContent = list.filter(i => i.cat === "acao").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${prefixes.length} prefixos`;
+        }
+
+        function renderTable() {
+            let filtered = prefixes.filter(item => {
+                const catMatch = activeCat === "all" || item.cat === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.pre} ${item.meaning} ${item.examples} ${item.sentence}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="empty-row">Nenhum prefixo encontrado para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="col-id">${item.id}</td>
+                    <td><span class="prefix-pill">${item.pre}</span></td>
+                    <td class="meaning-text">${item.meaning}</td>
+                    <td class="deriv-cell">${item.examples}</td>
+                    <td class="sentence-cell">${item.sentence}</td>
+                    <td><span class="cat-tag cat-${item.cat}">${categoryLabels[item.cat]}</span></td>
+                `;
+                fragment.appendChild(tr);
+            });
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
+            });
+        });
+
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            renderTable();
+        });
+    </script>
+</body>
+</html>

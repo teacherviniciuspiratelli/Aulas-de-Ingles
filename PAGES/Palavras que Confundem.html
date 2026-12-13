@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palavras que Confundem (Confusable Words) · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 740px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 420px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 820px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover {
+            background-color: #27272A;
+        }
+
+        td {
+            padding: 13px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 48px;
+        }
+
+        .pair-pill {
+            display: inline-block;
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 3px 10px;
+            font-size: 14px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .diff-cell {
+            font-weight: 600;
+            color: var(--ink);
+            max-width: 340px;
+        }
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+            line-height: 1.5;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .cat-verbos { background-color: var(--green-bg); }
+        .cat-substantivos { background-color: var(--blue-bg); }
+        .cat-adjetivos { background-color: var(--purple-bg); }
+        .cat-gramatica { background-color: var(--orange-bg); }
+        .cat-ortografia { background-color: var(--pink-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip {
+            color: #5C5248;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .col-id {
+            color: #A1A1AA;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .pair-pill,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .pair-pill,
+        body.dark-mode .cat-tag {
+            box-shadow: none;
+        }
+
+        body.dark-mode .pair-pill,
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>Palavras que Confundem (Confusable Words)</h1>
+            <p class="subtitle">80 pares e trios dentro do próprio inglês que costumam gerar dúvida na hora de falar ou escrever — explicados lado a lado.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-orange"><i class="fa-solid fa-code-compare"></i></span>
+                Por que essas palavras travam tanta gente?
+            </h2>
+            <p>Muitas vezes, uma única palavra em português se divide em duas no inglês — como <em>emprestar</em> (<span class="highlight">borrow</span> vs. <span class="highlight">lend</span>), <em>lembrar</em> (<span class="highlight">remember</span> vs. <span class="highlight">remind</span>) ou <em>perder</em> (<span class="highlight">lose</span> vs. <span class="highlight">miss</span>). Em outros casos, muda apenas uma letra ou o comprimento de uma vogal (<span class="highlight">live</span> vs. <span class="highlight">leave</span>). Use a busca abaixo sempre que bater a dúvida!</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">80</div>
+                <div class="stat-label">Exibidos</div>
+            </div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catVerbos">0</div>
+                <div class="stat-label">Verbos</div>
+            </div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catSubstantivos">0</div>
+                <div class="stat-label">Substantivos</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catAdjetivos">0</div>
+                <div class="stat-label">Adj. &amp; Adv.</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catGramatica">0</div>
+                <div class="stat-label">Gramática</div>
+            </div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catOrtografia">0</div>
+                <div class="stat-label">Grafia &amp; Som</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar palavra ou dúvida (ex.: borrow, since, emprestar, dessert)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (80)</button>
+                <button class="filter-btn" data-cat="verbos">Verbos</button>
+                <button class="filter-btn" data-cat="substantivos">Substantivos</button>
+                <button class="filter-btn" data-cat="adjetivos">Adj. &amp; Adv.</button>
+                <button class="filter-btn" data-cat="gramatica">Gramática</button>
+                <button class="filter-btn" data-cat="ortografia">Grafia &amp; Som</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="pair">Par / Grupo <i class="fa-solid fa-sort"></i></th>
+                        <th>Qual é a diferença?</th>
+                        <th>Exemplos Comparativos</th>
+                        <th data-sort="cat">Categoria <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 80 de 80 pares</span>
+        </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        const confusableWords = [
+            {
+                        "pair": "borrow vs. lend",
+                        "diff": "Borrow = pegar emprestado (trazer para si). Lend = emprestar (dar a alguém temporariamente).",
+                        "examples": "Can I borrow your pen? / Could you lend me your pen?",
+                        "cat": "verbos",
+                        "id": 1
+            },
+            {
+                        "pair": "say vs. tell",
+                        "diff": "Say = dizer algo (sem pessoa logo depois, ou com 'to'). Tell = contar/dizer a alguém (exige objeto: tell me/him/her).",
+                        "examples": "She said she was tired. / She told me she was tired.",
+                        "cat": "verbos",
+                        "id": 2
+            },
+            {
+                        "pair": "remember vs. remind",
+                        "diff": "Remember = lembrar-se sozinho. Remind = fazer alguém lembrar (alguém ou algo te faz recordar).",
+                        "examples": "I remembered her birthday. / Please remind me to call the dentist.",
+                        "cat": "verbos",
+                        "id": 3
+            },
+            {
+                        "pair": "bring vs. take",
+                        "diff": "Bring = trazer (em direção a quem fala/ouve). Take = levar (para longe de onde se está).",
+                        "examples": "Bring your notebook to class. / Take an umbrella when you leave.",
+                        "cat": "verbos",
+                        "id": 4
+            },
+            {
+                        "pair": "lose vs. miss",
+                        "diff": "Lose = perder objeto, jogo ou peso. Miss = perder transporte/horário, errar alvo ou sentir saudade.",
+                        "examples": "I lost my car keys. / We missed the 8 AM bus. / I miss my family.",
+                        "cat": "verbos",
+                        "id": 5
+            },
+            {
+                        "pair": "rob vs. steal",
+                        "diff": "Rob = assaltar um lugar ou pessoa. Steal = furtar/roubar um objeto específico.",
+                        "examples": "They robbed a bank downtown. / Someone stole my bike.",
+                        "cat": "verbos",
+                        "id": 6
+            },
+            {
+                        "pair": "hear vs. listen",
+                        "diff": "Hear = ouvir (perceber som sem esforço). Listen (to) = escutar com atenção intencional.",
+                        "examples": "Did you hear that noise? / I listen to English podcasts every day.",
+                        "cat": "verbos",
+                        "id": 7
+            },
+            {
+                        "pair": "see vs. look vs. watch",
+                        "diff": "See = ver naturalmente. Look (at) = olhar/direcionar a vista. Watch = assistir/observar algo em movimento.",
+                        "examples": "I see a bird. / Look at this chart. / We watched a movie last night.",
+                        "cat": "verbos",
+                        "id": 8
+            },
+            {
+                        "pair": "make vs. do",
+                        "diff": "Make = criar, produzir, gerar resultado. Do = executar tarefas, atividades, trabalhos ou obrigações.",
+                        "examples": "Let's make dinner and make a plan. / I need to do my homework.",
+                        "cat": "verbos",
+                        "id": 9
+            },
+            {
+                        "pair": "win vs. earn",
+                        "diff": "Win = vencer jogo, prêmio ou sorteio. Earn = ganhar dinheiro/respeito pelo trabalho ou esforço.",
+                        "examples": "Our team won the championship. / She earns a good salary online.",
+                        "cat": "verbos",
+                        "id": 10
+            },
+            {
+                        "pair": "raise vs. rise",
+                        "diff": "Raise = levantar algo (precisa de objeto). Rise = subir/elevar-se sozinho (sem objeto).",
+                        "examples": "Raise your hand if you have a question. / The sun rises at 6 AM.",
+                        "cat": "verbos",
+                        "id": 11
+            },
+            {
+                        "pair": "lay vs. lie",
+                        "diff": "Lay (laid/laid) = colocar algo sobre superfície (tem objeto). Lie (lay/lain) = deitar-se (sem objeto). Lie (lied) = mentir.",
+                        "examples": "Lay the book on the desk. / I need to lie down for ten minutes.",
+                        "cat": "verbos",
+                        "id": 12
+            },
+            {
+                        "pair": "expect vs. hope vs. wait",
+                        "diff": "Expect = esperar por lógica/previsão. Hope = torcer/ter esperança. Wait (for) = aguardar fisicamente no tempo.",
+                        "examples": "I expect rain today. / I hope you pass! / I'm waiting for the bus.",
+                        "cat": "verbos",
+                        "id": 13
+            },
+            {
+                        "pair": "learn vs. teach",
+                        "diff": "Learn = aprender (receber conhecimento). Teach = ensinar (transmitir conhecimento).",
+                        "examples": "I'm learning Spanish. / Vinícius teaches English online.",
+                        "cat": "verbos",
+                        "id": 14
+            },
+            {
+                        "pair": "speak vs. talk",
+                        "diff": "Speak = falar idiomas ou contextos mais formais/unilaterais. Talk = conversar de modo mais informal/bilateral.",
+                        "examples": "She speaks fluent English. / Let's talk after lunch.",
+                        "cat": "verbos",
+                        "id": 15
+            },
+            {
+                        "pair": "refuse vs. deny",
+                        "diff": "Refuse = recusar fazer ou aceitar algo. Deny = negar que algo seja verdade.",
+                        "examples": "He refused the extra shift. / She denied breaking the mug.",
+                        "cat": "verbos",
+                        "id": 16
+            },
+            {
+                        "pair": "avoid vs. prevent",
+                        "diff": "Avoid = evitar (ficar longe de algo). Prevent = impedir que algo aconteça.",
+                        "examples": "I avoid driving at rush hour. / Seatbelts help prevent injuries.",
+                        "cat": "verbos",
+                        "id": 17
+            },
+            {
+                        "pair": "fit vs. suit",
+                        "diff": "Fit = servir (tamanho/medida). Suit = cair bem, combinar com seu estilo ou conveniência.",
+                        "examples": "These shoes don't fit me. / That dark blue jacket really suits you.",
+                        "cat": "verbos",
+                        "id": 18
+            },
+            {
+                        "pair": "spend vs. waste",
+                        "diff": "Spend = gastar tempo/dinheiro (neutro). Waste = desperdiçar tempo/dinheiro (negativo).",
+                        "examples": "I spend 30 minutes reading daily. / Don't waste energy on small worries.",
+                        "cat": "verbos",
+                        "id": 19
+            },
+            {
+                        "pair": "wear vs. use",
+                        "diff": "Wear = usar no corpo (roupas, óculos, perfume, barba). Use = usar objetos, ferramentas ou métodos.",
+                        "examples": "He wears glasses. / I use a boar-bristle brush every morning.",
+                        "cat": "verbos",
+                        "id": 20
+            },
+            {
+                        "pair": "job vs. work",
+                        "diff": "Job = emprego/cargo específico (contável: a job). Work = trabalho/esforço em geral ou local (incontável: no 'a work' para emprego).",
+                        "examples": "She found a remote job. / I have a lot of work to finish today.",
+                        "cat": "substantivos",
+                        "id": 21
+            },
+            {
+                        "pair": "travel vs. trip vs. journey",
+                        "diff": "Travel = viajar (verbo) ou o ato geral (incontável). Trip = viagem específica (ida e volta). Journey = trajeto/jornada longa.",
+                        "examples": "I love travel. / How was your business trip? / It was a 6-hour journey.",
+                        "cat": "substantivos",
+                        "id": 22
+            },
+            {
+                        "pair": "story vs. history",
+                        "diff": "Story = história/narrativa (ficção ou relato pessoal). History = História (fatos reais do passado, disciplina escolar).",
+                        "examples": "That comic has an amazing story. / I enjoy reading world history.",
+                        "cat": "substantivos",
+                        "id": 23
+            },
+            {
+                        "pair": "house vs. home",
+                        "diff": "House = a construção física (casa). Home = lar, lugar onde você vive e se sente pertencente (sem preposição após 'go').",
+                        "examples": "They moved into a three-bedroom house. / Let's go home now.",
+                        "cat": "substantivos",
+                        "id": 24
+            },
+            {
+                        "pair": "salary vs. wage",
+                        "diff": "Salary = salário fixo mensal/anual. Wage = pagamento calculado por hora, dia ou semana.",
+                        "examples": "The position offers a competitive annual salary. / Minimum wage increased.",
+                        "cat": "substantivos",
+                        "id": 25
+            },
+            {
+                        "pair": "receipt vs. recipe",
+                        "diff": "Receipt (/rɪˈsiːt/) = recibo/nota fiscal. Recipe (/ˈresəpi/) = receita culinária.",
+                        "examples": "Keep the receipt for exchanges. / Can you share your pasta recipe?",
+                        "cat": "substantivos",
+                        "id": 26
+            },
+            {
+                        "pair": "shade vs. shadow",
+                        "diff": "Shade = área fresca protegida do sol. Shadow = silhueta/sombra projetada por um corpo ou objeto.",
+                        "examples": "Let's sit in the shade under that tree. / My shadow looks huge at sunset.",
+                        "cat": "substantivos",
+                        "id": 27
+            },
+            {
+                        "pair": "price vs. cost",
+                        "diff": "Price = valor na etiqueta para compra. Cost = custo total (dinheiro, tempo ou esforço para produzir/manter algo).",
+                        "examples": "What is the price of this book? / The cost of living is lower here.",
+                        "cat": "substantivos",
+                        "id": 28
+            },
+            {
+                        "pair": "customer vs. client",
+                        "diff": "Customer = comprador de produtos ou serviços pontuais (loja, café). Client = cliente de serviços profissionais contínuos (advogado, consultor).",
+                        "examples": "The bakery has loyal customers. / She had a call with an international client.",
+                        "cat": "substantivos",
+                        "id": 29
+            },
+            {
+                        "pair": "opportunity vs. possibility",
+                        "diff": "Opportunity = chance favorável/oportunidade. Possibility = chance de algo acontecer (bom ou ruim).",
+                        "examples": "This job is a great opportunity. / There's a possibility of rain tonight.",
+                        "cat": "substantivos",
+                        "id": 30
+            },
+            {
+                        "pair": "roof vs. ceiling",
+                        "diff": "Roof = telhado (lado de fora da construção). Ceiling = teto (lado de dentro do cômodo).",
+                        "examples": "There's a bird on the roof. / We painted the living room ceiling white.",
+                        "cat": "substantivos",
+                        "id": 31
+            },
+            {
+                        "pair": "floor vs. ground",
+                        "diff": "Floor = chão dentro de um ambiente fechado (ou andar de prédio). Ground = solo/chão do lado de fora.",
+                        "examples": "Don't leave cables on the floor. / The leaves fell onto the wet ground.",
+                        "cat": "substantivos",
+                        "id": 32
+            },
+            {
+                        "pair": "weather vs. climate",
+                        "diff": "Weather = tempo atmosférico do dia/semana. Climate = clima característico de uma região ao longo dos anos.",
+                        "examples": "The weather is sunny today. / The mountains have a mild climate.",
+                        "cat": "substantivos",
+                        "id": 33
+            },
+            {
+                        "pair": "chef vs. boss",
+                        "diff": "Chef = chefe de cozinha. Boss = chefe/superior no trabalho (também: manager/supervisor).",
+                        "examples": "The chef prepared a special dish. / My boss approved my vacation.",
+                        "cat": "substantivos",
+                        "id": 34
+            },
+            {
+                        "pair": "fun vs. funny (subst. vs. adj.)",
+                        "diff": "Fun = divertido/diversão (algo prazeroso). Funny = engraçado (faz rir) ou estranho.",
+                        "examples": "Playing word games in class is fun. / That comedian is really funny.",
+                        "cat": "substantivos",
+                        "id": 35
+            },
+            {
+                        "pair": "bored vs. boring",
+                        "diff": "Bored (-ed) = como a pessoa se sente (entediada). Boring (-ing) = característica do que causa o tédio (entediante).",
+                        "examples": "I'm bored at home. / That three-hour lecture was boring.",
+                        "cat": "adjetivos",
+                        "id": 36
+            },
+            {
+                        "pair": "interested vs. interesting",
+                        "diff": "Interested (-ed) = interessado (sentimento de alguém). Interesting (-ing) = interessante (qualidade de algo/alguém).",
+                        "examples": "I'm interested in data engineering. / This article is very interesting.",
+                        "cat": "adjetivos",
+                        "id": 37
+            },
+            {
+                        "pair": "economic vs. economical",
+                        "diff": "Economic = relativo à economia (finanças/país). Economical = econômico, que gasta pouco.",
+                        "examples": "The report covers economic growth. / A 1.0 manual car is very economical.",
+                        "cat": "adjetivos",
+                        "id": 38
+            },
+            {
+                        "pair": "historic vs. historical",
+                        "diff": "Historic = marcante, que faz história. Historical = relativo à História ou ambientado no passado.",
+                        "examples": "Landing on the moon was a historic event. / I love historical novels.",
+                        "cat": "adjetivos",
+                        "id": 39
+            },
+            {
+                        "pair": "classic vs. classical",
+                        "diff": "Classic = clássico, atemporal, referência de qualidade. Classical = música erudita ou cultura greco-romana.",
+                        "examples": "Watchmen is a classic graphic novel. / She listens to classical music while studying.",
+                        "cat": "adjetivos",
+                        "id": 40
+            },
+            {
+                        "pair": "sensible vs. sensitive",
+                        "diff": "Sensible = sensato, racional, prudente. Sensitive = sensível (emocional ou fisicamente).",
+                        "examples": "Saving an emergency fund is sensible. / My eyes are sensitive to bright screens.",
+                        "cat": "adjetivos",
+                        "id": 41
+            },
+            {
+                        "pair": "hard vs. hardly",
+                        "diff": "Hard = duro, difícil ou com muito esforço. Hardly = mal, quase nada (tem sentido negativo!).",
+                        "examples": "He trains hard every week. / I could hardly hear you on the call.",
+                        "cat": "adjetivos",
+                        "id": 42
+            },
+            {
+                        "pair": "late vs. lately",
+                        "diff": "Late = atrasado ou tarde. Lately = ultimamente, nos últimos tempos.",
+                        "examples": "Sorry I'm late! / Have you read any good books lately?",
+                        "cat": "adjetivos",
+                        "id": 43
+            },
+            {
+                        "pair": "high vs. tall",
+                        "diff": "Tall = alto para pessoas, árvores e prédios estreitos/verticais. High = elevado em altitude, nível, montanhas ou preços.",
+                        "examples": "My brother is very tall. / That mountain is high. / Prices are too high.",
+                        "cat": "adjetivos",
+                        "id": 44
+            },
+            {
+                        "pair": "alone vs. lonely",
+                        "diff": "Alone = sozinho fisicamente (neutro). Lonely = solitário (sentimento triste de falta de companhia).",
+                        "examples": "I like working alone in silence. / He felt lonely in the new city.",
+                        "cat": "adjetivos",
+                        "id": 45
+            },
+            {
+                        "pair": "farther vs. further",
+                        "diff": "Farther = mais longe em distância física. Further = mais longe (físico ou figurado: 'adicional', 'mais a fundo').",
+                        "examples": "The beach is farther than I thought. / Let's discuss this further tomorrow.",
+                        "cat": "adjetivos",
+                        "id": 46
+            },
+            {
+                        "pair": "older vs. elder",
+                        "diff": "Older = mais velho (pessoas e objetos, usado com 'than'). Elder = mais velho apenas em família/hierarquia (nunca com 'than').",
+                        "examples": "She is older than me. / My elder son loves video games.",
+                        "cat": "adjetivos",
+                        "id": 47
+            },
+            {
+                        "pair": "big vs. large vs. great",
+                        "diff": "Big = grande (mais informal/geral). Large = grande em dimensão/volume (mais formal). Great = ótimo ou grandioso em importância.",
+                        "examples": "We have a big yard. / Order a large coffee. / That's a great idea!",
+                        "cat": "adjetivos",
+                        "id": 48
+            },
+            {
+                        "pair": "clean vs. clear",
+                        "diff": "Clean = limpo (sem sujeira). Clear = claro, transparente, nítido ou livre de obstáculos.",
+                        "examples": "Keep your desk clean. / Your pronunciation is super clear.",
+                        "cat": "adjetivos",
+                        "id": 49
+            },
+            {
+                        "pair": "good vs. well",
+                        "diff": "Good = adjetivo (qualifica substantivo: 'bom'). Well = advérbio (qualifica verbo: 'bem') ou adjetivo de saúde.",
+                        "examples": "She is a good speaker. / She speaks English really well.",
+                        "cat": "adjetivos",
+                        "id": 50
+            },
+            {
+                        "pair": "much vs. many",
+                        "diff": "Much = muito para incontáveis (water, time, money). Many = muitos para contáveis no plural (books, hours, students).",
+                        "examples": "How much time do we have? / How many lessons do you teach a day?",
+                        "cat": "gramatica",
+                        "id": 51
+            },
+            {
+                        "pair": "few vs. a few",
+                        "diff": "Few = poucos (quase nenhum, tom negativo). A few = alguns (poucos, mas suficientes, tom positivo). Ambos para contáveis.",
+                        "examples": "Few people know this rule. / I have a few minutes to help you.",
+                        "cat": "gramatica",
+                        "id": 52
+            },
+            {
+                        "pair": "little vs. a little",
+                        "diff": "Little = pouco (quase nada, negativo). A little = um pouco (suficiente, positivo). Ambos para incontáveis.",
+                        "examples": "There's little hope left. / Would you like a little milk in your tea?",
+                        "cat": "gramatica",
+                        "id": 53
+            },
+            {
+                        "pair": "since vs. for",
+                        "diff": "Since = desde (ponto de início no tempo: since 2020, since Monday). For = por (duração: for 5 years, for two hours).",
+                        "examples": "I've lived here since December. / I've taught English for ten years.",
+                        "cat": "gramatica",
+                        "id": 54
+            },
+            {
+                        "pair": "during vs. while",
+                        "diff": "During = durante (+ substantivo). While = enquanto (+ sujeito + verbo, ou verbo com -ing).",
+                        "examples": "Don't check your phone during class. / Listen to audio while walking.",
+                        "cat": "gramatica",
+                        "id": 55
+            },
+            {
+                        "pair": "between vs. among",
+                        "diff": "Between = entre dois (ou itens distintos bem definidos). Among = entre vários (no meio de um grupo/multidão).",
+                        "examples": "Choose between Plan A and Plan B. / She felt relaxed among friends.",
+                        "cat": "gramatica",
+                        "id": 56
+            },
+            {
+                        "pair": "beside vs. besides",
+                        "diff": "Beside = ao lado de (posição física). Besides = além disso / além de.",
+                        "examples": "Sit beside me. / Besides English, he also teaches Spanish.",
+                        "cat": "gramatica",
+                        "id": 57
+            },
+            {
+                        "pair": "used to vs. be used to",
+                        "diff": "Used to + verbo = costumava fazer (hábito passado). Be used to + subst./-ing = estar acostumado a algo.",
+                        "examples": "I used to live in São Paulo. / I'm used to waking up early.",
+                        "cat": "gramatica",
+                        "id": 58
+            },
+            {
+                        "pair": "other vs. another",
+                        "diff": "Another = um outro / mais um (singular contável). Other = outros (plural ou incontável; no singular só com 'the/my/any').",
+                        "examples": "Can I have another cup of coffee? / Do you have other examples?",
+                        "cat": "gramatica",
+                        "id": 59
+            },
+            {
+                        "pair": "still vs. yet vs. already",
+                        "diff": "Still = ainda (continua). Yet = ainda (fim de negativas) ou já (perguntas). Already = já (afirmativas/surpresa).",
+                        "examples": "He is still studying. / I haven't finished yet. / She already left.",
+                        "cat": "gramatica",
+                        "id": 60
+            },
+            {
+                        "pair": "who's vs. whose",
+                        "diff": "Who's = contração de 'who is' ou 'who has'. Whose = de quem / cujo (indica posse).",
+                        "examples": "Who's calling at this hour? / Whose backpack is on the chair?",
+                        "cat": "gramatica",
+                        "id": 61
+            },
+            {
+                        "pair": "its vs. it's",
+                        "diff": "Its (sem apóstrofo) = seu/sua (possessivo de 'it'). It's (com apóstrofo) = contração de 'it is' ou 'it has'.",
+                        "examples": "The cat licked its paws. / It's going to rain later.",
+                        "cat": "gramatica",
+                        "id": 62
+            },
+            {
+                        "pair": "then vs. than",
+                        "diff": "Then = então, depois, naquela época (tempo/consequência). Than = do que (sempre em comparações).",
+                        "examples": "Finish the reading, then do the quiz. / Coffee is better than soda.",
+                        "cat": "gramatica",
+                        "id": 63
+            },
+            {
+                        "pair": "everyday vs. every day",
+                        "diff": "Everyday (junto) = adjetivo ('cotidiano, do dia a dia', antes de substantivo). Every day (separado) = 'todos os dias'.",
+                        "examples": "Use everyday English in conversation. / I walk outdoors every day.",
+                        "cat": "gramatica",
+                        "id": 64
+            },
+            {
+                        "pair": "sometimes vs. sometime vs. some time",
+                        "diff": "Sometimes = às vezes. Sometime = algum dia (indefinido). Some time = algum tempo (duração).",
+                        "examples": "I sometimes watch anime. / Let's meet sometime! / That takes some time.",
+                        "cat": "gramatica",
+                        "id": 65
+            },
+            {
+                        "pair": "lose vs. loose",
+                        "diff": "Lose (/luːz/, um 'o') = perder (verbo). Loose (/luːs/, dois 'o') = solto, frouxo, largo (adjetivo).",
+                        "examples": "Don't lose your boarding pass. / This T-shirt feels a bit loose.",
+                        "cat": "ortografia",
+                        "id": 66
+            },
+            {
+                        "pair": "desert vs. dessert",
+                        "diff": "Desert (/ˈdezərt/) = deserto (um 's'). Dessert (/dɪˈzɜːrt/) = sobremesa (dois 's' — lembre: 'Sempre quero mais sobremesa').",
+                        "examples": "Camels cross the desert. / Chocolate cake is my favorite dessert.",
+                        "cat": "ortografia",
+                        "id": 67
+            },
+            {
+                        "pair": "quiet vs. quite",
+                        "diff": "Quiet (/ˈkwaɪət/) = silencioso, quieto. Quite (/kwaɪt/) = bastante, bem, completamente.",
+                        "examples": "The condo is very quiet at night. / That puzzle was quite challenging.",
+                        "cat": "ortografia",
+                        "id": 68
+            },
+            {
+                        "pair": "breath vs. breathe",
+                        "diff": "Breath (/breθ/, sem 'e') = respiração, fôlego (substantivo). Breathe (/briːð/, com 'e') = respirar (verbo).",
+                        "examples": "Take a deep breath. / Breathe slowly through your nose.",
+                        "cat": "ortografia",
+                        "id": 69
+            },
+            {
+                        "pair": "cloth vs. clothes",
+                        "diff": "Cloth (/klɒθ/) = pano, tecido. Clothes (/kloʊðz/) = roupas (sempre no plural; 'th' quase mudo na fala rápida).",
+                        "examples": "Wipe the desk with a clean cloth. / Pack warm clothes for the mountains.",
+                        "cat": "ortografia",
+                        "id": 70
+            },
+            {
+                        "pair": "live vs. leave",
+                        "diff": "Live (/lɪv/, 'i' curto) = morar, viver. Leave (/liːv/, 'i' longo) = sair, partir, deixar.",
+                        "examples": "We live near Taubaté. / What time does the train leave?",
+                        "cat": "ortografia",
+                        "id": 71
+            },
+            {
+                        "pair": "feel vs. fill",
+                        "diff": "Feel (/fiːl/, 'i' longo) = sentir. Fill (/fɪl/, 'i' curto) = encher, preencher.",
+                        "examples": "I feel much better today. / Please fill out this form.",
+                        "cat": "ortografia",
+                        "id": 72
+            },
+            {
+                        "pair": "affect vs. effect",
+                        "diff": "Affect = verbo ('afetar, influenciar'). Effect = substantivo ('efeito, resultado').",
+                        "examples": "Lack of sleep affects focus. / Daily reading has a huge effect on fluency.",
+                        "cat": "ortografia",
+                        "id": 73
+            },
+            {
+                        "pair": "advice vs. advise",
+                        "diff": "Advice (/ədˈvaɪs/, com 'c') = conselho (substantivo incontável). Advise (/ədˈvaɪz/, com 's') = aconselhar (verbo).",
+                        "examples": "Thanks for the great advice. / I advise you to review irregular verbs.",
+                        "cat": "ortografia",
+                        "id": 74
+            },
+            {
+                        "pair": "accept vs. except",
+                        "diff": "Accept = aceitar (verbo). Except = exceto, menos (preposição).",
+                        "examples": "She accepted the remote offer. / Everyone came except Mark.",
+                        "cat": "ortografia",
+                        "id": 75
+            },
+            {
+                        "pair": "adapt vs. adopt",
+                        "diff": "Adapt = adaptar(-se), ajustar. Adopt = adotar (criança, pet ou uma ideia/método).",
+                        "examples": "We quickly adapted to the new routine. / They adopted two orange kittens.",
+                        "cat": "ortografia",
+                        "id": 76
+            },
+            {
+                        "pair": "complement vs. compliment",
+                        "diff": "Complement (com 'e') = complementar, completar bem. Compliment (com 'i') = elogiar / elogio.",
+                        "examples": "Listening and reading complement each other. / Thanks for the kind compliment!",
+                        "cat": "ortografia",
+                        "id": 77
+            },
+            {
+                        "pair": "principal vs. principle",
+                        "diff": "Principal = diretor(a) de escola ou principal/mais importante. Principle = princípio, regra moral ou científica.",
+                        "examples": "The school principal welcomed parents. / Honesty is a core principle.",
+                        "cat": "ortografia",
+                        "id": 78
+            },
+            {
+                        "pair": "wander vs. wonder",
+                        "diff": "Wander (com 'a') = perambular, vagar sem rumo. Wonder (com 'o') = perguntar-se, imaginar, maravilha.",
+                        "examples": "We wandered around the historic center. / I wonder what time it is.",
+                        "cat": "ortografia",
+                        "id": 79
+            },
+            {
+                        "pair": "dairy vs. diary",
+                        "diff": "Dairy = laticínios (leite, queijo, manteiga). Diary = diário pessoal.",
+                        "examples": "Does this sauce contain dairy? / She writes in English in her diary.",
+                        "cat": "ortografia",
+                        "id": 80
+            }
+];
+
+        const categoryLabels = {
+            "verbos": "Verbos",
+            "substantivos": "Substantivos",
+            "adjetivos": "Adj. & Adv.",
+            "gramatica": "Gramática",
+            "ortografia": "Grafia & Som"
+        };
+
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catVerbos").textContent = list.filter(i => i.cat === "verbos").length;
+            document.getElementById("catSubstantivos").textContent = list.filter(i => i.cat === "substantivos").length;
+            document.getElementById("catAdjetivos").textContent = list.filter(i => i.cat === "adjetivos").length;
+            document.getElementById("catGramatica").textContent = list.filter(i => i.cat === "gramatica").length;
+            document.getElementById("catOrtografia").textContent = list.filter(i => i.cat === "ortografia").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${confusableWords.length} pares`;
+        }
+
+        function renderTable() {
+            let filtered = confusableWords.filter(item => {
+                const catMatch = activeCat === "all" || item.cat === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.pair} ${item.diff} ${item.examples}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Nenhum par encontrado para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const formattedExamples = item.examples.split(" / ").join("<br>");
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="col-id">${item.id}</td>
+                    <td><span class="pair-pill">${item.pair}</span></td>
+                    <td class="diff-cell">${item.diff}</td>
+                    <td class="example-cell">${formattedExamples}</td>
+                    <td><span class="cat-tag cat-${item.cat}">${categoryLabels[item.cat]}</span></td>
+                `;
+                fragment.appendChild(tr);
+            });
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
+            });
+        });
+
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            renderTable();
+        });
+    </script>
+</body>
+</html>

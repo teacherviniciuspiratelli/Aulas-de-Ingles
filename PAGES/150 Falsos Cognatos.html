@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>150 Falsos Cognatos · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 720px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa rápida */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-coral { background-color: var(--coral); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 440px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 780px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover {
+            background-color: #27272A;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 48px;
+        }
+
+        .word-en {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .trap-pill {
+            display: inline-block;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 7px;
+            padding: 2px 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: line-through;
+        }
+
+        .real-meaning {
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .correct-en {
+            display: inline-block;
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 7px;
+            padding: 2px 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .cat-dia-a-dia { background-color: var(--green-bg); }
+        .cat-trabalho { background-color: var(--blue-bg); }
+        .cat-viagem { background-color: var(--orange-bg); }
+        .cat-verbos { background-color: var(--purple-bg); }
+        .cat-adjetivos { background-color: var(--pink-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th {
+            color: #FFFCF7;
+        }
+
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip {
+            color: #5C5248;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .col-id {
+            color: #A1A1AA;
+        }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .trap-pill,
+        body.dark-mode .correct-en,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .trap-pill,
+        body.dark-mode .correct-en,
+        body.dark-mode .cat-tag {
+            box-shadow: none;
+        }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td {
+            border-top-color: #3F3F46;
+        }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o Portal
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência
+            </span>
+            <h1>150 Falsos Cognatos</h1>
+            <p class="subtitle">As palavras mais traiçoeiras entre inglês e português — o que parecem significar, o sentido real e como dizer o que você realmente queria.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                Como usar este guia
+            </h2>
+            <p><strong>Falsos cognatos</strong> (<em>False Friends</em>) são palavras que se escrevem ou soam parecidas com o português, mas significam outra coisa — como <span class="highlight">pretend</span> (fingir, e não <em>pretender</em>) ou <span class="highlight">push</span> (empurrar, e não <em>puxar</em>). Use a busca abaixo em inglês ou português e confira sempre a coluna <strong>Como dizer a armadilha</strong> para aprender o par completo.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">150</div>
+                <div class="stat-label">Exibidos</div>
+            </div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catDia">0</div>
+                <div class="stat-label">Dia a dia</div>
+            </div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catTrabalho">0</div>
+                <div class="stat-label">Trabalho</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catViagem">0</div>
+                <div class="stat-label">Viagem &amp; Comida</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catVerbos">0</div>
+                <div class="stat-label">Verbos</div>
+            </div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catAdjetivos">0</div>
+                <div class="stat-label">Adjetivos</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar em inglês ou português (ex.: pretend, puxar, pasta)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (150)</button>
+                <button class="filter-btn" data-cat="dia-a-dia">Dia a dia</button>
+                <button class="filter-btn" data-cat="trabalho">Trabalho</button>
+                <button class="filter-btn" data-cat="viagem">Viagem &amp; Comida</button>
+                <button class="filter-btn" data-cat="verbos">Verbos</button>
+                <button class="filter-btn" data-cat="adjetivos">Adjetivos</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="en">Inglês <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="trap">Parece ser... <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="real">Significado Real <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="correct_for_trap">Como dizer a armadilha <i class="fa-solid fa-sort"></i></th>
+                        <th>Exemplo</th>
+                        <th data-sort="cat">Categoria <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 150 de 150 falsos cognatos</span>
+        </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        const falseFriends = [
+            {
+                        "en": "actually",
+                        "trap": "atualmente",
+                        "real": "na verdade / de fato",
+                        "correct_for_trap": "currently / nowadays",
+                        "example": "I actually prefer coffee without sugar.",
+                        "cat": "dia-a-dia",
+                        "id": 1
+            },
+            {
+                        "en": "anthem",
+                        "trap": "antena",
+                        "real": "hino",
+                        "correct_for_trap": "antenna",
+                        "example": "Everyone stood up for the national anthem.",
+                        "cat": "dia-a-dia",
+                        "id": 2
+            },
+            {
+                        "en": "balcony",
+                        "trap": "balcão",
+                        "real": "sacada / varanda",
+                        "correct_for_trap": "counter",
+                        "example": "We had breakfast on the balcony.",
+                        "cat": "dia-a-dia",
+                        "id": 3
+            },
+            {
+                        "en": "baton",
+                        "trap": "batom",
+                        "real": "bastão / batuta",
+                        "correct_for_trap": "lipstick",
+                        "example": "The conductor raised his baton.",
+                        "cat": "dia-a-dia",
+                        "id": 4
+            },
+            {
+                        "en": "carton",
+                        "trap": "cartão",
+                        "real": "caixa de papelão (leite, suco)",
+                        "correct_for_trap": "card",
+                        "example": "Please buy a carton of milk.",
+                        "cat": "dia-a-dia",
+                        "id": 5
+            },
+            {
+                        "en": "collar",
+                        "trap": "colar (joia)",
+                        "real": "gola / coleira",
+                        "correct_for_trap": "necklace",
+                        "example": "He adjusted his shirt collar.",
+                        "cat": "dia-a-dia",
+                        "id": 6
+            },
+            {
+                        "en": "comic",
+                        "trap": "cômico (apenas)",
+                        "real": "história em quadrinhos / comediante",
+                        "correct_for_trap": "funny / comical",
+                        "example": "I read comic books in English.",
+                        "cat": "dia-a-dia",
+                        "id": 7
+            },
+            {
+                        "en": "costume",
+                        "trap": "costume / hábito",
+                        "real": "fantasia / figurino",
+                        "correct_for_trap": "habit / custom",
+                        "example": "She wore a great Halloween costume.",
+                        "cat": "dia-a-dia",
+                        "id": 8
+            },
+            {
+                        "en": "data",
+                        "trap": "data (calendário)",
+                        "real": "dados / informações",
+                        "correct_for_trap": "date",
+                        "example": "We need more data before deciding.",
+                        "cat": "dia-a-dia",
+                        "id": 9
+            },
+            {
+                        "en": "diary",
+                        "trap": "diária (hotel)",
+                        "real": "diário / agenda pessoal",
+                        "correct_for_trap": "daily rate",
+                        "example": "She writes in her diary every night.",
+                        "cat": "dia-a-dia",
+                        "id": 10
+            },
+            {
+                        "en": "editor",
+                        "trap": "editora (empresa)",
+                        "real": "editor / redator (pessoa)",
+                        "correct_for_trap": "publisher",
+                        "example": "The editor reviewed the final chapter.",
+                        "cat": "dia-a-dia",
+                        "id": 11
+            },
+            {
+                        "en": "estate",
+                        "trap": "estado (país)",
+                        "real": "propriedade / patrimônio / espólio",
+                        "correct_for_trap": "state",
+                        "example": "They bought a large country estate.",
+                        "cat": "dia-a-dia",
+                        "id": 12
+            },
+            {
+                        "en": "exit",
+                        "trap": "êxito",
+                        "real": "saída",
+                        "correct_for_trap": "success",
+                        "example": "The emergency exit is on your left.",
+                        "cat": "dia-a-dia",
+                        "id": 13
+            },
+            {
+                        "en": "fabric",
+                        "trap": "fábrica",
+                        "real": "tecido / pano",
+                        "correct_for_trap": "factory",
+                        "example": "This jacket is made of soft fabric.",
+                        "cat": "dia-a-dia",
+                        "id": 14
+            },
+            {
+                        "en": "grip",
+                        "trap": "gripe",
+                        "real": "firmeza / pegada / aderência",
+                        "correct_for_trap": "flu",
+                        "example": "Keep a firm grip on the railing.",
+                        "cat": "dia-a-dia",
+                        "id": 15
+            },
+            {
+                        "en": "journal",
+                        "trap": "jornal (notícias)",
+                        "real": "diário / revista acadêmica",
+                        "correct_for_trap": "newspaper",
+                        "example": "Her article was published in a medical journal.",
+                        "cat": "dia-a-dia",
+                        "id": 16
+            },
+            {
+                        "en": "lamp",
+                        "trap": "lâmpada (bulbo)",
+                        "real": "abajur / luminária",
+                        "correct_for_trap": "light bulb",
+                        "example": "Turn on the desk lamp, please.",
+                        "cat": "dia-a-dia",
+                        "id": 17
+            },
+            {
+                        "en": "lecture",
+                        "trap": "leitura",
+                        "real": "palestra / aula expositiva",
+                        "correct_for_trap": "reading",
+                        "example": "The professor gave a fascinating lecture.",
+                        "cat": "dia-a-dia",
+                        "id": 18
+            },
+            {
+                        "en": "legend",
+                        "trap": "legenda (filme)",
+                        "real": "lenda / legenda de mapa",
+                        "correct_for_trap": "subtitles / caption",
+                        "example": "He became a rock legend in the 70s.",
+                        "cat": "dia-a-dia",
+                        "id": 19
+            },
+            {
+                        "en": "library",
+                        "trap": "livraria",
+                        "real": "biblioteca",
+                        "correct_for_trap": "bookstore",
+                        "example": "I borrowed three books from the library.",
+                        "cat": "dia-a-dia",
+                        "id": 20
+            },
+            {
+                        "en": "magazine",
+                        "trap": "magazine (loja)",
+                        "real": "revista",
+                        "correct_for_trap": "department store",
+                        "example": "She was reading a science magazine.",
+                        "cat": "dia-a-dia",
+                        "id": 21
+            },
+            {
+                        "en": "mayor",
+                        "trap": "maior",
+                        "real": "prefeito(a)",
+                        "correct_for_trap": "bigger / larger",
+                        "example": "The mayor announced a new park.",
+                        "cat": "dia-a-dia",
+                        "id": 22
+            },
+            {
+                        "en": "medicine",
+                        "trap": "medicina (apenas)",
+                        "real": "remédio / medicamento",
+                        "correct_for_trap": "medicine (course)",
+                        "example": "Did you take your medicine today?",
+                        "cat": "dia-a-dia",
+                        "id": 23
+            },
+            {
+                        "en": "motel",
+                        "trap": "motel (no sentido BR)",
+                        "real": "hotel de beira de estrada",
+                        "correct_for_trap": "love hotel",
+                        "example": "We stayed at a quiet roadside motel.",
+                        "cat": "dia-a-dia",
+                        "id": 24
+            },
+            {
+                        "en": "novel",
+                        "trap": "novela (TV)",
+                        "real": "romance (livro de ficção)",
+                        "correct_for_trap": "soap opera",
+                        "example": "I'm reading a detective novel.",
+                        "cat": "dia-a-dia",
+                        "id": 25
+            },
+            {
+                        "en": "parents",
+                        "trap": "parentes",
+                        "real": "pais (pai e mãe)",
+                        "correct_for_trap": "relatives",
+                        "example": "My parents live in the countryside.",
+                        "cat": "dia-a-dia",
+                        "id": 26
+            },
+            {
+                        "en": "pavement",
+                        "trap": "pavimento (andar)",
+                        "real": "calçada (UK) / asfalto (US)",
+                        "correct_for_trap": "floor / story",
+                        "example": "Don't ride your bike on the pavement.",
+                        "cat": "dia-a-dia",
+                        "id": 27
+            },
+            {
+                        "en": "policy",
+                        "trap": "polícia",
+                        "real": "política / norma / apólice",
+                        "correct_for_trap": "police",
+                        "example": "What is the store's return policy?",
+                        "cat": "dia-a-dia",
+                        "id": 28
+            },
+            {
+                        "en": "porch",
+                        "trap": "porco / Porsche",
+                        "real": "varanda / alpendre",
+                        "correct_for_trap": "pig / pork",
+                        "example": "They sat on the front porch at sunset.",
+                        "cat": "dia-a-dia",
+                        "id": 29
+            },
+            {
+                        "en": "push",
+                        "trap": "puxar",
+                        "real": "empurrar",
+                        "correct_for_trap": "pull",
+                        "example": "Push the door to open it.",
+                        "cat": "dia-a-dia",
+                        "id": 30
+            },
+            {
+                        "en": "application",
+                        "trap": "aplicação financeira",
+                        "real": "candidatura / inscrição / aplicativo",
+                        "correct_for_trap": "investment",
+                        "example": "Submit your job application by Friday.",
+                        "cat": "trabalho",
+                        "id": 31
+            },
+            {
+                        "en": "appointment",
+                        "trap": "apontamento",
+                        "real": "hora marcada / consulta / reunião",
+                        "correct_for_trap": "note / remark",
+                        "example": "I have a dental appointment at 3 PM.",
+                        "cat": "trabalho",
+                        "id": 32
+            },
+            {
+                        "en": "argument",
+                        "trap": "argumento (apenas)",
+                        "real": "discussão / briga",
+                        "correct_for_trap": "point / reasoning",
+                        "example": "They had a heated argument in the meeting.",
+                        "cat": "trabalho",
+                        "id": 33
+            },
+            {
+                        "en": "audience",
+                        "trap": "audiência judicial",
+                        "real": "público / plateia",
+                        "correct_for_trap": "hearing",
+                        "example": "The audience applauded the speaker.",
+                        "cat": "trabalho",
+                        "id": 34
+            },
+            {
+                        "en": "cargo",
+                        "trap": "cargo (função)",
+                        "real": "carga (mercadoria)",
+                        "correct_for_trap": "position / role",
+                        "example": "The ship was carrying heavy cargo.",
+                        "cat": "trabalho",
+                        "id": 35
+            },
+            {
+                        "en": "college",
+                        "trap": "colégio (ensino médio)",
+                        "real": "faculdade / universidade",
+                        "correct_for_trap": "high school",
+                        "example": "She studied business in college.",
+                        "cat": "trabalho",
+                        "id": 36
+            },
+            {
+                        "en": "commodity",
+                        "trap": "comodidade",
+                        "real": "mercadoria / matéria-prima",
+                        "correct_for_trap": "convenience / comfort",
+                        "example": "Coffee is a major export commodity.",
+                        "cat": "trabalho",
+                        "id": 37
+            },
+            {
+                        "en": "competition",
+                        "trap": "competição (apenas)",
+                        "real": "concorrência (mercado)",
+                        "correct_for_trap": "contest / match",
+                        "example": "We need to stay ahead of the competition.",
+                        "cat": "trabalho",
+                        "id": 38
+            },
+            {
+                        "en": "compromise",
+                        "trap": "compromisso (agenda)",
+                        "real": "acordo / concessão mútua",
+                        "correct_for_trap": "commitment / appointment",
+                        "example": "Both sides reached a fair compromise.",
+                        "cat": "trabalho",
+                        "id": 39
+            },
+            {
+                        "en": "conference",
+                        "trap": "conferência (checagem)",
+                        "real": "congresso / videoconferência",
+                        "correct_for_trap": "check / verification",
+                        "example": "I'm attending an international conference.",
+                        "cat": "trabalho",
+                        "id": 40
+            },
+            {
+                        "en": "contest",
+                        "trap": "contexto",
+                        "real": "concurso / competição",
+                        "correct_for_trap": "context",
+                        "example": "She won the design contest.",
+                        "cat": "trabalho",
+                        "id": 41
+            },
+            {
+                        "en": "convenient",
+                        "trap": "conveniente (interesseiro)",
+                        "real": "prático / acessível",
+                        "correct_for_trap": "self-serving",
+                        "example": "Online classes are very convenient.",
+                        "cat": "trabalho",
+                        "id": 42
+            },
+            {
+                        "en": "curriculum",
+                        "trap": "currículo (CV)",
+                        "real": "grade curricular (escola/curso)",
+                        "correct_for_trap": "résumé / CV",
+                        "example": "The school updated its math curriculum.",
+                        "cat": "trabalho",
+                        "id": 43
+            },
+            {
+                        "en": "deception",
+                        "trap": "decepção",
+                        "real": "engano / fraude",
+                        "correct_for_trap": "disappointment",
+                        "example": "The scam relied on clever deception.",
+                        "cat": "trabalho",
+                        "id": 44
+            },
+            {
+                        "en": "diversion",
+                        "trap": "diversão",
+                        "real": "desvio / distração",
+                        "correct_for_trap": "fun / entertainment",
+                        "example": "There is a traffic diversion ahead.",
+                        "cat": "trabalho",
+                        "id": 45
+            },
+            {
+                        "en": "enroll",
+                        "trap": "enrolar",
+                        "real": "matricular-se / inscrever-se",
+                        "correct_for_trap": "stall / roll up",
+                        "example": "He decided to enroll in a data course.",
+                        "cat": "trabalho",
+                        "id": 46
+            },
+            {
+                        "en": "expert",
+                        "trap": "esperto",
+                        "real": "especialista / perito",
+                        "correct_for_trap": "smart / clever",
+                        "example": "She is an expert in cybersecurity.",
+                        "cat": "trabalho",
+                        "id": 47
+            },
+            {
+                        "en": "facility",
+                        "trap": "facilidade",
+                        "real": "instalação / unidade / recurso",
+                        "correct_for_trap": "ease",
+                        "example": "The company opened a new training facility.",
+                        "cat": "trabalho",
+                        "id": 48
+            },
+            {
+                        "en": "faculty",
+                        "trap": "faculdade (prédio/curso)",
+                        "real": "corpo docente / faculdade mental",
+                        "correct_for_trap": "college / university",
+                        "example": "The faculty voted on the new schedule.",
+                        "cat": "trabalho",
+                        "id": 49
+            },
+            {
+                        "en": "fee",
+                        "trap": "fé",
+                        "real": "taxa / honorário / mensalidade",
+                        "correct_for_trap": "faith",
+                        "example": "There is no registration fee.",
+                        "cat": "trabalho",
+                        "id": 50
+            },
+            {
+                        "en": "graduation",
+                        "trap": "graduação (curso)",
+                        "real": "formatura (cerimônia)",
+                        "correct_for_trap": "undergraduate degree",
+                        "example": "My whole family came to my graduation.",
+                        "cat": "trabalho",
+                        "id": 51
+            },
+            {
+                        "en": "income",
+                        "trap": "incômodo",
+                        "real": "renda / receita",
+                        "correct_for_trap": "nuisance / discomfort",
+                        "example": "Remote work increased his monthly income.",
+                        "cat": "trabalho",
+                        "id": 52
+            },
+            {
+                        "en": "inquiry",
+                        "trap": "inquérito policial",
+                        "real": "pergunta / consulta / solicitação",
+                        "correct_for_trap": "police investigation",
+                        "example": "Thank you for your inquiry about our plans.",
+                        "cat": "trabalho",
+                        "id": 53
+            },
+            {
+                        "en": "journalist",
+                        "trap": "jornaleiro",
+                        "real": "jornalista",
+                        "correct_for_trap": "newsagent",
+                        "example": "The journalist interviewed the CEO.",
+                        "cat": "trabalho",
+                        "id": 54
+            },
+            {
+                        "en": "notice",
+                        "trap": "notícia",
+                        "real": "aviso / comunicado / notar",
+                        "correct_for_trap": "news",
+                        "example": "Please give two weeks' notice.",
+                        "cat": "trabalho",
+                        "id": 55
+            },
+            {
+                        "en": "office",
+                        "trap": "ofício / oficina",
+                        "real": "escritório / cargo público",
+                        "correct_for_trap": "craft / workshop",
+                        "example": "I work from my home office.",
+                        "cat": "trabalho",
+                        "id": 56
+            },
+            {
+                        "en": "record",
+                        "trap": "recordar",
+                        "real": "registro / gravar / recorde",
+                        "correct_for_trap": "remember / recall",
+                        "example": "Keep a record of all expenses.",
+                        "cat": "trabalho",
+                        "id": 57
+            },
+            {
+                        "en": "requirement",
+                        "trap": "requerimento (papel)",
+                        "real": "requisito / exigência",
+                        "correct_for_trap": "petition / formal request",
+                        "example": "Fluent English is a job requirement.",
+                        "cat": "trabalho",
+                        "id": 58
+            },
+            {
+                        "en": "resume",
+                        "trap": "resumir",
+                        "real": "retomar / continuar (verbo)",
+                        "correct_for_trap": "summarize",
+                        "example": "Let's resume the meeting after lunch.",
+                        "cat": "trabalho",
+                        "id": 59
+            },
+            {
+                        "en": "tax",
+                        "trap": "táxi",
+                        "real": "imposto / tributo",
+                        "correct_for_trap": "taxi / cab",
+                        "example": "Sales tax is not included in the price.",
+                        "cat": "trabalho",
+                        "id": 60
+            },
+            {
+                        "en": "beef",
+                        "trap": "bife",
+                        "real": "carne bovina (em geral)",
+                        "correct_for_trap": "steak",
+                        "example": "Do you prefer chicken or beef?",
+                        "cat": "viagem",
+                        "id": 61
+            },
+            {
+                        "en": "cafeteria",
+                        "trap": "cafeteria (de café)",
+                        "real": "refeitório (escola/empresa)",
+                        "correct_for_trap": "coffee shop / café",
+                        "example": "Students eat lunch in the cafeteria.",
+                        "cat": "viagem",
+                        "id": 62
+            },
+            {
+                        "en": "cigar",
+                        "trap": "cigarro",
+                        "real": "charuto",
+                        "correct_for_trap": "cigarette",
+                        "example": "He smoked a Cuban cigar.",
+                        "cat": "viagem",
+                        "id": 63
+            },
+            {
+                        "en": "compass",
+                        "trap": "compasso (desenho)",
+                        "real": "bússola",
+                        "correct_for_trap": "drawing compass",
+                        "example": "Always carry a compass when hiking.",
+                        "cat": "viagem",
+                        "id": 64
+            },
+            {
+                        "en": "dessert",
+                        "trap": "deserto",
+                        "real": "sobremesa",
+                        "correct_for_trap": "desert",
+                        "example": "Would you like chocolate cake for dessert?",
+                        "cat": "viagem",
+                        "id": 65
+            },
+            {
+                        "en": "entrée",
+                        "trap": "entrada (aperitivo)",
+                        "real": "prato principal (nos EUA)",
+                        "correct_for_trap": "appetizer / starter",
+                        "example": "For my entrée, I'll have the grilled salmon.",
+                        "cat": "viagem",
+                        "id": 66
+            },
+            {
+                        "en": "grape",
+                        "trap": "grampo",
+                        "real": "uva",
+                        "correct_for_trap": "staple / hairpin",
+                        "example": "These green grapes are very sweet.",
+                        "cat": "viagem",
+                        "id": 67
+            },
+            {
+                        "en": "hazard",
+                        "trap": "azar",
+                        "real": "perigo / risco",
+                        "correct_for_trap": "bad luck",
+                        "example": "Wet floors are a safety hazard.",
+                        "cat": "viagem",
+                        "id": 68
+            },
+            {
+                        "en": "jam",
+                        "trap": "presunto (ham)",
+                        "real": "geleia / congestionamento",
+                        "correct_for_trap": "ham",
+                        "example": "We got stuck in a huge traffic jam.",
+                        "cat": "viagem",
+                        "id": 69
+            },
+            {
+                        "en": "jar",
+                        "trap": "jarra (de suco)",
+                        "real": "pote de vidro (conserva)",
+                        "correct_for_trap": "pitcher / jug",
+                        "example": "Can you open this jar of pickles?",
+                        "cat": "viagem",
+                        "id": 70
+            },
+            {
+                        "en": "lunch",
+                        "trap": "lanche",
+                        "real": "almoço",
+                        "correct_for_trap": "snack",
+                        "example": "What are we having for lunch?",
+                        "cat": "viagem",
+                        "id": 71
+            },
+            {
+                        "en": "menu",
+                        "trap": "minuto",
+                        "real": "cardápio",
+                        "correct_for_trap": "minute",
+                        "example": "Could we see the menu, please?",
+                        "cat": "viagem",
+                        "id": 72
+            },
+            {
+                        "en": "pasta",
+                        "trap": "pasta (de arquivo/dente)",
+                        "real": "massa / macarrão",
+                        "correct_for_trap": "folder / toothpaste",
+                        "example": "Italian pasta is my comfort food.",
+                        "cat": "viagem",
+                        "id": 73
+            },
+            {
+                        "en": "pepperoni",
+                        "trap": "peperone (pimentão)",
+                        "real": "salame picante",
+                        "correct_for_trap": "bell pepper",
+                        "example": "We ordered a large pepperoni pizza.",
+                        "cat": "viagem",
+                        "id": 74
+            },
+            {
+                        "en": "pie",
+                        "trap": "pia",
+                        "real": "torta",
+                        "correct_for_trap": "sink",
+                        "example": "Apple pie smells amazing.",
+                        "cat": "viagem",
+                        "id": 75
+            },
+            {
+                        "en": "preservative",
+                        "trap": "preservativo",
+                        "real": "conservante (alimento)",
+                        "correct_for_trap": "condom",
+                        "example": "This juice contains no preservatives.",
+                        "cat": "viagem",
+                        "id": 76
+            },
+            {
+                        "en": "prune",
+                        "trap": "prumo",
+                        "real": "ameixa seca",
+                        "correct_for_trap": "plumb line",
+                        "example": "She added prunes to the oatmeal.",
+                        "cat": "viagem",
+                        "id": 77
+            },
+            {
+                        "en": "receipt",
+                        "trap": "receita (culinária/médica)",
+                        "real": "recibo / nota fiscal",
+                        "correct_for_trap": "recipe / prescription",
+                        "example": "Keep your receipt in case you need a refund.",
+                        "cat": "viagem",
+                        "id": 78
+            },
+            {
+                        "en": "resort",
+                        "trap": "ressorte / sorte",
+                        "real": "hotel-fazenda / estância / recurso",
+                        "correct_for_trap": "luck",
+                        "example": "They spent a week at a mountain resort.",
+                        "cat": "viagem",
+                        "id": 79
+            },
+            {
+                        "en": "sausage",
+                        "trap": "salsicha (hot dog)",
+                        "real": "linguiça / salsicha",
+                        "correct_for_trap": "hot dog / frankfurter",
+                        "example": "We grilled sausages for the barbecue.",
+                        "cat": "viagem",
+                        "id": 80
+            },
+            {
+                        "en": "soup",
+                        "trap": "sabão",
+                        "real": "sopa",
+                        "correct_for_trap": "soap",
+                        "example": "Hot chicken soup helps when you have a cold.",
+                        "cat": "viagem",
+                        "id": 81
+            },
+            {
+                        "en": "stranger",
+                        "trap": "estrangeiro",
+                        "real": "desconhecido / estranho",
+                        "correct_for_trap": "foreigner",
+                        "example": "A kind stranger helped us find the station.",
+                        "cat": "viagem",
+                        "id": 82
+            },
+            {
+                        "en": "tip",
+                        "trap": "tipo",
+                        "real": "gorjeta / dica / ponta",
+                        "correct_for_trap": "type / kind",
+                        "example": "Remember to leave a tip for the waiter.",
+                        "cat": "viagem",
+                        "id": 83
+            },
+            {
+                        "en": "tomato sauce",
+                        "trap": "extrato de tomate",
+                        "real": "molho de tomate",
+                        "correct_for_trap": "tomato paste",
+                        "example": "She makes homemade tomato sauce.",
+                        "cat": "viagem",
+                        "id": 84
+            },
+            {
+                        "en": "vegetables",
+                        "trap": "vegetais (plantas)",
+                        "real": "legumes e verduras",
+                        "correct_for_trap": "plants",
+                        "example": "Try to eat fresh vegetables every day.",
+                        "cat": "viagem",
+                        "id": 85
+            },
+            {
+                        "en": "abuse",
+                        "trap": "abusar (apenas sexual)",
+                        "real": "maltratar / usar de forma indevida",
+                        "correct_for_trap": "take advantage of",
+                        "example": "Don't abuse your authority.",
+                        "cat": "verbos",
+                        "id": 86
+            },
+            {
+                        "en": "advise",
+                        "trap": "avisar",
+                        "real": "aconselhar",
+                        "correct_for_trap": "warn / let know",
+                        "example": "I advise you to back up your files.",
+                        "cat": "verbos",
+                        "id": 87
+            },
+            {
+                        "en": "amuse",
+                        "trap": "abusar",
+                        "real": "divertir / entreter",
+                        "correct_for_trap": "abuse",
+                        "example": "His jokes always amuse the class.",
+                        "cat": "verbos",
+                        "id": 88
+            },
+            {
+                        "en": "anticipate",
+                        "trap": "antecipar (adiantar data)",
+                        "real": "prever / esperar com expectativa",
+                        "correct_for_trap": "bring forward",
+                        "example": "We didn't anticipate such heavy rain.",
+                        "cat": "verbos",
+                        "id": 89
+            },
+            {
+                        "en": "apologize",
+                        "trap": "fazer apologia",
+                        "real": "pedir desculpas",
+                        "correct_for_trap": "advocate / defend",
+                        "example": "I apologize for the late reply.",
+                        "cat": "verbos",
+                        "id": 90
+            },
+            {
+                        "en": "appoint",
+                        "trap": "apontar (com o dedo)",
+                        "real": "nomear / designar",
+                        "correct_for_trap": "point at",
+                        "example": "They appointed her as project director.",
+                        "cat": "verbos",
+                        "id": 91
+            },
+            {
+                        "en": "assist",
+                        "trap": "assistir (TV/filme)",
+                        "real": "ajudar / auxiliar",
+                        "correct_for_trap": "watch",
+                        "example": "How may I assist you today?",
+                        "cat": "verbos",
+                        "id": 92
+            },
+            {
+                        "en": "assume",
+                        "trap": "assumir (cargo/culpa)",
+                        "real": "presumir / supor",
+                        "correct_for_trap": "take on / admit",
+                        "example": "Don't assume he knows the rules.",
+                        "cat": "verbos",
+                        "id": 93
+            },
+            {
+                        "en": "attend",
+                        "trap": "atender (telefone/cliente)",
+                        "real": "participar / frequentar",
+                        "correct_for_trap": "answer / serve",
+                        "example": "Over 50 students attended the workshop.",
+                        "cat": "verbos",
+                        "id": 94
+            },
+            {
+                        "en": "avert",
+                        "trap": "advertir",
+                        "real": "evitar / desviar",
+                        "correct_for_trap": "warn",
+                        "example": "Quick action helped avert a crisis.",
+                        "cat": "verbos",
+                        "id": 95
+            },
+            {
+                        "en": "bother",
+                        "trap": "botar",
+                        "real": "incomodar / dar-se ao trabalho",
+                        "correct_for_trap": "put",
+                        "example": "Sorry to bother you during lunch.",
+                        "cat": "verbos",
+                        "id": 96
+            },
+            {
+                        "en": "cite",
+                        "trap": "sentar",
+                        "real": "citar (fonte/exemplo)",
+                        "correct_for_trap": "sit",
+                        "example": "Remember to cite your sources.",
+                        "cat": "verbos",
+                        "id": 97
+            },
+            {
+                        "en": "comprehend",
+                        "trap": "comprar",
+                        "real": "compreender / entender",
+                        "correct_for_trap": "buy",
+                        "example": "It was hard to comprehend the full impact.",
+                        "cat": "verbos",
+                        "id": 98
+            },
+            {
+                        "en": "concur",
+                        "trap": "concorrer",
+                        "real": "concordar",
+                        "correct_for_trap": "compete",
+                        "example": "I fully concur with your assessment.",
+                        "cat": "verbos",
+                        "id": 99
+            },
+            {
+                        "en": "convict",
+                        "trap": "convencer",
+                        "real": "condenar (judicialmente)",
+                        "correct_for_trap": "convince",
+                        "example": "The jury voted to convict the suspect.",
+                        "cat": "verbos",
+                        "id": 100
+            },
+            {
+                        "en": "deceive",
+                        "trap": "decepcionar",
+                        "real": "enganar / iludir",
+                        "correct_for_trap": "disappoint",
+                        "example": "Appearances can sometimes deceive.",
+                        "cat": "verbos",
+                        "id": 101
+            },
+            {
+                        "en": "demand",
+                        "trap": "demorar",
+                        "real": "exigir / demandar",
+                        "correct_for_trap": "take long",
+                        "example": "Customers demand fast support.",
+                        "cat": "verbos",
+                        "id": 102
+            },
+            {
+                        "en": "devolve",
+                        "trap": "devolver",
+                        "real": "transferir poder / degenerar",
+                        "correct_for_trap": "return / give back",
+                        "example": "The debate quickly devolved into shouting.",
+                        "cat": "verbos",
+                        "id": 103
+            },
+            {
+                        "en": "disgust",
+                        "trap": "desgosto (tristeza)",
+                        "real": "enojar / causar repulsa",
+                        "correct_for_trap": "heartbreak / sorrow",
+                        "example": "The smell of spoiled milk disgusted him.",
+                        "cat": "verbos",
+                        "id": 104
+            },
+            {
+                        "en": "educate",
+                        "trap": "educar (boas maneiras)",
+                        "real": "instruir / escolarizar",
+                        "correct_for_trap": "raise / bring up",
+                        "example": "The campaign aims to educate drivers.",
+                        "cat": "verbos",
+                        "id": 105
+            },
+            {
+                        "en": "embarrass",
+                        "trap": "embaraçar (cabelo)",
+                        "real": "constranger / envergonhar",
+                        "correct_for_trap": "tangle",
+                        "example": "I didn't mean to embarrass you.",
+                        "cat": "verbos",
+                        "id": 106
+            },
+            {
+                        "en": "evolve",
+                        "trap": "envolver",
+                        "real": "evoluir",
+                        "correct_for_trap": "involve / wrap",
+                        "example": "Languages evolve constantly over time.",
+                        "cat": "verbos",
+                        "id": 107
+            },
+            {
+                        "en": "excite",
+                        "trap": "excitar (apenas sexual)",
+                        "real": "empolgar / animar",
+                        "correct_for_trap": "turn on",
+                        "example": "The news excited the whole team.",
+                        "cat": "verbos",
+                        "id": 108
+            },
+            {
+                        "en": "exit (verb)",
+                        "trap": "hesitar",
+                        "real": "sair",
+                        "correct_for_trap": "hesitate",
+                        "example": "Please exit through the rear doors.",
+                        "cat": "verbos",
+                        "id": 109
+            },
+            {
+                        "en": "extend",
+                        "trap": "entender",
+                        "real": "estender / prorrogar",
+                        "correct_for_trap": "understand",
+                        "example": "They agreed to extend the deadline.",
+                        "cat": "verbos",
+                        "id": 110
+            },
+            {
+                        "en": "intend",
+                        "trap": "entender",
+                        "real": "pretender / ter intenção",
+                        "correct_for_trap": "understand",
+                        "example": "I intend to finish this book tonight.",
+                        "cat": "verbos",
+                        "id": 111
+            },
+            {
+                        "en": "introduce",
+                        "trap": "introduzir (apenas inserir)",
+                        "real": "apresentar (alguém)",
+                        "correct_for_trap": "insert",
+                        "example": "Let me introduce you to my cousin.",
+                        "cat": "verbos",
+                        "id": 112
+            },
+            {
+                        "en": "journal (verb)",
+                        "trap": "trabalhar em jornal",
+                        "real": "escrever num diário",
+                        "correct_for_trap": "work as a journalist",
+                        "example": "She journals for ten minutes every morning.",
+                        "cat": "verbos",
+                        "id": 113
+            },
+            {
+                        "en": "pass",
+                        "trap": "passear",
+                        "real": "passar / aprovar / entregar",
+                        "correct_for_trap": "stroll / go for a walk",
+                        "example": "Could you pass me the salt?",
+                        "cat": "verbos",
+                        "id": 114
+            },
+            {
+                        "en": "pretend",
+                        "trap": "pretender",
+                        "real": "fingir",
+                        "correct_for_trap": "intend / plan",
+                        "example": "Don't pretend you didn't hear me!",
+                        "cat": "verbos",
+                        "id": 115
+            },
+            {
+                        "en": "prevent",
+                        "trap": "prevenir (avisar)",
+                        "real": "impedir / evitar",
+                        "correct_for_trap": "warn",
+                        "example": "Seatbelts help prevent serious injuries.",
+                        "cat": "verbos",
+                        "id": 116
+            },
+            {
+                        "en": "realize",
+                        "trap": "realizar (sonho/tarefa)",
+                        "real": "perceber / dar-se conta",
+                        "correct_for_trap": "accomplish / achieve",
+                        "example": "I just realized I left my keys inside.",
+                        "cat": "verbos",
+                        "id": 117
+            },
+            {
+                        "en": "reclaim",
+                        "trap": "reclamar",
+                        "real": "recuperar / reivindicar",
+                        "correct_for_trap": "complain",
+                        "example": "She went to reclaim her lost luggage.",
+                        "cat": "verbos",
+                        "id": 118
+            },
+            {
+                        "en": "retire",
+                        "trap": "retirar",
+                        "real": "aposentar-se",
+                        "correct_for_trap": "remove / withdraw",
+                        "example": "My uncle plans to retire next year.",
+                        "cat": "verbos",
+                        "id": 119
+            },
+            {
+                        "en": "support",
+                        "trap": "suportar (aguentar)",
+                        "real": "apoiar / sustentar",
+                        "correct_for_trap": "stand / tolerate",
+                        "example": "Thank you for always supporting my work.",
+                        "cat": "verbos",
+                        "id": 120
+            },
+            {
+                        "en": "actual",
+                        "trap": "atual",
+                        "real": "real / efetivo / verdadeiro",
+                        "correct_for_trap": "current",
+                        "example": "The actual cost was lower than expected.",
+                        "cat": "adjetivos",
+                        "id": 121
+            },
+            {
+                        "en": "adept",
+                        "trap": "adepto (torcedor)",
+                        "real": "habilidoso / experiente",
+                        "correct_for_trap": "supporter / fan",
+                        "example": "She is adept at solving complex puzzles.",
+                        "cat": "adjetivos",
+                        "id": 122
+            },
+            {
+                        "en": "amiable",
+                        "trap": "amável (carinhoso)",
+                        "real": "cordial / simpático",
+                        "correct_for_trap": "loving / affectionate",
+                        "example": "Our new neighbor is very amiable.",
+                        "cat": "adjetivos",
+                        "id": 123
+            },
+            {
+                        "en": "amusing",
+                        "trap": "abusivo",
+                        "real": "divertido / engraçado",
+                        "correct_for_trap": "abusive",
+                        "example": "He told an amusing story about his cat.",
+                        "cat": "adjetivos",
+                        "id": 124
+            },
+            {
+                        "en": "anxious",
+                        "trap": "ansioso (apenas animado)",
+                        "real": "preocupado / nervoso",
+                        "correct_for_trap": "excited / eager",
+                        "example": "She felt anxious before the job interview.",
+                        "cat": "adjetivos",
+                        "id": 125
+            },
+            {
+                        "en": "brave",
+                        "trap": "bravo (com raiva)",
+                        "real": "corajoso / valente",
+                        "correct_for_trap": "angry / mad",
+                        "example": "Firefighters are incredibly brave.",
+                        "cat": "adjetivos",
+                        "id": 126
+            },
+            {
+                        "en": "candid",
+                        "trap": "cândido (ingênuo)",
+                        "real": "franco / sincero / espontâneo",
+                        "correct_for_trap": "naive / innocent",
+                        "example": "Thank you for your candid feedback.",
+                        "cat": "adjetivos",
+                        "id": 127
+            },
+            {
+                        "en": "comprehensive",
+                        "trap": "compreensivo",
+                        "real": "abrangente / completo",
+                        "correct_for_trap": "understanding",
+                        "example": "This is a comprehensive grammar guide.",
+                        "cat": "adjetivos",
+                        "id": 128
+            },
+            {
+                        "en": "confident",
+                        "trap": "confidente (pessoa)",
+                        "real": "confiante / seguro de si",
+                        "correct_for_trap": "confidant",
+                        "example": "Practice makes you feel more confident.",
+                        "cat": "adjetivos",
+                        "id": 129
+            },
+            {
+                        "en": "content",
+                        "trap": "contente (apenas feliz)",
+                        "real": "satisfeito / conteúdo (subst.)",
+                        "correct_for_trap": "glad / happy",
+                        "example": "He is content with a simple life.",
+                        "cat": "adjetivos",
+                        "id": 130
+            },
+            {
+                        "en": "corpse",
+                        "trap": "corpo (vivo)",
+                        "real": "cadáver",
+                        "correct_for_trap": "body",
+                        "example": "The detective examined the corpse.",
+                        "cat": "adjetivos",
+                        "id": 131
+            },
+            {
+                        "en": "decent",
+                        "trap": "descente",
+                        "real": "razoável / bom / decente",
+                        "correct_for_trap": "descending",
+                        "example": "We found a decent hotel near the center.",
+                        "cat": "adjetivos",
+                        "id": 132
+            },
+            {
+                        "en": "educated",
+                        "trap": "educado (gentil)",
+                        "real": "instruído / culto",
+                        "correct_for_trap": "polite",
+                        "example": "She is a highly educated scientist.",
+                        "cat": "adjetivos",
+                        "id": 133
+            },
+            {
+                        "en": "eventually",
+                        "trap": "eventualmente (às vezes)",
+                        "real": "finalmente / com o tempo",
+                        "correct_for_trap": "occasionally",
+                        "example": "With daily practice, you'll eventually get fluent.",
+                        "cat": "adjetivos",
+                        "id": 134
+            },
+            {
+                        "en": "exquisite",
+                        "trap": "esquisito",
+                        "real": "requintado / belíssimo",
+                        "correct_for_trap": "weird / strange",
+                        "example": "The chef prepared an exquisite meal.",
+                        "cat": "adjetivos",
+                        "id": 135
+            },
+            {
+                        "en": "familiar",
+                        "trap": "familiar (da família)",
+                        "real": "conhecido / familiarizado",
+                        "correct_for_trap": "family / relative",
+                        "example": "That melody sounds very familiar.",
+                        "cat": "adjetivos",
+                        "id": 136
+            },
+            {
+                        "en": "genial",
+                        "trap": "genial (brilhante)",
+                        "real": "afável / cordial / simpático",
+                        "correct_for_trap": "brilliant / genius",
+                        "example": "The host was warm and genial.",
+                        "cat": "adjetivos",
+                        "id": 137
+            },
+            {
+                        "en": "idiom",
+                        "trap": "idioma (língua)",
+                        "real": "expressão idiomática",
+                        "correct_for_trap": "language",
+                        "example": "'Break a leg' is a common English idiom.",
+                        "cat": "adjetivos",
+                        "id": 138
+            },
+            {
+                        "en": "ingenious",
+                        "trap": "ingênuo",
+                        "real": "engenhoso / criativo",
+                        "correct_for_trap": "naive",
+                        "example": "What an ingenious way to save space!",
+                        "cat": "adjetivos",
+                        "id": 139
+            },
+            {
+                        "en": "intoxicated",
+                        "trap": "intoxicado (comida)",
+                        "real": "embriagado / bêbado",
+                        "correct_for_trap": "food-poisoned",
+                        "example": "Never drive if you are intoxicated.",
+                        "cat": "adjetivos",
+                        "id": 140
+            },
+            {
+                        "en": "large",
+                        "trap": "largo",
+                        "real": "grande",
+                        "correct_for_trap": "wide",
+                        "example": "They moved to a large house with a yard.",
+                        "cat": "adjetivos",
+                        "id": 141
+            },
+            {
+                        "en": "notorious",
+                        "trap": "notório (famoso positivo)",
+                        "real": "famoso por algo ruim / infame",
+                        "correct_for_trap": "well-known / renowned",
+                        "example": "That intersection is notorious for traffic jams.",
+                        "cat": "adjetivos",
+                        "id": 142
+            },
+            {
+                        "en": "ordinary",
+                        "trap": "ordinário (vulgar)",
+                        "real": "comum / normal / cotidiano",
+                        "correct_for_trap": "vulgar / cheap",
+                        "example": "It was just an ordinary Tuesday morning.",
+                        "cat": "adjetivos",
+                        "id": 143
+            },
+            {
+                        "en": "particular",
+                        "trap": "particular (privado)",
+                        "real": "específico / exigente",
+                        "correct_for_trap": "private",
+                        "example": "Is there any particular song you like?",
+                        "cat": "adjetivos",
+                        "id": 144
+            },
+            {
+                        "en": "physician",
+                        "trap": "físico (cientista)",
+                        "real": "médico clínico",
+                        "correct_for_trap": "physicist",
+                        "example": "Consult your physician before changing doses.",
+                        "cat": "adjetivos",
+                        "id": 145
+            },
+            {
+                        "en": "prejudice",
+                        "trap": "prejuízo (financeiro)",
+                        "real": "preconceito",
+                        "correct_for_trap": "financial loss / damage",
+                        "example": "Education helps break down prejudice.",
+                        "cat": "adjetivos",
+                        "id": 146
+            },
+            {
+                        "en": "private",
+                        "trap": "privada (vaso)",
+                        "real": "particular / privado",
+                        "correct_for_trap": "toilet",
+                        "example": "He teaches private English lessons online.",
+                        "cat": "adjetivos",
+                        "id": 147
+            },
+            {
+                        "en": "sensible",
+                        "trap": "sensível",
+                        "real": "sensato / prudente",
+                        "correct_for_trap": "sensitive",
+                        "example": "Wearing comfortable shoes was a sensible choice.",
+                        "cat": "adjetivos",
+                        "id": 148
+            },
+            {
+                        "en": "sympathetic",
+                        "trap": "simpático",
+                        "real": "solidário / compreensivo",
+                        "correct_for_trap": "nice / friendly",
+                        "example": "She was very sympathetic when I lost my job.",
+                        "cat": "adjetivos",
+                        "id": 149
+            },
+            {
+                        "en": "ultimately",
+                        "trap": "ultimamente",
+                        "real": "em última análise / no fim das contas",
+                        "correct_for_trap": "lately / recently",
+                        "example": "Ultimately, consistency beats perfection.",
+                        "cat": "adjetivos",
+                        "id": 150
+            }
+];
+
+        const categoryLabels = {
+            "dia-a-dia": "Dia a dia",
+            "trabalho": "Trabalho",
+            "viagem": "Viagem & Comida",
+            "verbos": "Verbos",
+            "adjetivos": "Adjetivos"
+        };
+
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catDia").textContent = list.filter(i => i.cat === "dia-a-dia").length;
+            document.getElementById("catTrabalho").textContent = list.filter(i => i.cat === "trabalho").length;
+            document.getElementById("catViagem").textContent = list.filter(i => i.cat === "viagem").length;
+            document.getElementById("catVerbos").textContent = list.filter(i => i.cat === "verbos").length;
+            document.getElementById("catAdjetivos").textContent = list.filter(i => i.cat === "adjetivos").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${falseFriends.length} falsos cognatos`;
+        }
+
+        function renderTable() {
+            let filtered = falseFriends.filter(item => {
+                const catMatch = activeCat === "all" || item.cat === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.en} ${item.trap} ${item.real} ${item.correct_for_trap} ${item.example}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="empty-row">Nenhum falso cognato encontrado para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="col-id">${item.id}</td>
+                    <td class="word-en">${item.en}</td>
+                    <td><span class="trap-pill">${item.trap}</span></td>
+                    <td class="real-meaning">${item.real}</td>
+                    <td><span class="correct-en">${item.correct_for_trap}</span></td>
+                    <td class="example-cell">${item.example}</td>
+                    <td><span class="cat-tag cat-${item.cat}">${categoryLabels[item.cat]}</span></td>
+                `;
+                fragment.appendChild(tr);
+            });
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
+            });
+        });
+
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            renderTable();
+        });
+    </script>
+</body>
+</html>
