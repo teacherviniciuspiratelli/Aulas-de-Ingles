@@ -104,6 +104,7 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
+            text-decoration: none;
             transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
@@ -115,14 +116,12 @@
         .btn-top.prof-active {
             background-color: var(--purple-bg);
         }
-        a.btn-top {
-            text-decoration: none;
-        }
 
         .btn-top.btn-coral {
             background-color: var(--coral);
             color: #FFFFFF;
         }
+
         .student-header-row {
             display: flex;
             flex-wrap: wrap;
@@ -229,6 +228,26 @@
             font-family: 'Fredoka', sans-serif;
             font-size: 20px;
             font-weight: 700;
+        }
+
+        /* Alerta de reposição pendente */
+        .reschedule-alert {
+            background-color: var(--orange-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 20px;
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .reschedule-alert.show {
+            display: flex;
         }
 
         /* Container principal */
@@ -428,6 +447,107 @@
             margin-top: 3px;
         }
 
+        /* Agrupamento por mês (Acordeão) */
+        .month-group {
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            background-color: var(--bg);
+            overflow: hidden;
+        }
+
+        .month-group.is-closed {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .month-header {
+            width: 100%;
+            background-color: var(--surface);
+            border: none;
+            padding: 13px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--ink);
+            text-align: left;
+            transition: background-color 0.15s ease;
+        }
+
+        .month-group:not(.collapsed) .month-header {
+            border-bottom: 2px solid var(--ink);
+        }
+
+        .month-header:hover {
+            background-color: var(--bg);
+        }
+
+        .month-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .month-chevron {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            background-color: var(--yellow);
+            color: #121212;
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+            transition: transform 0.18s ease;
+        }
+
+        .month-group.collapsed .month-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .month-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .month-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .month-pill {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .month-pill.pct-high { background-color: var(--green-bg); }
+        .month-pill.pct-mid { background-color: var(--yellow); color: #121212; }
+        .month-pill.pct-low { background-color: var(--pink-bg); }
+        .month-pill.pill-open { background-color: var(--blue-bg); }
+        .month-pill.pill-reschedule { background-color: var(--orange-bg); }
+        .month-pill.pill-missed { background-color: var(--pink-bg); }
+
+        .month-body {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .month-group.collapsed .month-body {
+            display: none;
+        }
+
         /* Listas de Aulas e Estudo */
         .items-list {
             display: flex;
@@ -441,7 +561,7 @@
             gap: 10px;
             align-items: center;
             padding: 12px 14px;
-            background-color: var(--bg);
+            background-color: var(--surface);
             border: 2px solid var(--ink);
             border-radius: 12px;
             transition: background-color 0.15s ease;
@@ -449,6 +569,7 @@
 
         .row-item.study-row {
             grid-template-columns: 155px 105px 1fr 220px auto;
+            background-color: var(--bg);
         }
 
         .row-item.study-row.student-view {
@@ -459,14 +580,31 @@
             grid-template-columns: 115px 1fr auto;
         }
 
+        .row-item.status-done,
         .row-item.done {
             background-color: var(--green-bg);
         }
 
+        .row-item.status-missed {
+            background-color: var(--pink-bg);
+        }
+
+        .row-item.status-reschedule {
+            background-color: var(--orange-bg);
+        }
+
+        .row-item.status-done .row-text-display,
+        .row-item.status-done .row-text-input,
         .row-item.done .row-text-display,
         .row-item.done .row-text-input {
             text-decoration: line-through;
             opacity: 0.78;
+        }
+
+        .row-item.status-missed .row-text-display,
+        .row-item.status-missed .row-text-input {
+            text-decoration: line-through;
+            opacity: 0.72;
         }
 
         .row-input {
@@ -571,6 +709,42 @@
             gap: 8px;
         }
 
+        /* Select de Status no Modo Professor */
+        .status-select {
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 8px 10px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .status-select.st-done {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .status-select.st-missed {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .status-select.st-reschedule {
+            background-color: var(--orange-strong);
+            color: #FFFFFF;
+        }
+
+        .status-select option {
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+        }
+
         .btn-status {
             display: inline-flex;
             align-items: center;
@@ -586,6 +760,7 @@
             color: var(--ink);
             cursor: pointer;
             white-space: nowrap;
+            text-decoration: none;
             transition: transform 0.1s ease, background-color 0.15s ease;
         }
 
@@ -600,6 +775,16 @@
 
         .btn-status.is-done {
             background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .btn-status.is-missed {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .btn-status.is-reschedule {
+            background-color: var(--orange-strong);
             color: #FFFFFF;
         }
 
@@ -715,10 +900,13 @@
         body.dark-mode .sync-badge,
         body.dark-mode .setup-banner,
         body.dark-mode .next-class-banner,
+        body.dark-mode .reschedule-alert,
         body.dark-mode .sec-badge,
         body.dark-mode .btn-primary,
         body.dark-mode .btn-add,
         body.dark-mode .mini-stat,
+        body.dark-mode .month-group,
+        body.dark-mode .month-pill,
         body.dark-mode .row-item,
         body.dark-mode .row-input,
         body.dark-mode .input-control,
@@ -726,6 +914,7 @@
         body.dark-mode .weekday-pill,
         body.dark-mode .study-link-inline,
         body.dark-mode .btn-status,
+        body.dark-mode .status-select,
         body.dark-mode .btn-delete,
         body.dark-mode .btn-icon-link {
             border-color: #52525B;
@@ -737,7 +926,8 @@
         body.dark-mode .date-pill,
         body.dark-mode .weekday-pill,
         body.dark-mode .study-link-inline,
-        body.dark-mode .btn-icon-link {
+        body.dark-mode .btn-icon-link,
+        body.dark-mode .month-pill {
             box-shadow: none;
         }
 
@@ -784,7 +974,8 @@
                     <a href="./AGENDA.html" class="btn-top btn-coral" title="Agendar ou reagendar aula">
                         <i class="fa-solid fa-calendar-check"></i>
                         Reagendar Aula
-                   </a>
+                    </a>
+
                     <button type="button" class="btn-top" onclick="loadFromCloud(true)" title="Atualizar dados da nuvem">
                         <i class="fa-solid fa-rotate"></i>
                         Atualizar
@@ -818,7 +1009,7 @@
     <main class="container">
         <div id="setupBanner" class="setup-banner">
             <i class="fa-solid fa-triangle-exclamation"></i>
-            <strong>Falta conectar a planilha:</strong> abra este arquivo <code>aluno.html</code> e cole a URL do seu Google Apps Script na variável <code>API_URL</code> no início do script. Enquanto não colar, os dados ficam salvos apenas neste navegador.
+            <strong>Falta conectar a planilha:</strong> cole a URL do seu Google Apps Script na variável <code>API_URL</code>.
         </div>
 
         <div id="nextClassBanner" class="next-class-banner" style="display:none;">
@@ -829,6 +1020,13 @@
                     <div id="nextClassValue" class="next-class-value">—</div>
                 </div>
             </div>
+        </div>
+
+        <div id="rescheduleAlert" class="reschedule-alert">
+            <span><i class="fa-solid fa-rotate-right"></i> <span id="rescheduleAlertText"></span></span>
+            <a href="./AGENDA.html" class="btn-top btn-coral" style="padding:7px 12px; font-size:12.5px;">
+                <i class="fa-solid fa-calendar-check"></i> Reagendar agora
+            </a>
         </div>
 
         <!-- BLOCO SUPERIOR: DATA DE INÍCIO + LOUSA + RESUMO -->
@@ -914,11 +1112,7 @@
             <div id="lessonsList" class="items-list"></div>
 
             <div class="section-footer prof-only" style="width:100%; justify-content:space-between;">
-                <span class="section-hint"><i class="fa-solid fa-circle-info"></i> Alterações salvam automaticamente na planilha do Google.</span>
-                <button type="button" class="btn-add" onclick="addLesson()">
-                    <i class="fa-solid fa-plus"></i>
-                    Adicionar linha
-                </button>
+                <span class="section-hint"><i class="fa-solid fa-circle-info"></i> Meses concluídos (sem aulas agendadas ou à remarcar) fecham automaticamente com a porcentagem.</span>
             </div>
         </section>
 
@@ -939,10 +1133,6 @@
 
             <div class="section-footer">
                 <span class="section-hint"><i class="fa-solid fa-circle-info"></i> Clique em <strong>Confirmar</strong> quando concluir cada atividade.</span>
-                <button type="button" class="btn-add prof-only" onclick="addStudy()">
-                    <i class="fa-solid fa-plus"></i>
-                    Adicionar linha
-                </button>
             </div>
         </section>
     </main>
@@ -953,14 +1143,33 @@
 
     <script>
         // ============================================================
-        // CONFIGURAÇÃO DO PROFESSOR (PREENCHA UMA ÚNICA VEZ)
+        // CONFIGURAÇÃO DO PROFESSOR
         // ============================================================
         const API_URL = "https://script.google.com/macros/s/AKfycbwESE7CAzWwUMmNJvr1yH1Q3DEx0unoHV4UHKQ2zG3aMs-PF3DhnT2dtRw-VJ2xeRM3Sw/exec";
-        const PROFESSOR_PIN = "1090"; // Troque para o PIN que preferir (ex.: "2026")
+        const PROFESSOR_PIN = "1090";
 
         const WEEKDAYS_PT = [
             "domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"
         ];
+
+        const MONTHS_PT = [
+            "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+            "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+        ];
+
+        const LESSON_STATUS_META = {
+            scheduled: { label: "Agendada", icon: "fa-regular fa-clock", pillClass: "" },
+            done: { label: "Aula dada", icon: "fa-solid fa-circle-check", pillClass: "is-done" },
+            missed: { label: "Faltou (sem remarcação)", icon: "fa-solid fa-circle-xmark", pillClass: "is-missed" },
+            reschedule: { label: "À remarcar", icon: "fa-solid fa-rotate-right", pillClass: "is-reschedule" }
+        };
+
+        function getLessonStatus(lesson) {
+            if (lesson && LESSON_STATUS_META[lesson.status]) {
+                return lesson.status;
+            }
+            return lesson && lesson.done ? "done" : "scheduled";
+        }
 
         function isApiConfigured() {
             return API_URL && API_URL.startsWith("https://script.google.com/");
@@ -982,7 +1191,7 @@
         }
 
         function formatSlugToName(slug) {
-            if (!slug || slug === "aluno" || slug === "aluno-v2") return "Nome do Aluno";
+            if (!slug || slug === "aluno" || slug === "aluno-v2" || slug === "aluno-v3") return "Nome do Aluno";
             return slug
                 .split(/[-_\s]+/)
                 .filter(Boolean)
@@ -1004,6 +1213,16 @@
             return `${parts[2]}/${parts[1]}/${parts[0]}`;
         }
 
+        function formatMonthLabel(ym) {
+            if (ym === "sem-data") return "Sem data definida";
+            const parts = ym.split("-");
+            if (parts.length !== 2) return ym;
+            const year = parts[0];
+            const monthIdx = parseInt(parts[1], 10) - 1;
+            const monthName = MONTHS_PT[monthIdx] || parts[1];
+            return `${monthName} ${year}`;
+        }
+
         function getTodayISO() {
             const now = new Date();
             const y = now.getFullYear();
@@ -1017,6 +1236,8 @@
 
         let isProfessorMode = false;
         let saveTimer = null;
+        // Guarda se o usuário abriu/fechou manualmente um mês na sessão atual
+        const manualMonthToggle = {};
 
         let state = {
             studentName: formatSlugToName(STUDENT_SLUG),
@@ -1030,13 +1251,13 @@
             const badge = document.getElementById("syncBadge");
             badge.className = `sync-badge ${type}`;
             const icons = {
-                ok: "fa-cloud-check",
+                ok: "fa-check",
                 syncing: "fa-rotate fa-spin",
                 warn: "fa-hard-drive",
                 err: "fa-triangle-exclamation"
             };
             const icon = icons[type] || "fa-cloud";
-            badge.innerHTML = `<i class="fa-solid ${icon === "fa-cloud-check" ? "fa-check" : icon}"></i> ${text}`;
+            badge.innerHTML = `<i class="fa-solid ${icon}"></i> ${text}`;
         }
 
         // ================= SINCRONIZAÇÃO COM GOOGLE SHEETS =================
@@ -1185,27 +1406,39 @@
 
             const today = getTodayISO();
             const upcoming = state.lessons
-                .filter(l => !l.done && l.date)
+                .filter(l => getLessonStatus(l) === "scheduled" && l.date)
                 .sort((a, b) => a.date.localeCompare(b.date));
 
             if (upcoming.length === 0) {
                 banner.style.display = "none";
-                return;
-            }
-
-            const next = upcoming[0];
-            const wd = getWeekdayFromDate(next.date);
-            banner.style.display = "flex";
-
-            if (next.date === today) {
-                banner.classList.add("today");
-                labelEl.textContent = "Hoje é dia de aula!";
             } else {
-                banner.classList.remove("today");
-                labelEl.textContent = "Próxima aula programada";
+                const next = upcoming[0];
+                const wd = getWeekdayFromDate(next.date);
+                banner.style.display = "flex";
+
+                if (next.date === today) {
+                    banner.classList.add("today");
+                    labelEl.textContent = "Hoje é dia de aula!";
+                } else {
+                    banner.classList.remove("today");
+                    labelEl.textContent = "Próxima aula programada";
+                }
+
+                valEl.textContent = `${formatDateBR(next.date)} (${wd}) — ${next.topic || "Tema a definir"}`;
             }
 
-            valEl.textContent = `${formatDateBR(next.date)} (${wd}) — ${next.topic || "Tema a definir"}`;
+            // Aviso de aulas à remarcar
+            const rescheduleCount = state.lessons.filter(l => getLessonStatus(l) === "reschedule").length;
+            const alertBox = document.getElementById("rescheduleAlert");
+            const alertText = document.getElementById("rescheduleAlertText");
+            if (rescheduleCount > 0) {
+                alertText.textContent = rescheduleCount === 1
+                    ? "Você tem 1 aula disponível para reposição."
+                    : `Você tem ${rescheduleCount} aulas disponíveis para reposição.`;
+                alertBox.classList.add("show");
+            } else {
+                alertBox.classList.remove("show");
+            }
         }
 
         function getWeekdayFromDate(dateStr) {
@@ -1269,8 +1502,11 @@
         }
 
         function updateCounts() {
-            const lessonsDone = state.lessons.filter(l => l.done).length;
-            const lessonsPlanned = state.lessons.length - lessonsDone;
+            const lessonsDone = state.lessons.filter(l => getLessonStatus(l) === "done").length;
+            const lessonsPlanned = state.lessons.filter(l => {
+                const st = getLessonStatus(l);
+                return st === "scheduled" || st === "reschedule";
+            }).length;
             const studyDone = state.studies.filter(s => s.done).length;
             const studyPending = state.studies.length - studyDone;
 
@@ -1300,7 +1536,14 @@
             scheduleFullSave();
         }
 
-        // ================= AULAS =================
+        // ================= AULAS AGRUPADAS POR MÊS =================
+        function toggleMonthGroup(monthKey) {
+            const el = document.querySelector(`.month-group[data-month="${monthKey}"]`);
+            if (!el) return;
+            const isNowCollapsed = el.classList.toggle("collapsed");
+            manualMonthToggle[monthKey] = isNowCollapsed;
+        }
+
         function renderLessons() {
             const container = document.getElementById("lessonsList");
             container.innerHTML = "";
@@ -1310,47 +1553,128 @@
                 return;
             }
 
+            // Agrupa por YYYY-MM
+            const groups = {};
             state.lessons.forEach(lesson => {
-                const row = document.createElement("div");
+                const key = (lesson.date && lesson.date.length >= 7) ? lesson.date.slice(0, 7) : "sem-data";
+                if (!groups[key]) groups[key] = [];
+                groups[key].push(lesson);
+            });
 
-                if (isProfessorMode) {
-                    row.className = `row-item${lesson.done ? " done" : ""}`;
-                    row.innerHTML = `
-                        <input type="date" class="row-input" value="${lesson.date || ""}" aria-label="Data da aula" onchange="editLesson(${lesson.id}, 'date', this.value)">
-                        <input type="text" class="row-input row-text-input" value="${escapeAttr(lesson.topic || "")}" placeholder="Tema da aula (ex.: Grammar, Listening...)" aria-label="Tema da aula" oninput="editLesson(${lesson.id}, 'topic', this.value)">
-                        <div class="row-actions">
-                            <button type="button" class="btn-status${lesson.done ? " is-done" : ""}" onclick="toggleLessonDone(${lesson.id})">
-                                <i class="${lesson.done ? "fa-solid fa-circle-check" : "fa-regular fa-circle"}"></i>
-                                ${lesson.done ? "Aula dada" : "Marcar dada"}
-                            </button>
-                            <button type="button" class="btn-delete" onclick="deleteLesson(${lesson.id})" title="Remover aula" aria-label="Remover aula">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
-                    `;
-                } else {
-                    row.className = `row-item lesson-row student-view${lesson.done ? " done" : ""}`;
-                    row.innerHTML = `
-                        <span class="date-pill">${formatDateBR(lesson.date)}</span>
-                        <div class="row-text-display">${escapeHtml(lesson.topic || "Tema a definir")}</div>
-                        <div class="row-actions">
-                            <button type="button" class="btn-status${lesson.done ? " is-done" : ""}" disabled>
-                                <i class="${lesson.done ? "fa-solid fa-circle-check" : "fa-regular fa-clock"}"></i>
-                                ${lesson.done ? "Aula dada" : "Agendada"}
-                            </button>
-                        </div>
-                    `;
+            // Ordena meses cronologicamente (sem-data por último)
+            const sortedKeys = Object.keys(groups).sort((a, b) => {
+                if (a === "sem-data") return 1;
+                if (b === "sem-data") return -1;
+                return a.localeCompare(b);
+            });
+
+            sortedKeys.forEach(monthKey => {
+                const list = groups[monthKey].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+                const total = list.length;
+                const doneCount = list.filter(l => getLessonStatus(l) === "done").length;
+                const missedCount = list.filter(l => getLessonStatus(l) === "missed").length;
+                const rescheduleCount = list.filter(l => getLessonStatus(l) === "reschedule").length;
+                const scheduledCount = list.filter(l => getLessonStatus(l) === "scheduled").length;
+
+                // Mês fechado automaticamente quando não há aulas agendadas nem à remarcar
+                const isMonthClosed = (scheduledCount === 0 && rescheduleCount === 0 && total > 0);
+                const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+                let pctClass = "pct-high";
+                if (pct < 60) pctClass = "pct-low";
+                else if (pct < 85) pctClass = "pct-mid";
+
+                const shouldCollapse = (monthKey in manualMonthToggle)
+                    ? manualMonthToggle[monthKey]
+                    : isMonthClosed;
+
+                const groupEl = document.createElement("div");
+                groupEl.className = `month-group${isMonthClosed ? " is-closed" : ""}${shouldCollapse ? " collapsed" : ""}`;
+                groupEl.dataset.month = monthKey;
+
+                let badgesHtml = `<span class="month-pill ${pctClass}">${doneCount}/${total} dadas (${pct}%)</span>`;
+                if (missedCount > 0) {
+                    badgesHtml += `<span class="month-pill pill-missed">${missedCount} ${missedCount === 1 ? "falta" : "faltas"}</span>`;
                 }
-                container.appendChild(row);
+                if (rescheduleCount > 0) {
+                    badgesHtml += `<span class="month-pill pill-reschedule">${rescheduleCount} à remarcar</span>`;
+                }
+                if (scheduledCount > 0) {
+                    badgesHtml += `<span class="month-pill pill-open">${scheduledCount} agendada${scheduledCount > 1 ? "s" : ""}</span>`;
+                }
+                if (isMonthClosed) {
+                    badgesHtml += `<span class="month-pill pct-high"><i class="fa-solid fa-check-double"></i> Fechado</span>`;
+                }
+
+                groupEl.innerHTML = `
+                    <button type="button" class="month-header" onclick="toggleMonthGroup('${monthKey}')">
+                        <div class="month-header-left">
+                            <span class="month-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                            <span class="month-title">${formatMonthLabel(monthKey)}</span>
+                        </div>
+                        <div class="month-badges">${badgesHtml}</div>
+                    </button>
+                    <div class="month-body"></div>
+                `;
+
+                const bodyEl = groupEl.querySelector(".month-body");
+
+                list.forEach(lesson => {
+                    const st = getLessonStatus(lesson);
+                    const meta = LESSON_STATUS_META[st];
+                    const row = document.createElement("div");
+
+                    if (isProfessorMode) {
+                        row.className = `row-item status-${st}`;
+                        row.innerHTML = `
+                            <input type="date" class="row-input" value="${lesson.date || ""}" aria-label="Data da aula" onchange="editLessonDate(${lesson.id}, this.value)">
+                            <input type="text" class="row-input row-text-input" value="${escapeAttr(lesson.topic || "")}" placeholder="Tema da aula (ex.: Grammar, Listening...)" aria-label="Tema da aula" oninput="editLesson(${lesson.id}, 'topic', this.value)">
+                            <div class="row-actions">
+                                <select class="status-select st-${st}" aria-label="Status da aula" onchange="changeLessonStatus(${lesson.id}, this.value)">
+                                    <option value="scheduled" ${st === "scheduled" ? "selected" : ""}>🕒 Agendada</option>
+                                    <option value="done" ${st === "done" ? "selected" : ""}>✅ Aula dada</option>
+                                    <option value="missed" ${st === "missed" ? "selected" : ""}>❌ Faltou (sem remarcação)</option>
+                                    <option value="reschedule" ${st === "reschedule" ? "selected" : ""}>🔄 À remarcar</option>
+                                </select>
+                                <button type="button" class="btn-delete" onclick="deleteLesson(${lesson.id})" title="Remover aula" aria-label="Remover aula">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        row.className = `row-item lesson-row student-view status-${st}`;
+                        const actionHtml = st === "reschedule"
+                            ? `<a href="./AGENDA.html" class="btn-status is-reschedule" title="Clique para reagendar esta aula">
+                                   <i class="${meta.icon}"></i> ${meta.label}
+                               </a>`
+                            : `<button type="button" class="btn-status ${meta.pillClass}" disabled>
+                                   <i class="${meta.icon}"></i> ${meta.label}
+                               </button>`;
+
+                        row.innerHTML = `
+                            <span class="date-pill">${formatDateBR(lesson.date)}</span>
+                            <div class="row-text-display">${escapeHtml(lesson.topic || "Tema a definir")}</div>
+                            <div class="row-actions">${actionHtml}</div>
+                        `;
+                    }
+                    bodyEl.appendChild(row);
+                });
+
+                container.appendChild(groupEl);
             });
         }
 
         function addLesson() {
             const nextId = state.lessons.length ? Math.max(...state.lessons.map(l => l.id)) + 1 : 1;
+            const nextDate = getNextDate(state.lessons, 7);
+            const monthKey = nextDate.slice(0, 7);
+            manualMonthToggle[monthKey] = false; // garante o mês aberto para digitar
+
             state.lessons.push({
                 id: nextId,
-                date: getNextDate(state.lessons, 7),
+                date: nextDate,
                 topic: "",
+                status: "scheduled",
                 done: false
             });
             renderLessons();
@@ -1366,10 +1690,26 @@
             scheduleFullSave();
         }
 
-        function toggleLessonDone(id) {
+        function editLessonDate(id, value) {
             const item = state.lessons.find(l => l.id === id);
             if (!item) return;
-            item.done = !item.done;
+            item.date = value;
+            if (value && value.length >= 7) {
+                manualMonthToggle[value.slice(0, 7)] = false;
+            }
+            renderLessons();
+            scheduleFullSave();
+        }
+
+        function changeLessonStatus(id, newStatus) {
+            const item = state.lessons.find(l => l.id === id);
+            if (!item) return;
+            item.status = newStatus;
+            item.done = (newStatus === "done");
+            // Remove trava manual desse mês para permitir o fechamento automático se concluir todas as aulas
+            if (item.date && item.date.length >= 7) {
+                delete manualMonthToggle[item.date.slice(0, 7)];
+            }
             renderLessons();
             scheduleFullSave();
         }
@@ -1503,7 +1843,6 @@
             if (isProfessorMode) {
                 scheduleFullSave();
             } else {
-                // No modo aluno, atualiza apenas o status dessa atividade sem risco de sobrescrever edições do professor
                 pushToCloud({
                     action: "toggle_study",
                     slug: STUDENT_SLUG,
@@ -1549,7 +1888,7 @@
             changeTheme(savedTheme);
 
             const params = new URLSearchParams(window.location.search);
-            if (sessionStorage.getItem("teacherUnlocked") === "1" || params.get("prof") === PROFESSOR_PIN) {
+            if (params.get("prof") === PROFESSOR_PIN) {
                 isProfessorMode = true;
                 document.body.classList.add("prof-mode");
                 const btn = document.getElementById("profModeBtn");
