@@ -964,7 +964,65 @@
                 justify-content: flex-end;
             }
         }
+        /* Tela de Login do Aluno */
+        .login-screen {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 999;
+        }
 
+        .login-screen.hidden { display: none; }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 6px 6px 0 var(--ink);
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .login-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            border-radius: 14px;
+            background-color: var(--yellow);
+            color: #121212;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .login-card h2 { font-size: 26px; margin-bottom: 6px; }
+        .login-card p { font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 18px; }
+
+        .login-field {
+            text-align: left;
+            margin-bottom: 12px;
+        }
+
+        .login-error {
+            color: var(--coral);
+            font-size: 13px;
+            font-weight: 800;
+            min-height: 20px;
+            margin-bottom: 10px;
+        }
+
+        body.dark-mode .login-card {
+            border-color: #52525B;
+            box-shadow: 5px 5px 0 #000000;
+        }
         @media (max-width: 640px) {
             .hero { padding: 16px 16px 28px; }
             .container { padding: 22px 16px 48px; }
@@ -973,7 +1031,36 @@
     </style>
 </head>
 <body>
+    <!-- TELA DE LOGIN DO ALUNO -->
+    <div id="loginScreen" class="login-screen hidden">
+        <div class="login-card">
+            <div class="login-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h2>Área do Aluno</h2>
+            <p>Entre com seu usuário e senha fornecidos pelo professor.</p>
 
+            <div class="login-field">
+                <label class="field-label" for="loginUserInput">Usuário</label>
+                <input id="loginUserInput" class="input-control" type="text" placeholder="ex.: joao" autocomplete="username" onkeydown="if(event.key==='Enter') document.getElementById('loginPassInput').focus()">
+            </div>
+
+            <div class="login-field">
+                <label class="field-label" for="loginPassInput">Senha</label>
+                <input id="loginPassInput" class="input-control" type="password" placeholder="••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') handleStudentLogin()">
+            </div>
+
+            <div id="loginError" class="login-error"></div>
+
+            <button type="button" id="loginSubmitBtn" class="btn-add" style="width:100%; justify-content:center; padding:12px;" onclick="handleStudentLogin()">
+                <i class="fa-solid fa-right-to-bracket"></i> Entrar
+            </button>
+
+            <div style="margin-top:14px;">
+                <a href="../index.html" style="font-size:13px; font-weight:700; color:var(--muted); text-decoration:none;">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar ao Portal
+                </a>
+            </div>
+        </div>
+    </div>
     <header class="hero">
         <div class="hero-inner">
             <nav class="topbar">
@@ -1000,6 +1087,11 @@
                     <button type="button" id="profModeBtn" class="btn-top" onclick="toggleProfessorMode()" title="Alternar entre visão do aluno e edição do professor">
                         <i class="fa-solid fa-lock"></i>
                         Modo Professor
+                    </button>
+
+                    <button type="button" id="logoutBtn" class="btn-top student-only" onclick="studentLogout()" title="Sair da conta" style="display:none;">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Sair
                     </button>
 
                     <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
@@ -1059,6 +1151,10 @@
                 <input id="startDateInput" class="input-control prof-only-block" type="date" onchange="updateStartDate(this.value)">
                 <div id="startMeta" class="start-meta">
                     <i class="fa-solid fa-clock"></i> —
+                </div>
+                <div class="prof-only-block" style="margin-top:14px; padding-top:12px; border-top:2px dashed var(--ink);">
+                    <label class="field-label" for="studentPassInput">Senha de acesso do aluno</label>
+                    <input id="studentPassInput" class="input-control" type="text" placeholder="Ex.: 1234 ou maria26" oninput="updateStudentPass(this.value)">
                 </div>
             </div>
 
@@ -1161,7 +1257,7 @@
         // ============================================================
         // CONFIGURAÇÃO DO PROFESSOR
         // ============================================================
-        const API_URL = "https://script.google.com/macros/s/AKfycbwESE7CAzWwUMmNJvr1yH1Q3DEx0unoHV4UHKQ2zG3aMs-PF3DhnT2dtRw-VJ2xeRM3Sw/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbwcbwtCsgXrkeUnGDmg-jDXGK9CSeqbb8sguPPYMl0mtrLi6LiylIKaUA1ilvuDe3qJVA/exec";
         const PROFESSOR_PIN = "1090";
 
         const WEEKDAYS_PT = [
@@ -1200,11 +1296,7 @@
                     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
                     .toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "");
             }
-            const pathFile = window.location.pathname.split("/").pop() || "aluno";
-            const cleanFile = decodeURIComponent(pathFile).replace(/\.html?$/i, "").trim();
-            return (cleanFile || "aluno")
-                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-                .toLowerCase().replace(/[^a-z0-9-_]+/g, "-");
+            return "";
         }
 
         function formatSlugToName(slug) {
@@ -1248,18 +1340,22 @@
             return `${y}-${m}-${d}`;
         }
 
-        const STUDENT_SLUG = getStudentSlug();
-        const STORAGE_KEY = `studentCloudCache_${STUDENT_SLUG}`;
+        let STUDENT_SLUG = getStudentSlug();
+        let currentPass = "";
+
+        function getStorageKey() {
+            return `studentCloudCache_${STUDENT_SLUG || "anon"}`;
+        }
 
         let isProfessorMode = false;
         let saveTimer = null;
-        // Guarda se o usuário abriu/fechou manualmente um mês na sessão atual
         const manualMonthToggle = {};
 
         let state = {
             studentName: formatSlugToName(STUDENT_SLUG),
             startDate: "",
             boardUrl: "",
+            studentPass: "",
             lessons: [],
             studies: []
         };
@@ -1277,16 +1373,63 @@
             badge.innerHTML = `<i class="fa-solid ${icon}"></i> ${text}`;
         }
 
-        // ================= SINCRONIZAÇÃO COM GOOGLE SHEETS =================
-        async function loadFromCloud(manual = false) {
-            const cached = localStorage.getItem(STORAGE_KEY);
-            if (cached && !manual) {
-                try {
-                    state = JSON.parse(cached);
-                    renderAll();
-                } catch (e) {}
+        function showLoginScreen(errorMsg = "") {
+            const screen = document.getElementById("loginScreen");
+            const userInput = document.getElementById("loginUserInput");
+            const errEl = document.getElementById("loginError");
+            if (STUDENT_SLUG && !userInput.value) {
+                userInput.value = STUDENT_SLUG;
+            }
+            errEl.textContent = errorMsg;
+            screen.classList.remove("hidden");
+            if (userInput.value) {
+                document.getElementById("loginPassInput").focus();
+            } else {
+                userInput.focus();
+            }
+        }
+
+        function hideLoginScreen() {
+            document.getElementById("loginScreen").classList.add("hidden");
+            document.getElementById("loginError").textContent = "";
+        }
+
+        async function handleStudentLogin() {
+            const rawUser = document.getElementById("loginUserInput").value.trim();
+            const rawPass = document.getElementById("loginPassInput").value.trim();
+            const errEl = document.getElementById("loginError");
+            const btn = document.getElementById("loginSubmitBtn");
+
+            if (!rawUser || !rawPass) {
+                errEl.textContent = "Preencha usuário e senha.";
+                return;
             }
 
+            STUDENT_SLUG = rawUser
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "");
+            currentPass = rawPass;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> Verificando...';
+            errEl.textContent = "";
+
+            await loadFromCloud(true);
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Entrar';
+        }
+
+        function studentLogout() {
+            sessionStorage.removeItem("studentAuth");
+            currentPass = "";
+            document.getElementById("loginPassInput").value = "";
+            document.getElementById("logoutBtn").style.display = "none";
+            showLoginScreen("");
+        }
+
+        // ================= SINCRONIZAÇÃO COM GOOGLE SHEETS =================
+        async function loadFromCloud(manual = false) {
             if (!isApiConfigured()) {
                 document.getElementById("setupBanner").classList.add("show");
                 setSyncStatus("warn", "Modo local (configure API_URL)");
@@ -1294,33 +1437,66 @@
                 return;
             }
 
+            if (!isProfessorMode && (!STUDENT_SLUG || !currentPass)) {
+                showLoginScreen("");
+                return;
+            }
+
             setSyncStatus("syncing", "Sincronizando...");
             try {
-                const url = `${API_URL}?slug=${encodeURIComponent(STUDENT_SLUG)}&t=${Date.now()}`;
+                let url = `${API_URL}?slug=${encodeURIComponent(STUDENT_SLUG)}&t=${Date.now()}`;
+                if (isProfessorMode) {
+                    url += `&prof=${encodeURIComponent(PROFESSOR_PIN)}`;
+                } else {
+                    url += `&pass=${encodeURIComponent(currentPass)}`;
+                }
+
                 const res = await fetch(url);
                 const result = await res.json();
 
                 if (result && result.ok) {
+                    hideLoginScreen();
+                    if (!isProfessorMode) {
+                        sessionStorage.setItem("studentAuth", JSON.stringify({ slug: STUDENT_SLUG, pass: currentPass }));
+                        document.getElementById("logoutBtn").style.display = "inline-flex";
+                        const cleanUrl = `${window.location.pathname}?aluno=${encodeURIComponent(STUDENT_SLUG)}`;
+                        window.history.replaceState({}, "", cleanUrl);
+                    }
+
                     if (result.data) {
                         state = result.data;
                         if (!state.studentName) state.studentName = formatSlugToName(STUDENT_SLUG);
                         if (!Array.isArray(state.lessons)) state.lessons = [];
                         if (!Array.isArray(state.studies)) state.studies = [];
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                        localStorage.setItem(getStorageKey(), JSON.stringify(state));
+                    } else {
+                        state = {
+                            studentName: formatSlugToName(STUDENT_SLUG),
+                            startDate: "",
+                            boardUrl: "",
+                            studentPass: "",
+                            lessons: [],
+                            studies: []
+                        };
                     }
                     setSyncStatus("ok", "Sincronizado");
+                    renderAll();
+                } else if (result && result.authError) {
+                    sessionStorage.removeItem("studentAuth");
+                    currentPass = "";
+                    showLoginScreen(result.error || "Usuário ou senha incorretos.");
+                    setSyncStatus("err", "Acesso negado");
                 } else {
                     setSyncStatus("err", "Erro ao carregar");
                 }
             } catch (err) {
                 console.error(err);
-                setSyncStatus("err", "Sem conexão (usando cache)");
+                setSyncStatus("err", "Sem conexão");
             }
-            renderAll();
         }
 
         function scheduleFullSave() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            localStorage.setItem(getStorageKey(), JSON.stringify(state));
             updateCounts();
             updateNextClassBanner();
 
@@ -1335,6 +1511,7 @@
                 pushToCloud({
                     action: "save_full",
                     slug: STUDENT_SLUG,
+                    prof: PROFESSOR_PIN,
                     data: state
                 });
             }, 650);
@@ -1353,7 +1530,7 @@
                 if (result && result.ok) {
                     if (result.data) {
                         state = result.data;
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                        localStorage.setItem(getStorageKey(), JSON.stringify(state));
                     }
                     setSyncStatus("ok", "Salvo na nuvem");
                 } else {
@@ -1391,7 +1568,9 @@
             if (pin.trim() === PROFESSOR_PIN) {
                 sessionStorage.setItem("teacherUnlocked", "1");
                 setProfessorMode(true);
-            } else {
+                loadFromCloud(true);
+            }
+            else {
                 alert("PIN incorreto.");
             }
         }
@@ -1408,6 +1587,7 @@
             updateStartMeta();
 
             document.getElementById("boardUrlInput").value = state.boardUrl || "";
+            document.getElementById("studentPassInput").value = state.studentPass || "";
             updateBoardButton();
 
             renderLessons();
@@ -1553,6 +1733,11 @@
             scheduleFullSave();
         }
 
+        function updateStudentPass(val) {
+            state.studentPass = val.trim();
+            scheduleFullSave();
+        }
+
         // ================= AULAS AGRUPADAS POR MÊS =================
         function toggleMonthGroup(monthKey) {
             const el = document.querySelector(`.month-group[data-month="${monthKey}"]`);
@@ -1616,7 +1801,11 @@
                     : "";
                 if (holidayCount > 0) {
                     badgesHtml += `<span class="month-pill pill-holiday">${holidayCount} ${holidayCount === 1 ? "feriado" : "feriados"}</span>`;
-                }                if (rescheduleCount > 0) {
+                }                
+                if (missedCount > 0) {
+                    badgesHtml += `<span class="month-pill pill-missed">${missedCount} ${missedCount === 1 ? "falta" : "faltas"}</span>`;
+                }
+                if (rescheduleCount > 0) {
                     badgesHtml += `<span class="month-pill pill-reschedule">${rescheduleCount} à remarcar</span>`;
                 }
                 if (scheduledCount > 0) {
@@ -1852,7 +2041,7 @@
             const item = state.studies.find(s => s.id === id);
             if (!item) return;
             item.done = !item.done;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            localStorage.setItem(getStorageKey(), JSON.stringify(state));
             renderStudies();
             updateCounts();
 
@@ -1867,6 +2056,7 @@
                 pushToCloud({
                     action: "toggle_study",
                     slug: STUDENT_SLUG,
+                    pass: currentPass,
                     studyId: id,
                     done: item.done
                 });
@@ -1915,9 +2105,22 @@
                 const btn = document.getElementById("profModeBtn");
                 btn.classList.add("prof-active");
                 btn.innerHTML = '<i class="fa-solid fa-unlock"></i> Saindo do Modo Prof.';
+                loadFromCloud(false);
+                return;
             }
 
-            loadFromCloud(false);
+            // Tenta restaurar sessão do aluno
+            try {
+                const savedAuth = JSON.parse(sessionStorage.getItem("studentAuth") || "null");
+                if (savedAuth && savedAuth.slug && savedAuth.pass && (!STUDENT_SLUG || savedAuth.slug === STUDENT_SLUG)) {
+                    STUDENT_SLUG = savedAuth.slug;
+                    currentPass = savedAuth.pass;
+                    loadFromCloud(false);
+                    return;
+                }
+            } catch (e) {}
+
+            showLoginScreen("");
         });
     </script>
 </body>
