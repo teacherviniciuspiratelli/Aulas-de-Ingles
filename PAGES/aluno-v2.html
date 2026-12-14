@@ -115,7 +115,14 @@
         .btn-top.prof-active {
             background-color: var(--purple-bg);
         }
+        a.btn-top {
+            text-decoration: none;
+        }
 
+        .btn-top.btn-coral {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
         .student-header-row {
             display: flex;
             flex-wrap: wrap;
@@ -774,6 +781,11 @@
                 </span>
 
                 <div class="topbar-actions">
+                    <a href="./AGENDA.html" class="btn-top btn-coral" title="Agendar ou reagendar aula">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Reagendar Aula
+                        target="_blank" rel="noopener noreferrer"
+                    </a>
                     <button type="button" class="btn-top" onclick="loadFromCloud(true)" title="Atualizar dados da nuvem">
                         <i class="fa-solid fa-rotate"></i>
                         Atualizar
