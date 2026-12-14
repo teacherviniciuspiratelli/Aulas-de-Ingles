@@ -660,7 +660,7 @@
             container.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;"><i class="fa-solid fa-rotate fa-spin"></i> Carregando alunos da planilha...</div>';
 
             try {
-                const res = await fetch(`${API_URL}?action=list_all&t=${Date.now()}`);
+                const res = await fetch(`${API_URL}?action=list_all&prof=${encodeURIComponent(PROFESSOR_PIN)}&t=${Date.now()}`);
                 const data = await res.json();
                 if (data && data.ok && Array.isArray(data.students)) {
                     allStudents = data.students.sort((a, b) =>
