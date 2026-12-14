@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Professor · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --orange-bg: #FFE4C4;
+            --muted: #52525B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+
+        /* Tela de bloqueio por PIN */
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .lock-screen.hidden { display: none; }
+
+        .lock-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 6px 6px 0 var(--ink);
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .lock-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            border-radius: 14px;
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .lock-card h1 { font-size: 26px; margin-bottom: 6px; }
+        .lock-card p { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 18px; }
+
+        .pin-input {
+            width: 100%;
+            font-family: inherit;
+            font-size: 20px;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 0.25em;
+            padding: 12px;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            background-color: var(--bg);
+            color: var(--ink);
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        .pin-error {
+            color: var(--coral);
+            font-size: 13px;
+            font-weight: 800;
+            min-height: 20px;
+            margin-bottom: 8px;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 32px;
+        }
+
+        .hero-inner { max-width: 1120px; margin: 0 auto; }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            text-decoration: none;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-top, .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .hero-title-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4.5vw, 40px);
+            line-height: 1.1;
+        }
+
+        .hero-sub {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* Container */
+        .container {
+            flex: 1;
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 28px 24px 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Estatísticas gerais */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+        }
+
+        .stat-box {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-box.s-blue { background-color: var(--blue-bg); }
+        .stat-box.s-green { background-color: var(--green-bg); }
+        .stat-box.s-orange { background-color: var(--orange-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* Barra de busca + novo aluno */
+        .controls-card {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+
+        .input-control {
+            width: 100%;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 10px 12px;
+            outline: none;
+        }
+
+        .search-wrap .input-control { padding-left: 38px; }
+
+        .new-student-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .new-student-wrap .input-control { width: 220px; }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-action:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .btn-yellow { background-color: var(--yellow); }
+        .btn-purple { background-color: var(--purple-bg); }
+        .btn-blue { background-color: var(--blue-bg); }
+        .btn-green { background-color: var(--green-bg); }
+        .btn-coral { background-color: var(--coral); color: #FFFFFF; }
+
+        /* Grid de Alunos */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 18px;
+        }
+
+        .student-card {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .student-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .student-card h3 {
+            font-size: 22px;
+            line-height: 1.15;
+        }
+
+        .slug-tag {
+            font-size: 11px;
+            font-weight: 800;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 7px;
+            padding: 3px 8px;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .next-lesson-pill {
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 8px 11px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .next-lesson-pill.none {
+            background-color: var(--bg);
+            color: var(--muted);
+        }
+
+        .card-counters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .counter-chip {
+            padding: 4px 9px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+        }
+
+        .c-green { background-color: var(--green-bg); }
+        .c-purple { background-color: var(--purple-bg); }
+        .c-orange { background-color: var(--orange-bg); }
+
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 6px;
+            border-top: 2px dashed var(--ink);
+        }
+
+        .card-actions .btn-action {
+            flex: 1;
+            font-size: 12.5px;
+            padding: 8px 10px;
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--surface);
+            border: 2.5px dashed var(--ink);
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 20px;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+            --muted: #5C5248;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --muted: #A1A1AA;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .lock-card,
+        body.dark-mode .brand-pill,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .stat-box,
+        body.dark-mode .controls-card,
+        body.dark-mode .student-card,
+        body.dark-mode .btn-action,
+        body.dark-mode .input-control,
+        body.dark-mode .pin-input,
+        body.dark-mode .slug-tag,
+        body.dark-mode .next-lesson-pill,
+        body.dark-mode .counter-chip {
+            border-color: #52525B;
+            box-shadow: 3px 3px 0 #000000;
+        }
+
+        body.dark-mode .btn-yellow {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .input-control,
+        body.dark-mode .slug-tag,
+        body.dark-mode .next-lesson-pill,
+        body.dark-mode .counter-chip {
+            box-shadow: none;
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 16px 16px 24px; }
+            .container { padding: 20px 16px 48px; }
+            .new-student-wrap, .new-student-wrap .input-control { width: 100%; }
+            .students-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TELA DE BLOQUEIO -->
+    <div id="lockScreen" class="lock-screen">
+        <div class="lock-card">
+            <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
+            <h1>Painel do Professor</h1>
+            <p>Digite seu PIN para acessar a lista de alunos.</p>
+            <input id="pinInput" class="pin-input" type="password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') unlockPanel()">
+            <div id="pinError" class="pin-error"></div>
+            <button type="button" class="btn-action btn-yellow" style="width:100%;" onclick="unlockPanel()">
+                <i class="fa-solid fa-unlock"></i> Entrar
+            </button>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="brand-pill">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    Painel do Professor · Teacher Vinícius
+                </a>
+
+                <div class="topbar-actions">
+                    <button type="button" class="btn-top" onclick="loadStudents()">
+                        <i class="fa-solid fa-rotate"></i> Atualizar
+                    </button>
+                    <button type="button" class="btn-top" onclick="lockPanel()">
+                        <i class="fa-solid fa-lock"></i> Trancar
+                    </button>
+                    <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                        <option value="light">☀️ Claro</option>
+                        <option value="reading">📖 Leitura</option>
+                        <option value="dark">🌙 Escuro</option>
+                    </select>
+                </div>
+            </nav>
+
+            <div class="hero-title-row">
+                <div>
+                    <h1>Meus Alunos</h1>
+                    <p class="hero-sub">Acesse, edite e copie o link individual de cada aluno em um clique.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="stats-bar">
+            <div class="stat-box s-blue">
+                <div>
+                    <div class="stat-num" id="totalStudents">0</div>
+                    <div class="stat-label">Alunos Cadastrados</div>
+                </div>
+                <i class="fa-solid fa-users fa-xl"></i>
+            </div>
+            <div class="stat-box s-green">
+                <div>
+                    <div class="stat-num" id="totalPlanned">0</div>
+                    <div class="stat-label">Aulas Agendadas</div>
+                </div>
+                <i class="fa-solid fa-calendar-days fa-xl"></i>
+            </div>
+            <div class="stat-box s-orange">
+                <div>
+                    <div class="stat-num" id="totalStudyPending">0</div>
+                    <div class="stat-label">Estudos Pendentes</div>
+                </div>
+                <i class="fa-solid fa-list-check fa-xl"></i>
+            </div>
+        </section>
+
+        <section class="controls-card">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="input-control" type="text" placeholder="Buscar aluno por nome ou slug..." oninput="renderStudents()">
+            </div>
+
+            <div class="new-student-wrap">
+                <input id="newStudentName" class="input-control" type="text" placeholder="Nome do novo aluno..." onkeydown="if(event.key==='Enter') createNewStudent()">
+                <button type="button" class="btn-action btn-yellow" onclick="createNewStudent()">
+                    <i class="fa-solid fa-user-plus"></i> Novo Aluno
+                </button>
+            </div>
+        </section>
+
+        <div id="studentsContainer" class="students-grid">
+            <div class="empty-state" style="grid-column: 1 / -1;">Carregando lista de alunos...</div>
+        </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Painel Privado
+    </footer>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbwpPPXojRjZ1Y-oC1_jp9cX723wPR9IFAW1LmKuAJxhNfb19CDq99DXaOrnZ4ABtjl1_w/exec";
+        const PROFESSOR_PIN = "1090";
+        const STUDENT_PAGE = "./aluno-v2.html"; // Se renomear para aluno.html, troque aqui
+
+        let allStudents = [];
+
+        function slugify(text) {
+            return String(text || "").trim()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "");
+        }
+
+        function formatDateBR(dateStr) {
+            if (!dateStr) return "—";
+            const parts = String(dateStr).split("-");
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0].slice(-2)}`;
+        }
+
+        function getStudentFullUrl(slug) {
+            const url = new URL(STUDENT_PAGE, window.location.href);
+            url.searchParams.set("aluno", slug);
+            return url.toString();
+        }
+
+        function getProfessorEditUrl(slug) {
+            const url = new URL(STUDENT_PAGE, window.location.href);
+            url.searchParams.set("aluno", slug);
+            url.searchParams.set("prof", PROFESSOR_PIN);
+            return url.toString();
+        }
+
+        // ================= BLOQUEIO POR PIN =================
+        function unlockPanel() {
+            const input = document.getElementById("pinInput");
+            const err = document.getElementById("pinError");
+            if (input.value.trim() === PROFESSOR_PIN) {
+                sessionStorage.setItem("teacherUnlocked", "1");
+                document.getElementById("lockScreen").classList.add("hidden");
+                err.textContent = "";
+                loadStudents();
+            } else {
+                err.textContent = "PIN incorreto.";
+                input.value = "";
+                input.focus();
+            }
+        }
+
+        function lockPanel() {
+            sessionStorage.removeItem("teacherUnlocked");
+            document.getElementById("pinInput").value = "";
+            document.getElementById("lockScreen").classList.remove("hidden");
+            document.getElementById("pinInput").focus();
+        }
+
+        // ================= CARREGAR ALUNOS =================
+        async function loadStudents() {
+            const container = document.getElementById("studentsContainer");
+            container.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;"><i class="fa-solid fa-rotate fa-spin"></i> Carregando alunos da planilha...</div>';
+
+            try {
+                const res = await fetch(`${API_URL}?action=list_all&t=${Date.now()}`);
+                const data = await res.json();
+                if (data && data.ok && Array.isArray(data.students)) {
+                    allStudents = data.students.sort((a, b) =>
+                        String(a.studentName || a.slug).localeCompare(String(b.studentName || b.slug), "pt-BR")
+                    );
+                    updateTotals();
+                    renderStudents();
+                } else {
+                    container.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Não foi possível carregar a lista. Confira se o Apps Script foi implantado com a nova versão.</div>';
+                }
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Erro de conexão com a planilha.</div>';
+            }
+        }
+
+        function updateTotals() {
+            document.getElementById("totalStudents").textContent = allStudents.length;
+            document.getElementById("totalPlanned").textContent = allStudents.reduce((s, a) => s + (a.lessonsPlanned || 0), 0);
+            document.getElementById("totalStudyPending").textContent = allStudents.reduce((s, a) => s + (a.studyPending || 0), 0);
+        }
+
+        function renderStudents() {
+            const container = document.getElementById("studentsContainer");
+            const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+            const filtered = allStudents.filter(st =>
+                String(st.studentName || "").toLowerCase().includes(q) ||
+                String(st.slug || "").toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Nenhum aluno encontrado.</div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(st => {
+                const nextHtml = st.nextLesson
+                    ? `<div class="next-lesson-pill"><i class="fa-solid fa-calendar-check"></i> Próx.: ${formatDateBR(st.nextLesson.date)} — ${escapeHtml(st.nextLesson.topic || "A definir")}</div>`
+                    : `<div class="next-lesson-pill none"><i class="fa-regular fa-calendar"></i> Nenhuma aula agendada</div>`;
+
+                const boardBtn = st.boardUrl && /^https?:\/\//i.test(st.boardUrl)
+                    ? `<a href="${escapeAttr(st.boardUrl)}" target="_blank" rel="noopener noreferrer" class="btn-action btn-blue" title="Abrir Lousa"><i class="fa-solid fa-chalkboard"></i></a>`
+                    : "";
+
+                return `
+                    <article class="student-card">
+                        <div>
+                            <div class="student-card-top">
+                                <h3>${escapeHtml(st.studentName || st.slug)}</h3>
+                                <span class="slug-tag">?aluno=${escapeHtml(st.slug)}</span>
+                            </div>
+                        </div>
+
+                        ${nextHtml}
+
+                        <div class="card-counters">
+                            <span class="counter-chip c-green">${st.lessonsDone || 0} dadas</span>
+                            <span class="counter-chip c-purple">${st.lessonsPlanned || 0} agendadas</span>
+                            <span class="counter-chip c-orange">${st.studyPending || 0} estudos pend.</span>
+                        </div>
+
+                        <div class="card-actions">
+                            <a href="${getProfessorEditUrl(st.slug)}" target="_blank" class="btn-action btn-purple">
+                                <i class="fa-solid fa-pen-to-square"></i> Editar
+                            </a>
+                            <button type="button" class="btn-action btn-green" onclick="copyStudentLink('${escapeAttr(st.slug)}', this)">
+                                <i class="fa-solid fa-link"></i> Copiar Link
+                            </button>
+                            ${boardBtn}
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function copyStudentLink(slug, btn) {
+            const link = getStudentFullUrl(slug);
+            navigator.clipboard.writeText(link).then(() => {
+                const original = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copiado!';
+                setTimeout(() => { btn.innerHTML = original; }, 1600);
+            });
+        }
+
+        function createNewStudent() {
+            const input = document.getElementById("newStudentName");
+            const slug = slugify(input.value);
+            if (!slug) {
+                input.focus();
+                return;
+            }
+            input.value = "";
+            window.open(getProfessorEditUrl(slug), "_blank");
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function escapeAttr(str) {
+            return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        // ================= TEMAS =================
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") document.body.classList.add(theme + "-mode");
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+
+            if (sessionStorage.getItem("teacherUnlocked") === "1") {
+                document.getElementById("lockScreen").classList.add("hidden");
+                loadStudents();
+            } else {
+                document.getElementById("pinInput").focus();
+            }
+        });
+    </script>
+</body>
+</html>
