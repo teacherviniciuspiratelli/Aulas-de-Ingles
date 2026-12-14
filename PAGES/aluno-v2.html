@@ -536,6 +536,7 @@
         .month-pill.pill-open { background-color: var(--blue-bg); }
         .month-pill.pill-reschedule { background-color: var(--orange-bg); }
         .month-pill.pill-missed { background-color: var(--pink-bg); }
+        .month-pill.pill-holiday { background-color: var(--purple-bg); }
 
         .month-body {
             padding: 12px;
@@ -591,6 +592,9 @@
 
         .row-item.status-reschedule {
             background-color: var(--orange-bg);
+        }
+        .row-item.status-holiday { 
+            background-color: var(--purple-bg); 
         }
 
         .row-item.status-done .row-text-display,
@@ -738,6 +742,10 @@
             background-color: var(--orange-strong);
             color: #FFFFFF;
         }
+        .status-select.st-holiday {
+            background-color: var(--purple-strong);
+            color: #FFFFFF;
+        }
 
         .status-select option {
             background-color: var(--surface);
@@ -785,6 +793,10 @@
 
         .btn-status.is-reschedule {
             background-color: var(--orange-strong);
+            color: #FFFFFF;
+        }
+        .btn-status.is-holiday {
+            background-color: var(--purple-strong);
             color: #FFFFFF;
         }
 
@@ -1161,7 +1173,8 @@
             scheduled: { label: "Agendada", icon: "fa-regular fa-clock", pillClass: "" },
             done: { label: "Aula dada", icon: "fa-solid fa-circle-check", pillClass: "is-done" },
             missed: { label: "Faltou (sem remarcação)", icon: "fa-solid fa-circle-xmark", pillClass: "is-missed" },
-            reschedule: { label: "À remarcar", icon: "fa-solid fa-rotate-right", pillClass: "is-reschedule" }
+            reschedule: { label: "À remarcar", icon: "fa-solid fa-rotate-right", pillClass: "is-reschedule" },
+            holiday: { label: "Feriado", icon: "fa-solid fa-umbrella-beach", pillClass: "is-holiday" }
         };
 
         function getLessonStatus(lesson) {
@@ -1575,10 +1588,12 @@
                 const missedCount = list.filter(l => getLessonStatus(l) === "missed").length;
                 const rescheduleCount = list.filter(l => getLessonStatus(l) === "reschedule").length;
                 const scheduledCount = list.filter(l => getLessonStatus(l) === "scheduled").length;
+                const holidayCount = list.filter(l => getLessonStatus(l) === "holiday").length;
 
                 // Mês fechado automaticamente quando não há aulas agendadas nem à remarcar
                 const isMonthClosed = (scheduledCount === 0 && rescheduleCount === 0 && total > 0);
-                const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+                const countableTotal = total - holidayCount;
+                const pct = countableTotal > 0 ? Math.round((doneCount / countableTotal) * 100) : 100;
 
                 let pctClass = "pct-high";
                 if (pct < 60) pctClass = "pct-low";
@@ -1592,11 +1607,12 @@
                 groupEl.className = `month-group${isMonthClosed ? " is-closed" : ""}${shouldCollapse ? " collapsed" : ""}`;
                 groupEl.dataset.month = monthKey;
 
-                let badgesHtml = `<span class="month-pill ${pctClass}">${doneCount}/${total} dadas (${pct}%)</span>`;
-                if (missedCount > 0) {
-                    badgesHtml += `<span class="month-pill pill-missed">${missedCount} ${missedCount === 1 ? "falta" : "faltas"}</span>`;
-                }
-                if (rescheduleCount > 0) {
+                let badgesHtml = countableTotal > 0
+                    ? `<span class="month-pill ${pctClass}">${doneCount}/${countableTotal} dadas (${pct}%)</span>`
+                    : "";
+                if (holidayCount > 0) {
+                    badgesHtml += `<span class="month-pill pill-holiday">${holidayCount} ${holidayCount === 1 ? "feriado" : "feriados"}</span>`;
+                }                if (rescheduleCount > 0) {
                     badgesHtml += `<span class="month-pill pill-reschedule">${rescheduleCount} à remarcar</span>`;
                 }
                 if (scheduledCount > 0) {
