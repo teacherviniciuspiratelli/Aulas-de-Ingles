@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Aluno · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --muted: #52525B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 36px;
+        }
+
+        .hero-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-top, .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .btn-top.prof-active {
+            background-color: var(--purple-bg);
+        }
+
+        .student-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .student-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .student-name-display {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(30px, 5vw, 44px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .student-name-input {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(30px, 5vw, 44px);
+            font-weight: 700;
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.45);
+            border: 2px dashed var(--ink);
+            border-radius: 10px;
+            padding: 2px 10px;
+            outline: none;
+            min-width: 240px;
+            max-width: 100%;
+        }
+
+        .sync-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 800;
+            background-color: var(--surface);
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .sync-badge.ok { background-color: var(--green-bg); }
+        .sync-badge.syncing { background-color: var(--blue-bg); }
+        .sync-badge.warn { background-color: var(--orange-bg); }
+        .sync-badge.err { background-color: var(--pink-bg); }
+
+        /* Aviso de configuração inicial */
+        .setup-banner {
+            background-color: var(--pink-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .setup-banner.show {
+            display: block;
+        }
+
+        /* Destaque da Próxima Aula */
+        .next-class-banner {
+            background-color: var(--blue-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .next-class-banner.today {
+            background-color: var(--green-bg);
+        }
+
+        .next-class-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .next-class-title {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+        }
+
+        .next-class-value {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1080px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 28px 24px 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Grid superior */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 22px 24px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .card-title {
+            font-size: 21px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-green { background-color: var(--green-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .input-control {
+            width: 100%;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 10px 12px;
+            outline: none;
+        }
+
+        .input-control:focus {
+            background-color: var(--surface);
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .readonly-value {
+            font-size: 18px;
+            font-weight: 800;
+            padding: 6px 0;
+        }
+
+        .start-meta {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .board-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .btn-primary.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            background-color: var(--yellow);
+            color: var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-add:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .mini-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .mini-stat {
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 12px 10px;
+            text-align: center;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .mini-stat.s-green { background-color: var(--green-bg); }
+        .mini-stat.s-blue { background-color: var(--blue-bg); }
+        .mini-stat.s-purple { background-color: var(--purple-bg); }
+        .mini-stat.s-orange { background-color: var(--orange-bg); }
+
+        .mini-stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .mini-stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        /* Listas de Aulas e Estudo */
+        .items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .row-item {
+            display: grid;
+            grid-template-columns: 155px 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 12px 14px;
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            transition: background-color 0.15s ease;
+        }
+
+        .row-item.study-row {
+            grid-template-columns: 155px 105px 1fr 220px auto;
+        }
+
+        .row-item.study-row.student-view {
+            grid-template-columns: 115px 105px 1fr auto;
+        }
+
+        .row-item.lesson-row.student-view {
+            grid-template-columns: 115px 1fr auto;
+        }
+
+        .row-item.done {
+            background-color: var(--green-bg);
+        }
+
+        .row-item.done .row-text-display,
+        .row-item.done .row-text-input {
+            text-decoration: line-through;
+            opacity: 0.78;
+        }
+
+        .row-input {
+            width: 100%;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 9px;
+            padding: 8px 10px;
+            outline: none;
+        }
+
+        .row-input:focus {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .date-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 9px;
+            padding: 7px 10px;
+            white-space: nowrap;
+        }
+
+        .weekday-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: capitalize;
+            background-color: var(--purple-bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            border-radius: 9px;
+            padding: 8px 10px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .row-text-display {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .study-link-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--ink);
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 7px;
+            padding: 3px 9px;
+            text-decoration: none;
+        }
+
+        .study-link-inline:hover {
+            transform: translate(-1px, -1px);
+        }
+
+        .link-field-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-icon-link {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            background-color: var(--blue-bg);
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .btn-icon-link.disabled {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .row-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 8px 12px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        .btn-status:hover:not(:disabled) {
+            transform: translate(-1px, -1px);
+        }
+
+        .btn-status:disabled {
+            cursor: default;
+            box-shadow: none;
+        }
+
+        .btn-status.is-done {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .btn-delete {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+        }
+
+        .btn-delete:hover {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 26px 16px;
+            border: 2px dashed var(--ink);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .section-footer {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-hint {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .prof-only {
+            display: none !important;
+        }
+
+        body.prof-mode .prof-only {
+            display: inline-flex !important;
+        }
+
+        body.prof-mode .prof-only-block {
+            display: block !important;
+        }
+
+        .prof-only-block {
+            display: none !important;
+        }
+
+        body.prof-mode .student-only {
+            display: none !important;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 22px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+            --muted: #5C5248;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --muted: #A1A1AA;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .card,
+        body.dark-mode .brand-pill,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .sync-badge,
+        body.dark-mode .setup-banner,
+        body.dark-mode .next-class-banner,
+        body.dark-mode .sec-badge,
+        body.dark-mode .btn-primary,
+        body.dark-mode .btn-add,
+        body.dark-mode .mini-stat,
+        body.dark-mode .row-item,
+        body.dark-mode .row-input,
+        body.dark-mode .input-control,
+        body.dark-mode .date-pill,
+        body.dark-mode .weekday-pill,
+        body.dark-mode .study-link-inline,
+        body.dark-mode .btn-status,
+        body.dark-mode .btn-delete,
+        body.dark-mode .btn-icon-link {
+            border-color: #52525B;
+            box-shadow: 3px 3px 0 #000000;
+        }
+
+        body.dark-mode .row-input,
+        body.dark-mode .input-control,
+        body.dark-mode .date-pill,
+        body.dark-mode .weekday-pill,
+        body.dark-mode .study-link-inline,
+        body.dark-mode .btn-icon-link {
+            box-shadow: none;
+        }
+
+        body.dark-mode .btn-add {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 860px) {
+            .row-item,
+            .row-item.study-row,
+            .row-item.study-row.student-view,
+            .row-item.lesson-row.student-view {
+                grid-template-columns: 1fr;
+            }
+            .row-actions {
+                justify-content: flex-end;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 16px 16px 28px; }
+            .container { padding: 22px 16px 48px; }
+            .card { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <span class="brand-pill">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Área do Aluno · Teacher Vinícius Piratelli
+                </span>
+
+                <div class="topbar-actions">
+                    <button type="button" class="btn-top" onclick="loadFromCloud(true)" title="Atualizar dados da nuvem">
+                        <i class="fa-solid fa-rotate"></i>
+                        Atualizar
+                    </button>
+
+                    <button type="button" id="profModeBtn" class="btn-top" onclick="toggleProfessorMode()" title="Alternar entre visão do aluno e edição do professor">
+                        <i class="fa-solid fa-lock"></i>
+                        Modo Professor
+                    </button>
+
+                    <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                        <option value="light">☀️ Modo Claro</option>
+                        <option value="reading">📖 Modo Leitura</option>
+                        <option value="dark">🌙 Modo Escuro</option>
+                    </select>
+                </div>
+            </nav>
+
+            <div class="student-header-row">
+                <div class="student-title-wrap">
+                    <h1 id="studentNameDisplay" class="student-name-display student-only">Carregando...</h1>
+                    <input id="studentNameInput" class="student-name-input prof-only-block" type="text" value="" aria-label="Nome do aluno" oninput="handleNameChange(this.value)">
+                </div>
+                <span id="syncBadge" class="sync-badge syncing">
+                    <i class="fa-solid fa-cloud"></i> Conectando...
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="setupBanner" class="setup-banner">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <strong>Falta conectar a planilha:</strong> abra este arquivo <code>aluno.html</code> e cole a URL do seu Google Apps Script na variável <code>API_URL</code> no início do script. Enquanto não colar, os dados ficam salvos apenas neste navegador.
+        </div>
+
+        <div id="nextClassBanner" class="next-class-banner" style="display:none;">
+            <div class="next-class-left">
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-calendar-check"></i></span>
+                <div>
+                    <div id="nextClassLabel" class="next-class-title">Próxima aula</div>
+                    <div id="nextClassValue" class="next-class-value">—</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOCO SUPERIOR: DATA DE INÍCIO + LOUSA + RESUMO -->
+        <section class="info-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="sec-badge bg-orange"><i class="fa-solid fa-calendar-day"></i></span>
+                        Início das Aulas
+                    </h2>
+                </div>
+                <label class="field-label" for="startDateInput">Dia em que o aluno começou</label>
+                <div id="startDateDisplay" class="readonly-value student-only">—</div>
+                <input id="startDateInput" class="input-control prof-only-block" type="date" onchange="updateStartDate(this.value)">
+                <div id="startMeta" class="start-meta">
+                    <i class="fa-solid fa-clock"></i> —
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="sec-badge bg-blue"><i class="fa-solid fa-chalkboard"></i></span>
+                        Lousa do Aluno
+                    </h2>
+                </div>
+                <div class="prof-only-block" style="margin-bottom: 10px;">
+                    <label class="field-label" for="boardUrlInput">Link do Google Docs</label>
+                    <input id="boardUrlInput" class="input-control" type="url" placeholder="https://docs.google.com/document/d/..." oninput="updateBoardUrl(this.value)">
+                </div>
+                <p class="student-only" style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:10px;">
+                    Anotações, vocabulário e exercícios feitos ao vivo em aula.
+                </p>
+                <div class="board-actions">
+                    <a id="openBoardBtn" class="btn-primary disabled" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Abrir Lousa (Google Docs)
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="sec-badge bg-purple"><i class="fa-solid fa-chart-simple"></i></span>
+                        Resumo
+                    </h2>
+                </div>
+                <div class="mini-stats">
+                    <div class="mini-stat s-green">
+                        <div class="mini-stat-num" id="lessonsDoneCount">0</div>
+                        <div class="mini-stat-label">Aulas Dadas</div>
+                    </div>
+                    <div class="mini-stat s-blue">
+                        <div class="mini-stat-num" id="lessonsPlannedCount">0</div>
+                        <div class="mini-stat-label">Agendadas</div>
+                    </div>
+                    <div class="mini-stat s-purple">
+                        <div class="mini-stat-num" id="studyDoneCount">0</div>
+                        <div class="mini-stat-label">Estudos Feitos</div>
+                    </div>
+                    <div class="mini-stat s-orange">
+                        <div class="mini-stat-num" id="studyPendingCount">0</div>
+                        <div class="mini-stat-label">Pendentes</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 1: REGISTRO E PROGRAMAÇÃO DAS AULAS -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span class="sec-badge bg-green"><i class="fa-solid fa-book-open"></i></span>
+                    Registro e Programação das Aulas
+                </h2>
+                <button type="button" class="btn-add prof-only" onclick="addLesson()">
+                    <i class="fa-solid fa-plus"></i>
+                    Nova Aula
+                </button>
+            </div>
+
+            <div id="lessonsList" class="items-list"></div>
+
+            <div class="section-footer prof-only" style="width:100%; justify-content:space-between;">
+                <span class="section-hint"><i class="fa-solid fa-circle-info"></i> Alterações salvam automaticamente na planilha do Google.</span>
+                <button type="button" class="btn-add" onclick="addLesson()">
+                    <i class="fa-solid fa-plus"></i>
+                    Adicionar linha
+                </button>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: PROGRAMAÇÃO DE ESTUDO -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span class="sec-badge bg-purple"><i class="fa-solid fa-list-check"></i></span>
+                    Programação de Estudo
+                </h2>
+                <button type="button" class="btn-add prof-only" onclick="addStudy()">
+                    <i class="fa-solid fa-plus"></i>
+                    Nova Atividade
+                </button>
+            </div>
+
+            <div id="studyList" class="items-list"></div>
+
+            <div class="section-footer">
+                <span class="section-hint"><i class="fa-solid fa-circle-info"></i> Clique em <strong>Confirmar</strong> quando concluir cada atividade.</span>
+                <button type="button" class="btn-add prof-only" onclick="addStudy()">
+                    <i class="fa-solid fa-plus"></i>
+                    Adicionar linha
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        // ============================================================
+        // CONFIGURAÇÃO DO PROFESSOR (PREENCHA UMA ÚNICA VEZ)
+        // ============================================================
+        const API_URL = "COLE_AQUI_A_URL_DO_SEU_GOOGLE_APPS_SCRIPT";
+        const PROFESSOR_PIN = "1234"; // Troque para o PIN que preferir (ex.: "2026")
+
+        const WEEKDAYS_PT = [
+            "domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"
+        ];
+
+        function isApiConfigured() {
+            return API_URL && API_URL.startsWith("https://script.google.com/");
+        }
+
+        function getStudentSlug() {
+            const params = new URLSearchParams(window.location.search);
+            const paramName = params.get("aluno") || params.get("nome") || params.get("student");
+            if (paramName && paramName.trim()) {
+                return paramName.trim()
+                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                    .toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "");
+            }
+            const pathFile = window.location.pathname.split("/").pop() || "aluno";
+            const cleanFile = decodeURIComponent(pathFile).replace(/\.html?$/i, "").trim();
+            return (cleanFile || "aluno")
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase().replace(/[^a-z0-9-_]+/g, "-");
+        }
+
+        function formatSlugToName(slug) {
+            if (!slug || slug === "aluno" || slug === "aluno-v2") return "Nome do Aluno";
+            return slug
+                .split(/[-_\s]+/)
+                .filter(Boolean)
+                .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+                .join(" ");
+        }
+
+        function formatDateBR(dateStr) {
+            if (!dateStr) return "—";
+            const parts = dateStr.split("-");
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0].slice(-2)}`;
+        }
+
+        function formatDateFullBR(dateStr) {
+            if (!dateStr) return "—";
+            const parts = dateStr.split("-");
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function getTodayISO() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, "0");
+            const d = String(now.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        const STUDENT_SLUG = getStudentSlug();
+        const STORAGE_KEY = `studentCloudCache_${STUDENT_SLUG}`;
+
+        let isProfessorMode = false;
+        let saveTimer = null;
+
+        let state = {
+            studentName: formatSlugToName(STUDENT_SLUG),
+            startDate: "",
+            boardUrl: "",
+            lessons: [],
+            studies: []
+        };
+
+        function setSyncStatus(type, text) {
+            const badge = document.getElementById("syncBadge");
+            badge.className = `sync-badge ${type}`;
+            const icons = {
+                ok: "fa-cloud-check",
+                syncing: "fa-rotate fa-spin",
+                warn: "fa-hard-drive",
+                err: "fa-triangle-exclamation"
+            };
+            const icon = icons[type] || "fa-cloud";
+            badge.innerHTML = `<i class="fa-solid ${icon === "fa-cloud-check" ? "fa-check" : icon}"></i> ${text}`;
+        }
+
+        // ================= SINCRONIZAÇÃO COM GOOGLE SHEETS =================
+        async function loadFromCloud(manual = false) {
+            const cached = localStorage.getItem(STORAGE_KEY);
+            if (cached && !manual) {
+                try {
+                    state = JSON.parse(cached);
+                    renderAll();
+                } catch (e) {}
+            }
+
+            if (!isApiConfigured()) {
+                document.getElementById("setupBanner").classList.add("show");
+                setSyncStatus("warn", "Modo local (configure API_URL)");
+                renderAll();
+                return;
+            }
+
+            setSyncStatus("syncing", "Sincronizando...");
+            try {
+                const url = `${API_URL}?slug=${encodeURIComponent(STUDENT_SLUG)}&t=${Date.now()}`;
+                const res = await fetch(url);
+                const result = await res.json();
+
+                if (result && result.ok) {
+                    if (result.data) {
+                        state = result.data;
+                        if (!state.studentName) state.studentName = formatSlugToName(STUDENT_SLUG);
+                        if (!Array.isArray(state.lessons)) state.lessons = [];
+                        if (!Array.isArray(state.studies)) state.studies = [];
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    }
+                    setSyncStatus("ok", "Sincronizado");
+                } else {
+                    setSyncStatus("err", "Erro ao carregar");
+                }
+            } catch (err) {
+                console.error(err);
+                setSyncStatus("err", "Sem conexão (usando cache)");
+            }
+            renderAll();
+        }
+
+        function scheduleFullSave() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            updateCounts();
+            updateNextClassBanner();
+
+            if (!isApiConfigured()) {
+                setSyncStatus("warn", "Salvo localmente");
+                return;
+            }
+
+            setSyncStatus("syncing", "Salvando...");
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                pushToCloud({
+                    action: "save_full",
+                    slug: STUDENT_SLUG,
+                    data: state
+                });
+            }, 650);
+        }
+
+        async function pushToCloud(payload) {
+            if (!isApiConfigured()) return;
+            setSyncStatus("syncing", "Salvando...");
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (result && result.ok) {
+                    if (result.data) {
+                        state = result.data;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    }
+                    setSyncStatus("ok", "Salvo na nuvem");
+                } else {
+                    setSyncStatus("err", "Erro ao salvar");
+                }
+            } catch (err) {
+                console.error(err);
+                setSyncStatus("err", "Falha ao salvar");
+            }
+        }
+
+        // ================= MODO PROFESSOR =================
+        function setProfessorMode(enabled) {
+            isProfessorMode = enabled;
+            document.body.classList.toggle("prof-mode", enabled);
+            const btn = document.getElementById("profModeBtn");
+            if (enabled) {
+                btn.classList.add("prof-active");
+                btn.innerHTML = '<i class="fa-solid fa-unlock"></i> Saindo do Modo Prof.';
+            } else {
+                btn.classList.remove("prof-active");
+                btn.innerHTML = '<i class="fa-solid fa-lock"></i> Modo Professor';
+            }
+            renderAll();
+        }
+
+        function toggleProfessorMode() {
+            if (isProfessorMode) {
+                setProfessorMode(false);
+                sessionStorage.removeItem("teacherUnlocked");
+                return;
+            }
+            const pin = prompt("Digite o PIN do professor para editar:");
+            if (pin === null) return;
+            if (pin.trim() === PROFESSOR_PIN) {
+                sessionStorage.setItem("teacherUnlocked", "1");
+                setProfessorMode(true);
+            } else {
+                alert("PIN incorreto.");
+            }
+        }
+
+        // ================= RENDERIZAÇÃO GERAL =================
+        function renderAll() {
+            const name = state.studentName || formatSlugToName(STUDENT_SLUG);
+            document.getElementById("studentNameDisplay").textContent = name;
+            document.getElementById("studentNameInput").value = name;
+            document.title = `${name} · Teacher Vinícius Piratelli`;
+
+            document.getElementById("startDateInput").value = state.startDate || "";
+            document.getElementById("startDateDisplay").textContent = state.startDate ? formatDateFullBR(state.startDate) : "Não informado";
+            updateStartMeta();
+
+            document.getElementById("boardUrlInput").value = state.boardUrl || "";
+            updateBoardButton();
+
+            renderLessons();
+            renderStudies();
+            updateNextClassBanner();
+            updateCounts();
+        }
+
+        function updateNextClassBanner() {
+            const banner = document.getElementById("nextClassBanner");
+            const labelEl = document.getElementById("nextClassLabel");
+            const valEl = document.getElementById("nextClassValue");
+
+            const today = getTodayISO();
+            const upcoming = state.lessons
+                .filter(l => !l.done && l.date)
+                .sort((a, b) => a.date.localeCompare(b.date));
+
+            if (upcoming.length === 0) {
+                banner.style.display = "none";
+                return;
+            }
+
+            const next = upcoming[0];
+            const wd = getWeekdayFromDate(next.date);
+            banner.style.display = "flex";
+
+            if (next.date === today) {
+                banner.classList.add("today");
+                labelEl.textContent = "Hoje é dia de aula!";
+            } else {
+                banner.classList.remove("today");
+                labelEl.textContent = "Próxima aula programada";
+            }
+
+            valEl.textContent = `${formatDateBR(next.date)} (${wd}) — ${next.topic || "Tema a definir"}`;
+        }
+
+        function getWeekdayFromDate(dateStr) {
+            if (!dateStr) return "—";
+            const parts = dateStr.split("-").map(Number);
+            if (parts.length !== 3) return "—";
+            const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+            if (isNaN(dt.getTime())) return "—";
+            return WEEKDAYS_PT[dt.getDay()];
+        }
+
+        function getNextDate(list, addDays) {
+            const validDates = list.map(i => i.date).filter(Boolean).sort();
+            let base = new Date();
+            if (validDates.length > 0) {
+                const last = validDates[validDates.length - 1].split("-").map(Number);
+                base = new Date(last[0], last[1] - 1, last[2]);
+            }
+            base.setDate(base.getDate() + addDays);
+            const y = base.getFullYear();
+            const m = String(base.getMonth() + 1).padStart(2, "0");
+            const d = String(base.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function updateStartMeta() {
+            const el = document.getElementById("startMeta");
+            if (!state.startDate) {
+                el.innerHTML = '<i class="fa-solid fa-clock"></i> Aguardando data de início';
+                return;
+            }
+            const [y, m, d] = state.startDate.split("-").map(Number);
+            const start = new Date(y, m - 1, d);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const diffDays = Math.floor((today - start) / (1000 * 60 * 60 * 24));
+
+            if (diffDays < 0) {
+                el.innerHTML = `<i class="fa-solid fa-calendar-check"></i> Início agendado`;
+            } else if (diffDays === 0) {
+                el.innerHTML = `<i class="fa-solid fa-star"></i> Começou hoje!`;
+            } else if (diffDays < 30) {
+                el.innerHTML = `<i class="fa-solid fa-clock"></i> Estudando há ${diffDays} dia${diffDays > 1 ? "s" : ""}`;
+            } else {
+                const months = Math.floor(diffDays / 30);
+                const remDays = diffDays % 30;
+                el.innerHTML = `<i class="fa-solid fa-clock"></i> Há ${months} ${months > 1 ? "meses" : "mês"}${remDays > 0 ? ` e ${remDays} dia${remDays > 1 ? "s" : ""}` : ""}`;
+            }
+        }
+
+        function updateBoardButton() {
+            const btn = document.getElementById("openBoardBtn");
+            const url = (state.boardUrl || "").trim();
+            if (url && /^https?:\/\//i.test(url)) {
+                btn.href = url;
+                btn.classList.remove("disabled");
+            } else {
+                btn.href = "#";
+                btn.classList.add("disabled");
+            }
+        }
+
+        function updateCounts() {
+            const lessonsDone = state.lessons.filter(l => l.done).length;
+            const lessonsPlanned = state.lessons.length - lessonsDone;
+            const studyDone = state.studies.filter(s => s.done).length;
+            const studyPending = state.studies.length - studyDone;
+
+            document.getElementById("lessonsDoneCount").textContent = lessonsDone;
+            document.getElementById("lessonsPlannedCount").textContent = lessonsPlanned;
+            document.getElementById("studyDoneCount").textContent = studyDone;
+            document.getElementById("studyPendingCount").textContent = studyPending;
+        }
+
+        function handleNameChange(val) {
+            state.studentName = val;
+            document.getElementById("studentNameDisplay").textContent = val || formatSlugToName(STUDENT_SLUG);
+            document.title = `${val || "Área do Aluno"} · Teacher Vinícius Piratelli`;
+            scheduleFullSave();
+        }
+
+        function updateStartDate(val) {
+            state.startDate = val;
+            document.getElementById("startDateDisplay").textContent = val ? formatDateFullBR(val) : "Não informado";
+            updateStartMeta();
+            scheduleFullSave();
+        }
+
+        function updateBoardUrl(val) {
+            state.boardUrl = val.trim();
+            updateBoardButton();
+            scheduleFullSave();
+        }
+
+        // ================= AULAS =================
+        function renderLessons() {
+            const container = document.getElementById("lessonsList");
+            container.innerHTML = "";
+
+            if (state.lessons.length === 0) {
+                container.innerHTML = '<div class="empty-state">Nenhuma aula programada ainda.</div>';
+                return;
+            }
+
+            state.lessons.forEach(lesson => {
+                const row = document.createElement("div");
+
+                if (isProfessorMode) {
+                    row.className = `row-item${lesson.done ? " done" : ""}`;
+                    row.innerHTML = `
+                        <input type="date" class="row-input" value="${lesson.date || ""}" aria-label="Data da aula" onchange="editLesson(${lesson.id}, 'date', this.value)">
+                        <input type="text" class="row-input row-text-input" value="${escapeAttr(lesson.topic || "")}" placeholder="Tema da aula (ex.: Grammar, Listening...)" aria-label="Tema da aula" oninput="editLesson(${lesson.id}, 'topic', this.value)">
+                        <div class="row-actions">
+                            <button type="button" class="btn-status${lesson.done ? " is-done" : ""}" onclick="toggleLessonDone(${lesson.id})">
+                                <i class="${lesson.done ? "fa-solid fa-circle-check" : "fa-regular fa-circle"}"></i>
+                                ${lesson.done ? "Aula dada" : "Marcar dada"}
+                            </button>
+                            <button type="button" class="btn-delete" onclick="deleteLesson(${lesson.id})" title="Remover aula" aria-label="Remover aula">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    row.className = `row-item lesson-row student-view${lesson.done ? " done" : ""}`;
+                    row.innerHTML = `
+                        <span class="date-pill">${formatDateBR(lesson.date)}</span>
+                        <div class="row-text-display">${escapeHtml(lesson.topic || "Tema a definir")}</div>
+                        <div class="row-actions">
+                            <button type="button" class="btn-status${lesson.done ? " is-done" : ""}" disabled>
+                                <i class="${lesson.done ? "fa-solid fa-circle-check" : "fa-regular fa-clock"}"></i>
+                                ${lesson.done ? "Aula dada" : "Agendada"}
+                            </button>
+                        </div>
+                    `;
+                }
+                container.appendChild(row);
+            });
+        }
+
+        function addLesson() {
+            const nextId = state.lessons.length ? Math.max(...state.lessons.map(l => l.id)) + 1 : 1;
+            state.lessons.push({
+                id: nextId,
+                date: getNextDate(state.lessons, 7),
+                topic: "",
+                done: false
+            });
+            renderLessons();
+            scheduleFullSave();
+            const inputs = document.querySelectorAll("#lessonsList .row-text-input");
+            if (inputs.length) inputs[inputs.length - 1].focus();
+        }
+
+        function editLesson(id, field, value) {
+            const item = state.lessons.find(l => l.id === id);
+            if (!item) return;
+            item[field] = value;
+            scheduleFullSave();
+        }
+
+        function toggleLessonDone(id) {
+            const item = state.lessons.find(l => l.id === id);
+            if (!item) return;
+            item.done = !item.done;
+            renderLessons();
+            scheduleFullSave();
+        }
+
+        function deleteLesson(id) {
+            state.lessons = state.lessons.filter(l => l.id !== id);
+            renderLessons();
+            scheduleFullSave();
+        }
+
+        // ================= PROGRAMAÇÃO DE ESTUDO =================
+        function renderStudies() {
+            const container = document.getElementById("studyList");
+            container.innerHTML = "";
+
+            if (state.studies.length === 0) {
+                container.innerHTML = '<div class="empty-state">Nenhuma atividade de estudo programada ainda.</div>';
+                return;
+            }
+
+            state.studies.forEach(study => {
+                const weekday = getWeekdayFromDate(study.date);
+                const validLink = study.link && /^https?:\/\//i.test(study.link.trim());
+                const row = document.createElement("div");
+
+                if (isProfessorMode) {
+                    row.className = `row-item study-row${study.done ? " done" : ""}`;
+                    row.innerHTML = `
+                        <input type="date" class="row-input" value="${study.date || ""}" aria-label="Data da atividade" onchange="editStudyDate(${study.id}, this.value)">
+                        <span class="weekday-pill" id="wd-${study.id}">${weekday}</span>
+                        <input type="text" class="row-input row-text-input" value="${escapeAttr(study.activity || "")}" placeholder="Atividade (ex.: Site tal, exercício, vídeo...)" aria-label="Atividade de estudo" oninput="editStudy(${study.id}, 'activity', this.value)">
+                        <div class="link-field-wrap">
+                            <input type="url" class="row-input" value="${escapeAttr(study.link || "")}" placeholder="Link (opcional)" aria-label="Link da atividade" oninput="editStudyLink(${study.id}, this.value)">
+                            <a id="slink-${study.id}" class="btn-icon-link${validLink ? "" : " disabled"}" href="${validLink ? escapeAttr(study.link.trim()) : "#"}" target="_blank" rel="noopener noreferrer" title="Abrir link">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <div class="row-actions">
+                            <button type="button" class="btn-status${study.done ? " is-done" : ""}" onclick="toggleStudyDone(${study.id})">
+                                <i class="${study.done ? "fa-solid fa-circle-check" : "fa-regular fa-circle"}"></i>
+                                ${study.done ? "Feito" : "Confirmar"}
+                            </button>
+                            <button type="button" class="btn-delete" onclick="deleteStudy(${study.id})" title="Remover atividade" aria-label="Remover atividade">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    const linkHtml = validLink
+                        ? `<a class="study-link-inline" href="${escapeAttr(study.link.trim())}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir link</a>`
+                        : "";
+                    row.className = `row-item study-row student-view${study.done ? " done" : ""}`;
+                    row.innerHTML = `
+                        <span class="date-pill">${formatDateBR(study.date)}</span>
+                        <span class="weekday-pill">${weekday}</span>
+                        <div class="row-text-display">${escapeHtml(study.activity || "Atividade")}${linkHtml}</div>
+                        <div class="row-actions">
+                            <button type="button" class="btn-status${study.done ? " is-done" : ""}" onclick="toggleStudyDone(${study.id})">
+                                <i class="${study.done ? "fa-solid fa-circle-check" : "fa-regular fa-circle"}"></i>
+                                ${study.done ? "Feito" : "Confirmar"}
+                            </button>
+                        </div>
+                    `;
+                }
+                container.appendChild(row);
+            });
+        }
+
+        function addStudy() {
+            const nextId = state.studies.length ? Math.max(...state.studies.map(s => s.id)) + 1 : 1;
+            state.studies.push({
+                id: nextId,
+                date: getNextDate(state.studies, 1),
+                activity: "",
+                link: "",
+                done: false
+            });
+            renderStudies();
+            scheduleFullSave();
+            const inputs = document.querySelectorAll("#studyList .row-text-input");
+            if (inputs.length) inputs[inputs.length - 1].focus();
+        }
+
+        function editStudy(id, field, value) {
+            const item = state.studies.find(s => s.id === id);
+            if (!item) return;
+            item[field] = value;
+            scheduleFullSave();
+        }
+
+        function editStudyDate(id, value) {
+            const item = state.studies.find(s => s.id === id);
+            if (!item) return;
+            item.date = value;
+            const wd = document.getElementById(`wd-${id}`);
+            if (wd) wd.textContent = getWeekdayFromDate(value);
+            scheduleFullSave();
+        }
+
+        function editStudyLink(id, value) {
+            const item = state.studies.find(s => s.id === id);
+            if (!item) return;
+            item.link = value;
+            const anchor = document.getElementById(`slink-${id}`);
+            const clean = value.trim();
+            if (anchor) {
+                if (/^https?:\/\//i.test(clean)) {
+                    anchor.href = clean;
+                    anchor.classList.remove("disabled");
+                } else {
+                    anchor.href = "#";
+                    anchor.classList.add("disabled");
+                }
+            }
+            scheduleFullSave();
+        }
+
+        function toggleStudyDone(id) {
+            const item = state.studies.find(s => s.id === id);
+            if (!item) return;
+            item.done = !item.done;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderStudies();
+            updateCounts();
+
+            if (!isApiConfigured()) {
+                setSyncStatus("warn", "Salvo localmente");
+                return;
+            }
+
+            if (isProfessorMode) {
+                scheduleFullSave();
+            } else {
+                // No modo aluno, atualiza apenas o status dessa atividade sem risco de sobrescrever edições do professor
+                pushToCloud({
+                    action: "toggle_study",
+                    slug: STUDENT_SLUG,
+                    studyId: id,
+                    done: item.done
+                });
+            }
+        }
+
+        function deleteStudy(id) {
+            state.studies = state.studies.filter(s => s.id !== id);
+            renderStudies();
+            scheduleFullSave();
+        }
+
+        function escapeAttr(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        // ================= TEMAS =================
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+
+            const params = new URLSearchParams(window.location.search);
+            if (sessionStorage.getItem("teacherUnlocked") === "1" || params.get("prof") === PROFESSOR_PIN) {
+                isProfessorMode = true;
+                document.body.classList.add("prof-mode");
+                const btn = document.getElementById("profModeBtn");
+                btn.classList.add("prof-active");
+                btn.innerHTML = '<i class="fa-solid fa-unlock"></i> Saindo do Modo Prof.';
+            }
+
+            loadFromCloud(false);
+        });
+    </script>
+</body>
+</html>
