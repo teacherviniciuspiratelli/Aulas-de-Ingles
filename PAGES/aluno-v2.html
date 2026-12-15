@@ -1167,25 +1167,33 @@
                 <div class="card-header">
                     <h2 class="card-title">
                         <span class="sec-badge bg-blue"><i class="fa-solid fa-chalkboard"></i></span>
-                        Lousa do Aluno
+                        Lousa e Sala de Aula
                     </h2>
                 </div>
                 <div class="prof-only-block" style="margin-bottom: 10px;">
-                    <label class="field-label" for="boardUrlInput">Link do Google Docs</label>
+                    <label class="field-label" for="boardUrlInput">Link da Lousa (Google Docs)</label>
                     <input id="boardUrlInput" class="input-control" type="url" placeholder="https://docs.google.com/document/d/..." oninput="updateBoardUrl(this.value)">
                 </div>
+                <div class="prof-only-block" style="margin-bottom: 10px;">
+                    <label class="field-label" for="meetingUrlInput">Link da Aula (Meet ou Teams)</label>
+                    <input id="meetingUrlInput" class="input-control" type="url" placeholder="https://meet.google.com/... ou Teams" oninput="updateMeetingUrl(this.value)">
+                </div>
                 <p class="student-only" style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:10px;">
-                    Anotações, vocabulário e exercícios feitos ao vivo em aula.
+                    Acesse sua lousa de anotações e entre na sala de aula ao vivo.
                 </p>
                 <div class="board-actions">
                     <a id="openBoardBtn" class="btn-primary disabled" href="#" target="_blank" rel="noopener noreferrer">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        Abrir Lousa (Google Docs)
+                        Abrir Lousa
+                    </a>
+                    <a id="openMeetingBtn" class="btn-primary disabled" href="#" target="_blank" rel="noopener noreferrer" style="background-color: var(--green-bg);">
+                        <i class="fa-solid fa-video"></i>
+                        Entrar na Aula
                     </a>
                 </div>
             </div>
 
-            <div class="card">
+                        <div class="card">
                 <div class="card-header">
                     <h2 class="card-title">
                         <span class="sec-badge bg-purple"><i class="fa-solid fa-chart-simple"></i></span>
@@ -1360,6 +1368,7 @@
             studentName: formatSlugToName(STUDENT_SLUG),
             startDate: "",
             boardUrl: "",
+            meetingUrl: "",
             studentPass: "",
             lessons: [],
             studies: []
@@ -1485,6 +1494,7 @@
                             studentName: formatSlugToName(STUDENT_SLUG),
                             startDate: "",
                             boardUrl: "",
+                            meetingUrl: "",
                             studentPass: isProfessorMode ? generateRandomPass() : "",
                             lessons: [],
                             studies: []
@@ -1601,6 +1611,8 @@
             document.getElementById("boardUrlInput").value = state.boardUrl || "";
             document.getElementById("studentPassInput").value = state.studentPass || "";
             updateBoardButton();
+            document.getElementById("meetingUrlInput").value = state.meetingUrl || "";
+            updateMeetingButton();
 
             renderLessons();
             renderStudies();
@@ -1710,6 +1722,27 @@
             }
         }
 
+        function updateMeetingButton() {
+            const btn = document.getElementById("openMeetingBtn");
+            const url = (state.meetingUrl || "").trim();
+            if (url && /^https?:\/\//i.test(url)) {
+                btn.href = url;
+                btn.classList.remove("disabled");
+                const lower = url.toLowerCase();
+                if (lower.includes("meet.google")) {
+                    btn.innerHTML = '<i class="fa-solid fa-video"></i> Entrar no Meet';
+                } else if (lower.includes("teams.microsoft") || lower.includes("teams.live")) {
+                    btn.innerHTML = '<i class="fa-solid fa-video"></i> Entrar no Teams';
+                } else {
+                    btn.innerHTML = '<i class="fa-solid fa-video"></i> Entrar na Aula';
+                }
+            } else {
+                btn.href = "#";
+                btn.classList.add("disabled");
+                btn.innerHTML = '<i class="fa-solid fa-video"></i> Entrar na Aula';
+            }
+        }
+        
         function updateCounts() {
             const lessonsDone = state.lessons.filter(l => getLessonStatus(l) === "done").length;
             const lessonsPlanned = state.lessons.filter(l => {
@@ -1745,6 +1778,12 @@
             scheduleFullSave();
         }
 
+        function updateMeetingUrl(val) {
+            state.meetingUrl = val.trim();
+            updateMeetingButton();
+            scheduleFullSave();
+        }
+        
         function generateRandomPass() {
             const letters = "abcdefghjkmnpqrstuvwxyz"; // sem i, l, o para não confundir com 1 e 0
             const digits = "0123456789";
