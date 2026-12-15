@@ -1964,7 +1964,16 @@
             scheduleFullSave();
         }
 
-        // ================= PROGRAMAÇÃO DE ESTUDO =================
+        // ================= PROGRAMAÇÃO DE ESTUDO (AGRUPADA POR MÊS) =================
+        const manualStudyMonthToggle = {};
+
+        function toggleStudyMonthGroup(monthKey) {
+            const el = document.querySelector(`.month-group[data-study-month="${monthKey}"]`);
+            if (!el) return;
+            const isNowCollapsed = el.classList.toggle("collapsed");
+            manualStudyMonthToggle[monthKey] = isNowCollapsed;
+        }
+
         function renderStudies() {
             const container = document.getElementById("studyList");
             container.innerHTML = "";
@@ -1974,59 +1983,123 @@
                 return;
             }
 
+            // Agrupa por YYYY-MM
+            const groups = {};
             state.studies.forEach(study => {
-                const weekday = getWeekdayFromDate(study.date);
-                const validLink = study.link && /^https?:\/\//i.test(study.link.trim());
-                const row = document.createElement("div");
+                const key = (study.date && study.date.length >= 7) ? study.date.slice(0, 7) : "sem-data";
+                if (!groups[key]) groups[key] = [];
+                groups[key].push(study);
+            });
 
-                if (isProfessorMode) {
-                    row.className = `row-item study-row${study.done ? " done" : ""}`;
-                    row.innerHTML = `
-                        <input type="date" class="row-input" value="${study.date || ""}" aria-label="Data da atividade" onchange="editStudyDate(${study.id}, this.value)">
-                        <span class="weekday-pill" id="wd-${study.id}">${weekday}</span>
-                        <input type="text" class="row-input row-text-input" value="${escapeAttr(study.activity || "")}" placeholder="Atividade (ex.: Site tal, exercício, vídeo...)" aria-label="Atividade de estudo" oninput="editStudy(${study.id}, 'activity', this.value)">
-                        <div class="link-field-wrap">
-                            <input type="url" class="row-input" value="${escapeAttr(study.link || "")}" placeholder="Link (opcional)" aria-label="Link da atividade" oninput="editStudyLink(${study.id}, this.value)">
-                            <a id="slink-${study.id}" class="btn-icon-link${validLink ? "" : " disabled"}" href="${validLink ? escapeAttr(study.link.trim()) : "#"}" target="_blank" rel="noopener noreferrer" title="Abrir link">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-                        <div class="row-actions">
-                            <button type="button" class="btn-status${study.done ? " is-done" : ""}" onclick="toggleStudyDone(${study.id})">
-                                <i class="${study.done ? "fa-solid fa-circle-check" : "fa-regular fa-circle"}"></i>
-                                ${study.done ? "Feito" : "Confirmar"}
-                            </button>
-                            <button type="button" class="btn-delete" onclick="deleteStudy(${study.id})" title="Remover atividade" aria-label="Remover atividade">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
-                    `;
-                } else {
-                    const linkHtml = validLink
-                        ? `<a class="study-link-inline" href="${escapeAttr(study.link.trim())}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir link</a>`
-                        : "";
-                    row.className = `row-item study-row student-view${study.done ? " done" : ""}`;
-                    row.innerHTML = `
-                        <span class="date-pill">${formatDateBR(study.date)}</span>
-                        <span class="weekday-pill">${weekday}</span>
-                        <div class="row-text-display">${escapeHtml(study.activity || "Atividade")}${linkHtml}</div>
-                        <div class="row-actions">
-                            <button type="button" class="btn-status${study.done ? " is-done" : ""}" onclick="toggleStudyDone(${study.id})">
-                                <i class="${study.done ? "fa-solid fa-circle-check" : "fa-regular fa-circle"}"></i>
-                                ${study.done ? "Feito" : "Confirmar"}
-                            </button>
-                        </div>
-                    `;
+            // Ordena meses cronologicamente (sem-data por último)
+            const sortedKeys = Object.keys(groups).sort((a, b) => {
+                if (a === "sem-data") return 1;
+                if (b === "sem-data") return -1;
+                return a.localeCompare(b);
+            });
+
+            sortedKeys.forEach(monthKey => {
+                const list = groups[monthKey].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+                const total = list.length;
+                const doneCount = list.filter(s => s.done).length;
+                const pendingCount = total - doneCount;
+                const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+                // Fecha automaticamente quando todas as atividades do mês forem concluídas
+                const isMonthClosed = (pendingCount === 0 && total > 0);
+
+                let pctClass = "pct-high";
+                if (pct < 60) pctClass = "pct-low";
+                else if (pct < 85) pctClass = "pct-mid";
+
+                const shouldCollapse = (monthKey in manualStudyMonthToggle)
+                    ? manualStudyMonthToggle[monthKey]
+                    : isMonthClosed;
+
+                const groupEl = document.createElement("div");
+                groupEl.className = `month-group${isMonthClosed ? " is-closed" : ""}${shouldCollapse ? " collapsed" : ""}`;
+                groupEl.dataset.studyMonth = monthKey;
+
+                let badgesHtml = `<span class="month-pill ${pctClass}">${doneCount}/${total} feitas (${pct}%)</span>`;
+                if (pendingCount > 0) {
+                    badgesHtml += `<span class="month-pill pill-reschedule">${pendingCount} pendente${pendingCount > 1 ? "s" : ""}</span>`;
                 }
-                container.appendChild(row);
+                if (isMonthClosed) {
+                    badgesHtml += `<span class="month-pill pct-high"><i class="fa-solid fa-check-double"></i> Concluído</span>`;
+                }
+
+                groupEl.innerHTML = `
+                    <button type="button" class="month-header" onclick="toggleStudyMonthGroup('${monthKey}')">
+                        <div class="month-header-left">
+                            <span class="month-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                            <span class="month-title">${formatMonthLabel(monthKey)}</span>
+                        </div>
+                        <div class="month-badges">${badgesHtml}</div>
+                    </button>
+                    <div class="month-body"></div>
+                `;
+
+                const bodyEl = groupEl.querySelector(".month-body");
+
+                list.forEach(study => {
+                    const weekday = getWeekdayFromDate(study.date);
+                    const validLink = study.link && /^https?:\/\//i.test(study.link.trim());
+                    const row = document.createElement("div");
+
+                    if (isProfessorMode) {
+                        row.className = `row-item study-row${study.done ? " done" : ""}`;
+                        row.innerHTML = `
+                            <input type="date" class="row-input" value="${study.date || ""}" aria-label="Data da atividade" onchange="editStudyDate(${study.id}, this.value)">
+                            <span class="weekday-pill" id="wd-${study.id}">${weekday}</span>
+                            <input type="text" class="row-input row-text-input" value="${escapeAttr(study.activity || "")}" placeholder="Atividade (ex.: Site tal, exercício, vídeo...)" aria-label="Atividade de estudo" oninput="editStudy(${study.id}, 'activity', this.value)">
+                            <div class="link-field-wrap">
+                                <input type="url" class="row-input" value="${escapeAttr(study.link || "")}" placeholder="Link (opcional)" aria-label="Link da atividade" oninput="editStudyLink(${study.id}, this.value)">
+                                <a id="slink-${study.id}" class="btn-icon-link${validLink ? "" : " disabled"}" href="${validLink ? escapeAttr(study.link.trim()) : "#"}" target="_blank" rel="noopener noreferrer" title="Abrir link">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                            <div class="row-actions">
+                                <button type="button" class="btn-status${study.done ? " is-done" : ""}" onclick="toggleStudyDone(${study.id})">
+                                    <i class="${study.done ? "fa-solid fa-circle-check" : "fa-regular fa-circle"}"></i>
+                                    ${study.done ? "Feito" : "Confirmar"}
+                                </button>
+                                <button type="button" class="btn-delete" onclick="deleteStudy(${study.id})" title="Remover atividade" aria-label="Remover atividade">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        const linkHtml = validLink
+                            ? `<a class="study-link-inline" href="${escapeAttr(study.link.trim())}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir link</a>`
+                            : "";
+                        row.className = `row-item study-row student-view${study.done ? " done" : ""}`;
+                        row.innerHTML = `
+                            <span class="date-pill">${formatDateBR(study.date)}</span>
+                            <span class="weekday-pill">${weekday}</span>
+                            <div class="row-text-display">${escapeHtml(study.activity || "Atividade")}${linkHtml}</div>
+                            <div class="row-actions">
+                                <button type="button" class="btn-status${study.done ? " is-done" : ""}" onclick="toggleStudyDone(${study.id})">
+                                    <i class="${study.done ? "fa-solid fa-circle-check" : "fa-regular fa-circle"}"></i>
+                                    ${study.done ? "Feito" : "Confirmar"}
+                                </button>
+                            </div>
+                        `;
+                    }
+                    bodyEl.appendChild(row);
+                });
+
+                container.appendChild(groupEl);
             });
         }
 
         function addStudy() {
             const nextId = state.studies.length ? Math.max(...state.studies.map(s => s.id)) + 1 : 1;
+            const nextDate = getNextDate(state.studies, 1);
+            manualStudyMonthToggle[nextDate.slice(0, 7)] = false; // garante o mês aberto para digitar
+
             state.studies.push({
                 id: nextId,
-                date: getNextDate(state.studies, 1),
+                date: nextDate,
                 activity: "",
                 link: "",
                 done: false
@@ -2048,8 +2121,10 @@
             const item = state.studies.find(s => s.id === id);
             if (!item) return;
             item.date = value;
-            const wd = document.getElementById(`wd-${id}`);
-            if (wd) wd.textContent = getWeekdayFromDate(value);
+            if (value && value.length >= 7) {
+                manualStudyMonthToggle[value.slice(0, 7)] = false;
+            }
+            renderStudies();
             scheduleFullSave();
         }
 
@@ -2075,6 +2150,9 @@
             const item = state.studies.find(s => s.id === id);
             if (!item) return;
             item.done = !item.done;
+            if (item.date && item.date.length >= 7) {
+                delete manualStudyMonthToggle[item.date.slice(0, 7)];
+            }
             localStorage.setItem(getStorageKey(), JSON.stringify(state));
             renderStudies();
             updateCounts();
@@ -2102,7 +2180,6 @@
             renderStudies();
             scheduleFullSave();
         }
-
         function escapeAttr(str) {
             return String(str)
                 .replace(/&/g, "&amp;")
