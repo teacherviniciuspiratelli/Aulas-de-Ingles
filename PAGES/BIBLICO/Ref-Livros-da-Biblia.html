@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livros da Bíblia em Inglês e Pronúncia · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --indigo-bg: #E0E7FF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho padrão do Portal */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 760px;
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Seção explicativa rápida */
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Cards de estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles: Busca e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 420px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 820px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover {
+            background-color: #27272A;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 44px;
+        }
+
+        .word-en {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .hard-badge {
+            display: inline-block;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            padding: 1px 6px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .abbr-pill {
+            display: inline-block;
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 7px;
+            padding: 2px 8px;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .pron-br {
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .pron-ipa {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #4B5563;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .sec-pentateuch { background-color: var(--green-bg); }
+        .sec-historical { background-color: var(--blue-bg); }
+        .sec-poetic { background-color: var(--purple-bg); }
+        .sec-prophets { background-color: var(--orange-bg); }
+        .sec-gospels { background-color: var(--teal-bg); }
+        .sec-epistles { background-color: var(--indigo-bg); }
+        .sec-revelation { background-color: var(--pink-bg); }
+
+        .test-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            background-color: var(--surface);
+        }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --indigo-bg: #E8EAF4;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .pron-ipa,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+            --indigo-bg: #1C2038;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .pron-ipa,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .col-id { color: #A1A1AA; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .abbr-pill,
+        body.dark-mode .hard-badge,
+        body.dark-mode .cat-tag,
+        body.dark-mode .test-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .abbr-pill,
+        body.dark-mode .hard-badge,
+        body.dark-mode .cat-tag,
+        body.dark-mode .test-tag {
+            box-shadow: none;
+        }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight,
+        body.dark-mode .abbr-pill {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="./ingles-biblico.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para Inglês Bíblico
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência · Inglês Bíblico
+            </span>
+            <h1>Livros da Bíblia em Inglês e Pronúncia</h1>
+            <p class="subtitle">Os 66 livros da Bíblia em ordem canônica com abreviações oficiais, divisão teológica e guia prático de pronúncia para nomes difíceis.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-volume-high"></i></span>
+                3 Regras Rápidas para Citar Livros da Bíblia em Inglês
+            </h2>
+            <p>1. <strong>Livros numerados usam ordinais:</strong> diga sempre <span class="highlight">First Corinthians</span>, <span class="highlight">Second Peter</span>, <span class="highlight">Third John</span> (e nunca <em>"One Corinthians"</em>).</p>
+            <p>2. <strong>Salmos no singular:</strong> o livro chama-se <strong>Psalms</strong>, mas ao citar um salmo específico use o singular: <span class="highlight">Psalm 23</span> (<em>"Psalm twenty-three"</em>).</p>
+            <p>3. <strong>Apocalipse não tem "S":</strong> diga sempre <span class="highlight">Revelation</span> no singular (e nunca <em>"Revelations"</em>). Já <strong>Job</strong> (Jó) pronuncia-se <em>DJÔUB</em>, para não confundir com <em>job</em> (emprego)!</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">66</div>
+                <div class="stat-label">Exibidos</div>
+            </div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="otCount">39</div>
+                <div class="stat-label">Antigo Testamento</div>
+            </div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="ntCount">27</div>
+                <div class="stat-label">Novo Testamento</div>
+            </div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="hardCount">0</div>
+                <div class="stat-label">Pronúncia Difícil</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Buscar livro em inglês, português ou abreviação (ex.: Deuteronomy, Salmos, Phil)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todos (66)</button>
+                <button class="filter-btn" data-filter="OT">Antigo Test. (39)</button>
+                <button class="filter-btn" data-filter="NT">Novo Test. (27)</button>
+                <button class="filter-btn" data-filter="pentateuch">Pentateuco</button>
+                <button class="filter-btn" data-filter="historical">Históricos</button>
+                <button class="filter-btn" data-filter="poetic">Poéticos</button>
+                <button class="filter-btn" data-filter="prophets">Profetas</button>
+                <button class="filter-btn" data-filter="gospels">Evangelhos &amp; Atos</button>
+                <button class="filter-btn" data-filter="epistles">Epístolas</button>
+                <button class="filter-btn" data-filter="hard">⚠️ Difíceis</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="en">Livro em Inglês <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="abbr">Abreviação <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="pt">Português <i class="fa-solid fa-sort"></i></th>
+                        <th>Pronúncia (Guia BR + IPA)</th>
+                        <th data-sort="section">Seção <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="testament">Test. <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: sílabas em MAIÚSCULAS indicam a sílaba tônica (mais forte). Clique nas colunas para ordenar.</span>
+            <span id="visibleInfo">Mostrando 66 de 66 livros</span>
+        </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        const bibleBooks = [
+    {
+        "id": 1,
+        "en": "Genesis",
+        "abbr": "Gen.",
+        "pt": "Gênesis",
+        "br": "DJÉ-ne-sis",
+        "ipa": "/ˈdʒɛnəsɪs/",
+        "testament": "OT",
+        "section": "pentateuch",
+        "hard": false
+    },
+    {
+        "id": 2,
+        "en": "Exodus",
+        "abbr": "Exod.",
+        "pt": "Êxodo",
+        "br": "ÉK-so-dâs",
+        "ipa": "/ˈɛksədəs/",
+        "testament": "OT",
+        "section": "pentateuch",
+        "hard": false
+    },
+    {
+        "id": 3,
+        "en": "Leviticus",
+        "abbr": "Lev.",
+        "pt": "Levítico",
+        "br": "le-VÍ-ti-kâs",
+        "ipa": "/ləˈvɪtɪkəs/",
+        "testament": "OT",
+        "section": "pentateuch",
+        "hard": true
+    },
+    {
+        "id": 4,
+        "en": "Numbers",
+        "abbr": "Num.",
+        "pt": "Números",
+        "br": "NÂM-bârz",
+        "ipa": "/ˈnʌmbərz/",
+        "testament": "OT",
+        "section": "pentateuch",
+        "hard": false
+    },
+    {
+        "id": 5,
+        "en": "Deuteronomy",
+        "abbr": "Deut.",
+        "pt": "Deuteronômio",
+        "br": "diu-te-RÓ-no-mi",
+        "ipa": "/ˌdjuːtəˈrɒnəmi/",
+        "testament": "OT",
+        "section": "pentateuch",
+        "hard": true
+    },
+    {
+        "id": 6,
+        "en": "Joshua",
+        "abbr": "Josh.",
+        "pt": "Josué",
+        "br": "DJÓ-shu-a",
+        "ipa": "/ˈdʒɒʃuə/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": false
+    },
+    {
+        "id": 7,
+        "en": "Judges",
+        "abbr": "Judg.",
+        "pt": "Juízes",
+        "br": "DJÂ-djiz",
+        "ipa": "/ˈdʒʌdʒɪz/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": false
+    },
+    {
+        "id": 8,
+        "en": "Ruth",
+        "abbr": "Ruth",
+        "pt": "Rute",
+        "br": "RUTH (th soprado)",
+        "ipa": "/ruːθ/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": false
+    },
+    {
+        "id": 9,
+        "en": "1 Samuel",
+        "abbr": "1 Sam.",
+        "pt": "1 Samuel",
+        "br": "fârst SÉ-miu-êl",
+        "ipa": "/fɜːrst ˈsæmjuəl/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": false
+    },
+    {
+        "id": 10,
+        "en": "2 Samuel",
+        "abbr": "2 Sam.",
+        "pt": "2 Samuel",
+        "br": "SÉ-kând SÉ-miu-êl",
+        "ipa": "/ˈsɛkənd ˈsæmjuəl/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": false
+    },
+    {
+        "id": 11,
+        "en": "1 Kings",
+        "abbr": "1 Kgs.",
+        "pt": "1 Reis",
+        "br": "fârst KINGZ",
+        "ipa": "/fɜːrst kɪŋz/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": false
+    },
+    {
+        "id": 12,
+        "en": "2 Kings",
+        "abbr": "2 Kgs.",
+        "pt": "2 Reis",
+        "br": "SÉ-kând KINGZ",
+        "ipa": "/ˈsɛkənd kɪŋz/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": false
+    },
+    {
+        "id": 13,
+        "en": "1 Chronicles",
+        "abbr": "1 Chr.",
+        "pt": "1 Crônicas",
+        "br": "fârst KRÓ-ni-kôlz",
+        "ipa": "/fɜːrst ˈkrɒnɪkəlz/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": true
+    },
+    {
+        "id": 14,
+        "en": "2 Chronicles",
+        "abbr": "2 Chr.",
+        "pt": "2 Crônicas",
+        "br": "SÉ-kând KRÓ-ni-kôlz",
+        "ipa": "/ˈsɛkənd ˈkrɒnɪkəlz/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": true
+    },
+    {
+        "id": 15,
+        "en": "Ezra",
+        "abbr": "Ezra",
+        "pt": "Esdras",
+        "br": "ÉZ-ra",
+        "ipa": "/ˈɛzrə/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": false
+    },
+    {
+        "id": 16,
+        "en": "Nehemiah",
+        "abbr": "Neh.",
+        "pt": "Neemias",
+        "br": "ni-he-MÁI-a",
+        "ipa": "/ˌniːəˈmaɪə/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": true
+    },
+    {
+        "id": 17,
+        "en": "Esther",
+        "abbr": "Esth.",
+        "pt": "Ester",
+        "br": "ÉS-târ",
+        "ipa": "/ˈɛstər/",
+        "testament": "OT",
+        "section": "historical",
+        "hard": false
+    },
+    {
+        "id": 18,
+        "en": "Job",
+        "abbr": "Job",
+        "pt": "Jó",
+        "br": "DJÔUB (não 'djób'!)",
+        "ipa": "/dʒoʊb/",
+        "testament": "OT",
+        "section": "poetic",
+        "hard": true
+    },
+    {
+        "id": 19,
+        "en": "Psalms",
+        "abbr": "Ps.",
+        "pt": "Salmos",
+        "br": "SÁMZ (p e l mudos)",
+        "ipa": "/sɑːmz/",
+        "testament": "OT",
+        "section": "poetic",
+        "hard": true
+    },
+    {
+        "id": 20,
+        "en": "Proverbs",
+        "abbr": "Prov.",
+        "pt": "Provérbios",
+        "br": "PRÓ-vârbz",
+        "ipa": "/ˈprɒvɜːrbz/",
+        "testament": "OT",
+        "section": "poetic",
+        "hard": false
+    },
+    {
+        "id": 21,
+        "en": "Ecclesiastes",
+        "abbr": "Eccl.",
+        "pt": "Eclesiastes",
+        "br": "i-kli-zi-ÉS-tiz",
+        "ipa": "/ɪˌkliːziˈæstiːz/",
+        "testament": "OT",
+        "section": "poetic",
+        "hard": true
+    },
+    {
+        "id": 22,
+        "en": "Song of Solomon",
+        "abbr": "Song",
+        "pt": "Cantares",
+        "br": "sóng óv SÓ-lo-mân",
+        "ipa": "/sɒŋ əv ˈsɒləmən/",
+        "testament": "OT",
+        "section": "poetic",
+        "hard": false
+    },
+    {
+        "id": 23,
+        "en": "Isaiah",
+        "abbr": "Isa.",
+        "pt": "Isaías",
+        "br": "ai-ZÉI-a",
+        "ipa": "/aɪˈzeɪə/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": true
+    },
+    {
+        "id": 24,
+        "en": "Jeremiah",
+        "abbr": "Jer.",
+        "pt": "Jeremias",
+        "br": "dje-re-MÁI-a",
+        "ipa": "/ˌdʒɛrəˈmaɪə/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": true
+    },
+    {
+        "id": 25,
+        "en": "Lamentations",
+        "abbr": "Lam.",
+        "pt": "Lamentações",
+        "br": "la-men-TÊI-shânz",
+        "ipa": "/ˌlæmənˈteɪʃənz/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": false
+    },
+    {
+        "id": 26,
+        "en": "Ezekiel",
+        "abbr": "Ezek.",
+        "pt": "Ezequiel",
+        "br": "i-ZÍ-ki-êl",
+        "ipa": "/ɪˈziːkiəl/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": true
+    },
+    {
+        "id": 27,
+        "en": "Daniel",
+        "abbr": "Dan.",
+        "pt": "Daniel",
+        "br": "DÉ-ni-êl",
+        "ipa": "/ˈdænjəl/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": false
+    },
+    {
+        "id": 28,
+        "en": "Hosea",
+        "abbr": "Hos.",
+        "pt": "Oseias",
+        "br": "hou-ZÉI-a",
+        "ipa": "/hoʊˈzeɪə/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": true
+    },
+    {
+        "id": 29,
+        "en": "Joel",
+        "abbr": "Joel",
+        "pt": "Joel",
+        "br": "DJÔU-êl",
+        "ipa": "/ˈdʒoʊəl/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": false
+    },
+    {
+        "id": 30,
+        "en": "Amos",
+        "abbr": "Amos",
+        "pt": "Amós",
+        "br": "ÊI-mâs",
+        "ipa": "/ˈeɪməs/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": false
+    },
+    {
+        "id": 31,
+        "en": "Obadiah",
+        "abbr": "Obad.",
+        "pt": "Obadias",
+        "br": "ou-ba-DÁI-a",
+        "ipa": "/ˌoʊbəˈdaɪə/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": true
+    },
+    {
+        "id": 32,
+        "en": "Jonah",
+        "abbr": "Jonah",
+        "pt": "Jonas",
+        "br": "DJÔU-na",
+        "ipa": "/ˈdʒoʊnə/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": false
+    },
+    {
+        "id": 33,
+        "en": "Micah",
+        "abbr": "Mic.",
+        "pt": "Miqueias",
+        "br": "MÁI-ka",
+        "ipa": "/ˈmaɪkə/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": true
+    },
+    {
+        "id": 34,
+        "en": "Nahum",
+        "abbr": "Nah.",
+        "pt": "Naum",
+        "br": "NÊI-hâm",
+        "ipa": "/ˈneɪhəm/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": false
+    },
+    {
+        "id": 35,
+        "en": "Habakkuk",
+        "abbr": "Hab.",
+        "pt": "Habacuque",
+        "br": "ha-BÉ-kâk",
+        "ipa": "/həˈbækək/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": true
+    },
+    {
+        "id": 36,
+        "en": "Zephaniah",
+        "abbr": "Zeph.",
+        "pt": "Sofonias",
+        "br": "ze-fa-NÁI-a",
+        "ipa": "/ˌzɛfəˈnaɪə/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": true
+    },
+    {
+        "id": 37,
+        "en": "Haggai",
+        "abbr": "Hag.",
+        "pt": "Ageu",
+        "br": "HÉ-gai",
+        "ipa": "/ˈhæɡaɪ/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": true
+    },
+    {
+        "id": 38,
+        "en": "Zechariah",
+        "abbr": "Zech.",
+        "pt": "Zacarias",
+        "br": "ze-ka-RÁI-a",
+        "ipa": "/ˌzɛkəˈraɪə/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": true
+    },
+    {
+        "id": 39,
+        "en": "Malachi",
+        "abbr": "Mal.",
+        "pt": "Malaquias",
+        "br": "MÉ-la-kai",
+        "ipa": "/ˈmæləkaɪ/",
+        "testament": "OT",
+        "section": "prophets",
+        "hard": true
+    },
+    {
+        "id": 40,
+        "en": "Matthew",
+        "abbr": "Matt.",
+        "pt": "Mateus",
+        "br": "MÉ-thiu",
+        "ipa": "/ˈmæθjuː/",
+        "testament": "NT",
+        "section": "gospels",
+        "hard": false
+    },
+    {
+        "id": 41,
+        "en": "Mark",
+        "abbr": "Mark",
+        "pt": "Marcos",
+        "br": "MÁRK",
+        "ipa": "/mɑːrk/",
+        "testament": "NT",
+        "section": "gospels",
+        "hard": false
+    },
+    {
+        "id": 42,
+        "en": "Luke",
+        "abbr": "Luke",
+        "pt": "Lucas",
+        "br": "LÚK",
+        "ipa": "/luːk/",
+        "testament": "NT",
+        "section": "gospels",
+        "hard": false
+    },
+    {
+        "id": 43,
+        "en": "John",
+        "abbr": "John",
+        "pt": "João",
+        "br": "DJÓN",
+        "ipa": "/dʒɒn/",
+        "testament": "NT",
+        "section": "gospels",
+        "hard": false
+    },
+    {
+        "id": 44,
+        "en": "Acts",
+        "abbr": "Acts",
+        "pt": "Atos",
+        "br": "ÉKTS",
+        "ipa": "/ækts/",
+        "testament": "NT",
+        "section": "gospels",
+        "hard": false
+    },
+    {
+        "id": 45,
+        "en": "Romans",
+        "abbr": "Rom.",
+        "pt": "Romanos",
+        "br": "RÔU-mânz",
+        "ipa": "/ˈroʊmənz/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 46,
+        "en": "1 Corinthians",
+        "abbr": "1 Cor.",
+        "pt": "1 Coríntios",
+        "br": "fârst ko-RÍN-thi-ânz",
+        "ipa": "/fɜːrst kəˈrɪnθiənz/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 47,
+        "en": "2 Corinthians",
+        "abbr": "2 Cor.",
+        "pt": "2 Coríntios",
+        "br": "SÉ-kând ko-RÍN-thi-ânz",
+        "ipa": "/ˈsɛkənd kəˈrɪnθiənz/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 48,
+        "en": "Galatians",
+        "abbr": "Gal.",
+        "pt": "Gálatas",
+        "br": "ga-LÊI-shânz",
+        "ipa": "/ɡəˈleɪʃənz/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": true
+    },
+    {
+        "id": 49,
+        "en": "Ephesians",
+        "abbr": "Eph.",
+        "pt": "Efésios",
+        "br": "i-FÍ-jânz",
+        "ipa": "/ɪˈfiːʒənz/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": true
+    },
+    {
+        "id": 50,
+        "en": "Philippians",
+        "abbr": "Phil.",
+        "pt": "Filipenses",
+        "br": "fi-LÍ-pi-ânz",
+        "ipa": "/fɪˈlɪpiənz/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": true
+    },
+    {
+        "id": 51,
+        "en": "Colossians",
+        "abbr": "Col.",
+        "pt": "Colossenses",
+        "br": "ko-LÓ-shânz",
+        "ipa": "/kəˈlɒʃənz/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": true
+    },
+    {
+        "id": 52,
+        "en": "1 Thessalonians",
+        "abbr": "1 Thess.",
+        "pt": "1 Tessalonicenses",
+        "br": "fârst the-sa-LÔU-ni-ânz",
+        "ipa": "/fɜːrst ˌθɛsəˈloʊniənz/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": true
+    },
+    {
+        "id": 53,
+        "en": "2 Thessalonians",
+        "abbr": "2 Thess.",
+        "pt": "2 Tessalonicenses",
+        "br": "SÉ-kând the-sa-LÔU-ni-ânz",
+        "ipa": "/ˈsɛkənd ˌθɛsəˈloʊniənz/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": true
+    },
+    {
+        "id": 54,
+        "en": "1 Timothy",
+        "abbr": "1 Tim.",
+        "pt": "1 Timóteo",
+        "br": "fârst TÍ-mo-thi",
+        "ipa": "/fɜːrst ˈtɪməθi/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 55,
+        "en": "2 Timothy",
+        "abbr": "2 Tim.",
+        "pt": "2 Timóteo",
+        "br": "SÉ-kând TÍ-mo-thi",
+        "ipa": "/ˈsɛkənd ˈtɪməθi/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 56,
+        "en": "Titus",
+        "abbr": "Titus",
+        "pt": "Tito",
+        "br": "TÁI-tâs",
+        "ipa": "/ˈtaɪtəs/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 57,
+        "en": "Philemon",
+        "abbr": "Phlm.",
+        "pt": "Filemom",
+        "br": "fai-LÍ-mân",
+        "ipa": "/faɪˈliːmən/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": true
+    },
+    {
+        "id": 58,
+        "en": "Hebrews",
+        "abbr": "Heb.",
+        "pt": "Hebreus",
+        "br": "HÍ-bruz",
+        "ipa": "/ˈhiːbruːz/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 59,
+        "en": "James",
+        "abbr": "Jas.",
+        "pt": "Tiago",
+        "br": "DJÊIMZ",
+        "ipa": "/dʒeɪmz/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 60,
+        "en": "1 Peter",
+        "abbr": "1 Pet.",
+        "pt": "1 Pedro",
+        "br": "fârst PÍ-târ",
+        "ipa": "/fɜːrst ˈpiːtər/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 61,
+        "en": "2 Peter",
+        "abbr": "2 Pet.",
+        "pt": "2 Pedro",
+        "br": "SÉ-kând PÍ-târ",
+        "ipa": "/ˈsɛkənd ˈpiːtər/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 62,
+        "en": "1 John",
+        "abbr": "1 John",
+        "pt": "1 João",
+        "br": "fârst DJÓN",
+        "ipa": "/fɜːrst dʒɒn/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 63,
+        "en": "2 John",
+        "abbr": "2 John",
+        "pt": "2 João",
+        "br": "SÉ-kând DJÓN",
+        "ipa": "/ˈsɛkənd dʒɒn/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 64,
+        "en": "3 John",
+        "abbr": "3 John",
+        "pt": "3 João",
+        "br": "thârd DJÓN",
+        "ipa": "/θɜːrd dʒɒn/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 65,
+        "en": "Jude",
+        "abbr": "Jude",
+        "pt": "Judas",
+        "br": "DJÚD",
+        "ipa": "/dʒuːd/",
+        "testament": "NT",
+        "section": "epistles",
+        "hard": false
+    },
+    {
+        "id": 66,
+        "en": "Revelation",
+        "abbr": "Rev.",
+        "pt": "Apocalipse",
+        "br": "re-ve-LÊI-shân (singular!)",
+        "ipa": "/ˌrɛvəˈleɪʃən/",
+        "testament": "NT",
+        "section": "revelation",
+        "hard": true
+    }
+];
+
+        const sectionLabels = {
+            "pentateuch": "Pentateuco",
+            "historical": "Históricos",
+            "poetic": "Poéticos",
+            "prophets": "Profetas",
+            "gospels": "Evangelhos & Atos",
+            "epistles": "Epístolas",
+            "revelation": "Profético (NT)"
+        };
+
+        let activeFilter = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("otCount").textContent = list.filter(b => b.testament === "OT").length;
+            document.getElementById("ntCount").textContent = list.filter(b => b.testament === "NT").length;
+            document.getElementById("hardCount").textContent = list.filter(b => b.hard).length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${bibleBooks.length} livros`;
+        }
+
+        function renderTable() {
+            let filtered = bibleBooks.filter(book => {
+                if (activeFilter === "OT" && book.testament !== "OT") return false;
+                if (activeFilter === "NT" && book.testament !== "NT") return false;
+                if (activeFilter === "hard" && !book.hard) return false;
+                if (!["all", "OT", "NT", "hard"].includes(activeFilter) && book.section !== activeFilter) return false;
+
+                if (!searchQuery) return true;
+                const haystack = `${book.en} ${book.abbr} ${book.pt} ${book.br} ${sectionLabels[book.section]}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="empty-row">Nenhum livro encontrado para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(book => {
+                const tr = document.createElement("tr");
+                const hardHtml = book.hard ? `<span class="hard-badge">Atenção</span>` : "";
+                tr.innerHTML = `
+                    <td class="col-id">${book.id}</td>
+                    <td class="word-en">${book.en}${hardHtml}</td>
+                    <td><span class="abbr-pill">${book.abbr}</span></td>
+                    <td><strong>${book.pt}</strong></td>
+                    <td><span class="pron-br">${book.br}</span><span class="pron-ipa">${book.ipa}</span></td>
+                    <td><span class="cat-tag sec-${book.section}">${sectionLabels[book.section]}</span></td>
+                    <td><span class="test-tag">${book.testament === "OT" ? "AT" : "NT"}</span></td>
+                `;
+                fragment.appendChild(tr);
+            });
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeFilter = btn.dataset.filter;
+                renderTable();
+            });
+        });
+
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            renderTable();
+        });
+    </script>
+</body>
+</html>

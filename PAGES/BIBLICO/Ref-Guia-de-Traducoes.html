@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Traduções da Bíblia (NIrV → KJV) · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p:last-child { margin-bottom: 0; }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Barra visual do espectro */
+        .spectrum-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .spec-step {
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 12px 14px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .spec-step.s1 { background-color: var(--green-bg); }
+        .spec-step.s2 { background-color: var(--blue-bg); }
+        .spec-step.s3 { background-color: var(--purple-bg); }
+        .spec-step.s4 { background-color: var(--orange-bg); }
+
+        .spec-step h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .spec-step p {
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        /* Controles */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 400px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 900px;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover { background-color: #27272A; }
+
+        td {
+            padding: 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .abbr-pill {
+            display: inline-block;
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 3px 9px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .ver-name {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #4B5563;
+        }
+
+        .ver-year {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #6B7280;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .st-dynamic { background-color: var(--green-bg); }
+        .st-optimal { background-color: var(--blue-bg); }
+        .st-formal { background-color: var(--purple-bg); }
+        .st-paraphrase { background-color: var(--orange-bg); }
+
+        .cefr-pill {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            background-color: var(--surface);
+            white-space: nowrap;
+        }
+
+        .sample-quote {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .table-tip {
+            margin-top: 14px;
+            margin-bottom: 28px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* Guia rápido por objetivo */
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .guide-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .guide-card.g1 { background-color: var(--green-bg); }
+        .guide-card.g2 { background-color: var(--blue-bg); }
+        .guide-card.g3 { background-color: var(--purple-bg); }
+
+        .guide-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .guide-card p {
+            font-size: 14px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .ver-name,
+        body.reading-mode .ver-year,
+        body.reading-mode .sample-quote,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .ver-name,
+        body.dark-mode .ver-year,
+        body.dark-mode .sample-quote,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .spec-step,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .abbr-pill,
+        body.dark-mode .cat-tag,
+        body.dark-mode .cefr-pill,
+        body.dark-mode .guide-card {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .abbr-pill,
+        body.dark-mode .cat-tag,
+        body.dark-mode .cefr-pill { box-shadow: none; }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight,
+        body.dark-mode .abbr-pill {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 900px) {
+            .spectrum-bar { grid-template-columns: repeat(2, 1fr); }
+            .guide-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .spectrum-bar { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="./ingles-biblico.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para Inglês Bíblico
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência · Inglês Bíblico
+            </span>
+            <h1>Guia de Traduções da Bíblia (NIrV &rarr; KJV)</h1>
+            <p class="subtitle">Compare as 12 principais traduções da Bíblia em inglês por nível CEFR, filosofia de tradução e objetivo de estudo — com exemplo real do Salmo 23:1 em cada uma.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-sliders"></i></span>
+                Como ler o espectro das traduções em inglês
+            </h2>
+            <p>A melhor tradução da Bíblia em inglês não é a "mais difícil", e sim a que combina com o seu <strong>nível atual</strong> e o seu <strong>objetivo de leitura</strong> (devocional, estudo em grupo ou exegese).</p>
+
+            <div class="spectrum-bar">
+                <div class="spec-step s1">
+                    <h3>1. Dinâmica (Ideia por Ideia)</h3>
+                    <p><strong>NIrV, CEV, GNT, NLT</strong> — leitura fluida, vocabulário natural do dia a dia.</p>
+                </div>
+                <div class="spec-step s2">
+                    <h3>2. Equilibrada (Ótima)</h3>
+                    <p><strong>NIV, CSB</strong> — meio-termo entre fidelidade literal e clareza moderna.</p>
+                </div>
+                <div class="spec-step s3">
+                    <h3>3. Formal (Palavra por Palavra)</h3>
+                    <p><strong>ESV, NASB, NKJV, KJV</strong> — preserva estrutura, termos técnicos e metáforas originais.</p>
+                </div>
+                <div class="spec-step s4">
+                    <h3>4. Paráfrase</h3>
+                    <p><strong>The Message (MSG)</strong> — reescrita criativa em inglês contemporâneo coloquial.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">12</div>
+                <div class="stat-label">Exibidas</div>
+            </div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="dynCount">0</div>
+                <div class="stat-label">Dinâmicas</div>
+            </div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="optCount">0</div>
+                <div class="stat-label">Equilibradas</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="forCount">0</div>
+                <div class="stat-label">Formais</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="parCount">0</div>
+                <div class="stat-label">Paráfrase</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Buscar por sigla, nível ou uso (ex.: NLT, ESV, devocional, exegese)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todas (12)</button>
+                <button class="filter-btn" data-filter="dynamic">Dinâmica</button>
+                <button class="filter-btn" data-filter="optimal">Equilibrada</button>
+                <button class="filter-btn" data-filter="formal">Formal</button>
+                <button class="filter-btn" data-filter="paraphrase">Paráfrase</button>
+                <button class="filter-btn" data-filter="A1-A2">A1–A2</button>
+                <button class="filter-btn" data-filter="B1-B2">B1–B2</button>
+                <button class="filter-btn" data-filter="C1-C2">C1–C2</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="abbr">Versão <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="style">Estilo <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="cefr">Nível CEFR <i class="fa-solid fa-sort"></i></th>
+                        <th>Quando Usar</th>
+                        <th>Exemplo (Salmo 23:1)</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: ordenadas por padrão da mais acessível (NIrV) até a mais clássica/formal (KJV).</span>
+            <span id="visibleInfo">Mostrando 12 de 12 traduções</span>
+        </div>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-compass"></i></span>
+                Qual escolher agora? (Recomendação Prática)
+            </h2>
+            <div class="guide-grid">
+                <div class="guide-card g1">
+                    <h3>🌱 Nível A1–A2 (Básico)</h3>
+                    <p>Comece pela <strong>NIrV</strong> nos Evangelhos (Marcos ou João) e avance para a <strong>NLT</strong> com áudio acompanhando a leitura.</p>
+                </div>
+                <div class="guide-card g2">
+                    <h3>🧭 Nível B1–B2 (Intermediário)</h3>
+                    <p>Use a <strong>NIV</strong> ou <strong>CSB</strong> como Bíblia principal de estudo e consulte a <strong>NLT</strong> quando quiser um fluxo mais leve.</p>
+                </div>
+                <div class="guide-card g3">
+                    <h3>👑 Nível C1–C2 (Avançado)</h3>
+                    <p>Combine <strong>ESV</strong> ou <strong>NASB</strong> para estudo exegético com a <strong>KJV</strong> para dominar o inglês clássico e referências literárias.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        const translations = [
+    {
+        "id": 1,
+        "abbr": "NIrV",
+        "name": "New International Reader's Version",
+        "year": "1996 / 2014",
+        "style": "dynamic",
+        "styleLabel": "Dinâmica (Leitura Fácil)",
+        "cefr": "A1–A2",
+        "cefrGroup": "A1-A2",
+        "bestFor": "Iniciantes no inglês, primeiras leituras solo sem dicionário e crianças/adolescentes.",
+        "sample": "The Lord is my shepherd. He gives me everything I need. (Ps. 23:1)"
+    },
+    {
+        "id": 2,
+        "abbr": "CEV",
+        "name": "Contemporary English Version",
+        "year": "1995",
+        "style": "dynamic",
+        "styleLabel": "Dinâmica",
+        "cefr": "A1–A2",
+        "cefrGroup": "A1-A2",
+        "bestFor": "Leitura em voz alta e Bíblia em áudio — feita para soar clara ao ouvido desde a primeira vez.",
+        "sample": "You, LORD, are my shepherd. I will never be in need. (Ps. 23:1)"
+    },
+    {
+        "id": 3,
+        "abbr": "GNT",
+        "name": "Good News Translation (TEV)",
+        "year": "1976 / 1992",
+        "style": "dynamic",
+        "styleLabel": "Dinâmica",
+        "cefr": "A2–B1",
+        "cefrGroup": "A1-A2",
+        "bestFor": "Foco em clareza imediata e vocabulário simples (equivalente histórico à NTLH no Brasil).",
+        "sample": "The LORD is my shepherd; I have everything I need. (Ps. 23:1)"
+    },
+    {
+        "id": 4,
+        "abbr": "NLT",
+        "name": "New Living Translation",
+        "year": "1996 / 2015",
+        "style": "dynamic",
+        "styleLabel": "Dinâmica",
+        "cefr": "A2–B1",
+        "cefrGroup": "B1-B2",
+        "bestFor": "Leitura devocional fluida, ler capítulos longos de uma vez e destravar o vocabulário natural.",
+        "sample": "The LORD is my shepherd; I have all that I need. (Ps. 23:1)"
+    },
+    {
+        "id": 5,
+        "abbr": "MSG",
+        "name": "The Message",
+        "year": "2002",
+        "style": "paraphrase",
+        "styleLabel": "Paráfrase",
+        "cefr": "B1–B2",
+        "cefrGroup": "B1-B2",
+        "bestFor": "Refrescar passagens conhecidas com inglês coloquial e expressões idiomáticas modernas (uso complementar).",
+        "sample": "GOD, my shepherd! I don't need a thing. (Ps. 23:1)"
+    },
+    {
+        "id": 6,
+        "abbr": "NIV",
+        "name": "New International Version",
+        "year": "1978 / 2011",
+        "style": "optimal",
+        "styleLabel": "Equilibrada",
+        "cefr": "B1–B2",
+        "cefrGroup": "B1-B2",
+        "bestFor": "Uso geral, cultos, pequenos grupos e transição para o estudo mais profundo (equivalente à NVI).",
+        "sample": "The LORD is my shepherd, I lack nothing. (Ps. 23:1)"
+    },
+    {
+        "id": 7,
+        "abbr": "CSB",
+        "name": "Christian Standard Bible",
+        "year": "2017 / 2020",
+        "style": "optimal",
+        "styleLabel": "Equilibrada (Ótima)",
+        "cefr": "B1–B2",
+        "cefrGroup": "B1-B2",
+        "bestFor": "Equilíbrio moderno entre precisão nos originais e fluidez de leitura; muito usada em estudos atuais.",
+        "sample": "The LORD is my shepherd; I have what I need. (Ps. 23:1)"
+    },
+    {
+        "id": 8,
+        "abbr": "NRSVue",
+        "name": "New Revised Standard Version (Updated)",
+        "year": "1989 / 2021",
+        "style": "formal",
+        "styleLabel": "Formal (Acadêmica)",
+        "cefr": "B2–C1",
+        "cefrGroup": "C1-C2",
+        "bestFor": "Ambiente universitário, seminários e pesquisa acadêmica bíblica em língua inglesa.",
+        "sample": "The LORD is my shepherd; I shall not want. (Ps. 23:1)"
+    },
+    {
+        "id": 9,
+        "abbr": "NKJV",
+        "name": "New King James Version",
+        "year": "1982",
+        "style": "formal",
+        "styleLabel": "Formal",
+        "cefr": "B2–C1",
+        "cefrGroup": "C1-C2",
+        "bestFor": "Quem ama o ritmo e a tradição textual da KJV, mas prefere pronomes e verbos modernos (sem thou/thee).",
+        "sample": "The LORD is my shepherd; I shall not want. (Ps. 23:1)"
+    },
+    {
+        "id": 10,
+        "abbr": "ESV",
+        "name": "English Standard Version",
+        "year": "2001 / 2016",
+        "style": "formal",
+        "styleLabel": "Formal (Literal)",
+        "cefr": "B2–C1",
+        "cefrGroup": "C1-C2",
+        "bestFor": "Estudo expositivo, pregação, teologia sistemática e análise fiel da estrutura dos originais.",
+        "sample": "The LORD is my shepherd; I shall not want. (Ps. 23:1)"
+    },
+    {
+        "id": 11,
+        "abbr": "NASB",
+        "name": "New American Standard Bible",
+        "year": "1995 / 2020",
+        "style": "formal",
+        "styleLabel": "Formal (Ultra-Literal)",
+        "cefr": "C1–C2",
+        "cefrGroup": "C1-C2",
+        "bestFor": "Exegese detalhada, estudo palavra por palavra e comparação direta com grego/hebraico.",
+        "sample": "The LORD is my shepherd, I will not be in need. (Ps. 23:1 · NASB 2020)"
+    },
+    {
+        "id": 12,
+        "abbr": "KJV",
+        "name": "King James Version (Authorized)",
+        "year": "1611 / 1769",
+        "style": "formal",
+        "styleLabel": "Formal (Clássica)",
+        "cefr": "C1–C2",
+        "cefrGroup": "C1-C2",
+        "bestFor": "Literatura clássica, história da língua inglesa, hinos tradicionais e precisão de pronome singular/plural.",
+        "sample": "The LORD is my shepherd; I shall not want. (Ps. 23:1)"
+    }
+];
+
+        let activeFilter = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("dynCount").textContent = list.filter(t => t.style === "dynamic").length;
+            document.getElementById("optCount").textContent = list.filter(t => t.style === "optimal").length;
+            document.getElementById("forCount").textContent = list.filter(t => t.style === "formal").length;
+            document.getElementById("parCount").textContent = list.filter(t => t.style === "paraphrase").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${translations.length} traduções`;
+        }
+
+        function renderTable() {
+            let filtered = translations.filter(item => {
+                if (["dynamic", "optimal", "formal", "paraphrase"].includes(activeFilter) && item.style !== activeFilter) return false;
+                if (["A1-A2", "B1-B2", "C1-C2"].includes(activeFilter) && item.cefrGroup !== activeFilter) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.abbr} ${item.name} ${item.styleLabel} ${item.cefr} ${item.bestFor} ${item.sample}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="empty-row">Nenhuma tradução encontrada para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${item.id}</strong></td>
+                    <td>
+                        <span class="abbr-pill">${item.abbr}</span>
+                        <span class="ver-name">${item.name}</span>
+                        <span class="ver-year">${item.year}</span>
+                    </td>
+                    <td><span class="cat-tag st-${item.style}">${item.styleLabel}</span></td>
+                    <td><span class="cefr-pill">${item.cefr}</span></td>
+                    <td>${item.bestFor}</td>
+                    <td class="sample-quote">"${item.sample}"</td>
+                `;
+                fragment.appendChild(tr);
+            });
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeFilter = btn.dataset.filter;
+                renderTable();
+            });
+        });
+
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            renderTable();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical English & the King James Version (KJV) · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-green { background-color: var(--green-bg); }
+        .pill-blue { background-color: var(--blue-bg); }
+        .pill-purple { background-color: var(--purple-bg); }
+        .pill-pink { background-color: var(--pink-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 760px;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Caixas e Cards */
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-yellow { background-color: var(--yellow); }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-top: 14px;
+        }
+
+        .example.white-bg {
+            background-color: var(--surface);
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-pt {
+            font-size: 14px;
+            font-style: italic;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background-color: var(--surface);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-right: 6px;
+            margin-bottom: 4px;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li {
+            margin-bottom: 8px;
+        }
+
+        .clean-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Grids */
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--pink-bg); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+            margin-top: 10px;
+        }
+
+        /* Grade de verbos irregulares (estilo Past Simple) */
+        .irregular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .irregular-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .irregular-item:nth-child(4n+1) { background-color: var(--green-bg); }
+        .irregular-item:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .irregular-item:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .irregular-item:nth-child(4n+4) { background-color: var(--pink-bg); }
+
+        .irregular-item .past {
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        /* Dicas */
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .tip-box .example {
+            background-color: var(--surface);
+        }
+
+        /* Tabelas */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 600;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        /* Exercícios */
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select {
+            min-width: 240px;
+            cursor: pointer;
+        }
+
+        .answer-line input[type="text"] {
+            width: 260px;
+        }
+
+        .answer-line input[type="text"].wide {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .answer-line input[type="text"]:focus,
+        .answer-line select:focus {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* Feedback */
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty {
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.waiting {
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        /* Botões */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-success {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .btn-danger {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface);
+            color: var(--ink);
+        }
+
+        /* Resultados */
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct,
+        .result-box.correct {
+            background-color: var(--green-bg);
+            display: block;
+        }
+
+        .section-result.partial,
+        .result-box.partial {
+            background-color: var(--yellow);
+            display: block;
+        }
+
+        .section-result.incorrect,
+        .result-box.incorrect {
+            background-color: var(--pink-bg);
+            display: block;
+        }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-pt { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .verse-pt { color: #D4D4D8; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .irregular-item,
+        body.dark-mode .irregular-item .past,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .tag-pill,
+        body.dark-mode .example,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .tag-pill { box-shadow: none; }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight,
+        body.dark-mode .verse-ref {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .options label:hover {
+            background-color: #27272A;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid { grid-template-columns: 1fr; }
+            .irregular-grid { grid-template-columns: repeat(2, 1fr); }
+            .answer-line input[type="text"],
+            .answer-line select { width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .irregular-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="./ingles-biblico.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para Inglês Bíblico
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill pill-purple">
+                <i class="fa-solid fa-crown"></i>
+                C1 – C2 · Avançado · Inglês Bíblico 8
+            </span>
+            <h1>Classical English & the King James Version (KJV)</h1>
+            <p class="subtitle">Leitura fluente do inglês arcaico (thou, thee, thy, ye, terminações -eth/-est, verily, behold, wherefore).</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Introdução -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-crown"></i></span>
+                Por que a KJV (1611) é mais fácil do que parece?
+            </h2>
+            <p>A <strong>King James Version (KJV)</strong> foi escrita em <em>Early Modern English</em> (o mesmo inglês de Shakespeare). Ela assusta no início, mas segue regras extremamente regulares. Aliás, em um ponto ela é <strong>mais precisa</strong> do que o inglês moderno: ela distingue claramente o "você" singular do "vocês" plural!</p>
+        </section>
+
+        <!-- Matriz de Pronomes -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-table"></i></span>
+                1. A Regra de Ouro dos Pronomes (T = Singular · Y = Plural)
+            </h2>
+            <p>Memorize este macete infalível: na KJV, todo pronome que começa com <strong>T</strong> (<em>thou, thee, thy, thine</em>) é <strong>SINGULAR</strong> (tu). Todo pronome que começa com <strong>Y</strong> (<em>ye, you, your, yours</em>) é <strong>PLURAL</strong> (vós).</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Função Gramatical</th>
+                            <th>Singular (T-)</th>
+                            <th>Plural (Y-)</th>
+                            <th>Equivalente Moderno</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sujeito (Subject)</strong></td>
+                            <td><span class="highlight">thou</span></td>
+                            <td><span class="highlight">ye</span></td>
+                            <td>you (subject)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Objeto (Object)</strong></td>
+                            <td><span class="highlight">thee</span></td>
+                            <td><span class="highlight">you</span></td>
+                            <td>you (object)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Possessivo (+ consoante)</strong></td>
+                            <td><span class="highlight">thy</span> (thy word)</td>
+                            <td><span class="highlight">your</span></td>
+                            <td>your</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Possessivo (+ vogal / sozinho)</strong></td>
+                            <td><span class="highlight">thine</span> (thine eyes / it is thine)</td>
+                            <td><span class="highlight">yours</span></td>
+                            <td>your / yours</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-card c-purple">
+                <h3>Exemplo que muda a exegese (John 3:7 · KJV)</h3>
+                <p><em>"Marvel not that I said unto <span class="highlight">thee</span> [Nicodemos, singular], <span class="highlight">Ye</span> [todos vós, plural!] must be born again."</em></p>
+                <p>No inglês moderno (<em>"I said to you, you must..."</em>), essa mudança do singular para o plural fica invisível!</p>
+            </div>
+        </section>
+
+        <!-- Terminações Verbais -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-spell-check"></i></span>
+                2. Conjugação Verbal Clássica (-est / -eth)
+            </h2>
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>Com THOU (2ª pessoa singular) &rarr; -est / -st</h3>
+                    <div class="example">
+                        <p>• thou <span class="highlight">knowest</span> = you know</p>
+                        <p>• thou <span class="highlight">seest</span> = you see</p>
+                        <p>• thou <span class="highlight">art</span> = you are &nbsp;|&nbsp; thou <span class="highlight">wast</span> = you were</p>
+                        <p>• thou <span class="highlight">hast</span> = you have &nbsp;|&nbsp; thou <span class="highlight">dost</span> = you do</p>
+                        <p>• thou <span class="highlight">shalt</span> = you shall &nbsp;|&nbsp; thou <span class="highlight">wilt</span> = you will</p>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <h3>Com HE / SHE / IT (3ª pessoa) &rarr; -eth / -th</h3>
+                    <div class="example">
+                        <p>• he <span class="highlight">leadeth</span> = he leads</p>
+                        <p>• he <span class="highlight">restoreth</span> = he restores</p>
+                        <p>• he <span class="highlight">hath</span> = he has</p>
+                        <p>• he <span class="highlight">doth</span> = he does</p>
+                        <p>• he <span class="highlight">saith</span> = he says</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Palavras Clássicas de Alta Frequência -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-scroll"></i></span>
+                3. Vocabulário Arcaico Essencial &amp; Falsos Amigos Históricos
+            </h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Termo KJV</th>
+                            <th>Inglês Moderno</th>
+                            <th>Exemplo na Bíblia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>verily</strong></td>
+                            <td>truly / surely (em verdade)</td>
+                            <td><em>"Verily, verily, I say unto thee..."</em> (John 3:3)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>behold</strong></td>
+                            <td>look! / see! (eis que)</td>
+                            <td><em>"Behold, I stand at the door, and knock."</em> (Rev. 3:20)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>wherefore</strong></td>
+                            <td>why? / for which reason (por quê / portanto)</td>
+                            <td><em>"Wherefore didst thou doubt?"</em> (Matt. 14:31)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>unto</strong></td>
+                            <td>to / toward</td>
+                            <td><em>"Come unto me, all ye that labour..."</em> (Matt. 11:28)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>lest</strong></td>
+                            <td>so that ... not / for fear that (para que não)</td>
+                            <td><em>"...lest any man should boast."</em> (Eph. 2:9)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>suffer</strong> ⚠️</td>
+                            <td>allow / permit (NÃO "sofrer" aqui!)</td>
+                            <td><em>"Suffer the little children to come unto me."</em> (Mark 10:14)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>conversation</strong> ⚠️</td>
+                            <td>conduct / way of life (conduta)</td>
+                            <td><em>"Be ye holy in all manner of conversation."</em> (1 Pet. 1:15)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>whither / hither</strong></td>
+                            <td>where to / to here</td>
+                            <td><em>"Whither shall I flee from thy presence?"</em> (Ps. 139:7)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Leitura Guiada -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-book-open"></i></span>
+                Leitura Guiada: Psalm 23:1–4 (KJV)
+            </h2>
+            <div class="verse-card">
+                <span class="verse-ref">Psalm 23:1–4 · KJV</span>
+                <p class="verse-en">"The LORD is my shepherd; I shall not <span class="highlight">want</span>. He <span class="highlight">maketh</span> me to lie down in green pastures: he <span class="highlight">leadeth</span> me beside the still waters. He <span class="highlight">restoreth</span> my soul [...] Yea, though I walk through the valley of the shadow of death, I will fear no evil: for <span class="highlight">thou art</span> with me; <span class="highlight">thy</span> rod and <span class="highlight">thy</span> staff they comfort me."</p>
+                <p class="verse-pt">Observe como o Salmo 23 usa quase todas as regras desta aula: <strong>want</strong> (faltar), <strong>-eth</strong> (maketh, leadeth, restoreth), <strong>yea</strong> (sim/de fato), <strong>thou art</strong> (you are) e <strong>thy</strong> (your).</p>
+            </div>
+        </section>
+
+        <!-- EXERCÍCIO 1 -->
+        <section class="lesson-section" id="sec1">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-list-check"></i></span>
+                Exercício 1: Pronomes e Verbos na KJV
+            </h2>
+            <p>Analise a gramática do inglês clássico e escolha a resposta correta:</p>
+
+            <div class="exercise-item">
+                <div class="question">1. In "Ye are the light of the world" (Matt. 5:14), "Ye" is:</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="ps"> Plural subject ("all of you")</label>
+                    <label><input type="radio" name="q1" value="ss"> Singular subject ("one person")</label>
+                    <label><input type="radio" name="q1" value="po"> Possessive pronoun</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">2. Why does the KJV say "thine eyes" instead of "thy eyes"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="vowel"> Because "eyes" begins with a vowel sound (like a / an)</label>
+                    <label><input type="radio" name="q2" value="plural"> Because "thine" is plural</label>
+                    <label><input type="radio" name="q2" value="past"> Because the sentence is in the past tense</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">3. What is the modern equivalent of "Thou art with me"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="you are"> You are with me</label>
+                    <label><input type="radio" name="q3" value="you were"> You were with me</label>
+                    <label><input type="radio" name="q3" value="they are"> They are with me</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">4. In "He hath said", what does "hath" correspond to in modern English?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="has"> has</label>
+                    <label><input type="radio" name="q4" value="had"> had</label>
+                    <label><input type="radio" name="q4" value="does"> does</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">5. Which verb ending goes with the subject "thou"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="est"> -est / -st (thou knowest)</label>
+                    <label><input type="radio" name="q5" value="eth"> -eth / -th (thou knoweth)</label>
+                    <label><input type="radio" name="q5" value="ing"> -ing</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkSec1()">Verificar Exercício 1</button>
+            </div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <!-- EXERCÍCIO 2 -->
+        <section class="lesson-section" id="sec2">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-magnifying-glass"></i></span>
+                Exercício 2: Decodifique Palavras Arcaicas e Falsos Amigos
+            </h2>
+            <p>Selecione o significado exato da palavra destacada em cada versículo da KJV:</p>
+
+            <div class="exercise-item">
+                <div class="question">6. "<strong>Suffer</strong> the little children to come unto me." (Mark 10:14)</div>
+                <div class="answer-line">
+                    <select id="q6">
+                        <option value="">Selecione...</option>
+                        <option value="allow">Allow / permit</option>
+                        <option value="hurt">Feel pain</option>
+                        <option value="forbid">Forbid</option>
+                    </select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">7. "<strong>Wherefore</strong> didst thou doubt?" (Matthew 14:31)</div>
+                <div class="answer-line">
+                    <select id="q7">
+                        <option value="">Selecione...</option>
+                        <option value="why">Why?</option>
+                        <option value="where">Where?</option>
+                        <option value="when">When?</option>
+                    </select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">8. "<strong>Verily</strong>, I say unto you..." (Matthew 5:18)</div>
+                <div class="answer-line">
+                    <select id="q8">
+                        <option value="">Selecione...</option>
+                        <option value="truly">Truly / surely</option>
+                        <option value="very">Very much</option>
+                        <option value="rarely">Rarely</option>
+                    </select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">9. "Be ye holy in all manner of <strong>conversation</strong>." (1 Peter 1:15)</div>
+                <div class="answer-line">
+                    <select id="q9">
+                        <option value="">Selecione...</option>
+                        <option value="conduct">Conduct / lifestyle</option>
+                        <option value="chat">Small talk</option>
+                        <option value="sermon">Sermon</option>
+                    </select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkSec2()">Verificar Exercício 2</button>
+            </div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <!-- EXERCÍCIO 3 -->
+        <section class="lesson-section" id="sec3">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-nib"></i></span>
+                Exercício 3: Reescreva em Inglês Moderno
+            </h2>
+            <p>Converta as frases curtas da KJV para o inglês contemporâneo claro:</p>
+
+            <div class="exercise-item">
+                <div class="question">10. KJV: <em>"He leadeth me."</em> &rarr; Moderno:</div>
+                <div class="answer-line">
+                    <input type="text" class="q10 wide" placeholder="Escreva em inglês moderno...">
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">11. KJV: <em>"Thou knowest all things."</em> &rarr; Moderno:</div>
+                <div class="answer-line">
+                    <input type="text" class="q11 wide" placeholder="Escreva em inglês moderno...">
+                    <span class="feedback" id="fb11"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">12. KJV: <em>"I say unto thee."</em> &rarr; Moderno:</div>
+                <div class="answer-line">
+                    <input type="text" class="q12 wide" placeholder="Escreva em inglês moderno...">
+                    <span class="feedback" id="fb12"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">13. KJV: <em>"Thy word is a lamp unto my feet."</em> &rarr; Moderno:</div>
+                <div class="answer-line">
+                    <input type="text" class="q13 wide" placeholder="Escreva em inglês moderno...">
+                    <span class="feedback" id="fb13"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkSec3()">Verificar Exercício 3</button>
+            </div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <!-- Controles Globais -->
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Todos os Exercícios
+            </button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()">
+                <i class="fa-solid fa-rotate-left"></i>
+                Resetar Todos
+            </button>
+        </div>
+
+        <div class="score-display" id="globalScore">
+            Total: <span id="scoreCount">0</span> / <span id="totalCount">13</span> corretas
+        </div>
+        <div class="result-box" id="globalResult"></div>
+
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+
+        const ans1 = ['ps', 'vowel', 'you are', 'has', 'est'];
+        const ans2 = ['allow', 'why', 'truly', 'conduct'];
+        const ans3 = [
+            ['he leads me'],
+            ['you know all things', 'you know everything'],
+            ['i say to you', 'i tell you'],
+            ['your word is a lamp to my feet', 'your word is a lamp for my feet']
+        ];
+
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"']+/g, '').replace(/\s+/g, ' ');
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correto' : '✗ Incorreto';
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Selecione uma opção';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 9; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Selecione';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correto' : '✗ Incorreto';
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 4);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 10; i <= 13; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Preencha';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 10].includes(val);
+                    fb.textContent = ok ? '✓ Correto' : `✗ Sugestão: "${ans3[i - 10][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 4);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `Você acertou ${correct} de ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Resultado Final: ${correct} de ${total} acertos (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>

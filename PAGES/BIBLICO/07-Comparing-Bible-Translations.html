@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparing Bible Translations (NLT, NIV, ESV, KJV) · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-green { background-color: var(--green-bg); }
+        .pill-blue { background-color: var(--blue-bg); }
+        .pill-purple { background-color: var(--purple-bg); }
+        .pill-pink { background-color: var(--pink-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 760px;
+        }
+
+        /* Conteúdo principal */
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Caixas e Cards */
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-yellow { background-color: var(--yellow); }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-top: 14px;
+        }
+
+        .example.white-bg {
+            background-color: var(--surface);
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-pt {
+            font-size: 14px;
+            font-style: italic;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background-color: var(--surface);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-right: 6px;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li {
+            margin-bottom: 8px;
+        }
+
+        .clean-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Grids */
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--pink-bg); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+            margin-top: 10px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .vocab-item {
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+
+        .vocab-pt {
+            font-weight: 600;
+            color: #374151;
+            text-align: right;
+        }
+
+        /* Dicas */
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .tip-box .example {
+            background-color: var(--surface);
+        }
+
+        /* Tabelas */
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 600;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        /* Exercícios */
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select {
+            min-width: 240px;
+            cursor: pointer;
+        }
+
+        .answer-line input[type="text"] {
+            width: 260px;
+        }
+
+        .answer-line input[type="text"].wide {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .answer-line input[type="text"]:focus,
+        .answer-line select:focus {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* Feedback */
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty {
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.waiting {
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        /* Botões */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-success {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .btn-danger {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface);
+            color: var(--ink);
+        }
+
+        /* Resultados */
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct,
+        .result-box.correct {
+            background-color: var(--green-bg);
+            display: block;
+        }
+
+        .section-result.partial,
+        .result-box.partial {
+            background-color: var(--yellow);
+            display: block;
+        }
+
+        .section-result.incorrect,
+        .result-box.incorrect {
+            background-color: var(--pink-bg);
+            display: block;
+        }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-pt,
+        body.reading-mode .vocab-pt { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .verse-pt,
+        body.dark-mode .vocab-pt { color: #D4D4D8; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .vocab-item,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .tag-pill,
+        body.dark-mode .example,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .tag-pill,
+        body.dark-mode .vocab-item {
+            box-shadow: none;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .verse-ref {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .options label:hover {
+            background-color: #27272A;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid { grid-template-columns: 1fr; }
+            .answer-line input[type="text"],
+            .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="./ingles-biblico.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para Inglês Bíblico
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill pill-purple">
+                <i class="fa-solid fa-scale-balanced"></i>
+                C1 – C2 · Avançado · Inglês Bíblico 7
+            </span>
+            <h1>Comparing Bible Translations (NLT, NIV, ESV, KJV)</h1>
+            <p class="subtitle">Equivalência formal vs. dinâmica: analisando nuances de vocabulário, gramática e impacto teológico entre traduções.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Espectro de Tradução -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-scale-balanced"></i></span>
+                Equivalência Formal vs. Dinâmica: O Espectro da Tradução
+            </h2>
+            <p>Nenhuma tradução é feita no vácuo: toda equipe de tradutores precisa decidir o quanto vai preservar a <strong>forma literal</strong> do hebraico/grego e o quanto vai adaptar a frase para a <strong>naturalidade do inglês contemporâneo</strong>. No nível C1–C2, entender esse espectro transforma sua leitura bíblica e teológica.</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>1. Formal Equivalence (Word-for-Word)</h3>
+                    <p><strong>Exemplos:</strong> <span class="tag-pill">KJV</span> <span class="tag-pill">NASB</span> <span class="tag-pill">ESV</span></p>
+                    <p>Mantém a estrutura sintática, as metáforas originais e a terminologia teológica técnica. Excelente para estudo exegético e comparação de palavras repetidas.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. Mediating / Optimal Equivalence</h3>
+                    <p><strong>Exemplos:</strong> <span class="tag-pill">NIV</span> <span class="tag-pill">CSB</span></p>
+                    <p>Busca equilíbrio entre fidelidade lexical e clareza em inglês moderno. É o padrão mais utilizado em púlpitos e grupos de estudo no mundo anglófono.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>3. Dynamic Equivalence (Thought-for-Thought)</h3>
+                    <p><strong>Exemplos:</strong> <span class="tag-pill">NLT</span> <span class="tag-pill">NIrV</span></p>
+                    <p>Traduz o sentido completo da ideia para um inglês fluido e natural, desdobrando expressões idiomáticas antigas e termos teológicos densos.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>4. Paraphrase (Paráfrase)</h3>
+                    <p><strong>Exemplos:</strong> <span class="tag-pill">The Message (MSG)</span></p>
+                    <p>Recria o impacto emocional e retórico do texto em linguagem coloquial contemporânea. Útil para leitura devocional complementar, mas não para estudo técnico.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparação Lado a Lado -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-columns"></i></span>
+                Comparação Lado a Lado: 3 Passagens em 4 Traduções
+            </h2>
+            <p>Observe como a escolha lexical e a sintaxe mudam da tradução mais formal/clássica (KJV/ESV) até a mais dinâmica (NLT):</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Versão</th>
+                            <th>Romans 12:2</th>
+                            <th>Análise Linguística</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>KJV</strong></td>
+                            <td>"And <span class="highlight">be not conformed</span> to this world: but be ye transformed by the renewing of your mind..."</td>
+                            <td>Sintaxe arcaica (<em>be not</em> sem <em>do</em>; pronome plural <em>ye</em>).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ESV</strong></td>
+                            <td>"Do not be conformed to this world, but be transformed by the <span class="highlight">renewal of your mind</span>..."</td>
+                            <td>Preserva a voz passiva (<em>be transformed</em>) e o substantivo abstrato <em>renewal</em>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NIV</strong></td>
+                            <td>"Do not conform to the <span class="highlight">pattern of this world</span>, but be transformed by the renewing of your mind..."</td>
+                            <td>Explicita a metáfora de "molde/padrão" com <em>pattern</em>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NLT</strong></td>
+                            <td>"Don't <span class="highlight">copy the behavior and customs</span> of this world, but let God transform you into a new person by changing the way you think."</td>
+                            <td>Desdobra a voz passiva (explicita <em>God</em> como agente) e traduz <em>renewing of your mind</em> por <em>changing the way you think</em>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Versão</th>
+                            <th>John 1:14</th>
+                            <th>Análise Linguística</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>KJV</strong></td>
+                            <td>"And the Word was made flesh, and <span class="highlight">dwelt</span> among us [...] full of grace and truth."</td>
+                            <td>Verbo clássico <em>dwelt</em> (passado de <em>dwell</em>); <em>was made</em> (passiva).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ESV</strong></td>
+                            <td>"And the Word became flesh and <span class="highlight">dwelt among us</span> [...] full of grace and truth."</td>
+                            <td>Mantém <em>dwelt</em> (ecoando o tabernáculo, gr. <em>eskēnōsen</em>).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NIV</strong></td>
+                            <td>"The Word became flesh and <span class="highlight">made his dwelling</span> among us [...] full of grace and truth."</td>
+                            <td>Substitui o verbo arcaico por uma colocação moderna (<em>made his dwelling</em>).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NLT</strong></td>
+                            <td>"So the Word became human and <span class="highlight">made his home</span> among us. He was full of <span class="highlight">unfailing love and faithfulness</span>."</td>
+                            <td>Traduz <em>flesh</em> por <em>human</em> e interpreta <em>grace and truth</em> à luz do hebraico <em>hesed</em> e <em>emet</em>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Nuances Teológicas e Linguísticas -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+                4 Nuances que Todo Leitor C1–C2 Precisa Perceber
+            </h2>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>1. Peso Teológico (1 John 2:2)</h3>
+                    <p>O termo grego <em>hilasmos</em> aparece de três formas distintas:</p>
+                    <div class="example">
+                        <p>• <strong>KJV / ESV:</strong> <span class="highlight">propitiation</span> (ênfase em satisfazer a ira justa de Deus)</p>
+                        <p>• <strong>NIV:</strong> <span class="highlight">atoning sacrifice</span> (sacrifício expiatório)</p>
+                        <p>• <strong>NLT:</strong> <span class="highlight">the sacrifice that atones for our sins</span> (explicativo)</p>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <h3>2. Hebraísmos &amp; Metáforas (1 Peter 1:13)</h3>
+                    <p>Como lidar com expressões culturais antigas:</p>
+                    <div class="example">
+                        <p>• <strong>KJV:</strong> <em>Gird up the loins of your mind</em> (literal: "cingi os lombos da mente")</p>
+                        <p>• <strong>ESV / NIV / NLT:</strong> <em>Prepare your minds for action</em> (traduz o sentido da imagem)</p>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <h3>3. Linguagem Inclusiva de Gênero</h3>
+                    <p>No grego do Novo Testamento, o plural <em>adelphoi</em> incluía homens e mulheres da igreja:</p>
+                    <div class="example">
+                        <p>• <strong>KJV / ESV:</strong> <em>brethren / brothers</em> (com nota de rodapé na ESV)</p>
+                        <p>• <strong>NIV / NLT:</strong> <em>brothers and sisters</em></p>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <h3>4. Falsos Amigos do Inglês Clássico (Psalm 23:1)</h3>
+                    <p>Palavras que mudaram de sentido nos últimos 400 anos:</p>
+                    <div class="example">
+                        <p>• <strong>KJV:</strong> <em>"I shall not <span class="highlight">want</span>"</em> = não me faltará nada (<em>lack</em>), e NÃO "eu não vou querer"!</p>
+                        <p>• <strong>NLT:</strong> <em>"I have all that I need."</em></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dica Prática -->
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-lightbulb"></i></span>
+                Estratégia Prática de Estudo Comparativo
+            </h2>
+            <div class="tip-box">
+                <h3>📚 A Regra das Duas Traduções</h3>
+                <p>Para extrair o máximo no nível avançado: leia o capítulo inteiro primeiro na <strong>NLT</strong> ou <strong>NIV</strong> para captar o fluxo do argumento sem quebrar o ritmo; depois, volte nos versículos-chave usando a <strong>ESV</strong> (ou <strong>NASB</strong>) para examinar conectivos lógicos (<em>therefore, for, so that</em>), tempos verbais e termos técnicos.</p>
+            </div>
+        </section>
+
+        <!-- EXERCÍCIO 1 -->
+        <section class="lesson-section" id="sec1">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-list-check"></i></span>
+                Exercício 1: Identifique a Filosofia de Tradução
+            </h2>
+            <p>Analise cada característica ou trecho e escolha a classificação correta:</p>
+
+            <div class="exercise-item">
+                <div class="question">1. Rendering "renewing of your mind" as "changing the way you think" is a classic example of:</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="formal"> Formal Equivalence</label>
+                    <label><input type="radio" name="q1" value="dynamic"> Dynamic Equivalence</label>
+                    <label><input type="radio" name="q1" value="archaic"> Archaic Syntax</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">2. Keeping technical theological words like "propitiation" and preserving passive verbs is typical of:</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="formal"> Formal Equivalence (ESV / NASB)</label>
+                    <label><input type="radio" name="q2" value="paraphrase"> Paraphrase (The Message)</label>
+                    <label><input type="radio" name="q2" value="nirv"> Easy-Reader (NIrV)</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">3. In KJV Psalm 23:1 ("The Lord is my shepherd; I shall not want"), what does "want" mean?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="desire"> To desire something</label>
+                    <label><input type="radio" name="q3" value="lack"> To lack / be in need of</label>
+                    <label><input type="radio" name="q3" value="refuse"> To refuse</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">4. Why does the NIV translate Greek "adelphoi" as "brothers and sisters" in Paul's letters?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> Because Paul addressed the entire congregation (men and women)</label>
+                    <label><input type="radio" name="q4" value="b"> Because "brothers" is an archaic word</label>
+                    <label><input type="radio" name="q4" value="c"> Because the NIV is a paraphrase</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">5. Which pair best represents "Mediating / Optimal Equivalence" (balancing literalness and readability)?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> KJV &amp; NASB</label>
+                    <label><input type="radio" name="q5" value="b"> NIV &amp; CSB</label>
+                    <label><input type="radio" name="q5" value="c"> The Message &amp; NIrV</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkSec1()">Verificar Exercício 1</button>
+            </div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <!-- EXERCÍCIO 2 -->
+        <section class="lesson-section" id="sec2">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-magnifying-glass"></i></span>
+                Exercício 2: Análise de Nuances entre Versões
+            </h2>
+            <p>Selecione a opção que melhor explica a diferença entre as traduções:</p>
+
+            <div class="exercise-item">
+                <div class="question">6. In John 1:14, ESV says "dwelt among us" whereas NLT says "made his home among us". The ESV choice preserves:</div>
+                <div class="answer-line">
+                    <select id="q6">
+                        <option value="">Selecione...</option>
+                        <option value="tabernacle">An echo of the Old Testament Tabernacle imagery</option>
+                        <option value="slang">Modern conversational slang</option>
+                        <option value="future">A future tense prediction</option>
+                    </select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">7. In Romans 12:2, NLT changes the passive "be transformed" into "let God transform you". This makes ______ explicit.</div>
+                <div class="answer-line">
+                    <select id="q7">
+                        <option value="">Selecione...</option>
+                        <option value="agent">The divine agent (God) of the passive verb</option>
+                        <option value="past">A past historical event</option>
+                        <option value="metaphor">An agricultural metaphor</option>
+                    </select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">8. Translating "gird up the loins of your mind" (KJV) as "prepare your minds for action" (ESV/NIV) removes:</div>
+                <div class="answer-line">
+                    <select id="q8">
+                        <option value="">Selecione...</option>
+                        <option value="idiom">An unfamiliar ancient clothing idiom</option>
+                        <option value="command">The imperative mood</option>
+                        <option value="subject">The plural subject</option>
+                    </select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">9. If you are writing a theological paper comparing Greek root words across Romans, your primary English text should be:</div>
+                <div class="answer-line">
+                    <select id="q9">
+                        <option value="">Selecione...</option>
+                        <option value="esv">ESV or NASB (Formal Equivalence)</option>
+                        <option value="msg">The Message (Paraphrase)</option>
+                        <option value="nirv">NIrV (Beginner Reader)</option>
+                    </select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkSec2()">Verificar Exercício 2</button>
+            </div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <!-- EXERCÍCIO 3 -->
+        <section class="lesson-section" id="sec3">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-nib"></i></span>
+                Exercício 3: Da Forma Clássica para o Inglês Moderno
+            </h2>
+            <p>Escreva o equivalente moderno direto para cada termo/trecho formal ou arcaico:</p>
+
+            <div class="exercise-item">
+                <div class="question">10. KJV "I shall not want" &rarr; Modern equivalent using the verb "lack": <em>I shall not ______</em></div>
+                <div class="answer-line">
+                    <input type="text" class="q10" placeholder="1 palavra...">
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">11. KJV "be not conformed" &rarr; Modern negative imperative: <em>______ ______ be conformed</em></div>
+                <div class="answer-line">
+                    <input type="text" class="q11" placeholder="2 palavras (ex.: do not)...">
+                    <span class="feedback" id="fb11"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">12. ESV "dwelt among us" &rarr; Modern verb synonym for "dwelt": <em>______ among us</em></div>
+                <div class="answer-line">
+                    <input type="text" class="q12" placeholder="1 palavra no passado...">
+                    <span class="feedback" id="fb12"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">13. KJV "brethren" &rarr; Modern inclusive equivalent (NIV/NLT): <em>______ and ______</em></div>
+                <div class="answer-line">
+                    <input type="text" class="q13" placeholder="Ex.: brothers and sisters...">
+                    <span class="feedback" id="fb13"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkSec3()">Verificar Exercício 3</button>
+            </div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <!-- Controles Globais -->
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()">
+                <i class="fa-solid fa-check-double"></i>
+                Verificar Todos os Exercícios
+            </button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()">
+                <i class="fa-solid fa-rotate-left"></i>
+                Resetar Todos
+            </button>
+        </div>
+
+        <div class="score-display" id="globalScore">
+            Total: <span id="scoreCount">0</span> / <span id="totalCount">13</span> corretas
+        </div>
+        <div class="result-box" id="globalResult"></div>
+
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+
+        const ans1 = ['dynamic', 'formal', 'lack', 'a', 'b'];
+        const ans2 = ['tabernacle', 'agent', 'idiom', 'esv'];
+        const ans3 = [
+            ['lack', 'lack anything', 'need', 'need anything'],
+            ['do not', 'dont', "don't"],
+            ['lived'],
+            ['brothers and sisters']
+        ];
+
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"]+/g, '').replace(/\s+/g, ' ');
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correto' : '✗ Incorreto';
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Selecione uma opção';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 9; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Selecione';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correto' : '✗ Incorreto';
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 4);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 10; i <= 13; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Preencha';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 10].includes(val);
+                    fb.textContent = ok ? '✓ Correto' : `✗ Sugestão: "${ans3[i - 10][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 4);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `Você acertou ${correct} de ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Resultado Final: ${correct} de ${total} acertos (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>
