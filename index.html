@@ -10,6 +10,7 @@
         :root {
             --ink: #121212;
             --bg: #FFF9EB;
+            --surface: #FFFFFF;
             --yellow: #FFD23F;
             --coral: #FF595E;
             --green-bg: #C8F7DC;
@@ -20,6 +21,8 @@
             --purple-strong: #7C3AED;
             --pink-bg: #FFD6E0;
             --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --muted: #52525B;
         }
 
         * {
@@ -34,13 +37,259 @@
             background-color: var(--bg);
             color: var(--ink);
             line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.auth-locked {
+            overflow: hidden;
+        }
+
+        body.auth-locked .portal-shell {
+            visibility: hidden;
+            pointer-events: none;
         }
 
         h1, h2, .brand-text {
             font-family: 'Fredoka', sans-serif;
         }
 
-        /* Cabeçalho vibrante */
+        /* ================= TELA DE LOGIN ================= */
+        .login-screen {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .login-screen.hidden {
+            display: none !important;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background-color: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 20px;
+            box-shadow: 7px 7px 0 var(--ink);
+            padding: 28px 26px;
+            margin: auto;
+        }
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .login-header h2 {
+            font-size: 27px;
+            line-height: 1.15;
+            margin-bottom: 6px;
+        }
+
+        .login-header p {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .login-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .login-tab {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--bg);
+            color: var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: transform 0.1s ease, background-color 0.12s ease;
+        }
+
+        .login-tab.active {
+            background-color: var(--yellow);
+            color: #121212;
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .login-field {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .login-input {
+            width: 100%;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 10px;
+            padding: 11px 13px;
+            outline: none;
+        }
+
+        .login-input:focus {
+            background-color: var(--surface);
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .remember-row input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .login-error {
+            color: var(--coral);
+            font-size: 13px;
+            font-weight: 800;
+            min-height: 20px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .btn-login-submit {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            background-color: var(--yellow);
+            color: #121212;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-login-submit:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-login-submit:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 18px 0 14px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background-color: var(--ink);
+            opacity: 0.2;
+        }
+
+        .trial-box {
+            background-color: var(--green-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .trial-box p {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--ink);
+        }
+
+        .btn-trial {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            background-color: var(--coral);
+            color: #FFFFFF;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-trial:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        /* ================= CABEÇALHO DO PORTAL ================= */
         .hero {
             background-color: var(--yellow);
             border-bottom: 3px solid var(--ink);
@@ -54,9 +303,10 @@
 
         .topbar {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 14px;
             margin-bottom: 36px;
         }
 
@@ -85,6 +335,55 @@
         .brand-text {
             font-size: 19px;
             font-weight: 700;
+        }
+
+        .topbar-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--green-bg);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .user-pill.is-teacher {
+            background-color: var(--purple-bg);
+        }
+
+        .btn-top, .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 8px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
         }
 
         .hero-content {
@@ -146,13 +445,15 @@
         }
 
         .btn-white {
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             color: var(--ink);
         }
 
         /* Container principal */
         .container {
+            flex: 1;
             max-width: 1140px;
+            width: 100%;
             margin: 0 auto;
             padding: 36px 24px 64px;
         }
@@ -190,7 +491,7 @@
             font-size: 14px;
             font-weight: 600;
             color: var(--ink);
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             border: 2.5px solid var(--ink);
             border-radius: 12px;
             box-shadow: 4px 4px 0 var(--ink);
@@ -215,7 +516,7 @@
             padding: 10px 16px;
             border-radius: 10px;
             border: 2.5px solid var(--ink);
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             color: var(--ink);
             box-shadow: 3px 3px 0 var(--ink);
             cursor: pointer;
@@ -275,7 +576,7 @@
         .section-desc {
             font-size: 14px;
             font-weight: 600;
-            color: #4B5563;
+            color: var(--muted);
         }
 
         /* Grade de cards coloridos */
@@ -322,7 +623,7 @@
             width: 28px;
             height: 28px;
             border-radius: 8px;
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             border: 2px solid var(--ink);
             display: grid;
             place-items: center;
@@ -333,7 +634,7 @@
 
         .card:hover .card-arrow {
             background-color: var(--ink);
-            color: #FFFFFF;
+            color: var(--surface);
         }
 
         .card p {
@@ -355,7 +656,7 @@
             letter-spacing: 0.04em;
             padding: 4px 10px;
             border-radius: 7px;
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             color: var(--ink);
             border: 2px solid var(--ink);
         }
@@ -369,7 +670,7 @@
             padding: 56px 20px;
             font-size: 16px;
             font-weight: 700;
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             border: 2.5px solid var(--ink);
             border-radius: 14px;
             box-shadow: 4px 4px 0 var(--ink);
@@ -384,53 +685,223 @@
             font-weight: 600;
         }
 
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+            --muted: #5C5248;
+        }
+        body.reading-mode .card p { color: #4A423A; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --muted: #A1A1AA;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero p,
+        body.dark-mode .card p {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .login-card,
+        body.dark-mode .login-tab,
+        body.dark-mode .login-input,
+        body.dark-mode .trial-box,
+        body.dark-mode .user-pill,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .section-icon,
+        body.dark-mode .card,
+        body.dark-mode .card-arrow,
+        body.dark-mode .tag,
+        body.dark-mode .empty-state {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
         @media (max-width: 640px) {
             .hero { padding: 16px 16px 36px; }
             .container { padding: 28px 16px 48px; }
             .grid { grid-template-columns: 1fr; }
+            .login-card { padding: 22px 18px; }
         }
     </style>
 </head>
-<body>
+<body class="auth-locked">
 
-    <header class="hero">
-        <div class="hero-inner">
-            <nav class="topbar">
-                <a href="index.html" class="brand">
-                    <span class="brand-badge">VP</span>
-                    <span class="brand-text">Teacher Vinícius Piratelli</span>
+    <!-- ================= TELA DE LOGIN INTEGRADA ================= -->
+    <div id="portalLoginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="login-brand">
+                <span class="brand-badge">VP</span>
+                <span class="brand-text">Teacher Vinícius Piratelli</span>
+            </div>
+
+            <div class="login-header">
+                <h2>Portal de Aulas</h2>
+                <p>Entre com seu acesso para liberar as aulas, sua área do aluno e os materiais.</p>
+            </div>
+
+            <div class="login-tabs" role="tablist">
+                <button type="button" id="tabStudent" class="login-tab active" onclick="switchLoginTab('student')">
+                    <i class="fa-solid fa-graduation-cap"></i> Sou Aluno
+                </button>
+                <button type="button" id="tabTeacher" class="login-tab" onclick="switchLoginTab('teacher')">
+                    <i class="fa-solid fa-chalkboard-user"></i> Professor
+                </button>
+            </div>
+
+            <!-- Formulário do Aluno -->
+            <form id="studentLoginForm" onsubmit="handlePortalStudentLogin(event)">
+                <div class="login-field">
+                    <label class="field-label" for="portalUserInput">Usuário</label>
+                    <input id="portalUserInput" class="login-input" type="text" placeholder="ex.: joao" autocomplete="username" required>
+                </div>
+
+                <div class="login-field">
+                    <label class="field-label" for="portalPassInput">Senha</label>
+                    <input id="portalPassInput" class="login-input" type="password" placeholder="••••" autocomplete="current-password" required>
+                </div>
+
+                <label class="remember-row">
+                    <input type="checkbox" id="rememberStudent" checked>
+                    Manter conectado neste dispositivo
+                </label>
+
+                <div id="portalLoginError" class="login-error"></div>
+
+                <button type="submit" id="portalStudentBtn" class="btn-login-submit">
+                    <i class="fa-solid fa-right-to-bracket"></i> Entrar no Portal
+                </button>
+            </form>
+
+            <!-- Formulário do Professor -->
+            <form id="teacherLoginForm" class="hidden" onsubmit="handlePortalTeacherLogin(event)">
+                <div class="login-field">
+                    <label class="field-label" for="portalPinInput">PIN do Professor</label>
+                    <input id="portalPinInput" class="login-input" type="password" inputmode="numeric" placeholder="••••" autocomplete="off" required>
+                </div>
+
+                <label class="remember-row">
+                    <input type="checkbox" id="rememberTeacher" checked>
+                    Manter conectado neste dispositivo
+                </label>
+
+                <div id="portalTeacherError" class="login-error"></div>
+
+                <button type="submit" class="btn-login-submit">
+                    <i class="fa-solid fa-unlock"></i> Entrar como Professor
+                </button>
+            </form>
+
+            <div class="login-divider">ou</div>
+
+            <div class="trial-box">
+                <p>Ainda não é aluno e quer conhecer as aulas?</p>
+                <a href="./PAGES/AGENDA.html?modo=teste" class="btn-trial">
+                    <i class="fa-solid fa-calendar-check"></i> Agendar Aula Teste
                 </a>
-            </nav>
-
-            <div class="hero-content">
-                <div>
-                    <h1>Portal de Aulas de Inglês</h1>
-                    <p>Todas as suas aulas, guias de gramática e listas de vocabulário organizados por nível para revisar entre os encontros.</p>
-                </div>
-
-                <div class="hero-actions">
-                    <a href="./PAGES/aluno-v2.html" class="btn btn-white">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                        Área do Aluno
-                    </a>
-                    <a href="./PAGES/AGENDA.html" class="btn btn-coral">
-                        <i class="fa-solid fa-calendar-check"></i>
-                        Agendar Aula
-                    </a>
-                    <a href="./PAGES/Cronograma e Links para estudo.html" class="btn btn-white">
-                        <i class="fa-solid fa-book-open"></i>
-                        Cronograma e Links
-                    </a>
-                    <a href="./PAGES/ingles-biblico.html" class="btn btn-white">
-                        <i class="fa-solid fa-book-bible"></i>
-                        Inglês Bíblico
-                    </a>
-                </div>
             </div>
         </div>
-    </header>
+    </div>
 
-    <main class="container">
+    <!-- ================= CONTEÚDO DO PORTAL ================= -->
+    <div class="portal-shell">
+        <header class="hero">
+            <div class="hero-inner">
+                <nav class="topbar">
+                    <a href="index.html" class="brand">
+                        <span class="brand-badge">VP</span>
+                        <span class="brand-text">Teacher Vinícius Piratelli</span>
+                    </a>
+
+                    <div class="topbar-right">
+                        <span id="userPill" class="user-pill hidden">
+                            <i class="fa-solid fa-user-check"></i>
+                            <span id="userPillName">Aluno</span>
+                        </span>
+
+                        <a id="teacherPanelBtn" href="./PAGES/painel.html" class="btn-top hidden">
+                            <i class="fa-solid fa-users-gear"></i>
+                            Painel
+                        </a>
+
+                        <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                            <option value="light">☀️ Claro</option>
+                            <option value="reading">📖 Leitura</option>
+                            <option value="dark">🌙 Escuro</option>
+                        </select>
+
+                        <button type="button" id="portalLogoutBtn" class="btn-top hidden" onclick="portalLogout()" title="Sair do portal">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Sair
+                        </button>
+                    </div>
+                </nav>
+
+                <div class="hero-content">
+                    <div>
+                        <h1>Portal de Aulas de Inglês</h1>
+                        <p>Todas as suas aulas, guias de gramática e listas de vocabulário organizados por nível para revisar entre os encontros.</p>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a id="btnAreaAluno" href="./PAGES/aluno-v2.html" class="btn btn-white">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            Área do Aluno
+                        </a>
+                        <a id="btnAgenda" href="./PAGES/AGENDA.html" class="btn btn-coral">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            Agendar Aula
+                        </a>
+                        <a href="./PAGES/Cronograma e Links para estudo.html" class="btn btn-white">
+                            <i class="fa-solid fa-book-open"></i>
+                            Cronograma e Links
+                        </a>
+                        <a href="./PAGES/ingles-biblico.html" class="btn btn-white">
+                            <i class="fa-solid fa-book-bible"></i>
+                            Inglês Bíblico
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
         <div class="controls">
             <div class="search-wrap">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -1205,11 +1676,254 @@
         </section>
     </main>
 
-    <footer>
-        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
-    </footer>
+        <footer>
+            Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+        </footer>
+    </div>
 
     <script>
+        // ============================================================
+        // CONFIGURAÇÃO UNIFICADA DE AUTENTICAÇÃO (MESMA PLANILHA DO ALUNO-V2)
+        // ============================================================
+        const API_URL = "https://script.google.com/macros/s/AKfycbwcbwtCsgXrkeUnGDmg-jDXGK9CSeqbb8sguPPYMl0mtrLi6LiylIKaUA1ilvuDe3qJVA/exec";
+        const PROFESSOR_PIN = "1090";
+
+        function normalizeSlug(raw) {
+            return String(raw || "").trim()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "");
+        }
+
+        function formatSlugToName(slug) {
+            if (!slug) return "Aluno";
+            return slug.split(/[-_\s]+/).filter(Boolean)
+                .map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+        }
+
+        function getSavedStudentAuth() {
+            try {
+                const raw = sessionStorage.getItem("studentAuth") || localStorage.getItem("studentAuthPersistent");
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (parsed && parsed.slug && parsed.pass) return parsed;
+            } catch (e) {}
+            return null;
+        }
+
+        function isTeacherAuthenticated() {
+            return sessionStorage.getItem("teacherUnlocked") === "1" ||
+                   localStorage.getItem("teacherUnlockedPersistent") === "1";
+        }
+
+        function saveStudentSession(auth, remember) {
+            const serialized = JSON.stringify(auth);
+            sessionStorage.setItem("studentAuth", serialized);
+            if (remember) {
+                localStorage.setItem("studentAuthPersistent", serialized);
+            } else {
+                localStorage.removeItem("studentAuthPersistent");
+            }
+        }
+
+        function saveTeacherSession(remember) {
+            sessionStorage.setItem("teacherUnlocked", "1");
+            if (remember) {
+                localStorage.setItem("teacherUnlockedPersistent", "1");
+            } else {
+                localStorage.removeItem("teacherUnlockedPersistent");
+            }
+        }
+
+        function clearAllSessions() {
+            sessionStorage.removeItem("studentAuth");
+            localStorage.removeItem("studentAuthPersistent");
+            sessionStorage.removeItem("teacherUnlocked");
+            localStorage.removeItem("teacherUnlockedPersistent");
+        }
+
+        function getSafeNextUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const next = params.get("next");
+            if (!next) return null;
+            // Permite apenas caminhos relativos internos para evitar redirecionamento externo
+            if (/^(\.\/?|PAGES\/)/i.test(next) && !/^https?:\/\//i.test(next) && !next.startsWith("//")) {
+                return next;
+            }
+            return null;
+        }
+
+        function switchLoginTab(mode) {
+            const isStudent = mode === "student";
+            document.getElementById("tabStudent").classList.toggle("active", isStudent);
+            document.getElementById("tabTeacher").classList.toggle("active", !isStudent);
+            document.getElementById("studentLoginForm").classList.toggle("hidden", !isStudent);
+            document.getElementById("teacherLoginForm").classList.toggle("hidden", isStudent);
+            document.getElementById("portalLoginError").textContent = "";
+            document.getElementById("portalTeacherError").textContent = "";
+            if (isStudent) {
+                document.getElementById("portalUserInput").focus();
+            } else {
+                document.getElementById("portalPinInput").focus();
+            }
+        }
+
+        function showLoginOverlay(errorMsg = "") {
+            document.body.classList.add("auth-locked");
+            document.getElementById("portalLoginScreen").classList.remove("hidden");
+            document.getElementById("userPill").classList.add("hidden");
+            document.getElementById("teacherPanelBtn").classList.add("hidden");
+            document.getElementById("portalLogoutBtn").classList.add("hidden");
+            if (errorMsg) {
+                document.getElementById("portalLoginError").textContent = errorMsg;
+            }
+            document.getElementById("portalUserInput").focus();
+        }
+
+        function unlockPortalUI(role, auth = null) {
+            document.body.classList.remove("auth-locked");
+            document.getElementById("portalLoginScreen").classList.add("hidden");
+
+            const userPill = document.getElementById("userPill");
+            const userPillName = document.getElementById("userPillName");
+            const teacherPanelBtn = document.getElementById("teacherPanelBtn");
+            const logoutBtn = document.getElementById("portalLogoutBtn");
+            const btnAreaAluno = document.getElementById("btnAreaAluno");
+            const btnAgenda = document.getElementById("btnAgenda");
+
+            logoutBtn.classList.remove("hidden");
+            userPill.classList.remove("hidden");
+
+            if (role === "teacher") {
+                userPill.classList.add("is-teacher");
+                userPillName.textContent = "Professor Vinícius";
+                teacherPanelBtn.classList.remove("hidden");
+                btnAreaAluno.href = "./PAGES/painel.html";
+                btnAreaAluno.innerHTML = '<i class="fa-solid fa-users-gear"></i> Painel de Alunos';
+                btnAgenda.href = "./PAGES/AGENDA.html";
+            } else {
+                userPill.classList.remove("is-teacher");
+                const displayName = (auth && auth.studentName) ? auth.studentName : formatSlugToName(auth ? auth.slug : "");
+                userPillName.textContent = `Olá, ${displayName}`;
+                teacherPanelBtn.classList.add("hidden");
+                btnAreaAluno.href = `./PAGES/aluno-v2.html?aluno=${encodeURIComponent(auth.slug)}`;
+                btnAreaAluno.innerHTML = '<i class="fa-solid fa-graduation-cap"></i> Área do Aluno';
+                btnAgenda.href = "./PAGES/AGENDA.html?modo=reposicao";
+            }
+        }
+
+        async function handlePortalStudentLogin(event) {
+            event.preventDefault();
+            const rawUser = document.getElementById("portalUserInput").value.trim();
+            const rawPass = document.getElementById("portalPassInput").value.trim();
+            const remember = document.getElementById("rememberStudent").checked;
+            const errEl = document.getElementById("portalLoginError");
+            const btn = document.getElementById("portalStudentBtn");
+
+            const slug = normalizeSlug(rawUser);
+            if (!slug || !rawPass) {
+                errEl.textContent = "Preencha usuário e senha.";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> Verificando...';
+            errEl.textContent = "";
+
+            try {
+                const url = `${API_URL}?slug=${encodeURIComponent(slug)}&pass=${encodeURIComponent(rawPass)}&t=${Date.now()}`;
+                const res = await fetch(url);
+                const result = await res.json();
+
+                if (result && result.ok) {
+                    const studentName = (result.data && result.data.studentName)
+                        ? result.data.studentName
+                        : formatSlugToName(slug);
+
+                    const authObj = {
+                        slug,
+                        pass: rawPass,
+                        studentName,
+                        role: "student",
+                        loginAt: Date.now()
+                    };
+
+                    saveStudentSession(authObj, remember);
+
+                    // Guarda cache local para abrir a Área do Aluno ainda mais rápido
+                    if (result.data) {
+                        try {
+                            localStorage.setItem(`studentCloudCache_${slug}`, JSON.stringify(result.data));
+                        } catch (e) {}
+                    }
+
+                    const nextUrl = getSafeNextUrl();
+                    if (nextUrl) {
+                        window.location.href = nextUrl;
+                        return;
+                    }
+
+                    unlockPortalUI("student", authObj);
+                } else {
+                    errEl.textContent = (result && result.error) ? result.error : "Usuário ou senha incorretos.";
+                }
+            } catch (err) {
+                console.error(err);
+                errEl.textContent = "Não foi possível conectar ao servidor. Tente novamente.";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Entrar no Portal';
+            }
+        }
+
+        function handlePortalTeacherLogin(event) {
+            event.preventDefault();
+            const pin = document.getElementById("portalPinInput").value.trim();
+            const remember = document.getElementById("rememberTeacher").checked;
+            const errEl = document.getElementById("portalTeacherError");
+
+            if (pin === PROFESSOR_PIN) {
+                saveTeacherSession(remember);
+                errEl.textContent = "";
+                const nextUrl = getSafeNextUrl();
+                if (nextUrl) {
+                    window.location.href = nextUrl;
+                    return;
+                }
+                unlockPortalUI("teacher");
+            } else {
+                errEl.textContent = "PIN incorreto.";
+                document.getElementById("portalPinInput").value = "";
+                document.getElementById("portalPinInput").focus();
+            }
+        }
+
+        function portalLogout() {
+            clearAllSessions();
+            document.getElementById("portalPassInput").value = "";
+            document.getElementById("portalPinInput").value = "";
+            showLoginOverlay("");
+        }
+
+        // Valida silenciosamente se a senha do aluno ainda é válida na planilha
+        async function revalidateStudentInBackground(auth) {
+            try {
+                const url = `${API_URL}?slug=${encodeURIComponent(auth.slug)}&pass=${encodeURIComponent(auth.pass)}&t=${Date.now()}`;
+                const res = await fetch(url);
+                const result = await res.json();
+                if (result && result.authError) {
+                    clearAllSessions();
+                    showLoginOverlay("Sua sessão expirou ou a senha foi alterada. Entre novamente.");
+                } else if (result && result.ok && result.data && result.data.studentName && result.data.studentName !== auth.studentName) {
+                    auth.studentName = result.data.studentName;
+                    const remember = Boolean(localStorage.getItem("studentAuthPersistent"));
+                    saveStudentSession(auth, remember);
+                    document.getElementById("userPillName").textContent = `Olá, ${auth.studentName}`;
+                }
+            } catch (e) {
+                // Sem internet no momento: mantém sessão em cache sem travar o aluno
+            }
+        }
+
+        // ================= BUSCA E FILTROS DO PORTAL =================
         const searchInput = document.getElementById("search-input");
         const filterButtons = document.querySelectorAll(".filter-btn");
         const sections = document.querySelectorAll(".section");
@@ -1249,6 +1963,46 @@
                 activeCategory = btn.dataset.filter;
                 applyFilters();
             });
+        });
+
+        // ================= TEMAS =================
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+
+            // Pré-preenche usuário se vier ?aluno=slug na URL
+            const params = new URLSearchParams(window.location.search);
+            const paramAluno = params.get("aluno");
+            if (paramAluno) {
+                document.getElementById("portalUserInput").value = normalizeSlug(paramAluno);
+            }
+
+            if (isTeacherAuthenticated()) {
+                // Espelha no sessionStorage caso tenha vindo do localStorage
+                sessionStorage.setItem("teacherUnlocked", "1");
+                unlockPortalUI("teacher");
+                return;
+            }
+
+            const savedStudent = getSavedStudentAuth();
+            if (savedStudent) {
+                // Espelha no sessionStorage para compatibilidade total com páginas filhas
+                sessionStorage.setItem("studentAuth", JSON.stringify(savedStudent));
+                unlockPortalUI("student", savedStudent);
+                revalidateStudentInBackground(savedStudent);
+                return;
+            }
+
+            showLoginOverlay("");
         });
     </script>
 </body>
