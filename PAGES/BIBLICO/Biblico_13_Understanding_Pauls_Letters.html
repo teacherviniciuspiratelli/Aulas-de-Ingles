@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Paul's Letters (Connectors & Logic) · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-green { background-color: var(--green-bg); }
+        .pill-blue { background-color: var(--blue-bg); }
+        .pill-purple { background-color: var(--purple-bg); }
+        .pill-pink { background-color: var(--pink-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 760px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-yellow { background-color: var(--yellow); }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-top: 14px;
+        }
+
+        .example.white-bg {
+            background-color: var(--surface);
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-pt {
+            font-size: 14px;
+            font-style: italic;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background-color: var(--surface);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-right: 6px;
+            margin-bottom: 4px;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li {
+            margin-bottom: 8px;
+        }
+
+        .clean-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--pink-bg); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+            margin-top: 10px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .vocab-item {
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+
+        .vocab-pt {
+            font-weight: 600;
+            color: #374151;
+            text-align: right;
+        }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .tip-box .example {
+            background-color: var(--surface);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 600;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select {
+            min-width: 240px;
+            cursor: pointer;
+        }
+
+        .answer-line input[type="text"] {
+            width: 260px;
+        }
+
+        .answer-line input[type="text"].wide {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .answer-line input[type="text"]:focus,
+        .answer-line select:focus {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty {
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.waiting {
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-success {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .btn-danger {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface);
+            color: var(--ink);
+        }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct,
+        .result-box.correct {
+            background-color: var(--green-bg);
+            display: block;
+        }
+
+        .section-result.partial,
+        .result-box.partial {
+            background-color: var(--yellow);
+            display: block;
+        }
+
+        .section-result.incorrect,
+        .result-box.incorrect {
+            background-color: var(--pink-bg);
+            display: block;
+        }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-pt,
+        body.reading-mode .vocab-pt { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .verse-pt,
+        body.dark-mode .vocab-pt { color: #D4D4D8; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .vocab-item,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .tag-pill,
+        body.dark-mode .example,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .tag-pill,
+        body.dark-mode .vocab-item { box-shadow: none; }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight,
+        body.dark-mode .verse-ref {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .options label:hover {
+            background-color: #27272A;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid { grid-template-columns: 1fr; }
+            .answer-line input[type="text"],
+            .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="./ingles-biblico.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para Inglês Bíblico
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill pill-blue">
+                <i class="fa-solid fa-diagram-project"></i>
+                B1 – B2 · Intermediário · Inglês Bíblico 13
+            </span>
+            <h1>Understanding Paul's Letters (Connectors & Logic)</h1>
+            <p class="subtitle">Como acompanhar o raciocínio das Epístolas de Paulo usando conectivos lógicos (therefore, for, so that, although, yet).</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-diagram-project"></i></span>
+                A Lógica das Cartas de Paulo: Indicativo &rarr; Imperativo
+            </h2>
+            <p>As epístolas de Paulo (Romanos, Efésios, Filipenses, Colossenses) são construídas como argumentos lógicos encadeados. A chave para lê-las com fluência no nível <strong>B1–B2</strong> é prestar atenção nos <strong>conectivos lógicos</strong> — eles mostram exatamente onde Paulo muda de <em>"o que Deus fez"</em> (doutrina) para <em>"como devemos viver"</em> (prática).</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Conectivo</th>
+                            <th>Função Lógica</th>
+                            <th>Exemplo nas Cartas de Paulo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Therefore / So</strong></td>
+                            <td>Conclusão / Transição para prática</td>
+                            <td><em>"<span class="highlight">Therefore</span>, since we have been justified through faith, we have peace with God."</em> (Rom. 5:1)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>For / Because / Since</strong></td>
+                            <td>Razão / Fundamento</td>
+                            <td><em>"<span class="highlight">For</span> it is by grace you have been saved, through faith."</em> (Eph. 2:8)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>So that / In order that</strong></td>
+                            <td>Propósito / Finalidade</td>
+                            <td><em>"...not by works, <span class="highlight">so that</span> no one can boast."</em> (Eph. 2:9)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>But / Yet / However</strong></td>
+                            <td>Contraste decisivo</td>
+                            <td><em>"For the wages of sin is death, <span class="highlight">but</span> the gift of God is eternal life."</em> (Rom. 6:23)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Although / Even though</strong></td>
+                            <td>Concessão (apesar de)</td>
+                            <td><em>"<span class="highlight">Though</span> outwardly we are wasting away, yet inwardly we are being renewed."</em> (2 Cor. 4:16)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-lightbulb"></i></span>
+                A Regra de Ouro do "Therefore"
+            </h2>
+            <div class="tip-box">
+                <h3>🔍 "Whenever you see a THEREFORE, ask what it's THERE FOR!"</h3>
+                <p>Esse famoso trocadilho de professores de Bíblia em inglês lembra que <strong>therefore</strong> (portanto) nunca começa uma ideia solta — ele sempre resume tudo o que Paulo acabou de provar nos versículos ou capítulos anteriores (como em <strong>Romanos 12:1</strong>).</p>
+            </div>
+        </section>
+
+        <section class="lesson-section" id="sec1">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-list-check"></i></span>
+                Exercício 1: Escolha o Conectivo Lógico Certo
+            </h2>
+
+            <div class="exercise-item">
+                <div class="question">1. "______ there is now no condemnation for those who are in Christ Jesus." (conclusão — Rom. 8:1)</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="Therefore"> Therefore</label>
+                    <label><input type="radio" name="q1" value="Although"> Although</label>
+                    <label><input type="radio" name="q1" value="Unless"> Unless</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">2. "Not by works, ______ no one can boast." (propósito — Eph. 2:9)</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="so that"> so that</label>
+                    <label><input type="radio" name="q2" value="however"> however</label>
+                    <label><input type="radio" name="q2" value="although"> although</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">3. "The wages of sin is death, ______ the gift of God is eternal life." (contraste — Rom. 6:23)</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="but"> but</label>
+                    <label><input type="radio" name="q3" value="because"> because</label>
+                    <label><input type="radio" name="q3" value="therefore"> therefore</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">4. "______ we were still sinners, Christ died for us." (tempo / contraste — Rom. 5:8)</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="While"> While</label>
+                    <label><input type="radio" name="q4" value="Therefore"> Therefore</label>
+                    <label><input type="radio" name="q4" value="So that"> So that</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkSec1()">Verificar Exercício 1</button>
+            </div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-pen-nib"></i></span>
+                Exercício 2: Identifique a Função do Conectivo
+            </h2>
+
+            <div class="exercise-item">
+                <div class="question">5. In "For all have sinned" (Rom. 3:23), "For" introduces a:</div>
+                <div class="answer-line">
+                    <select id="q5">
+                        <option value="">Selecione...</option>
+                        <option value="reason">Reason / explanation (pois / porque)</option>
+                        <option value="contrast">Contrast (mas)</option>
+                        <option value="purpose">Purpose (para que)</option>
+                    </select>
+                    <span class="feedback" id="fb5"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">6. In Romans 12:1 ("Therefore, I urge you..."), Paul moves from:</div>
+                <div class="answer-line">
+                    <select id="q6">
+                        <option value="">Selecione...</option>
+                        <option value="doc-to-prac">Doctrine (what God did) to Practice (how to live)</option>
+                        <option value="future-to-past">Future prophecy to Old Testament history</option>
+                        <option value="greeting">Greeting to farewell</option>
+                    </select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkSec2()">Verificar Exercício 2</button>
+            </div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Verificar Todos</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Resetar</button>
+        </div>
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">6</span> corretas</div>
+        <div class="result-box" id="globalResult"></div>
+
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+
+        const ans1 = ['Therefore', 'so that', 'but', 'While'];
+        const ans2 = ['reason', 'doc-to-prac'];
+        function checkSec1() {
+            let c = 0;
+            for (let i = 1; i <= 4; i++) {
+                const s = document.querySelector(`input[name="q${i}"]:checked`), fb = document.getElementById(`fb${i}`);
+                if (s) { const ok = s.value === ans1[i-1]; fb.textContent = ok ? '✓ Correto' : `✗ Correto: ${ans1[i-1]}`; fb.className = `feedback ${ok?'correct':'incorrect'}`; if (ok) c++; }
+                else { fb.textContent = '⚠️ Selecione'; fb.className = 'feedback waiting'; }
+            }
+            showRes('res1', c, 4);
+        }
+        function checkSec2() {
+            let c = 0;
+            for (let i = 5; i <= 6; i++) {
+                const val = document.getElementById(`q${i}`).value, fb = document.getElementById(`fb${i}`);
+                if (!val) { fb.textContent = '⚠️ Selecione'; fb.className = 'feedback waiting'; }
+                else { const ok = val === ans2[i-5]; fb.textContent = ok ? '✓ Correto' : '✗ Incorreto'; fb.className = `feedback ${ok?'correct':'incorrect'}`; if (ok) c++; }
+            }
+            showRes('res2', c, 2);
+        }
+        function showRes(id, c, t) {
+            const el = document.getElementById(id);
+            el.textContent = `Você acertou ${c} de ${t} (${Math.round(c/t*100)}%)`;
+            el.className = `section-result ${c===t?'correct':(c>0?'partial':'incorrect')}`;
+            updateGlobalScore();
+        }
+        function updateGlobalScore() {
+            document.getElementById('scoreCount').textContent = document.querySelectorAll('.feedback.correct').length;
+            document.getElementById('totalCount').textContent = document.querySelectorAll('.feedback').length;
+        }
+        function checkAllExercises() {
+            checkSec1(); checkSec2();
+            const t = document.querySelectorAll('.feedback').length, c = document.querySelectorAll('.feedback.correct').length;
+            const r = document.getElementById('globalResult');
+            r.textContent = `🎯 Resultado Final: ${c} de ${t} acertos (${Math.round(c/t*100)}%)`;
+            r.className = `result-box ${c===t?'correct':(c>=t/2?'partial':'incorrect')}`;
+        }
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(e => e.checked = false);
+            document.querySelectorAll('main select').forEach(e => e.selectedIndex = 0);
+            document.querySelectorAll('.feedback, .section-result').forEach(e => { e.textContent = ''; e.className = e.classList.contains('feedback')?'feedback':'section-result'; });
+            const r = document.getElementById('globalResult'); r.textContent = ''; r.className = 'result-box';
+            updateGlobalScore();
+        }
+
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>

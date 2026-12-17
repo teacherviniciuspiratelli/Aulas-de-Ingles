@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commands, Promises & Future (Will / Going to) · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-green { background-color: var(--green-bg); }
+        .pill-blue { background-color: var(--blue-bg); }
+        .pill-purple { background-color: var(--purple-bg); }
+        .pill-pink { background-color: var(--pink-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 760px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-yellow { background-color: var(--yellow); }
+
+        .example {
+            background-color: var(--blue-bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-top: 14px;
+        }
+
+        .example.white-bg {
+            background-color: var(--surface);
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-pt {
+            font-size: 14px;
+            font-style: italic;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background-color: var(--surface);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-right: 6px;
+            margin-bottom: 4px;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li {
+            margin-bottom: 8px;
+        }
+
+        .clean-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--pink-bg); }
+
+        .rule-card .example {
+            background-color: var(--surface);
+            margin-top: 10px;
+        }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .tip-box .example {
+            background-color: var(--surface);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 600;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select {
+            min-width: 240px;
+            cursor: pointer;
+        }
+
+        .answer-line input[type="text"] {
+            width: 260px;
+        }
+
+        .answer-line input[type="text"].wide {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .answer-line input[type="text"]:focus,
+        .answer-line select:focus {
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty {
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: var(--green-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.incorrect {
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .feedback.waiting {
+            background-color: var(--yellow);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-success {
+            background-color: var(--green-strong);
+            color: #FFFFFF;
+        }
+
+        .btn-danger {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface);
+            color: var(--ink);
+        }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct,
+        .result-box.correct {
+            background-color: var(--green-bg);
+            display: block;
+        }
+
+        .section-result.partial,
+        .result-box.partial {
+            background-color: var(--yellow);
+            display: block;
+        }
+
+        .section-result.incorrect,
+        .result-box.incorrect {
+            background-color: var(--pink-bg);
+            display: block;
+        }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-pt { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .verse-pt { color: #D4D4D8; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .tag-pill,
+        body.dark-mode .example,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .tag-pill { box-shadow: none; }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight,
+        body.dark-mode .verse-ref {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode .options label:hover {
+            background-color: #27272A;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid { grid-template-columns: 1fr; }
+            .answer-line input[type="text"],
+            .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="./ingles-biblico.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para Inglês Bíblico
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill pill-green">
+                <i class="fa-solid fa-bullhorn"></i>
+                A1 – A2 · Básico · Inglês Bíblico 11
+            </span>
+            <h1>Commands, Promises & Future (Will / Going to)</h1>
+            <p class="subtitle">Imperativos bíblicos (Love, Trust, Do not be afraid) e promessas de Deus no futuro com will e going to.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-bullhorn"></i></span>
+                Imperativos Bíblicos (Commands) &amp; Promessas no Futuro
+            </h2>
+            <p>A Bíblia está cheia de <strong>mandamentos claros</strong> (imperativos) e <strong>promessas de Deus</strong> (futuro com <em>will</em>). A boa notícia é que essas duas estruturas são super fáceis em inglês!</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>1. Imperativo Afirmativo (Verbo direto)</h3>
+                    <p>Basta começar a frase com o verbo na forma base — sem <em>you</em> e sem <em>to</em>:</p>
+                    <div class="example">
+                        <p>• <span class="highlight">Love</span> your neighbor. (Ame o seu próximo.)</p>
+                        <p>• <span class="highlight">Trust</span> in the Lord. (Confie no Senhor.)</p>
+                        <p>• <span class="highlight">Be</span> strong and courageous! (Seja forte e corajoso!)</p>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <h3>2. Imperativo Negativo (Do not / Don't)</h3>
+                    <p>Coloque <strong>Do not</strong> (ou <strong>Don't</strong>) antes do verbo:</p>
+                    <div class="example">
+                        <p>• <span class="highlight">Do not</span> be afraid. (Não tenha medo.)</p>
+                        <p>• <span class="highlight">Don't</span> worry about tomorrow. (Não se preocupe com o amanhã.)</p>
+                        <p>• <span class="highlight">Do not</span> steal. (Não furte.)</p>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <h3>3. Promessas com WILL</h3>
+                    <p>Deus usa <strong>will</strong> (+ verbo base) para promessas firmes e certezas futuras. Negativa: <strong>will not / won't</strong>.</p>
+                    <div class="example">
+                        <p>• "I <span class="highlight">will give</span> you rest." (Matt. 11:28)</p>
+                        <p>• "I <span class="highlight">will never leave</span> you." (Heb. 13:5)</p>
+                        <p>• "He <span class="highlight">will strengthen</span> you." (Isa. 41:10)</p>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <h3>4. Planos com GOING TO</h3>
+                    <p>Usamos <strong>be + going to + verbo</strong> para falar de planos já decididos ou do que está prestes a acontecer:</p>
+                    <div class="example">
+                        <p>• "I <span class="highlight">am going to read</span> the Gospel of Mark this month."</p>
+                        <p>• "We <span class="highlight">are going to visit</span> a new church on Sunday."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-book-open"></i></span>
+                Versículos-Chave (Imperativo + Promessa)
+            </h2>
+            <p>Repare como muitos versículos combinam um <strong>mandamento</strong> com uma <strong>promessa com will</strong>:</p>
+
+            <div class="verse-card">
+                <span class="verse-ref">Joshua 1:9 · NIV</span>
+                <p class="verse-en">"<span class="highlight">Be</span> strong and courageous. <span class="highlight">Do not be</span> afraid; <span class="highlight">do not be</span> discouraged, for the LORD your God <span class="highlight">will be</span> with you wherever you go."</p>
+                <p class="verse-pt">"Seja forte e corajoso! Não se apavore nem desanime, pois o Senhor, o seu Deus, estará com você por onde você andar."</p>
+            </div>
+
+            <div class="verse-card">
+                <span class="verse-ref">Matthew 11:28 · NIV</span>
+                <p class="verse-en">"<span class="highlight">Come</span> to me, all you who are weary and burdened, and I <span class="highlight">will give</span> you rest."</p>
+                <p class="verse-pt">"Venham a mim, todos os que estão cansados e sobrecarregados, e eu darei descanso a vocês."</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-coral"><i class="fa-solid fa-lightbulb"></i></span>
+                Dica de Ouro
+            </h2>
+            <div class="tip-box">
+                <h3>⚠️ Depois de WILL, o verbo nunca muda!</h3>
+                <p>Nunca coloque "-s", "-ed" ou "to" depois de <strong>will</strong>:</p>
+                <div class="example">
+                    <p>✓ God <strong>will help</strong> you. &nbsp; (✗ <s>God will helps</s> / ✗ <s>God will to help</s>)</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section" id="sec1">
+            <h2>
+                <span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span>
+                Exercício 1: Imperativos e Promessas
+            </h2>
+
+            <div class="exercise-item">
+                <div class="question">1. "______ afraid, for I am with you." (Não tenha medo)</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="Do not be"> Do not be</label>
+                    <label><input type="radio" name="q1" value="Not be"> Not be</label>
+                    <label><input type="radio" name="q1" value="Does not be"> Does not be</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">2. "Come to me, and I ______ you rest." (Matt. 11:28)</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="will give"> will give</label>
+                    <label><input type="radio" name="q2" value="will gives"> will gives</label>
+                    <label><input type="radio" name="q2" value="will to give"> will to give</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">3. "______ in the Lord with all your heart." (Confie — Prov. 3:5)</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="Trust"> Trust</label>
+                    <label><input type="radio" name="q3" value="To trust"> To trust</label>
+                    <label><input type="radio" name="q3" value="Trusting"> Trusting</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">4. "We ______ study the book of Psalms next week." (plano decidido)</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="are going to"> are going to</label>
+                    <label><input type="radio" name="q4" value="is going to"> is going to</label>
+                    <label><input type="radio" name="q4" value="going to"> going to</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">5. "The Lord ______ with you wherever you go." (estará — Josh. 1:9)</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="will be"> will be</label>
+                    <label><input type="radio" name="q5" value="will is"> will is</label>
+                    <label><input type="radio" name="q5" value="is will"> is will</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkSec1()">Verificar Exercício 1</button>
+            </div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-earth-americas"></i></span>
+                Exercício 2: Traduza para o Inglês
+            </h2>
+
+            <div class="exercise-item">
+                <div class="context">6. 🇧🇷 Seja forte e corajoso.</div>
+                <div class="answer-line">
+                    <input type="text" class="q6 wide" placeholder="Escreva em inglês...">
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">7. 🇧🇷 Não se preocupe.</div>
+                <div class="answer-line">
+                    <input type="text" class="q7 wide" placeholder="Escreva em inglês...">
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="context">8. 🇧🇷 Deus vai ajudar você. (use will)</div>
+                <div class="answer-line">
+                    <input type="text" class="q8 wide" placeholder="Escreva em inglês...">
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="checkSec2()">Verificar Traduções</button>
+            </div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Verificar Todos</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Resetar</button>
+        </div>
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">8</span> corretas</div>
+        <div class="result-box" id="globalResult"></div>
+
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+
+        const ans1 = ['Do not be', 'will give', 'Trust', 'are going to', 'will be'];
+        const ans2 = [
+            ['be strong and courageous'],
+            ['dont worry', 'do not worry'],
+            ['god will help you']
+        ];
+        function normalize(t) { return t.toLowerCase().trim().replace(/[?.!,"']+/g, '').replace(/\s+/g, ' '); }
+        function checkSec1() {
+            let c = 0;
+            for (let i = 1; i <= 5; i++) {
+                const s = document.querySelector(`input[name="q${i}"]:checked`), fb = document.getElementById(`fb${i}`);
+                if (s) { const ok = s.value === ans1[i-1]; fb.textContent = ok ? '✓ Correto' : `✗ Correto: ${ans1[i-1]}`; fb.className = `feedback ${ok?'correct':'incorrect'}`; if (ok) c++; }
+                else { fb.textContent = '⚠️ Selecione'; fb.className = 'feedback waiting'; }
+            }
+            showRes('res1', c, 5);
+        }
+        function checkSec2() {
+            let c = 0;
+            for (let i = 6; i <= 8; i++) {
+                const val = normalize(document.querySelector(`.q${i}`).value), fb = document.getElementById(`fb${i}`);
+                if (!val) { fb.textContent = '⚠️ Preencha'; fb.className = 'feedback waiting'; }
+                else { const ok = ans2[i-6].includes(val); fb.textContent = ok ? '✓ Correto' : `✗ Sugestão: "${ans2[i-6][0]}"`; fb.className = `feedback ${ok?'correct':'incorrect'}`; if (ok) c++; }
+            }
+            showRes('res2', c, 3);
+        }
+        function showRes(id, c, t) {
+            const el = document.getElementById(id);
+            el.textContent = `Você acertou ${c} de ${t} (${Math.round(c/t*100)}%)`;
+            el.className = `section-result ${c===t?'correct':(c>0?'partial':'incorrect')}`;
+            updateGlobalScore();
+        }
+        function updateGlobalScore() {
+            document.getElementById('scoreCount').textContent = document.querySelectorAll('.feedback.correct').length;
+            document.getElementById('totalCount').textContent = document.querySelectorAll('.feedback').length;
+        }
+        function checkAllExercises() {
+            checkSec1(); checkSec2();
+            const t = document.querySelectorAll('.feedback').length, c = document.querySelectorAll('.feedback.correct').length;
+            const r = document.getElementById('globalResult');
+            r.textContent = `🎯 Resultado Final: ${c} de ${t} acertos (${Math.round(c/t*100)}%)`;
+            r.className = `result-box ${c===t?'correct':(c>=t/2?'partial':'incorrect')}`;
+        }
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(e => e.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(e => e.value = '');
+            document.querySelectorAll('.feedback, .section-result').forEach(e => { e.textContent = ''; e.className = e.classList.contains('feedback')?'feedback':'section-result'; });
+            const r = document.getElementById('globalResult'); r.textContent = ''; r.className = 'result-box';
+            updateGlobalScore();
+        }
+
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>
