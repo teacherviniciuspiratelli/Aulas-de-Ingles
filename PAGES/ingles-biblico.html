@@ -210,137 +210,7 @@
             padding: 36px 24px 64px;
         }
 
-        /* Bloco expansível: Como Funcionam as Aulas */
-        .about-accordion {
-            background-color: #FFFFFF;
-            border: 2.5px solid var(--ink);
-            border-radius: 16px;
-            box-shadow: 5px 5px 0 var(--ink);
-            margin-bottom: 36px;
-            overflow: hidden;
-        }
-
-        .about-trigger {
-            width: 100%;
-            background-color: var(--orange-bg);
-            border: none;
-            padding: 18px 22px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            cursor: pointer;
-            font-family: inherit;
-            color: var(--ink);
-            text-align: left;
-        }
-
-        .about-accordion.open .about-trigger {
-            border-bottom: 2.5px solid var(--ink);
-        }
-
-        .about-trigger-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .about-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background-color: var(--orange-strong);
-            color: #FFFFFF;
-            border: 2px solid var(--ink);
-            box-shadow: 2px 2px 0 var(--ink);
-            display: grid;
-            place-items: center;
-            font-size: 16px;
-            flex-shrink: 0;
-        }
-
-        .about-trigger h2 {
-            font-size: 20px;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .about-trigger span {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #3F3F46;
-            margin-top: 2px;
-        }
-
-        .about-chevron {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            background-color: #FFFFFF;
-            border: 2px solid var(--ink);
-            display: grid;
-            place-items: center;
-            font-size: 13px;
-            flex-shrink: 0;
-            transition: transform 0.2s ease;
-        }
-
-        .about-accordion.open .about-chevron {
-            transform: rotate(180deg);
-        }
-
-        .about-body {
-            display: none;
-            padding: 24px 22px;
-            background-color: #FFFFFF;
-        }
-
-        .about-accordion.open .about-body {
-            display: block;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-        }
-
-        .about-card {
-            background-color: var(--bg);
-            border: 2px solid var(--ink);
-            border-radius: 12px;
-            padding: 16px 18px;
-            box-shadow: 3px 3px 0 var(--ink);
-        }
-
-        .about-card h3 {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .about-card p, .about-card li {
-            font-size: 13.5px;
-            font-weight: 500;
-            color: #27272A;
-            line-height: 1.55;
-        }
-
-        .about-card p + p {
-            margin-top: 8px;
-        }
-
-        .about-card ul {
-            padding-left: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+       
 
         /* Busca e filtros */
         .controls {
@@ -622,50 +492,7 @@
     </header>
 
     <main class="container">
-        <!-- COMO FUNCIONAM AS AULAS -->
-        <section id="aboutAccordion" class="about-accordion">
-            <button type="button" class="about-trigger" onclick="toggleAbout()">
-                <div class="about-trigger-left">
-                    <div class="about-icon"><i class="fa-solid fa-circle-info"></i></div>
-                    <div>
-                        <h2>Como Funcionam as Aulas de Inglês Bíblico</h2>
-                        <span>Metodologia, tempo de aprendizado, materiais utilizados e política de reposições</span>
-                    </div>
-                </div>
-                <span class="about-chevron"><i class="fa-solid fa-chevron-down"></i></span>
-            </button>
-
-            <div class="about-body">
-                <div class="about-grid">
-                    <div class="about-card">
-                        <h3><i class="fa-solid fa-compass"></i> Metodologia e Níveis</h3>
-                        <p>As aulas são estruturadas para qualquer nível — do <strong>Básico</strong> (narrativas simples e vocabulário essencial da fé) ao <strong>Intermediário</strong> (conversação, devocionais e estudos bíblicos) e <strong>Avançado</strong> (teologia, comparação de traduções, inglês clássico/KJV e pregação).</p>
-                        <p>Além da leitura de passagens, exploramos doutrinas cristãs fundamentais na prática, ajudando você a expressar conceitos como <em>grace, covenant, justification, sanctification</em> e <em>sovereignty</em> com clareza.</p>
-                    </div>
-
-                    <div class="about-card">
-                        <h3><i class="fa-solid fa-clock"></i> Tempo de Aprendizado</h3>
-                        <p>Na primeira aula avaliamos seu nível e objetivo para montar um cronograma personalizado com leitura devocional, áudios da Bíblia, vídeos de estudo, louvores e pregações.</p>
-                        <p>Com engajamento diário — como na academia, onde constância gera resultado — é possível progredir significativamente entre <strong>6 meses e 1 ano</strong>, escolhendo 1 ou 2 aulas semanais.</p>
-                    </div>
-
-                    <div class="about-card">
-                        <h3><i class="fa-solid fa-layer-group"></i> Materiais Utilizados</h3>
-                        <p>Recursos variados adaptados ao seu nível: traduções da Bíblia em inglês (<strong>NIrV, NLT, NIV, ESV e KJV</strong>), estudos doutrinários, vídeos do <strong>BibleProject</strong>, devocionais, livros cristãos, Bíblias em áudio, louvores e apoio gramatical.</p>
-                    </div>
-
-                    <div class="about-card">
-                        <h3><i class="fa-solid fa-rotate-right"></i> Política de Reposições</h3>
-                        <ul>
-                            <li><strong>1 reposição garantida por mês:</strong> em caso de falta do aluno, com aviso prévio.</li>
-                            <li><strong>Segunda reposição:</strong> sujeita à disponibilidade de agenda, também com aviso prévio.</li>
-                            <li><strong>Falta do professor:</strong> reposição garantida ou desconto na mensalidade.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+        
         <!-- BUSCA E FILTROS -->
         <div class="controls">
             <div class="search-wrap">
@@ -932,10 +759,7 @@
     </footer>
 
     <script>
-        function toggleAbout() {
-            document.getElementById("aboutAccordion").classList.toggle("open");
-        }
-
+        
         const searchInput = document.getElementById("search-input");
         const filterButtons = document.querySelectorAll(".filter-btn");
         const sections = document.querySelectorAll(".section");
