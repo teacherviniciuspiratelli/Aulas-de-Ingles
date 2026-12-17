@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Clarity and Sufficiency of Scripture · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-orange { background-color: var(--orange-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 13px;
+            font-size: 15.2px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .usage-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--orange-bg); }
+
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--orange-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--orange-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-note {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .story-box,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+        body.dark-mode .story-box { border-left-color: #EA580C; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill pill-orange">
+                <i class="fa-solid fa-compass"></i>
+                Part 1: The Compass · Lesson 03
+            </span>
+            <h1>The Clarity and Sufficiency of Scripture</h1>
+            <p class="subtitle">Why ordinary believers can understand God's Word, why the Bible is enough for modern life, and how to test every spiritual claim.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SECTION 1: THE DANGER OF PULPIT EMOTIONALISM -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-orange"><i class="fa-solid fa-triangle-exclamation"></i></span> 1. When Preaching Detaches from the Text</h2>
+            <p>Many Christians grew up learning, in practice, that "seeking a word from God" means going to church, hearing a Bible chapter read aloud, and then listening to an exhortation completely detached from the passage just read. Instead of explaining what God actually said in that text, the pulpit gets used to promise instant material breakthroughs or repeat emotional catchphrases tailored to stir the crowd.</p>
+            <p>The danger of this path is far more serious than it looks. When preaching detaches from Scripture and leans on loose impressions, it swings the door wide open to raw human emotion—or even spiritual deception. Remember the slave girl in Philippi in <strong>Acts 16:16–18</strong>: she had a spirit of divination and followed Paul and Silas shouting words that sounded completely orthodox on the surface: <em>"These men are servants of the Most High God, who proclaim to you the way of salvation."</em> The sentence was true, yet the source was not the Holy Spirit. <strong>Not everything that stirs emotion or sounds spiritual comes from God.</strong></p>
+
+            <div class="tip-box">
+                <h3>📉 The Devastating "1% vs. 99%" Coincidence Trap</h3>
+                <p>The picture grows even more confusing when something good finally happens in someone's life—a healing, a new job, an open door—and everyone credits the vague "word" spoken from the pulpit. Few stop to notice the obvious: if a preacher spends all year repeating <em>"victory is coming," "the stone will roll away," "your captivity is turning,"</em> sooner or later it will coincide with someone's problem resolving. While <strong>1% celebrate</strong> thinking they received a direct prophecy, the other <strong>99% walk home waiting on an empty promise that never comes</strong>—and their faith grows sick as they begin to wonder if God forgot them, if their faith is too weak, or if hidden sin is blocking their blessing.</p>
+            </div>
+
+            <p>Beneath this restless hunger for signs, novelties, and "revealed words" outside the biblical text lie two silent doubts: first, that the Bible is too complicated for ordinary people to understand; second, that an ancient book is not enough for today's problems. To heal both wounds, we must recover two vital attributes of Scripture: <span class="highlight">Clarity</span> and <span class="highlight">Sufficiency</span>.</p>
+        </section>
+
+        <!-- SECTION 2: THE CLARITY (PERSPICUITY) OF SCRIPTURE -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-sun"></i></span> 2. God Speaks to Be Understood (Clarity / Perspicuity)</h2>
+            <p>In theology textbooks, the clarity of the Bible often wears an intimidating label: <span class="highlight">perspicuity</span>. It is a classic example of a big word describing a simple truth: <strong>God did not write the Bible in secret code for a closed club of scholars</strong>, nor as a book of riddles that only an "anointed" guru can unlock.</p>
+
+            <div class="verse-card">
+                <span class="verse-ref">Nehemiah 8:8 · ESV</span>
+                <p class="verse-en">"They read from the book, from the Law of God, <span class="highlight">clearly</span>, and they gave the sense, so that the people <span class="highlight">understood</span> the reading."</p>
+                <p class="verse-note">Notice the revolutionary simplicity: Ezra and the Levites did not use the text as a springboard for their own ideas—they read clearly and explained the exact meaning so ordinary people grasped God's will.</p>
+            </div>
+
+            <div class="info-card c-blue">
+                <h3>Answering an Honest Objection: Why Are Some Passages Hard?</h3>
+                <p>If the Bible is clear, why are there difficult passages and differing interpretations among sincere Christians? The doctrine of clarity does <strong>not</strong> claim that every single verse in the Bible is equally easy. Even the apostle Peter candidly admitted that Paul's letters contain <em>"some things that are hard to understand"</em> (<strong>2 Peter 3:16</strong>). Complex prophecies, ancient historical settings, and deep doctrines require patient study and humility.</p>
+                <p>What clarity guarantees is that <strong>everything essential for salvation, knowing God's character, and walking in holiness is laid out crystal clearly</strong>. As the psalmist declares: <em>"The unfolding of your words gives light; it imparts understanding to the simple"</em> (<strong>Psalm 119:130</strong>). God is a Father who speaks so His children can understand Him, not to leave them lost.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE SUFFICIENCY OF SCRIPTURE -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-shield-heart"></i></span> 3. Is the Bible Really Enough? (Sufficiency)</h2>
+            <p>If clarity answers whether we can understand the Book, the <span class="highlight">Sufficiency of Scripture</span> answers whether this Book is enough for real life.</p>
+
+            <div class="verse-card">
+                <span class="verse-ref">2 Timothy 3:16–17 · ESV</span>
+                <p class="verse-en">"All Scripture is breathed out by God and profitable for teaching, for reproof, for correction, and for training in righteousness, that the man of God may be <span class="highlight">complete, equipped for every good work</span>."</p>
+                <p class="verse-note">Notice the true target of God's Word: it was never given as a crystal ball to predict financial or romantic futures. It was given to confront our character, correct our course, and shape us into Christ's likeness.</p>
+            </div>
+
+            <p style="margin-top:16px;">The authentic Gospel has never operated on a bargain or a guarantee of an easy earthly life. Scripture is remarkably realistic about suffering and faith:</p>
+
+            <div class="usage-grid three-col">
+                <div class="rule-card">
+                    <h3>Jesus's Transparency</h3>
+                    <p>In <strong>John 16:33</strong>, Jesus never hid the cost: <em>"In the world you will have tribulation. But take heart; I have overcome the world."</em> Our courage rests not in problems magically vanishing, but in Christ's victory.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>Hebrews 11 Realism</h3>
+                    <p>In <strong>Hebrews 11:32–38</strong>, some believers shut lions' mouths and escaped the sword—yet others with the <em>exact same God-approved faith</em> were tortured, stoned, and died without earthly deliverance, fixing their eyes on a heavenly homeland.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>Paul's Thorn</h3>
+                    <p>Three times Paul begged God to remove his "thorn in the flesh" (<strong>2 Cor 12:7–9</strong>). God's loving answer was not "breakthrough tomorrow," but: <em>"My grace is sufficient for you, for my power is made perfect in weakness."</em> God cares for our needs as we seek His Kingdom first (Matt 6:33), never as a pulpit trade.</p>
+                </div>
+            </div>
+
+            <div class="info-card c-green">
+                <h3>🧪 The Periodic Table Analogy</h3>
+                <p>Saying the Bible is sufficient does <strong>not</strong> mean it is an encyclopedia of medicine, engineering, or economics—you do not open Leviticus to rebuild a car engine! It means that for everything concerning faith, salvation, ethics, and our relationship with God, nothing is missing.</p>
+                <p>Think of the Bible as the <strong>periodic table of chemical elements</strong>. When a scientist develops a new medicine for a 21st-century disease, she does not need to "invent" a mystical element outside the table. All the fundamental building blocks are already there; her job is to know them well and combine them rightly for today's challenge. Likewise, the Bible never mentions "social media," "AI," or "mortgages," yet it contains every timeless principle—wisdom, self-control, honesty, stewardship, and forgiveness—needed to guide any modern decision.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: TRADITION, NEW REVELATIONS & THE SPIRIT TODAY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-coral"><i class="fa-solid fa-scale-balanced"></i></span> 4. Tradition, "New Revelations," and the Holy Spirit Today</h2>
+            <p>Across church history, two major movements drifted away from biblical sufficiency in opposite directions:</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>1. Elevating Church Tradition</h3>
+                    <p>The <strong>Roman Catholic tradition</strong> developed the view that Scripture alone is not enough and must be supplemented and officially interpreted by Church Tradition and the <strong>Magisterium</strong>.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. Chasing "Parallel Bibles"</h3>
+                    <p>Various <strong>modern movements</strong> treat dreams, visions, and "direct revelations" as carrying the same binding authority as Scripture—creating a "parallel Bible" updated every Sunday.</p>
+                </div>
+            </div>
+
+            <div class="tip-box" style="margin-top:16px;">
+                <h3>🕊️ Affirming Sufficiency Without Boxing In the Spirit</h3>
+                <p>Because we believe in the living, active work of the Holy Spirit today, we must be crystal clear: <strong>affirming the sufficiency of Scripture does NOT silence the Spirit</strong> or deny that He comforts, guides, and gives spiritual gifts to the Church today (which we study in Part 5). What sufficiency establishes is one non-negotiable rule: <strong>the Holy Spirit never contradicts Himself.</strong> He brings no new doctrines that complete, correct, or surpass Scripture. His work today is <em>illumination</em>—opening our minds to grasp and obey what He already inspired. That is why Scripture commands us to test every prophecy (<strong>1 Thessalonians 5:20–21</strong>).</p>
+            </div>
+
+            <div class="verse-card">
+                <span class="verse-ref">Isaiah 8:20 · ESV</span>
+                <p class="verse-en">"To the teaching and to the testimony! If they will not speak <span class="highlight">according to this word</span>, it is because they have no dawn."</p>
+                <p class="verse-note">Discovering that Scripture is clear and sufficient brings immense freedom: you stop living hostage to religious gurus, stop panicking to decode every setback as a "sign," and step off the Sunday-to-Monday emotional rollercoaster.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 5: GLOSSARY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 5. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Original Root</th>
+                            <th>Plain-English Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Perspicuity (Clarity)</strong></td><td>Latin: <em>perspicuus</em> (transparent / clear)</td><td>The doctrine that Scripture's core message—salvation, God's character, and holy living—is clear enough for ordinary believers to understand.</td></tr>
+                        <tr><td><strong>Sufficiency of Scripture</strong></td><td>Latin: <em>sufficere</em> (to be enough)</td><td>The doctrine that Scripture contains everything necessary for faith, salvation, ethics, and our relationship with God—requiring no extra binding revelations.</td></tr>
+                        <tr><td><strong>Illumination</strong></td><td>Latin: <em>illuminare</em> (to shed light on)</td><td>The Holy Spirit's ongoing work helping believers understand, love, and obey the written Word He already inspired.</td></tr>
+                        <tr><td><strong>Magisterium</strong></td><td>Latin: <em>magister</em> (teacher)</td><td>In Roman Catholic theology, the official teaching office of the Church regarded alongside Tradition as necessary to interpret and complete Scripture.</td></tr>
+                        <tr><td><strong>Sola Scriptura</strong></td><td>Latin: "By Scripture Alone"</td><td>The Reformation conviction that the Bible alone is the supreme, sufficient, final rule of faith and practice.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. What lesson does the slave girl in Philippi (Acts 16:16–18) teach us about spiritual discernment?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> Anything that sounds orthodox on the surface must come from the Holy Spirit</label>
+                    <label><input type="radio" name="q1" value="b"> Not everything that sounds spiritual or stirs emotion comes from God</label>
+                    <label><input type="radio" name="q1" value="c"> Paul welcomed her message as new Scripture</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What does the doctrine of biblical perspicuity (clarity) actually claim?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> Every verse in the Bible is equally simple to grasp</label>
+                    <label><input type="radio" name="q2" value="b"> Everything essential for salvation, knowing God, and living in holiness is crystal clear to ordinary readers</label>
+                    <label><input type="radio" name="q2" value="c"> Believers never need teachers or careful study</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. How does the periodic table analogy explain the sufficiency of Scripture for 21st-century issues?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> The Bible is a chemistry textbook</label>
+                    <label><input type="radio" name="q3" value="b"> Just as scientists combine existing elements without inventing mystical ones, Scripture already holds every timeless principle needed for modern decisions</label>
+                    <label><input type="radio" name="q3" value="c"> New biblical books must be added every century</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. How does Hebrews 11:32–38 challenge pulpit promises of guaranteed earthly ease?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> It shows believers with the exact same God-approved faith experienced both miraculous deliverances and painful suffering without earthly rescue</label>
+                    <label><input type="radio" name="q4" value="b"> It proves suffering only happens when someone lacks faith</label>
+                    <label><input type="radio" name="q4" value="c"> It teaches that God never performs miracles</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. How does affirming the sufficiency of Scripture relate to the Holy Spirit's work today?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> It denies that the Spirit guides or gives gifts today</label>
+                    <label><input type="radio" name="q5" value="b"> It affirms the Spirit never contradicts Himself—He illuminates the written Word rather than adding new binding doctrines</label>
+                    <label><input type="radio" name="q5" value="c"> It replaces the Spirit with church tradition</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item">
+                <div class="question">6. In ______, Ezra and the Levites read the Law clearly and gave the sense so the people understood.</div>
+                <div class="answer-line">
+                    <select id="q6">
+                        <option value="">Select...</option>
+                        <option value="Nehemiah 8:8">Nehemiah 8:8</option>
+                        <option value="Acts 16:16">Acts 16:16</option>
+                        <option value="John 16:33">John 16:33</option>
+                    </select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">7. In 2 Peter 3:16, the apostle ______ admitted that some things in Paul's letters are hard to understand.</div>
+                <div class="answer-line">
+                    <select id="q7">
+                        <option value="">Select...</option>
+                        <option value="Peter">Peter</option>
+                        <option value="Luke">Luke</option>
+                        <option value="James">James</option>
+                    </select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">8. When Paul pleaded three times about his thorn in the flesh (2 Cor 12:9), God answered: "My ______ is sufficient for you."</div>
+                <div class="answer-line">
+                    <select id="q8">
+                        <option value="">Select...</option>
+                        <option value="grace">grace</option>
+                        <option value="prosperity">prosperity</option>
+                        <option value="tradition">tradition</option>
+                    </select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">9. The Spirit's ongoing work of opening our minds to understand and obey Scripture is called ______.</div>
+                <div class="answer-line">
+                    <select id="q9">
+                        <option value="">Select...</option>
+                        <option value="illumination">illumination</option>
+                        <option value="divination">divination</option>
+                        <option value="dictation">dictation</option>
+                    </select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">10. Isaiah 8:20 provides the definitive filter: "To the teaching and to the ______!"</div>
+                <div class="answer-line">
+                    <select id="q10">
+                        <option value="">Select...</option>
+                        <option value="testimony">testimony</option>
+                        <option value="emotion">emotion</option>
+                        <option value="crowd">crowd</option>
+                    </select>
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item">
+                <div class="context">11. What is the classic theological term for the clarity of Scripture?</div>
+                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">12. What Latin Reformation phrase means "by Scripture alone"?</div>
+                <div class="answer-line"><input type="text" class="q12 wide" placeholder="Type two words..."><span class="feedback" id="fb12"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">13. What term describes the Spirit's ongoing work of opening our minds to understand written Scripture?</div>
+                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one word..."><span class="feedback" id="fb13"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">14. What is the Roman Catholic official teaching authority considered alongside Tradition called?</div>
+                <div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">15. Complete 2 Timothy 3:17: "...that the man of God may be complete, ______ for every good work."</div>
+                <div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-orange">
+                <ul class="clean-list">
+                    
+                    <li>Have you ever felt frustrated or distant from God after waiting on a pulpit "promise" or catchphrase that was never actually in the biblical text read?</li>
+                    <li>When reading the Bible today, have you mainly sought quick emotional relief, or have you allowed it to confront, correct, and mold your character into Christ's likeness (2 Timothy 3:16–17)?</li>
+                    <li>How can you cultivate genuine sensitivity to the Holy Spirit's voice without ever giving up submitting everything you hear and feel to the clear filter of Scripture (Isaiah 8:20)?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['b', 'b', 'b', 'a', 'b'];
+        const ans1Labels = ['Not everything that sounds spiritual or stirs emotion comes from God', 'Everything essential for salvation, knowing God, and holiness is crystal clear', 'Scripture already holds every timeless principle needed for modern decisions', 'Believers with the same faith experienced both deliverance and suffering', 'The Spirit never contradicts Himself and illuminates what He already inspired'];
+        const ans2 = ['Nehemiah 8:8', 'Peter', 'grace', 'illumination', 'testimony'];
+        const ans3 = [['perspicuity'], ['sola scriptura'], ['illumination'], ['magisterium'], ['equipped']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Existence and Character of God · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-blue { background-color: var(--blue-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 13px;
+            font-size: 15.2px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .usage-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--orange-bg); }
+
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--blue-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--blue-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-note {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .story-box,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+        body.dark-mode .story-box { border-left-color: #2563EB; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill pill-blue">
+                <i class="fa-solid fa-crown"></i>
+                Part 2: The Creator · Lesson 05
+            </span>
+            <h1>The Existence and Character of God</h1>
+            <p class="subtitle">Transcendence and immanence, all 14 attributes of God (incommunicable and communicable), and the rest of letting God be God.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SECTION 1: WHY THE BIBLE DOESN'T "PROVE" GOD & TRANSCENDENCE VS IMMANENCE -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-satellite"></i></span> 1. Knowing Who God Is: Neither Too Far Nor Blended In</h2>
+            <p>Notice something striking about the very first sentence of the Bible: <em>"In the beginning, God created the heavens and the earth"</em> (<strong>Genesis 1:1</strong>). Unlike philosophical treatises that spend hundreds of pages trying to prove mathematically that God exists, Scripture simply pulls back the curtain of history and presents God in action. That does not mean Christian faith is blind or anti-reason—creation itself acts as a silent witness to the Creator's eternal power (<strong>Romans 1:20</strong>), and the moral law written on human conscience points to a Moral Lawgiver (<strong>Romans 2:14–15</strong>).</p>
+            <p>Still, merely knowing that a "Higher Power" exists saves no one and comforts no one in pain. What changes everything is discovering <strong>who He is</strong>: the one Lord of Israel's <em>Shema</em> (<strong>Deuteronomy 6:4</strong>) and <em>"the Alpha and the Omega... who is and who was and who is to come, the Almighty"</em> (<strong>Revelation 1:8</strong>).</p>
+
+            <div class="tip-box">
+                <h3>⚠️ Two Dangerous Extremes When Humans Guess About God</h3>
+                <ul class="clean-list">
+                    <li><strong>Deism (Too Far):</strong> Pictures God as a grand watchmaker who assembled the universe with perfect laws, wound it up, and walked away—preserving His greatness, yet leaving humanity orphaned in a cold, indifferent cosmos.</li>
+                    <li><strong>Pantheism &amp; Process Theology (Blended In):</strong> Pulls God so close to creation that it blends the two—claiming the universe is "part" of God or that God evolves alongside the world. This makes Him weak and unstable, unable to guarantee the future.</li>
+                </ul>
+            </div>
+
+            <div class="info-card c-blue">
+                <h3>🛰️ Classical Christian Theism &amp; the GPS Satellite Analogy</h3>
+                <p>Historic Christianity rests in a breathtaking balance: God is <span class="highlight">transcendent</span> (completely distinct and infinitely above everything He created) and simultaneously <span class="highlight">immanent</span> (personally present, active, and involved with His creation).</p>
+                <p>Think of a <strong>GPS satellite in orbit</strong>. It floats thousands of miles above Earth in space, completely untouched by chaotic traffic or violent storms below—that is <strong>transcendence</strong>. Yet precisely because it sits in that unshakable higher orbit, its signal guides your car down the darkest street in a heavy downpour—that is <strong>immanence</strong>. We have a God great enough to sustain the universe and near enough to care for our home.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: THE 6 INCOMMUNICABLE ATTRIBUTES -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-crown"></i></span> 2. Incommunicable Attributes: What Belongs to God Alone</h2>
+            <p>To study God's character clearly, theology organizes His perfections into two groups: <strong>Incommunicable Attributes</strong> (exclusive to His deity, never shared with any creature) and <strong>Communicable Attributes</strong> (moral virtues He graciously shares with us in finite measure). Look first at the six attributes that separate the Creator from every creature:</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>1. Self-Existence (Aseity)</h3>
+                    <p>God was created by no one and depends on nothing outside Himself to exist. We need air, water, food, and sleep; God has life in Himself (<strong>John 5:26; Acts 17:25</strong>). At the burning bush, He revealed His definitive name: <em>"I AM WHO I AM"</em> (<strong>Exodus 3:14</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. Eternity</h3>
+                    <p>God has no beginning and no end and is never trapped by a clock. He does not "age" or race against time; He exists outside time and governs all of it completely (<strong>Psalm 90:2; 102:27; Revelation 1:8</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>3. Omnipresence (Immensity)</h3>
+                    <p>God is not sliced into pieces spread across the universe; He is fully present everywhere at once. As Solomon prayed, <em>"heaven and the highest heaven cannot contain you"</em> (<strong>1 Kings 8:27; Psalm 139:7; Jeremiah 23:24</strong>). No place is too dark for Him to be right beside you.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>4. Immutability</h3>
+                    <p>God never changes in His being, character, or promises (<strong>Malachi 3:6; James 1:17; Hebrews 13:8</strong>). Does that make Him cold like a stone? Never! Scripture shows God rejoicing, grieving over sin, and answering prayer. Immutability means He never degrades, never lies, never wakes up in a bad mood, and never breaks His word.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>5. Omniscience</h3>
+                    <p>God knows all things—past, present, future, and even the thoughts that have not yet turned into words in our minds (<strong>Psalm 139:2; 1 John 3:20; Hebrews 4:13</strong>). Nothing ever catches God by surprise.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>6. Omnipotence</h3>
+                    <p>God holds all power; nothing is too hard for Him (<strong>Genesis 17:1; Job 42:2; Luke 1:37</strong>). One vital clarification: omnipotence does not mean doing illogical absurdities or contradicting His own nature—Scripture says God cannot lie or deny Himself (<strong>2 Timothy 2:13</strong>). He can do everything consistent with His perfect character.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE 8 COMMUNICABLE ATTRIBUTES -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-heart"></i></span> 3. Communicable Attributes: The Character We Reflect</h2>
+            <p>The second group reveals God's moral virtues—qualities He shared with humanity when He created us in His image:</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>1. Love</h3>
+                    <p>God does not merely "feel" love occasionally; He <em>is</em> love in His essence—a sacrificial, faithful, eternal love proven definitively at the cross (<strong>1 John 4:8; John 3:16; Romans 5:8</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. Justice</h3>
+                    <p>He is absolutely upright in all His ways and judges without favoritism or corruption (<strong>Genesis 18:25; Deuteronomy 32:4; Psalm 145:17</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>3. Holiness</h3>
+                    <p>God is utterly pure, set apart from sin and every moral stain. Before the throne, angels do not cry "love, love, love," but <em>"Holy, holy, holy is the LORD of hosts"</em> (<strong>Isaiah 6:3; 1 Peter 1:16</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>4. Mercy</h3>
+                    <p>God's active compassion toward our misery—withholding the punishment we deserve, with mercies renewed every morning (<strong>Lamentations 3:22–23; Ephesians 2:4; Titus 3:5</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>5. Grace</h3>
+                    <p>If mercy holds back deserved punishment, grace goes further and gives us unmerited favor we could never earn—beginning with our salvation (<strong>Romans 3:24; Ephesians 2:8; Titus 2:11</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>6. Faithfulness</h3>
+                    <p>He rigorously honors every single word that leaves His mouth from generation to generation (<strong>Psalm 119:90; 1 Corinthians 10:13; 2 Timothy 2:13</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>7. Wisdom</h3>
+                    <p>God always chooses the best ends and the best means to achieve them, even when we only see a tiny sliver of the story (<strong>Psalm 104:24; Romans 11:33; 16:27</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>8. Patience (Longsuffering)</h3>
+                    <p>He is slow to anger, bearing with our failures and kindly leading us to repentance (<strong>Psalm 103:8; Romans 2:4; 2 Peter 3:9</strong>).</p>
+                </div>
+            </div>
+
+            <div class="story-box">
+                <span class="story-label"><i class="fa-solid fa-mug-hot"></i> Author's Note · Needing Extra Patience</span>
+                <p>I confess that patience is the attribute I need an extra dose of every single day. Whenever I hear someone claim that studying the Bible is "just human knowledge," my patience almost vanishes on the spot! Those are the exact moments I thank God that He is not as impatient with us as we are with one another.</p>
+            </div>
+
+            <div class="tip-box">
+                <h3>⚖️ God Is Never Divided Against Himself</h3>
+                <p>Many people imagine God split down the middle—as if His justice wants to punish the sinner while His love begs Him to forget the sin. <strong>God is not schizophrenic.</strong> He is 100% loving and 100% just at the same time. That is why the cross of Christ is the exact place where God's love and justice meet in perfect harmony.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: THE CRACKED MIRROR & LETTING GOD BE GOD -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-orange"><i class="fa-solid fa-mirror"></i></span> 4. The Cracked Mirror &amp; The Rest of Letting God Be God</h2>
+            <p>Even people who have never read the Bible carry the Creator's moral stamp in their conscience (<strong>Romans 2:14–15</strong>). The massive difference between God and us lies in <em>measure and perfection</em>. In God, love, justice, and wisdom are infinite and flawless. In us, because of sin, those attributes work like a <strong>cracked mirror</strong>: we love, yet our love grows tired and selfish; we try to be fair, yet we bend when our own interests are at stake; we seek wisdom, yet we misjudge constantly.</p>
+
+            <div class="info-card c-blue">
+                <h3>🌿 The Great Inversion That Causes Our Exhaustion</h3>
+                <p>Much of our emotional burnout comes from a simple inversion: <strong>we try to usurp God's incommunicable attributes</strong> (trying to control the future, know everything, and be everywhere at once) while <strong>neglecting His communicable attributes</strong> (failing to love, forgive, and show patience inside our own home).</p>
+                <p>When you rest in the fact that God is the Great "I AM"—eternal, wise, immutable, and present—you can finally let go of the steering wheel of anxiety. Your life is not at the mercy of luck or chaos; you are cared for up close by the One who rules from above.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 5: GLOSSARY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 5. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Original Root</th>
+                            <th>Plain-English Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Transcendence</strong></td><td>Latin: <em>transcendere</em> (to climb beyond)</td><td>God's absolute distinctness and infinite supremacy above all created reality.</td></tr>
+                        <tr><td><strong>Immanence</strong></td><td>Latin: <em>immanere</em> (to remain within)</td><td>God's active, personal presence sustaining and caring for His creation.</td></tr>
+                        <tr><td><strong>Aseity</strong></td><td>Latin: <em>a se</em> (from Himself)</td><td>God's self-existence and total independence—He needs nothing outside Himself to exist (Exodus 3:14).</td></tr>
+                        <tr><td><strong>Immutability</strong></td><td>Latin: <em>immutabilis</em> (unchangeable)</td><td>God's unchanging perfection in being, character, and promises (Malachi 3:6; Hebrews 13:8).</td></tr>
+                        <tr><td><strong>Deism vs. Pantheism</strong></td><td>Philosophical extremes</td><td><strong>Deism</strong> sees God as a distant watchmaker who left creation; <strong>Pantheism</strong> blends God into the universe itself.</td></tr>
+                        <tr><td><strong>Incommunicable vs. Communicable</strong></td><td>Attribute categories</td><td>Attributes exclusive to God (aseity, eternity, omnipresence, immutability, omniscience, omnipotence) vs. moral virtues reflected in humans in finite measure.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. How does the GPS satellite analogy illustrate Classical Christian Theism?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> God is far away in orbit and cannot interfere with Earth</label>
+                    <label><input type="radio" name="q1" value="b"> God is infinitely above creation (transcendent), yet from that unshakable position guides us closely (immanent)</label>
+                    <label><input type="radio" name="q1" value="c"> God evolves along with human technology</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Which of the following lists contains ONLY <em>incommunicable</em> attributes (belonging to God alone)?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> Aseity, eternity, omniscience, omnipotence</label>
+                    <label><input type="radio" name="q2" value="b"> Love, mercy, patience, wisdom</label>
+                    <label><input type="radio" name="q2" value="c"> Justice, holiness, faithfulness, grace</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What does God's immutability mean—and what does it NOT mean?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> It means He is cold and unfeeling like a stone</label>
+                    <label><input type="radio" name="q3" value="b"> It means His being, character, and promises never degrade or fail, though He genuinely rejoices, grieves, and answers prayer</label>
+                    <label><input type="radio" name="q3" value="c"> It means He changes His mind to match human culture</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. According to 2 Timothy 2:13, how should we understand God's omnipotence?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> God can do logical absurdities and even lie if He wants to</label>
+                    <label><input type="radio" name="q4" value="b"> God has all power to do everything consistent with His perfect nature—He cannot lie or deny Himself</label>
+                    <label><input type="radio" name="q4" value="c"> God's power is limited by human permission</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What "great inversion" causes much of our daily emotional exhaustion?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> Trying to usurp God's incommunicable attributes (controlling everything) while neglecting His communicable attributes (love, patience, forgiveness)</label>
+                    <label><input type="radio" name="q5" value="b"> Reading too many Psalms about God's holiness</label>
+                    <label><input type="radio" name="q5" value="c"> Trusting God's faithfulness too much</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item">
+                <div class="question">6. Viewing God as a distant "watchmaker" who wound up the universe and walked away is called ______.</div>
+                <div class="answer-line">
+                    <select id="q6">
+                        <option value="">Select...</option>
+                        <option value="Deism">Deism</option>
+                        <option value="Pantheism">Pantheism</option>
+                        <option value="Classical Theism">Classical Theism</option>
+                    </select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">7. While ______ holds back the punishment we deserve, grace gives us favor we never earned.</div>
+                <div class="answer-line">
+                    <select id="q7">
+                        <option value="">Select...</option>
+                        <option value="mercy">mercy</option>
+                        <option value="aseity">aseity</option>
+                        <option value="eternity">eternity</option>
+                    </select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">8. In Isaiah 6:3, the angels around the throne cry out: "______, ______, ______ is the LORD of hosts!"</div>
+                <div class="answer-line">
+                    <select id="q8">
+                        <option value="">Select...</option>
+                        <option value="Holy">Holy</option>
+                        <option value="Wise">Wise</option>
+                        <option value="Patient">Patient</option>
+                    </select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">9. Because of sin, humans reflect God's communicable attributes like a ______.</div>
+                <div class="answer-line">
+                    <select id="q9">
+                        <option value="">Select...</option>
+                        <option value="cracked mirror">cracked mirror</option>
+                        <option value="watchmaker">watchmaker</option>
+                        <option value="stained-glass window">stained-glass window</option>
+                    </select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">10. At the burning bush (Exodus 3:14), God revealed His self-existence with the name ______.</div>
+                <div class="answer-line">
+                    <select id="q10">
+                        <option value="">Select...</option>
+                        <option value="I AM WHO I AM">I AM WHO I AM</option>
+                        <option value="The Watchmaker">The Watchmaker</option>
+                        <option value="The Process">The Process</option>
+                    </select>
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item">
+                <div class="context">11. What theological term (from Latin <em>a se</em>) describes God's self-existence and total independence?</div>
+                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">12. What attribute means God is unchangeable in His being, character, and promises?</div>
+                <div class="answer-line"><input type="text" class="q12 wide" placeholder="Type one word..."><span class="feedback" id="fb12"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">13. What word describes God being personally present and active within His creation?</div>
+                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one word..."><span class="feedback" id="fb13"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">14. What attribute means God knows all things—past, present, future, and unspoken thoughts?</div>
+                <div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">15. What is the Hebrew name for Israel's famous declaration of one God in Deuteronomy 6:4?</div>
+                <div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-blue">
+                <ul class="clean-list">
+                    
+                    <li>Looking at the attributes that belong to God alone (omnipotence, omniscience, immutability, omnipresence), which one do you most need to remember today to silence anxiety (Isaiah 41:10)?</li>
+                    <li>Thinking of the "cracked mirror," in which communicable attribute (love, patience, justice, or mercy) do you feel you most need God's grace inside your home this week (Luke 6:36)?</li>
+                    <li>Have you been trying to carry the weight of controlling what only God can control? What specific area of your life do you need to surrender today to the wisdom of the One who knows the end from the beginning (Psalm 139:1–7)?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['b', 'a', 'b', 'b', 'a'];
+        const ans1Labels = ['God is infinitely above creation (transcendent), yet guides us closely (immanent)', 'Aseity, eternity, omniscience, omnipotence', 'His being and promises never fail, though He rejoices, grieves, and answers prayer', 'God can do everything consistent with His perfect nature—He cannot lie', 'Trying to usurp incommunicable attributes while neglecting communicable ones'];
+        const ans2 = ['Deism', 'mercy', 'Holy', 'cracked mirror', 'I AM WHO I AM'];
+        const ans3 = [['aseity'], ['immutability'], ['immanence'], ['omniscience'], ['shema']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>
