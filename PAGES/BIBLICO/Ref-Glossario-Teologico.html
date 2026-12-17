@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glossário de Teologia e Doutrina (105 Termos) · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --teal-bg: #CCFBF1;
+            --indigo-bg: #E0E7FF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-pink { background-color: var(--pink-strong); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 13px 10px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-teal { background-color: var(--teal-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-top: 4px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 420px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 780px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover { background-color: #27272A; }
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 44px;
+        }
+
+        .word-en {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .word-pt {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .cat-soteriology { background-color: var(--green-bg); }
+        .cat-god { background-color: var(--blue-bg); }
+        .cat-scripture { background-color: var(--purple-bg); }
+        .cat-church { background-color: var(--orange-bg); }
+        .cat-christian-life { background-color: var(--teal-bg); }
+        .cat-eschatology { background-color: var(--pink-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .col-id { color: #A1A1AA; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag { box-shadow: none; }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="./ingles-biblico.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para Inglês Bíblico
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência · Inglês Bíblico
+            </span>
+            <h1>Glossário de Teologia e Doutrina</h1>
+            <p class="subtitle">105 termos essenciais de teologia, doutrina e estudo bíblico em inglês — organizados em 6 áreas com tradução direta e frase de exemplo em contexto.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-book-open"></i></span>
+                Como usar este glossário
+            </h2>
+            <p>Use a busca em inglês ou português para consultar termos como <span class="highlight">atonement</span>, <span class="highlight">covenant</span>, <span class="highlight">propitiation</span>, <span class="highlight">providence</span>, <span class="highlight">stewardship</span> ou <span class="highlight">righteousness</span> enquanto lê livros teológicos, ouve sermões ou prepara estudos bíblicos.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow">
+                <div class="stat-num" id="totalCount">105</div>
+                <div class="stat-label">Exibidos</div>
+            </div>
+            <div class="stat-card c-green">
+                <div class="stat-num" id="catSot">0</div>
+                <div class="stat-label">Salvação</div>
+            </div>
+            <div class="stat-card c-blue">
+                <div class="stat-num" id="catGod">0</div>
+                <div class="stat-label">Deus &amp; Cristo</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num" id="catScr">0</div>
+                <div class="stat-label">Escritura</div>
+            </div>
+            <div class="stat-card c-orange">
+                <div class="stat-num" id="catChu">0</div>
+                <div class="stat-label">Igreja &amp; Culto</div>
+            </div>
+            <div class="stat-card c-teal">
+                <div class="stat-num" id="catLif">0</div>
+                <div class="stat-label">Vida Cristã</div>
+            </div>
+            <div class="stat-card c-pink">
+                <div class="stat-num" id="catEsc">0</div>
+                <div class="stat-label">Aliança &amp; Reino</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Buscar termo em inglês ou português (ex.: atonement, mordomia, covenant)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos (105)</button>
+                <button class="filter-btn" data-cat="soteriology">Salvação</button>
+                <button class="filter-btn" data-cat="god">Deus &amp; Cristo</button>
+                <button class="filter-btn" data-cat="scripture">Escritura</button>
+                <button class="filter-btn" data-cat="church">Igreja &amp; Culto</button>
+                <button class="filter-btn" data-cat="christian-life">Vida Cristã</button>
+                <button class="filter-btn" data-cat="eschatology">Aliança &amp; Reino</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="en">Termo em Inglês <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="pt">Tradução <i class="fa-solid fa-sort"></i></th>
+                        <th>Exemplo em Contexto</th>
+                        <th data-sort="cat">Área <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar de A–Z ou Z–A.</span>
+            <span id="visibleInfo">Mostrando 105 de 105 termos</span>
+        </div>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        const glossary = [
+    {
+        "id": 1,
+        "en": "apologetics",
+        "pt": "apologética",
+        "example": "Christian apologetics gives reasoned defenses for the faith.",
+        "cat": "scripture"
+    },
+    {
+        "id": 2,
+        "en": "apostle",
+        "pt": "apóstolo",
+        "example": "Paul was called to be an apostle to the Gentiles.",
+        "cat": "church"
+    },
+    {
+        "id": 3,
+        "en": "ascension",
+        "pt": "ascensão",
+        "example": "Forty days after his resurrection, Jesus' ascension took place.",
+        "cat": "god"
+    },
+    {
+        "id": 4,
+        "en": "atonement",
+        "pt": "expiação",
+        "example": "Christ's death on the cross made atonement for our sins.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 5,
+        "en": "attributes of God",
+        "pt": "atributos de Deus",
+        "example": "Holiness and love are essential attributes of God.",
+        "cat": "god"
+    },
+    {
+        "id": 6,
+        "en": "authority of Scripture",
+        "pt": "autoridade das Escrituras",
+        "example": "The church submits to the final authority of Scripture.",
+        "cat": "scripture"
+    },
+    {
+        "id": 7,
+        "en": "baptism",
+        "pt": "batismo",
+        "example": "Baptism publicly symbolizes union with Christ in his death and resurrection.",
+        "cat": "church"
+    },
+    {
+        "id": 8,
+        "en": "benediction",
+        "pt": "bênção final",
+        "example": "The pastor closed the service with a biblical benediction.",
+        "cat": "church"
+    },
+    {
+        "id": 9,
+        "en": "blessing",
+        "pt": "bênção",
+        "example": "God promised Abraham that all nations would receive blessing.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 10,
+        "en": "body of Christ",
+        "pt": "corpo de Cristo",
+        "example": "Every believer has a vital role in the body of Christ.",
+        "cat": "church"
+    },
+    {
+        "id": 11,
+        "en": "calling / vocation",
+        "pt": "chamado / vocação",
+        "example": "Every honest job can be lived out as a Christian calling.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 12,
+        "en": "canon",
+        "pt": "cânon",
+        "example": "The Protestant canon consists of 66 inspired books.",
+        "cat": "scripture"
+    },
+    {
+        "id": 13,
+        "en": "Christology",
+        "pt": "Cristologia",
+        "example": "Colossians 1 presents a rich Christology.",
+        "cat": "god"
+    },
+    {
+        "id": 14,
+        "en": "communion",
+        "pt": "ceia do Senhor / comunhão",
+        "example": "We celebrate communion together on the first Sunday of each month.",
+        "cat": "church"
+    },
+    {
+        "id": 15,
+        "en": "compassion",
+        "pt": "compaixão",
+        "example": "Jesus was moved with compassion when he saw the crowds.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 16,
+        "en": "congregation",
+        "pt": "congregação",
+        "example": "The whole congregation stood to sing the final hymn.",
+        "cat": "church"
+    },
+    {
+        "id": 17,
+        "en": "contentment",
+        "pt": "contentamento",
+        "example": "Paul learned the secret of contentment in every situation.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 18,
+        "en": "context",
+        "pt": "contexto",
+        "example": "Never quote a verse without checking its literary context.",
+        "cat": "scripture"
+    },
+    {
+        "id": 19,
+        "en": "conversion",
+        "pt": "conversão",
+        "example": "True conversion involves both repentance and faith.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 20,
+        "en": "covenant",
+        "pt": "aliança / pacto",
+        "example": "God's covenant faithfulness runs from Genesis to Revelation.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 21,
+        "en": "creation",
+        "pt": "criação",
+        "example": "Genesis 1 declares that God's original creation was very good.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 22,
+        "en": "Creator",
+        "pt": "Criador",
+        "example": "God is the sovereign Creator of heaven and earth.",
+        "cat": "god"
+    },
+    {
+        "id": 23,
+        "en": "deacon",
+        "pt": "diácono",
+        "example": "Deacons serve the practical and physical needs of the church.",
+        "cat": "church"
+    },
+    {
+        "id": 24,
+        "en": "deity",
+        "pt": "deidade / divindade",
+        "example": "John 1:1 clearly affirms the deity of Christ.",
+        "cat": "god"
+    },
+    {
+        "id": 25,
+        "en": "devotion",
+        "pt": "devoção",
+        "example": "Daily Bible reading nurtures our devotion to Christ.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 26,
+        "en": "discernment",
+        "pt": "discernimento",
+        "example": "We need spiritual discernment to make wise choices.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 27,
+        "en": "discipleship",
+        "pt": "discipulado",
+        "example": "Discipleship means following Jesus and helping others follow him.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 28,
+        "en": "ecclesiology",
+        "pt": "eclesiologia",
+        "example": "Ecclesiology studies the nature and mission of the church.",
+        "cat": "church"
+    },
+    {
+        "id": 29,
+        "en": "eisegesis",
+        "pt": "eisegese (ler ideias próprias no texto)",
+        "example": "Good Bible study avoids eisegesis and lets the text speak.",
+        "cat": "scripture"
+    },
+    {
+        "id": 30,
+        "en": "elder",
+        "pt": "presbítero / ancião",
+        "example": "Elders are called to shepherd and teach the local flock.",
+        "cat": "church"
+    },
+    {
+        "id": 31,
+        "en": "election",
+        "pt": "eleição",
+        "example": "Paul discusses divine election in Ephesians chapter 1.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 32,
+        "en": "epistle",
+        "pt": "epístola / carta",
+        "example": "Paul wrote the epistle to the Philippians from prison.",
+        "cat": "scripture"
+    },
+    {
+        "id": 33,
+        "en": "eschatology",
+        "pt": "escatologia",
+        "example": "Eschatology studies biblical teaching about the last things.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 34,
+        "en": "eternal life",
+        "pt": "vida eterna",
+        "example": "Eternal life begins the moment we know God through Christ.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 35,
+        "en": "evangelism",
+        "pt": "evangelismo",
+        "example": "Evangelism is sharing the good news of Jesus with others.",
+        "cat": "church"
+    },
+    {
+        "id": 36,
+        "en": "exegesis",
+        "pt": "exegese",
+        "example": "Careful exegesis draws out the original author's intended meaning.",
+        "cat": "scripture"
+    },
+    {
+        "id": 37,
+        "en": "expiation",
+        "pt": "expiação (remoção da culpa)",
+        "example": "Expiation emphasizes the removal of sin's guilt.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 38,
+        "en": "faith",
+        "pt": "fé",
+        "example": "We walk by faith, not by sight.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 39,
+        "en": "Fall, the",
+        "pt": "a Queda",
+        "example": "The Fall in Genesis 3 introduced sin and death into the world.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 40,
+        "en": "fasting",
+        "pt": "jejum",
+        "example": "In Scripture, fasting is closely paired with focused prayer.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 41,
+        "en": "fellowship",
+        "pt": "comunhão (koinonia)",
+        "example": "True Christian fellowship goes deeper than casual conversation.",
+        "cat": "church"
+    },
+    {
+        "id": 42,
+        "en": "forgiveness",
+        "pt": "perdão",
+        "example": "In Christ we have the forgiveness of sins.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 43,
+        "en": "fruit of the Spirit",
+        "pt": "fruto do Espírito",
+        "example": "Galatians 5 lists love, joy, and peace as fruit of the Spirit.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 44,
+        "en": "genre",
+        "pt": "gênero literário",
+        "example": "Recognizing genre helps us read Psalms differently from Acts.",
+        "cat": "scripture"
+    },
+    {
+        "id": 45,
+        "en": "glorification",
+        "pt": "glorificação",
+        "example": "Glorification is the final stage of our salvation.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 46,
+        "en": "Gospel",
+        "pt": "Evangelho",
+        "example": "The Gospel is the good news of Jesus' death and resurrection.",
+        "cat": "scripture"
+    },
+    {
+        "id": 47,
+        "en": "grace",
+        "pt": "graça",
+        "example": "By grace you have been saved through faith.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 48,
+        "en": "Great Commission",
+        "pt": "Grande Comissão",
+        "example": "Matthew 28:19–20 records the Great Commission.",
+        "cat": "church"
+    },
+    {
+        "id": 49,
+        "en": "heaven",
+        "pt": "céu",
+        "example": "Heaven is the dwelling place of God's glorious presence.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 50,
+        "en": "hermeneutics",
+        "pt": "hermenêutica",
+        "example": "Hermeneutics is the art and science of biblical interpretation.",
+        "cat": "scripture"
+    },
+    {
+        "id": 51,
+        "en": "holiness",
+        "pt": "santidade",
+        "example": "God's holiness sets him completely apart from sin.",
+        "cat": "god"
+    },
+    {
+        "id": 52,
+        "en": "Holy Spirit",
+        "pt": "Espírito Santo",
+        "example": "The Holy Spirit indwells and empowers every believer.",
+        "cat": "god"
+    },
+    {
+        "id": 53,
+        "en": "humility",
+        "pt": "humildade",
+        "example": "True humility puts the needs of others before our own.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 54,
+        "en": "idolatry",
+        "pt": "idolatria",
+        "example": "Idolatry happens whenever we put anything above God.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 55,
+        "en": "illumination",
+        "pt": "iluminação",
+        "example": "We pray for the Spirit's illumination as we read the Bible.",
+        "cat": "scripture"
+    },
+    {
+        "id": 56,
+        "en": "immanence",
+        "pt": "imanência (proximidade de Deus)",
+        "example": "God's immanence means he is near and active in his creation.",
+        "cat": "god"
+    },
+    {
+        "id": 57,
+        "en": "immutability",
+        "pt": "imutabilidade",
+        "example": "God's immutability assures us that his character never changes.",
+        "cat": "god"
+    },
+    {
+        "id": 58,
+        "en": "imputation",
+        "pt": "imputação",
+        "example": "Justification involves the imputation of Christ's righteousness.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 59,
+        "en": "incarnation",
+        "pt": "encarnação",
+        "example": "The incarnation means the eternal Word became flesh.",
+        "cat": "god"
+    },
+    {
+        "id": 60,
+        "en": "inerrancy",
+        "pt": "inerrância",
+        "example": "Inerrancy teaches that Scripture is completely truthful in all it affirms.",
+        "cat": "scripture"
+    },
+    {
+        "id": 61,
+        "en": "inspiration",
+        "pt": "inspiração",
+        "example": "All Scripture is God-breathed through divine inspiration.",
+        "cat": "scripture"
+    },
+    {
+        "id": 62,
+        "en": "intercession",
+        "pt": "intercessão",
+        "example": "Christ lives to make intercession for his people.",
+        "cat": "god"
+    },
+    {
+        "id": 63,
+        "en": "judgment",
+        "pt": "juízo / julgamento",
+        "example": "Scripture teaches that Christ will return in righteous judgment.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 64,
+        "en": "justification",
+        "pt": "justificação",
+        "example": "Justification is God's legal declaration that a believer is righteous.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 65,
+        "en": "Kingdom of God",
+        "pt": "Reino de Deus",
+        "example": "Jesus proclaimed that the Kingdom of God has come near.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 66,
+        "en": "liturgy",
+        "pt": "liturgia",
+        "example": "Every church follows some form of liturgy during Sunday worship.",
+        "cat": "church"
+    },
+    {
+        "id": 67,
+        "en": "manuscript",
+        "pt": "manuscrito",
+        "example": "Thousands of ancient Greek New Testament manuscripts survive today.",
+        "cat": "scripture"
+    },
+    {
+        "id": 68,
+        "en": "mediator",
+        "pt": "mediador",
+        "example": "There is one mediator between God and mankind, Christ Jesus.",
+        "cat": "god"
+    },
+    {
+        "id": 69,
+        "en": "mercy",
+        "pt": "misericórdia",
+        "example": "God's mercy spares us from the judgment we deserve.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 70,
+        "en": "new creation",
+        "pt": "nova criação",
+        "example": "Revelation 21 promises a new heaven and a new creation.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 71,
+        "en": "obedience",
+        "pt": "obediência",
+        "example": "Loving Jesus naturally expresses itself in obedience.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 72,
+        "en": "omnipotence",
+        "pt": "onipotência",
+        "example": "Nothing is impossible because of God's omnipotence.",
+        "cat": "god"
+    },
+    {
+        "id": 73,
+        "en": "omnipresence",
+        "pt": "onipresença",
+        "example": "Psalm 139 celebrates God's omnipresence everywhere.",
+        "cat": "god"
+    },
+    {
+        "id": 74,
+        "en": "omniscience",
+        "pt": "onisciência",
+        "example": "God's omniscience means he knows all things completely.",
+        "cat": "god"
+    },
+    {
+        "id": 75,
+        "en": "ordinance / sacrament",
+        "pt": "ordenança / sacramento",
+        "example": "Baptism and the Lord's Supper are the two core church ordinances.",
+        "cat": "church"
+    },
+    {
+        "id": 76,
+        "en": "parable",
+        "pt": "parábola",
+        "example": "Jesus often taught crowds using memorable parables.",
+        "cat": "scripture"
+    },
+    {
+        "id": 77,
+        "en": "parousia / Second Coming",
+        "pt": "Segunda Vinda",
+        "example": "Christians eagerly await the Second Coming of Christ.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 78,
+        "en": "perseverance",
+        "pt": "perseverança",
+        "example": "The New Testament calls believers to perseverance in the faith.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 79,
+        "en": "praise",
+        "pt": "louvor",
+        "example": "The Psalms teach us to offer praise even in difficult times.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 80,
+        "en": "predestination",
+        "pt": "predestinação",
+        "example": "Predestination is a central theme in Romans 8.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 81,
+        "en": "promised land",
+        "pt": "terra prometida",
+        "example": "Joshua led Israel into the promised land.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 82,
+        "en": "prophecy",
+        "pt": "profecia",
+        "example": "Biblical prophecy includes both foretelling and forthtelling.",
+        "cat": "scripture"
+    },
+    {
+        "id": 83,
+        "en": "propitiation",
+        "pt": "propiciação",
+        "example": "Jesus is the propitiation for our sins (1 John 2:2).",
+        "cat": "soteriology"
+    },
+    {
+        "id": 84,
+        "en": "providence",
+        "pt": "providência",
+        "example": "God's providence guides history toward his good purposes.",
+        "cat": "god"
+    },
+    {
+        "id": 85,
+        "en": "ransom",
+        "pt": "resgate",
+        "example": "The Son of Man came to give his life as a ransom for many.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 86,
+        "en": "reconciliation",
+        "pt": "reconciliação",
+        "example": "God has given us the ministry of reconciliation.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 87,
+        "en": "redemption",
+        "pt": "redenção",
+        "example": "Through his blood we have redemption and freedom from sin.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 88,
+        "en": "regeneration",
+        "pt": "regeneração (novo nascimento)",
+        "example": "Regeneration is the Spirit's work of giving new spiritual life.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 89,
+        "en": "remnant",
+        "pt": "remanescente",
+        "example": "Throughout history, God has always preserved a faithful remnant.",
+        "cat": "eschatology"
+    },
+    {
+        "id": 90,
+        "en": "repentance",
+        "pt": "arrependimento",
+        "example": "Repentance means turning away from sin and turning to God.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 91,
+        "en": "resurrection",
+        "pt": "ressurreição",
+        "example": "The resurrection of Jesus is the cornerstone of Christian faith.",
+        "cat": "god"
+    },
+    {
+        "id": 92,
+        "en": "revelation",
+        "pt": "revelação",
+        "example": "Theologians distinguish between general and special revelation.",
+        "cat": "scripture"
+    },
+    {
+        "id": 93,
+        "en": "righteousness",
+        "pt": "justiça / retidão",
+        "example": "Seek first the kingdom of God and his righteousness.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 94,
+        "en": "salvation",
+        "pt": "salvação",
+        "example": "Salvation is a free gift of God, not earned by works.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 95,
+        "en": "sanctification",
+        "pt": "santificação",
+        "example": "Sanctification is the lifelong process of growing in holiness.",
+        "cat": "soteriology"
+    },
+    {
+        "id": 96,
+        "en": "sermon",
+        "pt": "sermão / pregação",
+        "example": "Sunday's sermon focused on trusting God in hard seasons.",
+        "cat": "church"
+    },
+    {
+        "id": 97,
+        "en": "sin",
+        "pt": "pecado",
+        "example": "Sin is falling short of God's holy standard.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 98,
+        "en": "sovereignty",
+        "pt": "soberania",
+        "example": "We can rest in God's sovereignty during uncertain times.",
+        "cat": "god"
+    },
+    {
+        "id": 99,
+        "en": "spiritual gifts",
+        "pt": "dons espirituais",
+        "example": "Spiritual gifts are given to build up the entire church.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 100,
+        "en": "stewardship",
+        "pt": "mordomia",
+        "example": "Biblical stewardship means managing God's resources faithfully.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 101,
+        "en": "temptation",
+        "pt": "tentação",
+        "example": "Being tempted is not a sin; giving in to temptation is.",
+        "cat": "christian-life"
+    },
+    {
+        "id": 102,
+        "en": "transcendence",
+        "pt": "transcendência",
+        "example": "God's transcendence means he is above and beyond creation.",
+        "cat": "god"
+    },
+    {
+        "id": 103,
+        "en": "Trinity",
+        "pt": "Trindade",
+        "example": "The doctrine of the Trinity teaches one God in three Persons.",
+        "cat": "god"
+    },
+    {
+        "id": 104,
+        "en": "typology",
+        "pt": "tipologia",
+        "example": "Typology sees Old Testament patterns fulfilled in Christ.",
+        "cat": "scripture"
+    },
+    {
+        "id": 105,
+        "en": "worship",
+        "pt": "adoração / culto",
+        "example": "Worship is our whole-life response to who God is.",
+        "cat": "church"
+    }
+];
+
+        const catLabels = {
+            "soteriology": "Salvação",
+            "god": "Deus & Cristo",
+            "scripture": "Escritura",
+            "church": "Igreja & Culto",
+            "christian-life": "Vida Cristã",
+            "eschatology": "Aliança & Reino"
+        };
+
+        let activeCat = "all";
+        let searchQuery = "";
+        let sortKey = "id";
+        let sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("catSot").textContent = list.filter(i => i.cat === "soteriology").length;
+            document.getElementById("catGod").textContent = list.filter(i => i.cat === "god").length;
+            document.getElementById("catScr").textContent = list.filter(i => i.cat === "scripture").length;
+            document.getElementById("catChu").textContent = list.filter(i => i.cat === "church").length;
+            document.getElementById("catLif").textContent = list.filter(i => i.cat === "christian-life").length;
+            document.getElementById("catEsc").textContent = list.filter(i => i.cat === "eschatology").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${glossary.length} termos`;
+        }
+
+        function renderTable() {
+            let filtered = glossary.filter(item => {
+                const catMatch = activeCat === "all" || item.cat === activeCat;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const haystack = `${item.en} ${item.pt} ${item.example} ${catLabels[item.cat]}`.toLowerCase();
+                return haystack.includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                if (typeof valA === "string") {
+                    valA = valA.toLowerCase();
+                    valB = valB.toLowerCase();
+                }
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Nenhum termo encontrado para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(item => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="col-id">${item.id}</td>
+                    <td class="word-en">${item.en}</td>
+                    <td class="word-pt">${item.pt}</td>
+                    <td class="example-cell">${item.example}</td>
+                    <td><span class="cat-tag cat-${item.cat}">${catLabels[item.cat]}</span></td>
+                `;
+                fragment.appendChild(tr);
+            });
+
+            tbody.appendChild(fragment);
+            updateStats(filtered);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = btn.dataset.cat;
+                renderTable();
+            });
+        });
+
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.addEventListener("click", () => {
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortKey = key;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            renderTable();
+        });
+    </script>
+</body>
+</html>

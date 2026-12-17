@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Rápido do Inglês Clássico (KJV) · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --indigo-bg: #E0E7FF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-green { background-color: var(--green-strong); }
+        .bg-coral { background-color: var(--coral); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p:last-child { margin-bottom: 0; }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+        .stat-card.c-teal { background-color: var(--teal-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 420px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 760px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover { background-color: #27272A; }
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 44px;
+        }
+
+        .word-en {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .word-pt {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .tag-green { background-color: var(--green-bg); }
+        .tag-blue { background-color: var(--blue-bg); }
+        .tag-purple { background-color: var(--purple-bg); }
+        .tag-orange { background-color: var(--orange-bg); }
+        .tag-pink { background-color: var(--pink-bg); }
+        .tag-teal { background-color: var(--teal-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --indigo-bg: #E8EAF4;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+            --indigo-bg: #1C2038;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .col-id { color: #A1A1AA; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag,
+        body.dark-mode .res-card,
+        body.dark-mode .sched-card {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag { box-shadow: none; }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="./ingles-biblico.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para Inglês Bíblico
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência · Inglês Bíblico
+            </span>
+            <h1>Guia Rápido do Inglês Clássico (KJV)</h1>
+            <p class="subtitle">Tabela interativa com pronomes, conjugações antigas, palavras arcaicas e falsos amigos históricos da King James Version.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-purple"><i class="fa-solid fa-crown"></i></span>
+                Macete de 10 segundos para ler a King James Version (KJV)
+            </h2>
+            <p>1. <strong>Pronomes:</strong> começou com <span class="highlight">T</span> (<em>thou, thee, thy, thine</em>) = <strong>Singular</strong>. Começou com <span class="highlight">Y</span> (<em>ye, you, your</em>) = <strong>Plural</strong>.</p>
+            <p>2. <strong>Verbos:</strong> terminou em <span class="highlight">-est</span> = combina com <em>thou</em>. Terminou em <span class="highlight">-eth</span> = combina com <em>he / she / it</em>.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Exibidos</div></div>
+            <div class="stat-card c-blue"><div class="stat-num" id="cPron">0</div><div class="stat-label">Pronomes</div></div>
+            <div class="stat-card c-green"><div class="stat-num" id="cVerb">0</div><div class="stat-label">Verbos</div></div>
+            <div class="stat-card c-purple"><div class="stat-num" id="cArch">0</div><div class="stat-label">Arcaicas</div></div>
+            <div class="stat-card c-pink"><div class="stat-num" id="cFalse">0</div><div class="stat-label">⚠️ Falsos Amigos</div></div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Buscar termo KJV ou moderno (ex.: thou, verily, suffer, lack)...">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todos</button>
+                <button class="filter-btn" data-cat="pronoun">Pronomes</button>
+                <button class="filter-btn" data-cat="verb">Verbos</button>
+                <button class="filter-btn" data-cat="archaic">Palavras Arcaicas</button>
+                <button class="filter-btn" data-cat="false-friend">⚠️ Falsos Amigos</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="kjv">KJV (Clássico) <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="modern">Inglês Moderno <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="pt">Português <i class="fa-solid fa-sort"></i></th>
+                        <th>Exemplo Bíblico</th>
+                        <th data-sort="cat">Tipo <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: clique nos títulos das colunas para ordenar.</span>
+            <span id="visibleInfo"></span>
+        </div>
+
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+
+        const items = [
+    {
+        "id": 1,
+        "kjv": "thou",
+        "modern": "you (singular, subject)",
+        "pt": "tu",
+        "example": "Thou art my God (Ps. 118:28)",
+        "cat": "pronoun"
+    },
+    {
+        "id": 2,
+        "kjv": "thee",
+        "modern": "you (singular, object)",
+        "pt": "te / ti",
+        "example": "I say unto thee (John 3:3)",
+        "cat": "pronoun"
+    },
+    {
+        "id": 3,
+        "kjv": "thy",
+        "modern": "your (singular, before consonant)",
+        "pt": "teu / tua",
+        "example": "Thy word is a lamp (Ps. 119:105)",
+        "cat": "pronoun"
+    },
+    {
+        "id": 4,
+        "kjv": "thine",
+        "modern": "your / yours (singular, before vowel)",
+        "pt": "teu / teu(s)",
+        "example": "Thine is the kingdom (Matt. 6:13)",
+        "cat": "pronoun"
+    },
+    {
+        "id": 5,
+        "kjv": "ye",
+        "modern": "you (plural, subject)",
+        "pt": "vós",
+        "example": "Ye are the light of the world (Matt. 5:14)",
+        "cat": "pronoun"
+    },
+    {
+        "id": 6,
+        "kjv": "thyself",
+        "modern": "yourself (singular)",
+        "pt": "a ti mesmo",
+        "example": "Love thy neighbour as thyself (Matt. 22:39)",
+        "cat": "pronoun"
+    },
+    {
+        "id": 7,
+        "kjv": "mine (before vowel)",
+        "modern": "my (before vowel/h)",
+        "pt": "meu / minha",
+        "example": "Mine eyes have seen thy salvation (Luke 2:30)",
+        "cat": "pronoun"
+    },
+    {
+        "id": 8,
+        "kjv": "art",
+        "modern": "are (with thou)",
+        "pt": "és / estás",
+        "example": "Thou art with me (Ps. 23:4)",
+        "cat": "verb"
+    },
+    {
+        "id": 9,
+        "kjv": "wast",
+        "modern": "were (with thou)",
+        "pt": "eras / estavas",
+        "example": "Thou wast faithful",
+        "cat": "verb"
+    },
+    {
+        "id": 10,
+        "kjv": "hast",
+        "modern": "have (with thou)",
+        "pt": "tens",
+        "example": "Thou hast the words of eternal life (John 6:68)",
+        "cat": "verb"
+    },
+    {
+        "id": 11,
+        "kjv": "hath",
+        "modern": "has (with he/she/it)",
+        "pt": "tem",
+        "example": "God hath spoken",
+        "cat": "verb"
+    },
+    {
+        "id": 12,
+        "kjv": "dost",
+        "modern": "do (with thou)",
+        "pt": "fazes",
+        "example": "Why dost thou ask?",
+        "cat": "verb"
+    },
+    {
+        "id": 13,
+        "kjv": "doth",
+        "modern": "does (with he/she/it)",
+        "pt": "faz",
+        "example": "He doth not afflict willingly (Lam. 3:33)",
+        "cat": "verb"
+    },
+    {
+        "id": 14,
+        "kjv": "didst",
+        "modern": "did (with thou)",
+        "pt": "fizeste",
+        "example": "Wherefore didst thou doubt? (Matt. 14:31)",
+        "cat": "verb"
+    },
+    {
+        "id": 15,
+        "kjv": "shalt",
+        "modern": "shall / will (with thou)",
+        "pt": "deverás / irás",
+        "example": "Thou shalt not steal (Exod. 20:15)",
+        "cat": "verb"
+    },
+    {
+        "id": 16,
+        "kjv": "wilt",
+        "modern": "will (with thou)",
+        "pt": "queres / irás",
+        "example": "If thou wilt, thou canst make me clean (Matt. 8:2)",
+        "cat": "verb"
+    },
+    {
+        "id": 17,
+        "kjv": "canst",
+        "modern": "can (with thou)",
+        "pt": "podes",
+        "example": "Thou canst make me clean",
+        "cat": "verb"
+    },
+    {
+        "id": 18,
+        "kjv": "saith",
+        "modern": "says",
+        "pt": "diz",
+        "example": "Thus saith the LORD",
+        "cat": "verb"
+    },
+    {
+        "id": 19,
+        "kjv": "spake",
+        "modern": "spoke",
+        "pt": "falou",
+        "example": "God spake all these words (Exod. 20:1)",
+        "cat": "verb"
+    },
+    {
+        "id": 20,
+        "kjv": "-est (e.g. knowest)",
+        "modern": "present verb with thou",
+        "pt": "2ª pess. sing.",
+        "example": "Thou knowest all things (John 21:17)",
+        "cat": "verb"
+    },
+    {
+        "id": 21,
+        "kjv": "-eth (e.g. leadeth)",
+        "modern": "present verb with he/she/it",
+        "pt": "3ª pess. sing.",
+        "example": "He leadeth me beside the still waters (Ps. 23:2)",
+        "cat": "verb"
+    },
+    {
+        "id": 22,
+        "kjv": "verily",
+        "modern": "truly / surely",
+        "pt": "em verdade",
+        "example": "Verily, verily, I say unto thee (John 3:3)",
+        "cat": "archaic"
+    },
+    {
+        "id": 23,
+        "kjv": "behold",
+        "modern": "look! / see!",
+        "pt": "eis que",
+        "example": "Behold, I stand at the door (Rev. 3:20)",
+        "cat": "archaic"
+    },
+    {
+        "id": 24,
+        "kjv": "wherefore",
+        "modern": "why? / therefore",
+        "pt": "por quê / portanto",
+        "example": "Wherefore didst thou doubt? (Matt. 14:31)",
+        "cat": "archaic"
+    },
+    {
+        "id": 25,
+        "kjv": "unto",
+        "modern": "to / toward",
+        "pt": "a / para",
+        "example": "Come unto me, all ye that labour (Matt. 11:28)",
+        "cat": "archaic"
+    },
+    {
+        "id": 26,
+        "kjv": "lest",
+        "modern": "so that ... not",
+        "pt": "para que não",
+        "example": "...lest any man should boast (Eph. 2:9)",
+        "cat": "archaic"
+    },
+    {
+        "id": 27,
+        "kjv": "yea / nay",
+        "modern": "yes / no",
+        "pt": "sim / não",
+        "example": "Let your communication be, Yea, yea; Nay, nay (Matt. 5:37)",
+        "cat": "archaic"
+    },
+    {
+        "id": 28,
+        "kjv": "hither / thither",
+        "modern": "to here / to there",
+        "pt": "para cá / para lá",
+        "example": "Come hither",
+        "cat": "archaic"
+    },
+    {
+        "id": 29,
+        "kjv": "whither",
+        "modern": "where to?",
+        "pt": "para onde?",
+        "example": "Whither shall I flee from thy presence? (Ps. 139:7)",
+        "cat": "archaic"
+    },
+    {
+        "id": 30,
+        "kjv": "whence",
+        "modern": "from where?",
+        "pt": "de onde?",
+        "example": "From whence cometh my help (Ps. 121:1)",
+        "cat": "archaic"
+    },
+    {
+        "id": 31,
+        "kjv": "hence",
+        "modern": "from here / therefore",
+        "pt": "daqui / portanto",
+        "example": "Get thee hence",
+        "cat": "archaic"
+    },
+    {
+        "id": 32,
+        "kjv": "nigh",
+        "modern": "near / close",
+        "pt": "perto / próximo",
+        "example": "The LORD is nigh unto them (Ps. 34:18)",
+        "cat": "archaic"
+    },
+    {
+        "id": 33,
+        "kjv": "smite / smote",
+        "modern": "strike / struck",
+        "pt": "ferir / golpear",
+        "example": "Whosoever shall smite thee on thy right cheek (Matt. 5:39)",
+        "cat": "archaic"
+    },
+    {
+        "id": 34,
+        "kjv": "tarry",
+        "modern": "wait / stay",
+        "pt": "esperar / permanecer",
+        "example": "Tarry ye here, and watch with me (Matt. 26:38)",
+        "cat": "archaic"
+    },
+    {
+        "id": 35,
+        "kjv": "begat",
+        "modern": "fathered",
+        "pt": "gerou",
+        "example": "Abraham begat Isaac (Matt. 1:2)",
+        "cat": "archaic"
+    },
+    {
+        "id": 36,
+        "kjv": "brethren",
+        "modern": "brothers and sisters",
+        "pt": "irmãos",
+        "example": "My beloved brethren (1 Cor. 15:58)",
+        "cat": "archaic"
+    },
+    {
+        "id": 37,
+        "kjv": "want",
+        "modern": "lack / be in need of",
+        "pt": "faltar (NÃO querer)",
+        "example": "The LORD is my shepherd; I shall not want (Ps. 23:1)",
+        "cat": "false-friend"
+    },
+    {
+        "id": 38,
+        "kjv": "suffer",
+        "modern": "allow / permit",
+        "pt": "permitir / deixar",
+        "example": "Suffer the little children to come unto me (Mark 10:14)",
+        "cat": "false-friend"
+    },
+    {
+        "id": 39,
+        "kjv": "conversation",
+        "modern": "conduct / way of life",
+        "pt": "conduta / comportamento",
+        "example": "Be ye holy in all manner of conversation (1 Pet. 1:15)",
+        "cat": "false-friend"
+    },
+    {
+        "id": 40,
+        "kjv": "prevent",
+        "modern": "go before / precede",
+        "pt": "preceder / antecipar",
+        "example": "We shall not prevent them which are asleep (1 Thess. 4:15)",
+        "cat": "false-friend"
+    },
+    {
+        "id": 41,
+        "kjv": "charity",
+        "modern": "love (agape)",
+        "pt": "amor (ágape)",
+        "example": "The greatest of these is charity (1 Cor. 13:13)",
+        "cat": "false-friend"
+    },
+    {
+        "id": 42,
+        "kjv": "quick",
+        "modern": "alive / living",
+        "pt": "vivo",
+        "example": "The word of God is quick, and powerful (Heb. 4:12)",
+        "cat": "false-friend"
+    },
+    {
+        "id": 43,
+        "kjv": "let (in 2 Thess. 2:7)",
+        "modern": "restrain / hold back",
+        "pt": "deter / impedir",
+        "example": "He who now letteth will let (2 Thess. 2:7)",
+        "cat": "false-friend"
+    },
+    {
+        "id": 44,
+        "kjv": "meat",
+        "modern": "food (in general)",
+        "pt": "alimento / comida",
+        "example": "My meat is to do the will of him (John 4:34)",
+        "cat": "false-friend"
+    }
+];
+        const catMeta = {
+            "pronoun": ["Pronome", "tag-blue"],
+            "verb": ["Verbo", "tag-green"],
+            "archaic": ["Arcaica", "tag-purple"],
+            "false-friend": ["Falso Amigo", "tag-pink"]
+        };
+
+        let activeCat = "all", searchQuery = "", sortKey = "id", sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("cPron").textContent = list.filter(i => i.cat === "pronoun").length;
+            document.getElementById("cVerb").textContent = list.filter(i => i.cat === "verb").length;
+            document.getElementById("cArch").textContent = list.filter(i => i.cat === "archaic").length;
+            document.getElementById("cFalse").textContent = list.filter(i => i.cat === "false-friend").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${items.length} itens`;
+        }
+
+        function renderTable() {
+            let filtered = items.filter(i => {
+                if (activeCat !== "all" && i.cat !== activeCat) return false;
+                if (!searchQuery) return true;
+                return `${i.kjv} ${i.modern} ${i.pt} ${i.example}`.toLowerCase().includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let vA = a[sortKey], vB = b[sortKey];
+                if (typeof vA === "string") { vA = vA.toLowerCase(); vB = vB.toLowerCase(); }
+                return vA < vB ? (sortAsc ? -1 : 1) : (vA > vB ? (sortAsc ? 1 : -1) : 0);
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="6" class="empty-row">Nenhum item encontrado para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
+                return;
+            }
+
+            const frag = document.createDocumentFragment();
+            filtered.forEach(i => {
+                const tr = document.createElement("tr");
+                const [lbl, cls] = catMeta[i.cat];
+                tr.innerHTML = `
+                    <td class="col-id">${i.id}</td>
+                    <td class="word-en">${i.kjv}</td>
+                    <td class="word-pt">${i.modern}</td>
+                    <td>${i.pt}</td>
+                    <td class="example-cell">${i.example}</td>
+                    <td><span class="cat-tag ${cls}">${lbl}</span></td>
+                `;
+                frag.appendChild(tr);
+            });
+            tbody.appendChild(frag);
+            updateStats(filtered);
+        }
+
+        function initPage() {
+            document.getElementById("searchInput").addEventListener("input", e => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                renderTable();
+            });
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    activeCat = btn.dataset.cat;
+                    renderTable();
+                });
+            });
+            document.querySelectorAll("th[data-sort]").forEach(th => {
+                th.addEventListener("click", () => {
+                    const k = th.dataset.sort;
+                    sortAsc = (sortKey === k) ? !sortAsc : true;
+                    sortKey = k;
+                    renderTable();
+                });
+            });
+            renderTable();
+        }
+
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof initPage === "function") initPage();
+        });
+    </script>
+</body>
+</html>

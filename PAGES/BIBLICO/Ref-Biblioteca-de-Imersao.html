@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de Imersão (Links e Cronograma) · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --indigo-bg: #E0E7FF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-green { background-color: var(--green-strong); }
+        .bg-coral { background-color: var(--coral); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p:last-child { margin-bottom: 0; }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+        .stat-card.c-teal { background-color: var(--teal-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 420px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 760px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover { background-color: #27272A; }
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 44px;
+        }
+
+        .word-en {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .word-pt {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .tag-green { background-color: var(--green-bg); }
+        .tag-blue { background-color: var(--blue-bg); }
+        .tag-purple { background-color: var(--purple-bg); }
+        .tag-orange { background-color: var(--orange-bg); }
+        .tag-pink { background-color: var(--pink-bg); }
+        .tag-teal { background-color: var(--teal-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        
+        .res-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .res-card {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .res-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .res-card h3 {
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .res-card p {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            text-decoration: none;
+            background-color: var(--yellow);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-link:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .sched-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .sched-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .sched-card.s-green { background-color: var(--green-bg); }
+        .sched-card.s-blue { background-color: var(--blue-bg); }
+        .sched-card.s-purple { background-color: var(--purple-bg); }
+
+        .sched-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .sched-card ul {
+            margin-left: 18px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .sched-card li {
+            margin-bottom: 6px;
+        }
+
+        @media (max-width: 820px) {
+            .res-grid, .sched-grid { grid-template-columns: 1fr; }
+        }
+
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --indigo-bg: #E8EAF4;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+            --indigo-bg: #1C2038;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .col-id { color: #A1A1AA; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag,
+        body.dark-mode .res-card,
+        body.dark-mode .sched-card {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag { box-shadow: none; }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="./ingles-biblico.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para Inglês Bíblico
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência · Inglês Bíblico
+            </span>
+            <h1>Biblioteca de Imersão (Links e Cronograma)</h1>
+            <p class="subtitle">Curadoria de BibleProject, Bíblias em áudio, devocionais, louvores e canais de pregação por nível + cronograma semanal de 15 minutos por dia.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-headphones"></i></span>
+                Imersão diária de 15 minutos em Inglês Bíblico
+            </h2>
+            <p>A fluência no inglês bíblico acontece quando você transforma o idioma em parte da sua rotina devocional. Abaixo está uma curadoria de recursos gratuitos e confiáveis, filtráveis por nível e formato, seguida de um <strong>cronograma semanal pronto</strong>.</p>
+        </section>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Buscar recurso (ex.: BibleProject, áudio, devocional, Keller)...">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todos (10)</button>
+                <button class="filter-btn" data-filter="A1-A2">A1–A2</button>
+                <button class="filter-btn" data-filter="B1-B2">B1–B2</button>
+                <button class="filter-btn" data-filter="C1-C2">C1–C2</button>
+                <button class="filter-btn" data-filter="audio">Áudio &amp; Podcast</button>
+                <button class="filter-btn" data-filter="preaching">Pregação</button>
+                <button class="filter-btn" data-filter="worship">Louvor</button>
+            </div>
+        </div>
+
+        <div class="res-grid" id="resGrid"></div>
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-blue"><i class="fa-solid fa-calendar-check"></i></span>
+                Cronograma Semanal de Imersão (15–20 min/dia)
+            </h2>
+            <div class="sched-grid">
+                <div class="sched-card s-green">
+                    <h3>🌱 Trilha A1–A2 (Básico)</h3>
+                    <ul>
+                        <li><strong>Seg / Qua / Sex:</strong> 1 capítulo curto na <em>NIrV</em> com áudio no YouVersion.</li>
+                        <li><strong>Ter / Qui:</strong> 1 vídeo curto do <em>BibleProject</em> com legenda em inglês.</li>
+                        <li><strong>Sáb:</strong> Ouvir 2 louvores do <em>CityAlight</em> acompanhando a letra.</li>
+                        <li><strong>Dom:</strong> Fazer uma oração curta (modelo A.C.T.S.) em voz alta.</li>
+                    </ul>
+                </div>
+
+                <div class="sched-card s-blue">
+                    <h3>🧭 Trilha B1–B2 (Intermediário)</h3>
+                    <ul>
+                        <li><strong>Seg a Sex:</strong> Devocional <em>Our Daily Bread</em> + 1 capítulo na <em>NLT</em> ou <em>NIV</em>.</li>
+                        <li><strong>Ter / Qui:</strong> 1 episódio de 8 min do <em>The Bible Recap</em>.</li>
+                        <li><strong>Sáb:</strong> Anotar 3 frases de aplicação pessoal usando o método S.O.A.P.</li>
+                        <li><strong>Dom:</strong> Resumir o sermão da sua igreja em 5 frases em inglês.</li>
+                    </ul>
+                </div>
+
+                <div class="sched-card s-purple">
+                    <h3>👑 Trilha C1–C2 (Avançado)</h3>
+                    <ul>
+                        <li><strong>Seg / Qua / Sex:</strong> Leitura comparativa (<em>ESV + NLT</em>) no Bible Gateway.</li>
+                        <li><strong>Ter / Qui:</strong> 15 min de pregação (<em>Tim Keller</em> ou <em>Ligonier</em>) sem legenda.</li>
+                        <li><strong>Sáb:</strong> Ler 1 Salmo ou capítulo na <em>KJV</em> analisando pronomes e verbos.</li>
+                        <li><strong>Dom:</strong> Gravar um áudio de 2 minutos explicando um versículo em inglês.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+
+        const resources = [
+    {
+        "title": "BibleProject (YouTube & Site)",
+        "url": "https://bibleproject.com/",
+        "level": "A2-B2",
+        "type": "video",
+        "typeLabel": "Vídeo & Estudo",
+        "desc": "Animações impecáveis explicando cada livro da Bíblia e temas teológicos em inglês claro, com legendas e roteiros gratuitos."
+    },
+    {
+        "title": "YouVersion Bible App (Áudio + Planos)",
+        "url": "https://www.bible.com/",
+        "level": "A1-A2",
+        "type": "audio",
+        "typeLabel": "Bíblia em Áudio",
+        "desc": "Permite ouvir a NIrV, NLT, NIV e ESV enquanto acompanha o texto em sincronia. Excelente para leitura diária de 10 minutos."
+    },
+    {
+        "title": "Bible Gateway (Comparação Paralela)",
+        "url": "https://www.biblegateway.com/",
+        "level": "B1-B2",
+        "type": "study",
+        "typeLabel": "Leitura & Comparação",
+        "desc": "Ferramenta indispensável para abrir duas ou três traduções lado a lado (ex.: NLT + NIV + ESV) e ouvir áudios dramatizados."
+    },
+    {
+        "title": "Our Daily Bread (Devocional Diário)",
+        "url": "https://odb.org/",
+        "level": "A2-B2",
+        "type": "devotional",
+        "typeLabel": "Devocional",
+        "desc": "Textos curtos de 3 minutos com áudio em inglês claro e vocabulário acessível para criar o hábito do quiet time em inglês."
+    },
+    {
+        "title": "Blue Letter Bible (Interlinear & Léxicos)",
+        "url": "https://www.blueletterbible.org/",
+        "level": "C1-C2",
+        "type": "study",
+        "typeLabel": "Exegese",
+        "desc": "Estudo avançado com concordância de Strong, interlinear grego/hebraico e comentários clássicos em inglês."
+    },
+    {
+        "title": "The Bible Recap (Podcast / YouTube)",
+        "url": "https://www.thebiblerecap.com/",
+        "level": "B1-B2",
+        "type": "audio",
+        "typeLabel": "Podcast",
+        "desc": "Episódios curtos de ~8 minutos resumindo a leitura bíblica cronológica do dia em inglês conversacional super natural."
+    },
+    {
+        "title": "Ligonier Ministries / Renewing Your Mind",
+        "url": "https://www.ligonier.org/",
+        "level": "C1-C2",
+        "type": "preaching",
+        "typeLabel": "Pregação & Teologia",
+        "desc": "Aulas e mensagens de R. C. Sproul e convidados — ótima dicção e vocabulário teológico de alto nível."
+    },
+    {
+        "title": "Gospel in Life (Tim Keller Sermons)",
+        "url": "https://gospelinlife.com/",
+        "level": "C1-C2",
+        "type": "preaching",
+        "typeLabel": "Pregação & Teologia",
+        "desc": "Sermões expositivos profundos, claros e cheios de conectivos retóricos avançados (ideal para C1–C2)."
+    },
+    {
+        "title": "CityAlight & Getty Music (Hinos Modernos)",
+        "url": "https://www.youtube.com/@CityAlight",
+        "level": "A1-A2",
+        "type": "worship",
+        "typeLabel": "Louvor & Letras",
+        "desc": "Canções com letras bíblicas ricas, andamento claro e pronúncia fácil de acompanhar para treinar listening e vocabulário."
+    },
+    {
+        "title": "Sovereign Grace Music",
+        "url": "https://sovereigngracemusic.org/",
+        "level": "A2-B2",
+        "type": "worship",
+        "typeLabel": "Louvor & Letras",
+        "desc": "Músicas congregacionais focadas em doutrina e Escrituras, ótimas para memorizar expressões de adoração."
+    }
+];
+        let activeFilter = "all", searchQuery = "";
+
+        function levelTagClass(lvl) {
+            if (lvl.includes("A1")) return "tag-green";
+            if (lvl.includes("C1")) return "tag-purple";
+            return "tag-blue";
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById("resGrid");
+            const filtered = resources.filter(r => {
+                if (activeFilter === "A1-A2" && !r.level.includes("A1") && !r.level.includes("A2")) return false;
+                if (activeFilter === "B1-B2" && !r.level.includes("B1") && !r.level.includes("B2")) return false;
+                if (activeFilter === "C1-C2" && !r.level.includes("C1")) return false;
+                if (["audio", "preaching", "worship"].includes(activeFilter) && r.type !== activeFilter) return false;
+                if (!searchQuery) return true;
+                return `${r.title} ${r.desc} ${r.typeLabel} ${r.level}`.toLowerCase().includes(searchQuery);
+            });
+
+            grid.innerHTML = "";
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="lesson-section" style="grid-column:1/-1;text-align:center;">Nenhum recurso encontrado para "${searchQuery}".</div>`;
+                return;
+            }
+
+            filtered.forEach(r => {
+                const card = document.createElement("article");
+                card.className = "res-card";
+                card.innerHTML = `
+                    <div>
+                        <div class="res-top">
+                            <span class="cat-tag ${levelTagClass(r.level)}">${r.level}</span>
+                            <span class="cat-tag tag-pink">${r.typeLabel}</span>
+                        </div>
+                        <h3>${r.title}</h3>
+                        <p>${r.desc}</p>
+                    </div>
+                    <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="btn-link">
+                        Acessar recurso <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function initPage() {
+            document.getElementById("searchInput").addEventListener("input", e => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                renderGrid();
+            });
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    activeFilter = btn.dataset.filter;
+                    renderGrid();
+                });
+            });
+            renderGrid();
+        }
+
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof initPage === "function") initPage();
+        });
+    </script>
+</body>
+</html>

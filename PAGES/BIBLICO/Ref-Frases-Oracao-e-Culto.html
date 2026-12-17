@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frases para Oração, Culto e Estudo em Grupo · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --indigo-bg: #E0E7FF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--pink-bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-green { background-color: var(--green-strong); }
+        .bg-coral { background-color: var(--coral); }
+
+        .lesson-section p {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .lesson-section p:last-child { margin-bottom: 0; }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-card.c-yellow { background-color: var(--yellow); }
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-orange { background-color: var(--orange-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+        .stat-card.c-teal { background-color: var(--teal-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-top: 4px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 420px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink);
+            background-color: var(--surface);
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            min-width: 760px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th:hover { background-color: #27272A; }
+
+        td {
+            padding: 12px 14px;
+            border-top: 2px solid var(--ink);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        .col-id {
+            font-weight: 800;
+            color: #6B7280;
+            width: 44px;
+        }
+
+        .word-en {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .word-pt {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .example-cell {
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .cat-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .tag-green { background-color: var(--green-bg); }
+        .tag-blue { background-color: var(--blue-bg); }
+        .tag-purple { background-color: var(--purple-bg); }
+        .tag-orange { background-color: var(--orange-bg); }
+        .tag-pink { background-color: var(--pink-bg); }
+        .tag-teal { background-color: var(--teal-bg); }
+
+        .table-tip {
+            margin-top: 14px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 42px 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --indigo-bg: #E8EAF4;
+            --ink: #2C2621;
+        }
+
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .example-cell,
+        body.reading-mode .table-tip { color: #5C5248; }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+            --indigo-bg: #1C2038;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero .subtitle,
+        body.dark-mode .example-cell,
+        body.dark-mode .table-tip { color: #D4D4D8; }
+
+        body.dark-mode .col-id { color: #A1A1AA; }
+
+        body.dark-mode .lesson-section,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-wrap,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .cat-tag,
+        body.dark-mode .res-card,
+        body.dark-mode .sched-card {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tag { box-shadow: none; }
+
+        body.dark-mode .filter-btn.active {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode th {
+            background-color: #27272A;
+            color: #FFD23F;
+        }
+
+        body.dark-mode td { border-top-color: #3F3F46; }
+
+        body.dark-mode .highlight {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="./ingles-biblico.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para Inglês Bíblico
+                </a>
+
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+
+            <span class="level-pill">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Material de Referência · Inglês Bíblico
+            </span>
+            <h1>Frases para Oração, Culto e Estudo em Grupo</h1>
+            <p class="subtitle">30 expressões prontas e naturais para abrir uma oração, recepcionar na igreja, liderar um pequeno grupo ou comentar um sermão em inglês.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="lesson-section">
+            <h2>
+                <span class="sec-badge bg-pink"><i class="fa-solid fa-comments"></i></span>
+                Vocabulário pronto para participar de qualquer ambiente cristão em inglês
+            </h2>
+            <p>Filtre por situação — <span class="highlight">Oração</span>, <span class="highlight">Culto</span>, <span class="highlight">Estudo em Grupo</span> ou <span class="highlight">Sermão &amp; Testemunho</span> — ou pesquise uma palavra-chave para encontrar a frase natural na hora.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow"><div class="stat-num" id="totalCount">30</div><div class="stat-label">Frases Exibidas</div></div>
+            <div class="stat-card c-green"><div class="stat-num" id="cPray">0</div><div class="stat-label">Oração</div></div>
+            <div class="stat-card c-blue"><div class="stat-num" id="cWors">0</div><div class="stat-label">Culto &amp; Igreja</div></div>
+            <div class="stat-card c-purple"><div class="stat-num" id="cGrp">0</div><div class="stat-label">Estudo em Grupo</div></div>
+            <div class="stat-card c-orange"><div class="stat-num" id="cSerm">0</div><div class="stat-label">Sermão &amp; Fé</div></div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Pesquisar frase ou situação (ex.: pray, sermon, visitante, takeaway)...">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todas (30)</button>
+                <button class="filter-btn" data-cat="prayer">Oração</button>
+                <button class="filter-btn" data-cat="worship">Culto &amp; Igreja</button>
+                <button class="filter-btn" data-cat="small-group">Estudo em Grupo</button>
+                <button class="filter-btn" data-cat="sermon">Sermão &amp; Fé</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="en">Frase em Inglês <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="pt">Tradução <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="use">Quando Usar <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="cat">Contexto <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dica: pratique lendo 3 frases em voz alta por dia para ganhar naturalidade.</span>
+            <span id="visibleInfo"></span>
+        </div>
+
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+
+        const phrases = [
+    {
+        "id": 1,
+        "en": "Heavenly Father, thank you for bringing us together today.",
+        "pt": "Pai Celestial, obrigado por nos reunir hoje.",
+        "use": "Abrir uma oração",
+        "cat": "prayer"
+    },
+    {
+        "id": 2,
+        "en": "Lord, we lift up [name] to you right now.",
+        "pt": "Senhor, apresentamos [nome] a Ti neste momento.",
+        "use": "Interceder por alguém",
+        "cat": "prayer"
+    },
+    {
+        "id": 3,
+        "en": "Please give us wisdom, peace, and discernment.",
+        "pt": "Por favor, dá-nos sabedoria, paz e discernimento.",
+        "use": "Pedir direção",
+        "cat": "prayer"
+    },
+    {
+        "id": 4,
+        "en": "Thank you for your faithfulness and unfailing love.",
+        "pt": "Obrigado pela Tua fidelidade e amor infalível.",
+        "use": "Gratidão",
+        "cat": "prayer"
+    },
+    {
+        "id": 5,
+        "en": "Open our eyes and hearts as we read your Word.",
+        "pt": "Abre nossos olhos e corações ao lermos a Tua Palavra.",
+        "use": "Antes da leitura bíblica",
+        "cat": "prayer"
+    },
+    {
+        "id": 6,
+        "en": "We ask all of this in Jesus' name, Amen.",
+        "pt": "Pedimos tudo isso em nome de Jesus, Amém.",
+        "use": "Encerrar uma oração",
+        "cat": "prayer"
+    },
+    {
+        "id": 7,
+        "en": "Would you like me to pray for you right now?",
+        "pt": "Você gostaria que eu orasse por você agora?",
+        "use": "Oferecer oração",
+        "cat": "prayer"
+    },
+    {
+        "id": 8,
+        "en": "I'll be keeping you and your family in my prayers.",
+        "pt": "Vou manter você e sua família em minhas orações.",
+        "use": "Apoio pastoral",
+        "cat": "prayer"
+    },
+    {
+        "id": 9,
+        "en": "Good morning! Welcome to our Sunday service.",
+        "pt": "Bom dia! Bem-vindo ao nosso culto de domingo.",
+        "use": "Recepção na igreja",
+        "cat": "worship"
+    },
+    {
+        "id": 10,
+        "en": "Please stand as we worship together.",
+        "pt": "Por favor, fiquem de pé enquanto adoramos juntos.",
+        "use": "Momento de louvor",
+        "cat": "worship"
+    },
+    {
+        "id": 11,
+        "en": "Let's turn in our Bibles to Psalm 23.",
+        "pt": "Vamos abrir nossas Bíblias no Salmo 23.",
+        "use": "Anunciar leitura",
+        "cat": "worship"
+    },
+    {
+        "id": 12,
+        "en": "That sermon really spoke to me today.",
+        "pt": "Aquele sermão realmente falou comigo hoje.",
+        "use": "Comentar a pregação",
+        "cat": "worship"
+    },
+    {
+        "id": 13,
+        "en": "I loved the worship set this morning.",
+        "pt": "Eu amei as músicas de louvor hoje de manhã.",
+        "use": "Elogiar o louvor",
+        "cat": "worship"
+    },
+    {
+        "id": 14,
+        "en": "It's so good to see you! How has your week been?",
+        "pt": "Que bom ver você! Como foi sua semana?",
+        "use": "Comunhão pós-culto",
+        "cat": "worship"
+    },
+    {
+        "id": 15,
+        "en": "Is this your first time visiting our church?",
+        "pt": "É a primeira vez que você visita nossa igreja?",
+        "use": "Acolher visitantes",
+        "cat": "worship"
+    },
+    {
+        "id": 16,
+        "en": "May the Lord bless you and keep you.",
+        "pt": "Que o Senhor te abençoe e te guarde.",
+        "use": "Bênção / despedida",
+        "cat": "worship"
+    },
+    {
+        "id": 17,
+        "en": "Before we dive in, does anyone have a prayer request?",
+        "pt": "Antes de começarmos, alguém tem um pedido de oração?",
+        "use": "Liderar pequeno grupo",
+        "cat": "small-group"
+    },
+    {
+        "id": 18,
+        "en": "Who would like to read verses 1 through 6 aloud?",
+        "pt": "Quem gostaria de ler os versículos 1 a 6 em voz alta?",
+        "use": "Conduzir leitura",
+        "cat": "small-group"
+    },
+    {
+        "id": 19,
+        "en": "What stood out to you most in this passage?",
+        "pt": "O que mais chamou sua atenção nesta passagem?",
+        "use": "Pergunta de abertura",
+        "cat": "small-group"
+    },
+    {
+        "id": 20,
+        "en": "How does this truth apply to our everyday routine?",
+        "pt": "Como essa verdade se aplica à nossa rotina diária?",
+        "use": "Pergunta de aplicação",
+        "cat": "small-group"
+    },
+    {
+        "id": 21,
+        "en": "I really relate to what you just shared.",
+        "pt": "Eu me identifico muito com o que você acabou de compartilhar.",
+        "use": "Validar um comentário",
+        "cat": "small-group"
+    },
+    {
+        "id": 22,
+        "en": "That's a great observation—it connects directly to verse 10.",
+        "pt": "Ótima observação — isso se conecta diretamente ao versículo 10.",
+        "use": "Conectar ideias",
+        "cat": "small-group"
+    },
+    {
+        "id": 23,
+        "en": "Could we unpack that last phrase a little more?",
+        "pt": "Podemos desdobrar um pouco mais aquela última frase?",
+        "use": "Aprofundar o texto",
+        "cat": "small-group"
+    },
+    {
+        "id": 24,
+        "en": "Thank you everyone for sharing so openly tonight.",
+        "pt": "Obrigado a todos por compartilharem com tanta sinceridade hoje.",
+        "use": "Encerrar o grupo",
+        "cat": "small-group"
+    },
+    {
+        "id": 25,
+        "en": "My biggest takeaway from today's message was...",
+        "pt": "Minha maior lição da mensagem de hoje foi...",
+        "use": "Resumir um sermão",
+        "cat": "sermon"
+    },
+    {
+        "id": 26,
+        "en": "The pastor made a really thought-provoking point about...",
+        "pt": "O pastor levantou um ponto muito instigante sobre...",
+        "use": "Destacar argumento",
+        "cat": "sermon"
+    },
+    {
+        "id": 27,
+        "en": "I had never noticed that detail in the text before.",
+        "pt": "Eu nunca tinha percebido esse detalhe no texto antes.",
+        "use": "Expressar descoberta",
+        "cat": "sermon"
+    },
+    {
+        "id": 28,
+        "en": "God has been teaching me a lot about patience lately.",
+        "pt": "Deus tem me ensinado muito sobre paciência ultimamente.",
+        "use": "Testemunho cotidiano",
+        "cat": "sermon"
+    },
+    {
+        "id": 29,
+        "en": "Looking back, I can clearly see God's providence in that season.",
+        "pt": "Olhando para trás, consigo ver claramente a providência de Deus naquela fase.",
+        "use": "Compartilhar testemunho",
+        "cat": "sermon"
+    },
+    {
+        "id": 30,
+        "en": "I'm still working on applying that in my daily life.",
+        "pt": "Ainda estou trabalhando para aplicar isso na minha vida diária.",
+        "use": "Aplicação honesta",
+        "cat": "sermon"
+    }
+];
+        const catMeta = {
+            "prayer": ["Oração", "tag-green"],
+            "worship": ["Culto & Igreja", "tag-blue"],
+            "small-group": ["Estudo em Grupo", "tag-purple"],
+            "sermon": ["Sermão & Fé", "tag-orange"]
+        };
+
+        let activeCat = "all", searchQuery = "", sortKey = "id", sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("cPray").textContent = list.filter(i => i.cat === "prayer").length;
+            document.getElementById("cWors").textContent = list.filter(i => i.cat === "worship").length;
+            document.getElementById("cGrp").textContent = list.filter(i => i.cat === "small-group").length;
+            document.getElementById("cSerm").textContent = list.filter(i => i.cat === "sermon").length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${phrases.length} frases`;
+        }
+
+        function renderTable() {
+            let filtered = phrases.filter(i => {
+                if (activeCat !== "all" && i.cat !== activeCat) return false;
+                if (!searchQuery) return true;
+                return `${i.en} ${i.pt} ${i.use}`.toLowerCase().includes(searchQuery);
+            });
+
+            filtered.sort((a, b) => {
+                let vA = a[sortKey], vB = b[sortKey];
+                if (typeof vA === "string") { vA = vA.toLowerCase(); vB = vB.toLowerCase(); }
+                return vA < vB ? (sortAsc ? -1 : 1) : (vA > vB ? (sortAsc ? 1 : -1) : 0);
+            });
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Nenhuma frase encontrada para "${searchQuery}".</td></tr>`;
+                updateStats(filtered);
+                return;
+            }
+
+            const frag = document.createDocumentFragment();
+            filtered.forEach(i => {
+                const tr = document.createElement("tr");
+                const [lbl, cls] = catMeta[i.cat];
+                tr.innerHTML = `
+                    <td class="col-id">${i.id}</td>
+                    <td class="word-en">"${i.en}"</td>
+                    <td class="word-pt">${i.pt}</td>
+                    <td>${i.use}</td>
+                    <td><span class="cat-tag ${cls}">${lbl}</span></td>
+                `;
+                frag.appendChild(tr);
+            });
+            tbody.appendChild(frag);
+            updateStats(filtered);
+        }
+
+        function initPage() {
+            document.getElementById("searchInput").addEventListener("input", e => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                renderTable();
+            });
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    activeCat = btn.dataset.cat;
+                    renderTable();
+                });
+            });
+            document.querySelectorAll("th[data-sort]").forEach(th => {
+                th.addEventListener("click", () => {
+                    const k = th.dataset.sort;
+                    sortAsc = (sortKey === k) ? !sortAsc : true;
+                    sortKey = k;
+                    renderTable();
+                });
+            });
+            renderTable();
+        }
+
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof initPage === "function") initPage();
+        });
+    </script>
+</body>
+</html>
