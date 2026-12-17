@@ -63,6 +63,13 @@
             margin-bottom: 32px;
         }
 
+        .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
         .brand {
             display: inline-flex;
             align-items: center;
@@ -394,15 +401,21 @@
     <header class="hero">
         <div class="hero-inner">
             <nav class="topbar">
-                <a href="../index.html" class="brand">
-                    <span class="brand-badge">VP</span>
-                    <span class="brand-text">Teacher Vinícius Piratelli</span>
-                </a>
-                <a href="../index.html" class="btn-voltar">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    Voltar para o Portal
-                </a>
-            </nav>
+    <a href="../index.html" class="brand">
+        <span class="brand-badge">VP</span>
+        <span class="brand-text">Teacher Vinícius Piratelli</span>
+    </a>
+    <div class="topbar-actions">
+        <a href="./aluno-v2.html" class="btn-voltar">
+            <i class="fa-solid fa-graduation-cap"></i>
+            Área do Aluno
+        </a>
+        <a href="../index.html" class="btn-voltar">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar para o Portal
+        </a>
+    </div>
+</nav>
 
             <h1>Horários Disponíveis</h1>
             <p id="instrucao-texto">
