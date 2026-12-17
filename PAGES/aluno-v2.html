@@ -2038,7 +2038,6 @@
             const inputs = document.querySelectorAll("#lessonsList .row-text-input");
             if (inputs.length) inputs[inputs.length - 1].focus();
         }
-
         function editLesson(id, field, value) {
             const item = state.lessons.find(l => l.id === id);
             if (!item) return;
