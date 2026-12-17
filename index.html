@@ -812,8 +812,8 @@
             <!-- Formulário do Professor -->
             <form id="teacherLoginForm" class="hidden" onsubmit="handlePortalTeacherLogin(event)">
                 <div class="login-field">
-                    <label class="field-label" for="portalPinInput">PIN do Professor</label>
-                    <input id="portalPinInput" class="login-input" type="password" inputmode="numeric" placeholder="••••" autocomplete="off" required>
+                    <label class="field-label" for="portalProfPassInput">Senha do Professor</label>
+                    <input id="portalProfPassInput" class="login-input" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
                 </div>
 
                 <label class="remember-row">
@@ -823,7 +823,7 @@
 
                 <div id="portalTeacherError" class="login-error"></div>
 
-                <button type="submit" class="btn-login-submit">
+                <button type="submit" id="portalTeacherBtn" class="btn-login-submit">
                     <i class="fa-solid fa-unlock"></i> Entrar como Professor
                 </button>
             </form>
@@ -1683,10 +1683,9 @@
 
     <script>
         // ============================================================
-        // CONFIGURAÇÃO UNIFICADA DE AUTENTICAÇÃO (MESMA PLANILHA DO ALUNO-V2)
+        // AUTENTICAÇÃO UNIFICADA VIA APPS SCRIPT (SEM SENHA NO CÓDIGO)
         // ============================================================
         const API_URL = "https://script.google.com/macros/s/AKfycbwcbwtCsgXrkeUnGDmg-jDXGK9CSeqbb8sguPPYMl0mtrLi6LiylIKaUA1ilvuDe3qJVA/exec";
-        const PROFESSOR_PIN = "1090";
 
         function normalizeSlug(raw) {
             return String(raw || "").trim()
@@ -1709,9 +1708,15 @@
             return null;
         }
 
-        function isTeacherAuthenticated() {
-            return sessionStorage.getItem("teacherUnlocked") === "1" ||
-                   localStorage.getItem("teacherUnlockedPersistent") === "1";
+        function getSavedTeacherAuth() {
+            try {
+                const raw = sessionStorage.getItem("teacherAuth") || localStorage.getItem("teacherAuthPersistent");
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (parsed && parsed.token && (!parsed.expiresAt || parsed.expiresAt > Date.now())) {
+                    return parsed;
+                }
+            } catch (e) {}
+            return null;
         }
 
         function saveStudentSession(auth, remember) {
@@ -1724,18 +1729,26 @@
             }
         }
 
-        function saveTeacherSession(remember) {
-            sessionStorage.setItem("teacherUnlocked", "1");
-            if (remember) {
-                localStorage.setItem("teacherUnlockedPersistent", "1");
-            } else {
-                localStorage.removeItem("teacherUnlockedPersistent");
-            }
+        function saveTeacherSession(token, expiresAt, remember) {
+            const authObj = {
+                token,
+                expiresAt: expiresAt || (Date.now() + (remember ? 7 * 24 : 6) * 60 * 60 * 1000),
+                remember: Boolean(remember),
+                role: "teacher"
+            };
+            const serialized = JSON.stringify(authObj);
+            sessionStorage.setItem("teacherAuth", serialized);
+            localStorage.setItem("teacherAuthPersistent", serialized);
+            sessionStorage.removeItem("teacherUnlocked");
+            localStorage.removeItem("teacherUnlockedPersistent");
+            return authObj;
         }
 
         function clearAllSessions() {
             sessionStorage.removeItem("studentAuth");
             localStorage.removeItem("studentAuthPersistent");
+            sessionStorage.removeItem("teacherAuth");
+            localStorage.removeItem("teacherAuthPersistent");
             sessionStorage.removeItem("teacherUnlocked");
             localStorage.removeItem("teacherUnlockedPersistent");
         }
@@ -1744,7 +1757,6 @@
             const params = new URLSearchParams(window.location.search);
             const next = params.get("next");
             if (!next) return null;
-            // Permite apenas caminhos relativos internos para evitar redirecionamento externo
             if (/^(\.\/?|PAGES\/)/i.test(next) && !/^https?:\/\//i.test(next) && !next.startsWith("//")) {
                 return next;
             }
@@ -1762,20 +1774,24 @@
             if (isStudent) {
                 document.getElementById("portalUserInput").focus();
             } else {
-                document.getElementById("portalPinInput").focus();
+                document.getElementById("portalProfPassInput").focus();
             }
         }
 
-        function showLoginOverlay(errorMsg = "") {
+        function showLoginOverlay(errorMsg = "", tab = "student") {
             document.body.classList.add("auth-locked");
             document.getElementById("portalLoginScreen").classList.remove("hidden");
             document.getElementById("userPill").classList.add("hidden");
             document.getElementById("teacherPanelBtn").classList.add("hidden");
             document.getElementById("portalLogoutBtn").classList.add("hidden");
+            switchLoginTab(tab);
             if (errorMsg) {
-                document.getElementById("portalLoginError").textContent = errorMsg;
+                if (tab === "teacher") {
+                    document.getElementById("portalTeacherError").textContent = errorMsg;
+                } else {
+                    document.getElementById("portalLoginError").textContent = errorMsg;
+                }
             }
-            document.getElementById("portalUserInput").focus();
         }
 
         function unlockPortalUI(role, auth = null) {
@@ -1848,7 +1864,6 @@
 
                     saveStudentSession(authObj, remember);
 
-                    // Guarda cache local para abrir a Área do Aluno ainda mais rápido
                     if (result.data) {
                         try {
                             localStorage.setItem(`studentCloudCache_${slug}`, JSON.stringify(result.data));
@@ -1874,36 +1889,73 @@
             }
         }
 
-        function handlePortalTeacherLogin(event) {
+        async function handlePortalTeacherLogin(event) {
             event.preventDefault();
-            const pin = document.getElementById("portalPinInput").value.trim();
+            const passInput = document.getElementById("portalProfPassInput");
+            const pass = passInput.value.trim();
             const remember = document.getElementById("rememberTeacher").checked;
             const errEl = document.getElementById("portalTeacherError");
+            const btn = document.getElementById("portalTeacherBtn");
 
-            if (pin === PROFESSOR_PIN) {
-                saveTeacherSession(remember);
-                errEl.textContent = "";
-                const nextUrl = getSafeNextUrl();
-                if (nextUrl) {
-                    window.location.href = nextUrl;
-                    return;
+            if (!pass) {
+                errEl.textContent = "Digite a senha do professor.";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> Verificando...';
+            errEl.textContent = "";
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "login_prof",
+                        pass,
+                        remember
+                    })
+                });
+                const result = await res.json();
+
+                if (result && result.ok && result.token) {
+                    saveTeacherSession(result.token, result.expiresAt, remember);
+                    passInput.value = "";
+                    const nextUrl = getSafeNextUrl();
+                    if (nextUrl) {
+                        window.location.href = nextUrl;
+                        return;
+                    }
+                    unlockPortalUI("teacher");
+                } else {
+                    errEl.textContent = (result && result.error) ? result.error : "Senha incorreta.";
+                    passInput.value = "";
+                    passInput.focus();
                 }
-                unlockPortalUI("teacher");
-            } else {
-                errEl.textContent = "PIN incorreto.";
-                document.getElementById("portalPinInput").value = "";
-                document.getElementById("portalPinInput").focus();
+            } catch (err) {
+                console.error(err);
+                errEl.textContent = "Erro de conexão com o servidor. Confira se o Apps Script foi atualizado.";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-unlock"></i> Entrar como Professor';
             }
         }
 
         function portalLogout() {
+            const teacher = getSavedTeacherAuth();
+            if (teacher && teacher.token) {
+                fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "logout_prof", token: teacher.token })
+                }).catch(() => {});
+            }
             clearAllSessions();
             document.getElementById("portalPassInput").value = "";
-            document.getElementById("portalPinInput").value = "";
-            showLoginOverlay("");
+            document.getElementById("portalProfPassInput").value = "";
+            showLoginOverlay("", "student");
         }
 
-        // Valida silenciosamente se a senha do aluno ainda é válida na planilha
         async function revalidateStudentInBackground(auth) {
             try {
                 const url = `${API_URL}?slug=${encodeURIComponent(auth.slug)}&pass=${encodeURIComponent(auth.pass)}&t=${Date.now()}`;
@@ -1911,16 +1963,29 @@
                 const result = await res.json();
                 if (result && result.authError) {
                     clearAllSessions();
-                    showLoginOverlay("Sua sessão expirou ou a senha foi alterada. Entre novamente.");
+                    showLoginOverlay("Sua sessão expirou ou a senha foi alterada. Entre novamente.", "student");
                 } else if (result && result.ok && result.data && result.data.studentName && result.data.studentName !== auth.studentName) {
                     auth.studentName = result.data.studentName;
                     const remember = Boolean(localStorage.getItem("studentAuthPersistent"));
                     saveStudentSession(auth, remember);
                     document.getElementById("userPillName").textContent = `Olá, ${auth.studentName}`;
                 }
-            } catch (e) {
-                // Sem internet no momento: mantém sessão em cache sem travar o aluno
-            }
+            } catch (e) {}
+        }
+
+        async function revalidateTeacherInBackground(auth) {
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "check_prof", token: auth.token })
+                });
+                const result = await res.json();
+                if (result && !result.ok) {
+                    clearAllSessions();
+                    showLoginOverlay("Sua sessão de professor expirou. Entre novamente.", "teacher");
+                }
+            } catch (e) {}
         }
 
         // ================= BUSCA E FILTROS DO PORTAL =================
@@ -1979,30 +2044,29 @@
             document.getElementById("themeSelect").value = savedTheme;
             changeTheme(savedTheme);
 
-            // Pré-preenche usuário se vier ?aluno=slug na URL
             const params = new URLSearchParams(window.location.search);
             const paramAluno = params.get("aluno");
             if (paramAluno) {
                 document.getElementById("portalUserInput").value = normalizeSlug(paramAluno);
             }
 
-            if (isTeacherAuthenticated()) {
-                // Espelha no sessionStorage caso tenha vindo do localStorage
-                sessionStorage.setItem("teacherUnlocked", "1");
+            const savedTeacher = getSavedTeacherAuth();
+            if (savedTeacher) {
+                sessionStorage.setItem("teacherAuth", JSON.stringify(savedTeacher));
                 unlockPortalUI("teacher");
+                revalidateTeacherInBackground(savedTeacher);
                 return;
             }
 
             const savedStudent = getSavedStudentAuth();
             if (savedStudent) {
-                // Espelha no sessionStorage para compatibilidade total com páginas filhas
                 sessionStorage.setItem("studentAuth", JSON.stringify(savedStudent));
                 unlockPortalUI("student", savedStudent);
                 revalidateStudentInBackground(savedStudent);
                 return;
             }
 
-            showLoginOverlay("");
+            showLoginOverlay("", "student");
         });
     </script>
 </body>
