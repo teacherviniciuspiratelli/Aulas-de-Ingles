@@ -2020,11 +2020,57 @@
             });
         }
 
+        function renderClassDays() {
+            const days = Array.isArray(state.classDays) ? state.classDays : [];
+            document.querySelectorAll(".day-chip").forEach(btn => {
+                const d = Number(btn.dataset.day);
+                btn.classList.toggle("active", days.includes(d));
+            });
+        }
+
+        function toggleClassDay(dayIdx) {
+            if (!Array.isArray(state.classDays)) state.classDays = [];
+            const idx = state.classDays.indexOf(dayIdx);
+            if (idx > -1) {
+                state.classDays.splice(idx, 1);
+            } else {
+                state.classDays.push(dayIdx);
+                state.classDays.sort((a, b) => a - b);
+            }
+            renderClassDays();
+            scheduleFullSave();
+        }
+
+        function getNextLessonDate() {
+            const days = Array.isArray(state.classDays) ? state.classDays : [];
+            if (days.length === 0) {
+                return getNextDate(state.lessons, 7);
+            }
+
+            const validDates = state.lessons.map(l => l.date).filter(Boolean).sort();
+            let base = new Date();
+            if (validDates.length > 0) {
+                const [y, m, d] = validDates[validDates.length - 1].split("-").map(Number);
+                base = new Date(y, m - 1, d);
+            }
+
+            for (let i = 1; i <= 7; i++) {
+                base.setDate(base.getDate() + 1);
+                if (days.includes(base.getDay())) {
+                    const y = base.getFullYear();
+                    const m = String(base.getMonth() + 1).padStart(2, "0");
+                    const d = String(base.getDate()).padStart(2, "0");
+                    return `${y}-${m}-${d}`;
+                }
+            }
+            return getNextDate(state.lessons, 7);
+        }
+
         function addLesson() {
             const nextId = state.lessons.length ? Math.max(...state.lessons.map(l => l.id)) + 1 : 1;
-            const nextDate = getNextDate(state.lessons, 7);
+            const nextDate = getNextLessonDate();
             const monthKey = nextDate.slice(0, 7);
-            manualMonthToggle[monthKey] = false; // garante o mês aberto para digitar
+            manualMonthToggle[monthKey] = false;
 
             state.lessons.push({
                 id: nextId,
@@ -2037,6 +2083,32 @@
             scheduleFullSave();
             const inputs = document.querySelectorAll("#lessonsList .row-text-input");
             if (inputs.length) inputs[inputs.length - 1].focus();
+        }
+
+        function generateMonthLessons() {
+            const days = Array.isArray(state.classDays) ? state.classDays : [];
+            if (days.length === 0) {
+                alert("Marque primeiro os dias fixos de aula do aluno (ex.: Ter e Qui).");
+                return;
+            }
+
+            const totalToAdd = days.length * 4;
+            let nextId = state.lessons.length ? Math.max(...state.lessons.map(l => l.id)) + 1 : 1;
+
+            for (let i = 0; i < totalToAdd; i++) {
+                const nextDate = getNextLessonDate();
+                manualMonthToggle[nextDate.slice(0, 7)] = false;
+                state.lessons.push({
+                    id: nextId++,
+                    date: nextDate,
+                    topic: "",
+                    status: "scheduled",
+                    done: false
+                });
+            }
+
+            renderLessons();
+            scheduleFullSave();
         }
         function editLesson(id, field, value) {
             const item = state.lessons.find(l => l.id === id);
