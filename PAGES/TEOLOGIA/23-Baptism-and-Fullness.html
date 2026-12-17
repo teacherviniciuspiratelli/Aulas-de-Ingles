@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baptism and Fullness: What Does It Mean to Be Filled? · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-pink { background-color: var(--pink-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 13px;
+            font-size: 15.2px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .usage-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--pink-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--purple-bg); }
+
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--pink-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--pink-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-note {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .story-box,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+        body.dark-mode .story-box { border-left-color: #E11D48; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill pill-pink">
+                <i class="fa-solid fa-fire"></i>
+                Part 5: The Restorer · Lesson 23
+            </span>
+            <h1>Baptism and Fullness: What Does It Mean to Be Filled?</h1>
+            <p class="subtitle">Comparing Reformed and Pentecostal readings respectfully, living Ephesians 5:18 daily, and discerning the Spirit from mere human emotion.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SECTION 1: TWO SINCERE VIEWS ON BAPTISM IN THE SPIRIT -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-fire-flame-curved"></i></span> 1. Baptism in the Holy Spirit: Two Sincere Readings</h2>
+            <p>If the Holy Spirit already dwells in me from the moment I was born again, what does it mean to be "baptized in the Spirit," and what does Scripture mean by commanding us to be "filled with the Spirit"? Growing up surrounded by charismatic experiences teaches a rare balance: avoiding both <strong>cold skepticism</strong> (closing the heart after seeing human theater) and <strong>emotional fanaticism</strong> (calling every chill or loud noise "anointing").</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>Reformed / Traditional Reading</h3>
+                    <p>Leans on Paul's epistles, especially <strong>1 Corinthians 12:13</strong> (<em>"in one Spirit we were all baptized into one body"</em>). It teaches that Spirit-baptism occurs at the exact moment of conversion—uniting us to Christ's Body—followed by multiple ongoing fillings throughout life (Eph 5:18).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>Classical Pentecostal Reading</h3>
+                    <p>Looks closely at Luke's narrative in <strong>Acts</strong>: Jesus promised disciples who already believed (John 20:22), <em>"You will receive power when the Holy Spirit has come upon you, and you will be my witnesses"</em> (<strong>Acts 1:8</strong>; cf. Acts 2:4; 8:16–17; 19:6)—a distinct empowerment for boldness, witness, and gifts alongside saving indwelling.</p>
+                </div>
+            </div>
+
+            <div class="info-card c-pink">
+                <h3>🤝 The Unshakable Consensus Uniting Both</h3>
+                <ul class="clean-list">
+                    <li>The supreme purpose of the Spirit's power is never showing off spirituality—it is <strong>exalting Jesus Christ and empowering witness</strong>.</li>
+                    <li>Deep spiritual experiences never make anyone a "first-class Christian" or immune to sin.</li>
+                    <li>Regardless of labels, <strong>every Christian is commanded to live daily in the fullness of the Spirit</strong>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 2: "BE FILLED WITH THE SPIRIT" IN REAL LIFE -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-battery-full"></i></span> 2. "Be Filled with the Spirit": Daily Empowerment</h2>
+            <div class="verse-card">
+                <span class="verse-ref">Ephesians 5:18 · ESV</span>
+                <p class="verse-en">"And do not get drunk with wine, for that is debauchery, but <span class="highlight">be filled with the Spirit</span>."</p>
+                <p class="verse-note">Why contrast wine and the Spirit? Both involve <strong>influence and control</strong>. Alcohol strips self-control; being filled with the Spirit is voluntarily yielding our mind, emotions, and decisions to the Spirit's sovereign direction. In Greek, the verb is <strong>present continuous</strong>—literally <em>"keep on being filled."</em> It is not a battery charged once at a retreat to last ten years; it is daily dependence renewed every morning.</p>
+            </div>
+
+            <div class="story-box">
+                <span class="story-label"><i class="fa-solid fa-book-open"></i> Author's Note · "Coincidences" Too Exact to Be Random</span>
+                <p>Often, the Spirit's empowerment arrives not with thunder from heaven, but with quiet precision. Many times, after reading a specific Bible passage during my morning devotions, hours later—or in the following days—an unexpected situation arose where I needed to counsel someone, help a brother, or navigate a hard conversation, and that exact passage was tailor-made for the moment. Jesus promised in <strong>John 14:26</strong> that the Helper would <em>"bring to your remembrance all that I have said to you."</em> Being filled with the Spirit means staying so saturated in Scripture and sensitive to God that He can use you right on time in ordinary life.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 3: DISCERNMENT — HUMAN EMOTION VS. THE SPIRIT -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-coral"><i class="fa-solid fa-temperature-half"></i></span> 3. Discernment: Human Emotion vs. the Holy Spirit</h2>
+            <p>First, clarify one vital truth: <strong>emotion is not a sin.</strong> God created us with feelings—tears, joy, and deep peace are completely natural when God touches our hearts. The error is assuming <em>every</em> emotion is the Holy Spirit, or assuming God wasn't present if you didn't get goosebumps.</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>Mere Human Emotion</h3>
+                    <p>Fleeting and heavily dependent on external atmosphere—loud music, dimmed lights, soft keyboard chords, or a preacher's cadence. It produces chills and intense crying, yet rarely changes character, ending in <em>"how good I felt today."</em></p>
+                </div>
+                <div class="rule-card">
+                    <h3>Genuine Work of the Spirit</h3>
+                    <p>Needs no stage or soundtrack—it can happen in silence at your kitchen table before work. It produces conviction of sin, repentance, and hunger for holiness (<strong>John 16:8</strong>), always points the spotlight to <strong>Jesus Christ</strong>, submits to Scripture, and yields lasting transformation.</p>
+                </div>
+            </div>
+
+            <div class="story-box">
+                <span class="story-label"><i class="fa-solid fa-comments"></i> Author's Note · The Girl Leaving a Noisy Service</span>
+                <p>I never forgot meeting a young woman walking out of a loud, chaotic service crying intensely. Gently I asked, <em>"What did you learn today? What did God transform inside you?"</em> Her answer broke my heart: <em>"I don't know. I felt God's presence so strongly I didn't even listen to what the preacher said."</em></p>
+            </div>
+
+            <div class="tip-box">
+                <h3>🌡️ The Biblical Thermometer That Never Fails</h3>
+                <p>The true presence of the Holy Spirit is never measured by the volume of our tears or how high we jump on Sunday, but by <strong>how much more like Jesus we become when we walk back home on Monday</strong>. If Sunday's experience isn't making you more patient, honest, forgiving, and committed to truth, question the source.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: GLOSSARY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Original Root</th>
+                            <th>Plain-English Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Baptism in the Spirit</strong></td><td>1 Cor 12:13; Acts 1:8</td><td>Understood by Reformed believers as conversion-incorporation into Christ's Body, and by classical Pentecostals as a distinct empowerment for witness and gifts.</td></tr>
+                        <tr><td><strong>Fullness of the Spirit</strong></td><td>Ephesians 5:18 (present continuous)</td><td>"Keep on being filled"—the daily, ongoing yielding of our mind, emotions, and choices to the Spirit's sovereign direction.</td></tr>
+                        <tr><td><strong>Spiritual Discernment</strong></td><td>John 16:8; 1 John 4:1</td><td>Distinguishing genuine Spirit-led transformation (Christ-centered, Scripture-bound, character-changing) from fleeting, atmosphere-driven human emotion.</td></tr>
+                        <tr><td><strong>Biblical Thermometer</strong></td><td>Practical test</td><td>Measuring the Spirit's genuine work not by Sunday volume or chills, but by growing Christlikeness on Monday morning.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. What does the Greek present-continuous verb in Ephesians 5:18 ("be filled with the Spirit") emphasize?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> A one-time battery charge at a retreat that lasts ten years</label>
+                    <label><input type="radio" name="q1" value="b"> "Keep on being filled"—an ongoing, daily yielding of our minds and choices to the Spirit</label>
+                    <label><input type="radio" name="q1" value="c"> Losing all self-control during a church service</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Why does Paul contrast getting drunk with wine and being filled with the Spirit in Ephesians 5:18?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> Both concern influence and control—yielding our lives under the Spirit's wise governance rather than losing control</label>
+                    <label><input type="radio" name="q2" value="b"> Because believers should act intoxicated in church</label>
+                    <label><input type="radio" name="q2" value="c"> Because emotion is always sinful</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What is the main difference between the Reformed and Classical Pentecostal views on "baptism in the Spirit"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> Reformed theology sees it at conversion uniting us to the Body (1 Cor 12:13); Classical Pentecostalism sees it as a distinct empowerment for witness (Acts 1:8)</label>
+                    <label><input type="radio" name="q3" value="b"> Reformed theology denies the Holy Spirit indwells believers</label>
+                    <label><input type="radio" name="q3" value="c"> Pentecostalism denies we need to be filled daily</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What warning does the story of the young woman leaving a noisy service crying ("I didn't even listen to what the preacher said") highlight?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> Crying in church is always wrong</label>
+                    <label><input type="radio" name="q4" value="b"> The danger of confusing atmosphere-driven emotion with the Spirit's genuine work of renewing the mind through Scripture</label>
+                    <label><input type="radio" name="q4" value="c"> Music should be banned from worship</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What is the "biblical thermometer" that never fails when evaluating a spiritual experience?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> How loudly people cried or jumped on Sunday</label>
+                    <label><input type="radio" name="q5" value="b"> How much more like Jesus (patient, honest, forgiving, faithful to Scripture) you become on Monday</label>
+                    <label><input type="radio" name="q5" value="c"> Whether the lights were dimmed during the altar call</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item">
+                <div class="question">6. In ______, Jesus promised: "You will receive power when the Holy Spirit has come upon you, and you will be my witnesses."</div>
+                <div class="answer-line">
+                    <select id="q6">
+                        <option value="">Select...</option>
+                        <option value="Acts 1:8">Acts 1:8</option>
+                        <option value="Genesis 1:2">Genesis 1:2</option>
+                        <option value="Romans 3:23">Romans 3:23</option>
+                    </select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">7. In ______, Jesus promised the Helper would "bring to your remembrance all that I have said to you."</div>
+                <div class="answer-line">
+                    <select id="q7">
+                        <option value="">Select...</option>
+                        <option value="John 14:26">John 14:26</option>
+                        <option value="1 Cor 12:13">1 Cor 12:13</option>
+                        <option value="Psalm 51:11">Psalm 51:11</option>
+                    </select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">8. Genuine work of the Holy Spirit always points the spotlight toward ______.</div>
+                <div class="answer-line">
+                    <select id="q8">
+                        <option value="">Select...</option>
+                        <option value="Jesus Christ">Jesus Christ</option>
+                        <option value="the preacher's fame">the preacher's fame</option>
+                        <option value="our own goosebumps">our own goosebumps</option>
+                    </select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">9. Reformed theology anchors Spirit-baptism at conversion in ______ ("in one Spirit we were all baptized into one body").</div>
+                <div class="answer-line">
+                    <select id="q9">
+                        <option value="">Select...</option>
+                        <option value="1 Corinthians 12:13">1 Corinthians 12:13</option>
+                        <option value="Ephesians 5:18">Ephesians 5:18</option>
+                        <option value="John 16:8">John 16:8</option>
+                    </select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">10. Feeling ______ during worship is not sinful; the error is treating every feeling as the Holy Spirit.</div>
+                <div class="answer-line">
+                    <select id="q10">
+                        <option value="">Select...</option>
+                        <option value="emotion">emotion</option>
+                        <option value="pride">pride</option>
+                        <option value="apathy">apathy</option>
+                    </select>
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item">
+                <div class="context">11. Complete Ephesians 5:18: "Do not get drunk with wine... but be ______ with the Spirit."</div>
+                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">12. Complete Acts 1:8: "You will receive power... and you will be my ______."</div>
+                <div class="answer-line"><input type="text" class="q12 wide" placeholder="Type one word..."><span class="feedback" id="fb12"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">13. What two-word phrase describes our practical test for evaluating Sunday experiences by Monday character? (Biblical ______)</div>
+                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one word..."><span class="feedback" id="fb13"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">14. According to John 16:8, one genuine mark of the Spirit's work is bringing ______ of sin.</div>
+                <div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">15. What is the skill of distinguishing genuine work of the Spirit from fleeting human emotion called?</div>
+                <div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-pink">
+                <ul class="clean-list">
+                    
+                    <li>Thinking about your own spiritual experiences, can you distinguish moments when you were genuinely led by the Spirit from moments when you were mainly reacting to the emotional atmosphere?</li>
+                    <li>How does the ongoing command of Ephesians 5:18 ("keep on being filled with the Spirit") challenge your morning routine of prayer and Bible reading before leaving home?</li>
+                    <li>Using the "biblical thermometer" from this lesson, in which practical area inside your home or workplace does the Spirit's transforming work need to become more visible this week?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['b', 'a', 'a', 'b', 'b'];
+        const ans1Labels = ['Keep on being filled—an ongoing, daily yielding to the Spirit', 'Both concern influence and control—yielding under the Spirit\'s governance', 'Reformed sees it at conversion (1 Cor 12:13); Classical Pentecostalism sees a distinct empowerment (Acts 1:8)', 'Confusing atmosphere-driven emotion with the Spirit renewing the mind through Scripture', 'How much more like Jesus you become on Monday morning'];
+        const ans2 = ['Acts 1:8', 'John 14:26', 'Jesus Christ', '1 Corinthians 12:13', 'emotion'];
+        const ans3 = [['filled'], ['witnesses'], ['thermometer', 'biblical thermometer'], ['conviction'], ['discernment', 'spiritual discernment']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>

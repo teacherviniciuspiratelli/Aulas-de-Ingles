@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fall: What Went Wrong with Our World? · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-green { background-color: var(--green-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 13px;
+            font-size: 15.2px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .usage-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--orange-bg); }
+
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--green-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--green-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-note {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .story-box,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+        body.dark-mode .story-box { border-left-color: #10B981; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill pill-green">
+                <i class="fa-solid fa-earth-americas"></i>
+                Part 3: The Stage & The Actors · Lesson 13
+            </span>
+            <h1>The Fall: What Went Wrong with Our World?</h1>
+            <p class="subtitle">High treason in Eden, Total Depravity clarified, answering the fairness of Adam's representation, and the first Gospel promise in Genesis 3:15.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SECTION 1: MUCH MORE THAN A FRUIT -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-coral"><i class="fa-solid fa-crack"></i></span> 1. Much More Than a Fruit: High Treason in Eden</h2>
+            <p>Close your eyes to Genesis 2 and open your window, and the shock hits immediately. Walking down silent hospital corridors, watching news of wars and corruption, or feeling the sting of a bitter argument inside your own home, an instinctive protest rises from deep within: <em>"The world was not supposed to be like this!"</em> That feeling of being strangers on a broken planet is not pessimism—it is the memory of a home we lost. Scripture gives that tragedy a name: <span class="highlight">the Fall</span>.</p>
+            <p>Many dismiss Genesis 3 with a smirk: <em>"All this just because of a piece of fruit?"</em> Anyone asking that question missed what was truly at stake in Eden. The issue was never the fruit itself—it was <strong>high treason against the Creator</strong>. When the serpent whispered that by disobeying God they would <em>"be like God, knowing good and evil"</em> (<strong>Genesis 3:5</strong>), it offered humanity the illusion of absolute autonomy. Adam's sin was not a naive slip; it was deliberate rebellion, attempting to pull the Creator off the throne and sit in His place.</p>
+            <p>Like a deep crack in a building's foundation compromising every floor above it, Adam's rebellion shook all of creation: the ground sprouted thorns, work gained the weight of toil, human bodies became subject to disease and death, and the entire creation began groaning as in the pains of childbirth (<strong>Genesis 3:17–19; Romans 8:22</strong>).</p>
+
+            <div class="usage-grid three-col">
+                <div class="rule-card">
+                    <h3>1. The Virus of Sin</h3>
+                    <p>Adam's rebellion altered our spiritual condition. We are not born morally neutral waiting to learn evil from our environment—Scripture states bluntly: <em>"You were dead in the trespasses and sins"</em> (<strong>Ephesians 2:1</strong>). A sick person needs medicine; a dead person needs resurrection.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. A Distorted Image</h3>
+                    <p>As we saw in Lesson 11, the Fall did not erase the <em>Imago Dei</em>, yet it distorted and enslaved it—bending our minds toward error, our emotions toward selfishness, and our wills toward our own desires.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>3. Guilty Before God</h3>
+                    <p>Breaking covenant with the Creator brought the just verdict of God's law upon the entire race. No "innocents" hide in some corner of history: <em>"for all have sinned and fall short of the glory of God"</em> (<strong>Romans 3:23</strong>).</p>
+                </div>
+            </div>
+
+            <div class="info-card c-blue">
+                <h3>🌊 Total Depravity &amp; the Mountain River Analogy</h3>
+                <p>Classic theology calls this condition <span class="highlight">Total Depravity</span>—a phrase often misunderstood. It does <strong>not</strong> mean every human is as wicked as possible (by God's common grace, unbelievers still love their children and act honestly). It means sin acts like a poison touching <em>every compartment</em> of our being (reason, emotions, body, and will), leaving no area completely untouched.</p>
+                <p style="margin-top:8px;">Picture human history as a long <strong>river descending a mountain from a single spring</strong>. Adam's sin was not merely stumbling on the bank and muddying one stretch—it poured a bottle of dark ink straight into the spring itself. Every drop flowing downstream carries that original stain. We cannot purify ourselves by swimming harder; we need the Creator to intervene from outside with pure water.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: IS IT FAIR THAT I PAY FOR ADAM'S SIN? -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-scale-balanced"></i></span> 2. The Hard Question: "Is It Fair to Inherit Adam's Guilt?"</h2>
+            <p>Let's be honest. Reading that sin entered through one man and <em>"death spread to all men because all sinned"</em> (<strong>Romans 5:12</strong>), nearly everyone thinks: <em>"Wait a minute! I wasn't in Eden. Why should I inherit the fallout of Adam's choice? Isn't that unfair?"</em></p>
+
+            <div class="tip-box">
+                <h3>🏛️ Historical Views on Original Sin</h3>
+                <ul class="clean-list">
+                    <li><strong>Pelagianism (5th century):</strong> The monk Pelagius rejected inherited sin completely—teaching Adam was merely a bad example and every child is born morally clean, able to please God by moral effort alone.</li>
+                    <li><strong>Roman Catholic middle path:</strong> Teaches humanity lost an extra "supernatural gift" of original righteousness while retaining relatively intact natural abilities.</li>
+                    <li><strong>Classic Orthodoxy:</strong> Follows Paul directly in Romans 5—Adam was not merely an isolated individual, but the <strong>covenant / federal head</strong>, the legal representative of all humanity.</li>
+                </ul>
+            </div>
+
+            <p style="margin-top:16px;">Three practical realities answer the charge of unfairness:</p>
+            <div class="usage-grid three-col">
+                <div class="rule-card">
+                    <h3>1. Representation Is Real Life</h3>
+                    <p>When a nation's president declares war, every citizen experiences the consequences of that signature—even those who didn't vote for him. Adam was chosen by a perfect God in a perfect environment; none of us would have done better.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. We Confirm Adam's Choice Daily</h3>
+                    <p>No one is condemned solely for an ancient ancestor's mistake—we ratify Eden's rebellion every day through our own selfishness, lies, and pride. Our own conscience knows it.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>3. The Same Principle Saves Us!</h3>
+                    <p>If you reject representation, you lose our only hope of salvation! Just as we fell under the First Adam, we are rescued under the <strong>Last Adam, Jesus Christ</strong>—whose righteousness is credited to us though we never earned it (<strong>Romans 5:19</strong>).</p>
+                </div>
+            </div>
+
+            <div class="verse-card">
+                <span class="verse-ref">1 John 1:8, 10 · ESV</span>
+                <p class="verse-en">"If we say we have no sin, we <span class="highlight">deceive ourselves</span>, and the truth is not in us... If we say we have not sinned, we make him a liar, and his word is not in us."</p>
+                <p class="verse-note">Facing the Fall is not morbid guilt—it is spiritual realism. No patient agrees to urgent surgery while convinced they only have a mild headache. Only when we see the depth of the abyss do we stop trying to fix our souls with good deeds and run to the Great Physician.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 3: REALISM & HOPE IN A BROKEN WORLD -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-seedling"></i></span> 3. Living with Realism and Hope (Genesis 3:15)</h2>
+            <p>Understanding the Fall equips you to walk through hard days without losing either your sanity or your hope:</p>
+            <div class="info-card c-green">
+                <ul class="clean-list">
+                    <li><strong>1. Stops you from demanding Eden from a fallen world:</strong> Exhaustion at work, injustice, illness, and grief are not proof that God failed you—they are birth pains of a fallen creation awaiting final restoration.</li>
+                    <li><strong>2. Produces real patience at home and work:</strong> Remembering that your spouse, kids, and difficult coworkers are all "damaged masterpieces" battling the fallout of the same Fall replaces harsh judgment with mercy.</li>
+                    <li><strong>3. Anchors hope in the Protoevangelium (Genesis 3:15):</strong> The Bible does not end at Eden's closed gate! Right inside Genesis 3, God announces the very first promise of the Gospel: the offspring of the woman will crush the serpent's head. The Last Adam has already come, triumphed where the first Adam fell, and begun restoring all who trust Him.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 4: GLOSSARY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Original Root</th>
+                            <th>Plain-English Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>The Fall</strong></td><td>Genesis 3</td><td>Humanity's historic rebellion against God in Eden, bringing spiritual death, guilt, and cosmic brokenness into creation.</td></tr>
+                        <tr><td><strong>Total Depravity</strong></td><td>Reformed / classic term</td><td>Not that humans are as wicked as possible, but that sin has tainted every faculty of human nature (mind, emotions, body, will).</td></tr>
+                        <tr><td><strong>Federal Headship</strong></td><td>Latin: <em>foedus</em> (covenant)</td><td>Adam's role as legal representative of humanity in the Fall, mirrored by Christ as the Last Adam representing believers in salvation (Rom 5:19).</td></tr>
+                        <tr><td><strong>Pelagianism</strong></td><td>5th-century heresy (Pelagius)</td><td>The false claim that humans inherit no sinful nature from Adam and can achieve righteousness before God by moral effort alone.</td></tr>
+                        <tr><td><strong>Protoevangelium</strong></td><td>Greek: "First Gospel" (Genesis 3:15)</td><td>God's earliest promise right after the Fall that a descendant of the woman would crush the serpent's head.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. What was truly at the heart of Adam and Eve's sin in Genesis 3?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> Innocent curiosity about a piece of fruit</label>
+                    <label><input type="radio" name="q1" value="b"> High treason—seeking absolute autonomy and trying to take God's place on the throne</label>
+                    <label><input type="radio" name="q1" value="c"> A minor mistake that had no effect on creation</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What does the classic doctrine of "Total Depravity" actually mean?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> Every human being is as wicked as they could possibly be</label>
+                    <label><input type="radio" name="q2" value="b"> Sin has infected every compartment of our being (mind, emotions, body, will), leaving no area untouched</label>
+                    <label><input type="radio" name="q2" value="c"> Unbelievers are incapable of loving their children or doing any civic good</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What did the 5th-century heresy of Pelagianism teach?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> Adam was only a bad example, children are born morally clean, and human effort can please God</label>
+                    <label><input type="radio" name="q3" value="b"> All humans are spiritually dead in trespasses and sins</label>
+                    <label><input type="radio" name="q3" value="c"> Only Christ's obedience can save us</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Why would rejecting the principle of representation (Adam as federal head) destroy our hope of salvation?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> Because the exact same principle of representation is how Christ, the Last Adam, credits His righteousness to us (Rom 5:19)</label>
+                    <label><input type="radio" name="q4" value="b"> Because representation only applies to presidents</label>
+                    <label><input type="radio" name="q4" value="c"> It wouldn't affect salvation at all</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Why does 1 John 1:8–10 insist on honest realism about our sinfulness?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> To trap believers in permanent despair</label>
+                    <label><input type="radio" name="q5" value="b"> Because just as no patient accepts urgent surgery thinking they only have a mild headache, we only run to Christ when we see our true need</label>
+                    <label><input type="radio" name="q5" value="c"> Because Christians should compare themselves to criminals to feel clean</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item">
+                <div class="question">6. In ______, Paul describes our natural state apart from Christ as "dead in the trespasses and sins."</div>
+                <div class="answer-line">
+                    <select id="q6">
+                        <option value="">Select...</option>
+                        <option value="Ephesians 2:1">Ephesians 2:1</option>
+                        <option value="Genesis 1:31">Genesis 1:31</option>
+                        <option value="Psalm 23:1">Psalm 23:1</option>
+                    </select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">7. The ______ analogy shows how Adam's sin poured dark ink straight into the source of humanity's stream.</div>
+                <div class="answer-line">
+                    <select id="q7">
+                        <option value="">Select...</option>
+                        <option value="mountain river">mountain river</option>
+                        <option value="airplane">airplane</option>
+                        <option value="diamond appraiser">diamond appraiser</option>
+                    </select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">8. In ______, God gave the very first Gospel promise that the woman's offspring would crush the serpent's head.</div>
+                <div class="answer-line">
+                    <select id="q8">
+                        <option value="">Select...</option>
+                        <option value="Genesis 3:15">Genesis 3:15</option>
+                        <option value="Romans 14:12">Romans 14:12</option>
+                        <option value="James 3:9">James 3:9</option>
+                    </select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">9. Because of God's ______, even people who do not know Christ can still love their families and do civic good.</div>
+                <div class="answer-line">
+                    <select id="q9">
+                        <option value="">Select...</option>
+                        <option value="common grace">common grace</option>
+                        <option value="Pelagianism">Pelagianism</option>
+                        <option value="autonomy">autonomy</option>
+                    </select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">10. Romans 8:22 describes the whole creation ______ together in the pains of childbirth awaiting redemption.</div>
+                <div class="answer-line">
+                    <select id="q10">
+                        <option value="">Select...</option>
+                        <option value="groaning">groaning</option>
+                        <option value="sleeping">sleeping</option>
+                        <option value="boasting">boasting</option>
+                    </select>
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item">
+                <div class="context">11. What two-word theological term describes sin infecting every faculty of human nature (mind, emotions, body, will)?</div>
+                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type two words..."><span class="feedback" id="fb11"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">12. What 5th-century heresy denied inherited sin and claimed humans can please God by moral effort alone?</div>
+                <div class="answer-line"><input type="text" class="q12 wide" placeholder="Type one word..."><span class="feedback" id="fb12"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">13. What Greek-rooted term means "First Gospel" and refers to Genesis 3:15?</div>
+                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one word..."><span class="feedback" id="fb13"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">14. Complete Romans 3:23: "For all have sinned and fall short of the ______ of God."</div>
+                <div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">15. What two-word term describes Adam's role as the legal covenant representative of all humanity?</div>
+                <div class="answer-line"><input type="text" class="q15 wide" placeholder="Type two words..."><span class="feedback" id="fb15"></span></div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-green">
+                <ul class="clean-list">
+                    
+                    <li>Thinking of Eden's rebellion—putting our own will above God's will—in which area of your routine today do you still insist on acting "autonomously," leaving the Creator out of your decisions?</li>
+                    <li>How does honestly facing the diagnosis of 1 John 1:8–10 free you from both the pride of feeling better than others and the illusion of trying to save yourself by your own effort?</li>
+                    <li>How can remembering that the people around you also carry the scars of a fallen world transform how you react to failures inside your home this week (Romans 3:23–24; Ephesians 4:32)?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['b', 'b', 'a', 'a', 'b'];
+        const ans1Labels = ['High treason—seeking absolute autonomy and trying to take God\'s place', 'Sin has infected every compartment of our being (mind, emotions, body, will)', 'Adam was only a bad example and human effort can please God', 'The exact same principle of representation is how Christ credits His righteousness to us', 'We only run to Christ the Great Physician when we see our true need'];
+        const ans2 = ['Ephesians 2:1', 'mountain river', 'Genesis 3:15', 'common grace', 'groaning'];
+        const ans3 = [['total depravity'], ['pelagianism'], ['protoevangelium'], ['glory'], ['federal headship', 'federal head', 'covenant head']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>

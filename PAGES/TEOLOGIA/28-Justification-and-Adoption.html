@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justification and Adoption: From the Courtroom to the Father's Table · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --teal-strong: #0D9488;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-teal { background-color: var(--teal-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+        .bg-teal { background-color: var(--teal-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 13px;
+            font-size: 15.2px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+        .info-card.c-teal { background-color: var(--teal-bg); }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .usage-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--teal-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--purple-bg); }
+
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--teal-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--teal-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-note {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+        }
+
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .story-box,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+        body.dark-mode .story-box { border-left-color: #0D9488; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill pill-teal">
+                <i class="fa-solid fa-route"></i>
+                Part 6: The Way Back · Lesson 28
+            </span>
+            <h1>Justification and Adoption: From the Courtroom to the Father's Table</h1>
+            <p class="subtitle">The forensic verdict of Justification by imputation, Sola Fide, the four gifts of Adoption, and Philemon's twin portrait.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SECTION 1: JUSTIFICATION — THE COURTROOM VERDICT -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-teal"><i class="fa-solid fa-gavel"></i></span> 1. Justification: The Definitive Courtroom Verdict</h2>
+            <p>Imagine a guilty defendant standing in a courtroom with overwhelming evidence and his sentence ready to be read. Suddenly an advocate steps forward, pays the full penalty demanded by law, and the judge slams the gavel: <em>"Not guilty! Case closed. You are free."</em> Then—even more astonishingly—the judge removes his robe, steps down from the bench, puts his hand on the former defendant's shoulder, and says: <em>"Come live in my house. Carry my last name, sit at my table, and inherit everything I own."</em> That double scene captures <span class="highlight">Justification</span> and <span class="highlight">Adoption</span>.</p>
+            <p>In Scripture, <strong>justification</strong> is a forensic (courtroom) term: it does not mean making us instantly spotless in behavior, but <strong>legally declaring us righteous before God's law</strong> (<strong>Romans 5:1</strong>). It happens in <strong>two simultaneous movements</strong>:</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>1. Guilt Cancelled (Account Zeroed)</h3>
+                    <p>Every sin—past, present, and future—was laid upon Christ on the cross, and the record of debt against us was cancelled and nailed to the cross (<strong>Colossians 2:14</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. Christ's Righteousness Imputed (Credited)</h3>
+                    <p>Zeroing our debt leaves us neutral, not yet positively righteous. So God credits Jesus's spotless résumé of obedience to our account—the Great Exchange: <em>"For our sake he made him to be sin who knew no sin, so that in him we might become the righteousness of God"</em> (<strong>2 Corinthians 5:21</strong>).</p>
+                </div>
+            </div>
+
+            <div class="tip-box" style="margin-top:16px;">
+                <h3>⚖️ The Great Dividing Line of the Reformation: Sola Fide</h3>
+                <p>The <strong>Roman Catholic tradition</strong> taught justification as a gradual process in which infused grace cooperates with good works until a person becomes righteous. The <strong>Reformers</strong> returned straight to Paul's letters and recovered <span class="highlight">Sola Fide</span> (by faith alone): justification is an <strong>instantaneous, complete, free legal declaration by God</strong> received solely by faith apart from works (<strong>Romans 3:28; Ephesians 2:8–9</strong>). Nothing you do today can make you more justified, and no stumble of weakness makes you less justified.</p>
+            </div>
+
+            <div class="story-box">
+                <span class="story-label"><i class="fa-solid fa-heart-pulse"></i> Author's Note · Relief from the Performance Treadmill (2018–2019)</span>
+                <p>I know firsthand the crushing weight this truth lifts off your shoulders. Between 2018 and 2019, I walked through a deeply painful season of anxiety and endless inner conflict—carrying the quiet feeling that I had to try harder and harder to deserve heaven and keep God's approval. Real relief finally arrived when the veil fell and I grasped grace: there is no goodness in us that buys the Father's smile, because everything good in us is generated by Him. Discovering my justification rested on Christ's finished work—not my weekly scorecard—gave peace back to my soul.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ADOPTION — THE HIGHEST PRIVILEGE OF THE GOSPEL -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-house-user"></i></span> 2. Adoption: The Highest Privilege of the Gospel</h2>
+            <p>Theologian <strong>J. I. Packer</strong> famously noted that the best measure of how well someone understands Christianity is what they think of being a child of God. Justification is the foundational blessing; <span class="highlight">Adoption</span> is the highest privilege of the Gospel (<strong>1 John 3:1; Galatians 4:4–7</strong>). Adoption hands us <strong>four concrete gifts</strong>:</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>1. New Access (<em>Abba</em>)</h3>
+                    <p>No need to book an appointment or tremble outside the palace. Aramaic <em>Abba</em> ("Daddy") is the warm word children used at home (<strong>Romans 8:15</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. New Security</h3>
+                    <p>An employee gets fired for missing monthly quotas; a son stays a son. The Father's loving discipline (<strong>Heb 12:6</strong>) corrects us without ever tearing up our adoption certificate.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>3. New Family</h3>
+                    <p>Adopted by the same Father, we gain brothers and sisters worldwide—making the local church a spiritual family, not a hobby club.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>4. New Inheritance</h3>
+                    <p>As children, we are <em>"heirs of God and fellow heirs with Christ"</em> (<strong>Romans 8:17</strong>)—our future is not a handout, but a Father's reserved inheritance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: BACK TO PHILEMON & MONDAY MORNING -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-envelope-open-text"></i></span> 3. A Fresh Look at Philemon &amp; Monday Freedom</h2>
+            <div class="verse-card">
+                <span class="verse-ref">Philemon 1:16–17 · ESV</span>
+                <p class="verse-en">"...no longer as a bondservant but more than a bondservant, as a <span class="highlight">beloved brother</span>... So if you consider me your partner, <span class="highlight">receive him as you would receive me</span>."</p>
+                <p class="verse-note">Look at both doctrines shining side by side: <strong>(1) Justification by Imputation (v. 17)</strong>—Paul places his own honor and credit onto runaway Onesimus so Philemon welcomes him as he would welcome Paul; <strong>(2) Adoption (v. 16)</strong>—Onesimus isn't released just to go back to the slave quarters with a clean record; he is welcomed to the table as cherished family!</p>
+            </div>
+
+            <div class="info-card c-teal">
+                <h3>🌿 Three Monday-Morning Shifts</h3>
+                <ul class="clean-list">
+                    <li><strong>1. Ends slavery to performance:</strong> You stop serving to <em>earn</em> God's smile and start serving <em>from</em> His acceptance in Christ.</li>
+                    <li><strong>2. Boldness and simplicity in prayer:</strong> Knowing the Judge is now your Father (<em>Abba</em>) lets you pray without masks even on weak days.</li>
+                    <li><strong>3. Freedom from people-pleasing:</strong> When your identity rests in the Father's love, you no longer need to step on others or beg for applause at work or online.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 4: GLOSSARY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Original Root</th>
+                            <th>Plain-English Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Justification</strong></td><td>Forensic / courtroom term (Rom 5:1)</td><td>God's instantaneous, complete legal declaration that a believing sinner is righteous in Christ—cancelling guilt and crediting Christ's righteousness.</td></tr>
+                        <tr><td><strong>Imputation</strong></td><td>Latin: <em>imputare</em> ("to credit to an account")</td><td>The Great Exchange (2 Cor 5:21): our sin credited to Christ on the cross, and Christ's perfect righteousness credited to our account by faith.</td></tr>
+                        <tr><td><strong>Sola Fide</strong></td><td>Latin: "By Faith Alone"</td><td>The Reformation pillar that justification is received solely by faith in Christ, with zero contribution from our own works (Rom 3:28; Eph 2:8–9).</td></tr>
+                        <tr><td><strong>Adoption</strong></td><td>Galatians 4:4–7; 1 John 3:1</td><td>God's gracious act bringing justified believers out of the courtroom and into His own family as beloved sons, daughters, and co-heirs with Christ.</td></tr>
+                        <tr><td><strong>Abba</strong></td><td>Aramaic: "Daddy / dear Father" (Rom 8:15)</td><td>The intimate family term the Holy Spirit prompts adopted believers to cry out to the Sovereign God.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. What two simultaneous movements happen the moment God justifies a believer?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> Our guilt is cancelled (debt zeroed) AND Christ's spotless righteousness is imputed (credited) to our account</label>
+                    <label><input type="radio" name="q1" value="b"> God ignores sin without paying for it and waits for us to earn righteousness</label>
+                    <label><input type="radio" name="q1" value="c"> We instantly become 100% sinless in our daily behavior</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What was the central Reformation dividing line between Roman Catholic teaching and Protestant <em>Sola Fide</em>?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> Rome taught justification as a gradual process cooperating with works; the Reformers recovered Paul's teaching that it is an instantaneous legal declaration received by faith alone</label>
+                    <label><input type="radio" name="q2" value="b"> The Reformers denied that Christians should ever do good works</label>
+                    <label><input type="radio" name="q2" value="c"> Both traditions agreed completely on how justification works</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Why did J. I. Packer call Adoption "the highest privilege of the Gospel"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> Because God didn't leave us outside the palace as pardoned ex-defendants—He brought us into His family as beloved children and co-heirs with Christ</label>
+                    <label><input type="radio" name="q3" value="b"> Because Adoption replaces the need for Justification</label>
+                    <label><input type="radio" name="q3" value="c"> Because Adoption means the Father never disciplines us</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. In Philemon 1:16–17, how does Paul illustrate Justification by imputation?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> By writing "receive him as you would receive me"—placing Paul's own honor and credit onto Onesimus's account</label>
+                    <label><input type="radio" name="q4" value="b"> By telling Onesimus to work ten years to earn his freedom</label>
+                    <label><input type="radio" name="q4" value="c"> By ignoring Onesimus's past theft</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. How does understanding Justification and Adoption end "slavery to performance" on Monday morning?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> You stop working to earn God's smile and instead serve joyfully FROM the acceptance already secured in Christ</label>
+                    <label><input type="radio" name="q5" value="b"> It teaches that obedience no longer matters</label>
+                    <label><input type="radio" name="q5" value="c"> It makes you work like an anxious employee afraid of being fired</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item">
+                <div class="question">6. In ______, Paul celebrates the Great Exchange: "He made him to be sin who knew no sin, so that in him we might become the righteousness of God."</div>
+                <div class="answer-line">
+                    <select id="q6">
+                        <option value="">Select...</option>
+                        <option value="2 Corinthians 5:21">2 Corinthians 5:21</option>
+                        <option value="Mark 1:15">Mark 1:15</option>
+                        <option value="James 2:19">James 2:19</option>
+                    </select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">7. In ______, Paul states: "Therefore, since we have been justified by faith, we have peace with God."</div>
+                <div class="answer-line">
+                    <select id="q7">
+                        <option value="">Select...</option>
+                        <option value="Romans 5:1">Romans 5:1</option>
+                        <option value="Hebrews 12:6">Hebrews 12:6</option>
+                        <option value="Acts 20:21">Acts 20:21</option>
+                    </select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">8. Theologian ______ wrote that the best measure of understanding Christianity is what someone thinks of being a child of God.</div>
+                <div class="answer-line">
+                    <select id="q8">
+                        <option value="">Select...</option>
+                        <option value="J. I. Packer">J. I. Packer</option>
+                        <option value="Tertullian">Tertullian</option>
+                        <option value="Pelagius">Pelagius</option>
+                    </select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">9. In Philemon 1:16, Paul asks Philemon to welcome Onesimus no longer as a slave, but as a ______.</div>
+                <div class="answer-line">
+                    <select id="q9">
+                        <option value="">Select...</option>
+                        <option value="beloved brother">beloved brother</option>
+                        <option value="hired employee">hired employee</option>
+                        <option value="stranger">stranger</option>
+                    </select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">10. According to Romans 8:17, adopted believers are heirs of God and ______ with Christ.</div>
+                <div class="answer-line">
+                    <select id="q10">
+                        <option value="">Select...</option>
+                        <option value="fellow heirs">fellow heirs</option>
+                        <option value="employees">employees</option>
+                        <option value="defendants">defendants</option>
+                    </select>
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item">
+                <div class="context">11. What courtroom term means God's instantaneous legal declaration that a believer is righteous in Christ?</div>
+                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">12. What theological word means crediting Christ's spotless righteousness to our account?</div>
+                <div class="answer-line"><input type="text" class="q12 wide" placeholder="Type one word..."><span class="feedback" id="fb12"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">13. What two-word Latin Reformation slogan means "by faith alone"?</div>
+                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type two words..."><span class="feedback" id="fb13"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">14. What intimate Aramaic word ("Daddy") does the Spirit prompt adopted believers to cry to God (Rom 8:15)?</div>
+                <div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">15. What doctrine describes God bringing justified believers into His own family as beloved sons and daughters?</div>
+                <div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-teal">
+                <ul class="clean-list">
+                    
+                    <li>In your daily routine, have you been relating to God more like an anxious employee trying to keep a job by performance, or like a justified, adopted child resting in Christ's acceptance (Romans 5:1; Galatians 4:6–7)?</li>
+                    <li>Thinking of Paul's request to Philemon ("receive him as you would receive me," Philemon 1:17), how does knowing God looks at you clothed in Jesus's righteousness change how you handle guilt today?</li>
+                    <li>In which area of your life (work, family, or church) has the anxious search for human approval been competing with the security of already being a beloved child of the Father?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['a', 'a', 'a', 'a', 'a'];
+        const ans1Labels = ['Our guilt is cancelled AND Christ\'s spotless righteousness is imputed to our account', 'Rome taught a gradual process with works; the Reformers recovered instantaneous justification by faith alone', 'God brought us into His family as beloved children and co-heirs with Christ', 'By writing receive him as you would receive me—placing Paul\'s credit onto Onesimus', 'You stop working to earn God\'s smile and serve joyfully FROM Christ\'s acceptance'];
+        const ans2 = ['2 Corinthians 5:21', 'Romans 5:1', 'J. I. Packer', 'beloved brother', 'fellow heirs'];
+        const ans3 = [['justification'], ['imputation'], ['sola fide'], ['abba'], ['adoption']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>

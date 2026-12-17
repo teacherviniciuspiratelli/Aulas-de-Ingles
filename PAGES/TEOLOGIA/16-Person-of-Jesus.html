@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Person of Jesus: Fully God, Fully Man · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-green { background-color: var(--green-bg); }
+        .pill-purple { background-color: var(--purple-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 13px;
+            font-size: 15.2px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .usage-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--orange-bg); }
+
+        .rule-card p { font-size: 14.5px; }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-note {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill pill-purple">
+                <i class="fa-solid fa-cross"></i>
+                Part 4: The Rescuer · Lesson 16
+            </span>
+            <h1>The Person of Jesus: Fully God, Fully Man</h1>
+            <p class="subtitle">Five biblical columns of Christ's deity, His unmistakable humanity, the Hypostatic Union, and the five ancient heresies answered at Chalcedon.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SECTION 1: ENTERING CHRISTOLOGY — FULLY GOD -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-crown"></i></span> 1. Fully God: Five Unshakable Biblical Columns</h2>
+            <p>The Bible is not a book about how humanity climbs up to God; it is the story of how God came down to rescue humanity. We now enter the beating heart of all Christian faith: <span class="highlight">Christology</span>—the study of the <strong>Person</strong> (Who is Jesus?) and <strong>Work</strong> (What did He do?) of Jesus Christ. On the road to Emmaus, Jesus opened the Scriptures and <em>"beginning with Moses and all the Prophets, he interpreted to them in all the Scriptures the things concerning himself"</em> (<strong>Luke 24:27</strong>), leaving zero middle ground: <em>"I am the way, and the truth, and the life. No one comes to the Father except through me"</em> (<strong>John 14:6</strong>).</p>
+            <p>Consider the astonishing contrast in the Gospels: how can the exact same Jesus who sleeps exhausted in the stern of a storm-tossed boat stand up seconds later and command the wind and sea to be still? Because He is <strong>100% God and 100% Man</strong>. Today many praise Jesus as a "great moral teacher," yet the New Testament refuses that option—affirming His full deity through <strong>five unshakable columns</strong>:</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>1. Explicitly Called God</h3>
+                    <p><em>"The Word was God"</em> (<strong>John 1:1, 14</strong>); Thomas confesses <em>"My Lord and my God!"</em> and Jesus accepts it (<strong>John 20:28</strong>); Paul calls Him <em>"our great God and Savior"</em> (<strong>Titus 2:13; Rom 9:5</strong>); the Father addresses the Son as <em>"O God"</em> (<strong>Heb 1:8</strong>); and John declares He <em>"is the true God"</em> (<strong>1 John 5:20</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. Eternal &amp; Self-Existent</h3>
+                    <p>Jesus did not begin in Bethlehem's manger. Micah foretold His origins were <em>"from ancient days"</em> (<strong>Micah 5:2</strong>); He shared the Father's glory <em>"before the world existed"</em> (<strong>John 17:5</strong>); and He took God's sacred burning-bush name: <em>"Before Abraham was, I AM"</em> (<strong>John 8:58; Rev 1:17–18</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>3. Exclusive Divine Attributes</h3>
+                    <p>He holds <em>"all authority in heaven and on earth"</em> (<strong>Matt 28:18</strong>), knows every human heart (<strong>John 2:24–25; 21:17</strong>), and is the Creator and Sustainer of the cosmos—<em>"in him all things hold together"</em> (<strong>Col 1:16–17; Heb 1:2–3</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>4. Divine Prerogatives &amp; Worship</h3>
+                    <p>He forgives sins—causing scribes to gasp <em>"Who can forgive sins but God alone?"</em> (<strong>Mark 2:5–7</strong>)—and acts as final Judge (<strong>John 5:22–27</strong>). Unlike angels and apostles who forbid worship, Jesus receives worship from disciples and angels alike (<strong>Matt 28:17; Heb 1:6; Phil 2:10–11</strong>).</p>
+                </div>
+            </div>
+
+            <div class="verse-card">
+                <span class="verse-ref">Colossians 2:9 · ESV</span>
+                <p class="verse-en">"For in him the whole <span class="highlight">fullness of deity</span> dwells <span class="highlight">bodily</span>."</p>
+                <p class="verse-note">Paul leaves zero ambiguity: Jesus is not a lesser demigod; all that God is dwells bodily in Christ.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: FULLY MAN -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-person"></i></span> 2. Fully Man: Real Flesh, Real Tears, Real Temptation</h2>
+            <p>If skeptics deny Jesus's deity, sincere Christians often fall into the opposite mistake: picturing Jesus as "God wearing a human costume" who never truly felt the weight of human life. Scripture shatters that illusion. Jesus assumed a <strong>complete, genuine human nature</strong>—physical body, soul, mind, and human will—with one sole exception: <strong>without sin</strong>.</p>
+
+            <div class="info-card c-blue">
+                <h3>The Unmistakable Humanity of Jesus in the Gospels</h3>
+                <ul class="clean-list">
+                    <li><strong>Real birth and growth:</strong> Born of a woman (Gal 4:4; Luke 2:7), He did not speak like an adult at birth—He <em>"increased in wisdom and in stature and in favor with God and man"</em> (<strong>Luke 2:40, 52</strong>).</li>
+                    <li><strong>Real physical limits:</strong> He felt hunger in the wilderness (Matt 4:2), thirst on the cross (John 19:28), physical exhaustion by a well (John 4:6), and needed sleep in a boat (Mark 4:38).</li>
+                    <li><strong>Real human emotions:</strong> He felt deep compassion (Matt 9:36), righteous anger at hypocrisy (Mark 3:5), wept at Lazarus's tomb and over Jerusalem (John 11:35; Luke 19:41), and knew crushing sorrow in Gethsemane (Matt 26:37–38).</li>
+                    <li><strong>Real temptation, death, and bodily resurrection:</strong> Tempted in every way yet without sin (<strong>Heb 4:15</strong>), He died a real physical death (John 19:33–34) and rose in a real glorified human body of flesh and bones (<strong>Luke 24:39</strong>).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE HYPOSTATIC UNION & FIVE ANCIENT HERESIES -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-coral"><i class="fa-solid fa-landmark-dome"></i></span> 3. The Hypostatic Union &amp; the Council of Chalcedon (AD 451)</h2>
+            <p>How do we hold Jesus's full deity and full humanity together without short-circuiting? Classic Christianity calls this the <span class="highlight">Hypostatic Union</span> (from Greek <em>hypostasis</em>, concrete person): <strong>Jesus Christ is ONE Person in whom TWO complete natures—divine and human—are united forever.</strong> Before the Church articulated this clearly, <strong>five ancient heresies</strong> tried to "simplify" the mystery—and every single one destroyed our salvation:</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Heresy</th>
+                            <th>Century</th>
+                            <th>What It Falsely Claimed</th>
+                            <th>Why It Destroys the Gospel</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Docetism</strong></td><td>1st–2nd</td><td>Jesus had no real body; His humanity was an illusion because matter is evil.</td><td>If not truly human, He never truly suffered or rose (refuted in 1 John 4:2–3).</td></tr>
+                        <tr><td><strong>Arianism</strong></td><td>4th</td><td>Jesus was not eternal God, but the first created being.</td><td>Denies His full deity (condemned at Nicaea, AD 325).</td></tr>
+                        <tr><td><strong>Apollinarianism</strong></td><td>4th</td><td>Jesus had a human body, but His human mind/spirit was replaced by the divine Word.</td><td>Denies full humanity—as Gregory of Nazianzus said, <em>"what is not assumed is not healed."</em></td></tr>
+                        <tr><td><strong>Nestorianism</strong></td><td>5th</td><td>Separated the two natures so sharply it practically split Jesus into two persons.</td><td>Divides the one Savior in two (condemned at Ephesus, AD 431).</td></tr>
+                        <tr><td><strong>Monophysitism</strong></td><td>5th</td><td>Claimed Jesus's human nature was absorbed into His deity like vinegar in an ocean.</td><td>Erases the real humanity of our Mediator.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tip-box" style="margin-top:16px;">
+                <h3>📜 The Definition of Chalcedon (AD 451): Four Guardrails</h3>
+                <p>To guard the Gospel against all five errors, the <strong>Council of Chalcedon</strong> declared that in the one Person of Christ, His two complete natures coexist: <strong>(1) without confusion</strong> (not blended into a hybrid third thing), <strong>(2) without change</strong> (deity never lost its attributes; humanity stayed human), <strong>(3) without division</strong> (not two persons), and <strong>(4) without separation</strong> (united forever).</p>
+            </div>
+
+            <div class="info-card c-purple">
+                <h3>🌉 Why This Is Life or Death for You</h3>
+                <p>The Hypostatic Union is the only bridge across the infinite chasm between God's holiness and our sin: <strong>if Jesus were not 100% God</strong>, He could not pay an infinite debt against an infinite God; <strong>if Jesus were not 100% Man</strong>, He could not represent us as the Last Adam or die our death (<strong>1 Tim 2:5; Heb 2:17</strong>). On Monday morning, this means you never pray to a distant God who doesn't understand exhaustion, grief, or temptation—your Savior knows human weakness from the inside, while holding the infinite power that upholds the universe.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: GLOSSARY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Original Root</th>
+                            <th>Plain-English Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Christology</strong></td><td>Greek: <em>Christos</em> (Anointed One) + <em>logos</em></td><td>The biblical study of the Person (who He is) and Work (what He did) of Jesus Christ.</td></tr>
+                        <tr><td><strong>Hypostatic Union</strong></td><td>Greek: <em>hypostasis</em> (concrete person)</td><td>The orthodox doctrine that Jesus Christ is one divine Person possessing two complete natures—fully God and fully man—united forever.</td></tr>
+                        <tr><td><strong>Council of Chalcedon (AD 451)</strong></td><td>Historic ecumenical council</td><td>Defined Christ's two natures in one Person using four famous guardrails: without confusion, without change, without division, without separation.</td></tr>
+                        <tr><td><strong>Docetism</strong></td><td>Greek: <em>dokeo</em> (to seem / appear)</td><td>Early heresy claiming Jesus only "appeared" to have a physical human body (refuted in 1 John 4:2–3).</td></tr>
+                        <tr><td><strong>Mediator</strong></td><td>1 Timothy 2:5</td><td>Jesus Christ as the sole bridge between God and humanity—able to place one hand on God and the other on humanity because He is fully both.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. What does the doctrine of the Hypostatic Union affirm about Jesus Christ?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> He is 50% God and 50% man blended into a hybrid</label>
+                    <label><input type="radio" name="q1" value="b"> He is ONE Person in whom TWO complete natures (100% God and 100% man) are united forever</label>
+                    <label><input type="radio" name="q1" value="c"> He is two separate persons living in one body</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Which ancient heresy claimed Jesus had no real physical body—only an illusion of humanity?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> Docetism</label>
+                    <label><input type="radio" name="q2" value="b"> Arianism</label>
+                    <label><input type="radio" name="q2" value="c"> Nestorianism</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Why did Gregory of Nazianzus refute Apollinarianism with the famous phrase, "What is not assumed is not healed"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> Because Apollinarianism denied Jesus had a real human mind and spirit, leaving our minds unredeemed</label>
+                    <label><input type="radio" name="q3" value="b"> Because Apollinarianism denied Jesus's deity</label>
+                    <label><input type="radio" name="q3" value="c"> Because Apollinarianism taught Jesus had two bodies</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Why is it a matter of life and death for our salvation that Jesus be BOTH 100% God AND 100% Man?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> Only God can pay an infinite debt against an infinite God, and only a true Man can represent us and die our death</label>
+                    <label><input type="radio" name="q4" value="b"> It is only an academic debate for church historians</label>
+                    <label><input type="radio" name="q4" value="c"> Either deity or humanity alone would have been enough</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What happened in John 20:28 when Thomas cried out to the risen Jesus, "My Lord and my God!"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> Jesus rebuked him like the angel did to John</label>
+                    <label><input type="radio" name="q5" value="b"> Jesus accepted Thomas's confession of His full deity without correcting him</label>
+                    <label><input type="radio" name="q5" value="c"> Thomas meant only that Jesus was a great prophet</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item">
+                <div class="question">6. In AD 451, the Council of ______ defined Christ's two natures as without confusion, change, division, or separation.</div>
+                <div class="answer-line">
+                    <select id="q6">
+                        <option value="">Select...</option>
+                        <option value="Chalcedon">Chalcedon</option>
+                        <option value="Nicaea">Nicaea</option>
+                        <option value="Trent">Trent</option>
+                    </select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">7. In ______, Paul summarizes Christ's deity: "In him the whole fullness of deity dwells bodily."</div>
+                <div class="answer-line">
+                    <select id="q7">
+                        <option value="">Select...</option>
+                        <option value="Colossians 2:9">Colossians 2:9</option>
+                        <option value="Luke 2:52">Luke 2:52</option>
+                        <option value="John 11:35">John 11:35</option>
+                    </select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">8. ______ claimed Jesus's human nature was absorbed into His deity like a drop of vinegar in the ocean.</div>
+                <div class="answer-line">
+                    <select id="q8">
+                        <option value="">Select...</option>
+                        <option value="Monophysitism">Monophysitism</option>
+                        <option value="Nestorianism">Nestorianism</option>
+                        <option value="Docetism">Docetism</option>
+                    </select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">9. In ______, Jesus took God's sacred burning-bush name: "Before Abraham was, I AM."</div>
+                <div class="answer-line">
+                    <select id="q9">
+                        <option value="">Select...</option>
+                        <option value="John 8:58">John 8:58</option>
+                        <option value="Mark 4:38">Mark 4:38</option>
+                        <option value="Luke 24:39">Luke 24:39</option>
+                    </select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">10. ______ separated Christ's two natures so sharply that it practically divided Jesus into two persons.</div>
+                <div class="answer-line">
+                    <select id="q10">
+                        <option value="">Select...</option>
+                        <option value="Nestorianism">Nestorianism</option>
+                        <option value="Arianism">Arianism</option>
+                        <option value="Pelagianism">Pelagianism</option>
+                    </select>
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item">
+                <div class="context">11. What is the theological study of the Person and Work of Jesus Christ called?</div>
+                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">12. What two-word doctrine affirms that Jesus is one Person with two complete natures (divine and human)?</div>
+                <div class="answer-line"><input type="text" class="q12 wide" placeholder="Type two words..."><span class="feedback" id="fb12"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">13. What early heresy claimed Jesus only "appeared" to have a physical human body?</div>
+                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one word..."><span class="feedback" id="fb13"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">14. Complete 1 Timothy 2:5: "For there is one God, and there is one ______ between God and men, the man Christ Jesus."</div>
+                <div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">15. Which AD 451 church council formulated the four guardrails of Christ's two natures? (One word)</div>
+                <div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-purple">
+                <ul class="clean-list">
+                    
+                    <li>If someone asked you today why you believe Jesus is truly God—and not merely a great prophet—which biblical passages from this lesson would you use to answer clearly?</li>
+                    <li>Thinking of Jesus's genuine humanity (exhaustion, tears, ordinary work, and temptation), how does that truth change the way you bring your own weaknesses and pain to Him in prayer (Hebrews 4:15)?</li>
+                    <li>How does Christ's humility in Philippians 2:6–8 challenge your pride and posture inside your home or workplace this week?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['b', 'a', 'a', 'a', 'b'];
+        const ans1Labels = ['ONE Person in whom TWO complete natures (100% God and 100% man) are united forever', 'Docetism', 'Apollinarianism denied Jesus had a real human mind/spirit, leaving our minds unredeemed', 'Only God can pay an infinite debt, and only a true Man can represent us and die our death', 'Jesus accepted Thomas\'s confession of His full deity without correcting him'];
+        const ans2 = ['Chalcedon', 'Colossians 2:9', 'Monophysitism', 'John 8:58', 'Nestorianism'];
+        const ans3 = [['christology'], ['hypostatic union'], ['docetism'], ['mediator'], ['chalcedon']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Weight of Sin and Its Daily Consequences · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-green { background-color: var(--green-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 13px;
+            font-size: 15.2px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-purple { background-color: var(--purple-bg); }
+        .info-card.c-pink { background-color: var(--pink-bg); }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .usage-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--orange-bg); }
+
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--green-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--green-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-note {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .story-box,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+        body.dark-mode .story-box { border-left-color: #10B981; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill pill-green">
+                <i class="fa-solid fa-earth-americas"></i>
+                Part 3: The Stage & The Actors · Lesson 14
+            </span>
+            <h1>The Weight of Sin and Its Daily Consequences</h1>
+            <p class="subtitle">Facing the ongoing battle of Romans 7–8, the fierce dog on a short chain, the Courtroom vs. the Father's Living Room, and confession without terror.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SECTION 1: THE MYTH OF CONVERSION WITHOUT BATTLE -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-coral"><i class="fa-solid fa-weight-hanging"></i></span> 1. The Myth of Conversion Without Battle</h2>
+            <p>For anyone who has surrendered their life to Christ, an uncomfortable, deeply real question soon arises: <em>If I am already forgiven, my debt was paid on the cross, and the Holy Spirit lives in me, why does sin still weigh so heavily on my daily life?</em> Sometimes it isn't a public scandal that steals our joy—it is a sharp reply to your spouse at breakfast, a cowardly silence at work, a proud thought, or an old habit resurfacing when you drop your guard. To navigate this without falling into crushing guilt or cheap complacency, we turn to <span class="highlight">Hamartiology</span>—the biblical study of sin.</p>
+            <p>A widespread myth in many churches suggests that the moment you accept Jesus, temptations vanish like magic and the inner war ends. When a new believer discovers the old nature still shouting inside, they feel like a fraud—and worse, learn to wear a Sunday mask of perfection to hide their Monday battles.</p>
+
+            <div class="story-box">
+                <span class="story-label"><i class="fa-solid fa-quote-left"></i> Author's Note · The Giant Sheet Over the Head</span>
+                <p>Once, I hosted a friend at home to talk about the things of God. He had grown up in an environment that discouraged studying theology ("just human ideas"), and when our conversation turned to how sin still affects us, he strongly resisted the idea that believers remain sinners in need of Christ's justifying grace—insisting Paul's struggle in Romans 7 could only describe Paul <em>before</em> conversion.</p>
+                <p style="margin-top:8px;">As we talked, a vivid impression struck my mind: it was as if I saw him kneeling sincerely to seek God, yet covered by a <strong>giant sheet draped over his head</strong>. Meditating on it afterward, I could only think of <strong>2 Corinthians 3:13–18</strong>: whenever we try to approach God trapped in Old Covenant performance and law-keeping, a <em>veil</em> remains over the heart. But <em>"when one turns to the Lord, the veil is removed. Now the Lord is the Spirit, and where the Spirit of the Lord is, there is freedom"</em> (vv. 16–17). Performance-based religion must deny the battle against sin to survive; the Gospel of grace lifts the veil and gives us courage to face our weakness honestly.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ROMANS 7 & 8 + THE CHAINED DOG ANALOGY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-link"></i></span> 2. Romans 7 &amp; 8 and the Dog on a Short Chain</h2>
+            <p>While sincere biblical scholars debate whether Romans 7 reflects Paul before or after conversion, the broader New Testament makes the believer's ongoing conflict unmistakable—as Paul tells Christians in <strong>Galatians 5:17</strong>, <em>"the desires of the flesh are against the Spirit, and the desires of the Spirit are against the flesh."</em> Authentic Christian maturity is not the absence of war; it is the refusal to surrender to it.</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>Romans 7: Looking Inward</h3>
+                    <p>The believer faces his own weakness and the reality of <strong>indwelling sin</strong>—that old selfish pull still residing in our mortal body: <em>"For I do not do the good I want, but the evil I do not want is what I keep on doing... Wretched man that I am!"</em> (<strong>Rom 7:19, 24</strong>). Looking <em>only</em> at Romans 7 breeds despair; pretending it doesn't exist breeds hypocrisy.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>Romans 8: Looking to the Spirit</h3>
+                    <p>The believer lifts his eyes from himself to the Holy Spirit, and the tone shifts from anguish to triumph: <em>"There is therefore now no condemnation for those who are in Christ Jesus"</em> (<strong>Rom 8:1</strong>)—bringing power over the flesh, assurance of adoption, and the Spirit's intercession in our weakness (Rom 8:26). Healthy Christian life lives the reality of Romans 7 sustained by the power of Romans 8.</p>
+                </div>
+            </div>
+
+            <div class="info-card c-blue">
+                <h3>🐕 The Fierce Dog on a Short Chain</h3>
+                <p>To picture what changed regarding sin after you were born again, imagine a <strong>fierce, aggressive dog</strong> living in a backyard. It barks loudly, snarls, and lunges at anyone passing by. Is it dangerous? Definitely. Yet there is one decisive detail: <strong>it is tied to a short, heavy chain.</strong> No matter how terrifying its noise, it can only bite someone who foolishly walks inside the radius of that chain.</p>
+                <p style="margin-top:8px;">In an unbeliever, sin runs loose and rules the entire house. In a Christian, sin's <strong>presence</strong> still lingers in our fallen flesh (Romans 7)—there is no such thing as a "tame sin"—yet its <strong>dominion</strong> was broken once for all at the cross (<strong>Romans 6:14; Romans 8</strong>). Today, it only bites us when we negligently feed the flesh and step voluntarily inside the chain's reach.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE COURTROOM VS. THE FATHER'S LIVING ROOM -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-house-chimney"></i></span> 3. From the Courtroom to the Father's Living Room</h2>
+            <p>Across church history, Christians handled daily sins differently: the <strong>Roman Catholic tradition</strong> divided sins into <em>venial</em> (lesser sins weakening grace) and <em>mortal</em> (grave sins severing salvation until confession and penance). The <strong>Reformers</strong> emphasized that before an infinitely holy God, no sin is "small"—all grow from the same corrupt root and depend completely on Christ's grace.</p>
+            <p>To walk in biblical balance, we must grasp the vital difference between <strong>the Courtroom</strong> and <strong>the Father's Living Room</strong>:</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>⚖️ In the Courtroom (Judicial Status)</h3>
+                    <p>This concerns your legal standing before God—righteous or condemned. Some churches even flinch when someone prays <em>"Lord, forgive our sins,"</em> softening it to "faults and weaknesses" as if admitting sin cancels salvation! Yet in Christ, <strong>the trial is closed forever (Romans 8:1)</strong>. When the accuser points at your stumble, our Advocate, Jesus Christ (<strong>1 John 2:1</strong>), steps up: <em>"He still lives in a corruptible body, yet I already paid his bill in full on the cross."</em> A Tuesday stumble does not tear up your adoption papers.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>🏠 In the Father's Living Room (Fellowship)</h3>
+                    <p>This concerns the warmth of your daily relationship with God. When a child seriously disobeys his father at home, does his bloodline change? No—he remains a son. Yet the atmosphere at the dinner table chills instantly until there is honest confession and reconciliation.</p>
+                </div>
+            </div>
+
+            <div class="tip-box" style="margin-top:16px;">
+                <h3>⚠️ Two Real Present Consequences of Sin in a Believer</h3>
+                <ul class="clean-list">
+                    <li><strong>1. It grieves the Holy Spirit (Ephesians 4:30):</strong> Feeding pride, lies, or bitterness dims the joy of salvation and muffles our sensitivity to God's voice—like a radio tuned off-station emitting static.</li>
+                    <li><strong>2. It invites the Father's loving discipline (Hebrews 12:6):</strong> God loves you too much to leave you comfortable in the mud. Divine discipline is never an angry judge's vengeance; it is a Father's firm correction training us in holiness.</li>
+                </ul>
+            </div>
+
+            <div class="verse-card">
+                <span class="verse-ref">1 John 1:9 · ESV</span>
+                <p class="verse-en">"If we <span class="highlight">confess our sins</span>, he is faithful and just to <span class="highlight">forgive us our sins</span> and to cleanse us from all unrighteousness."</p>
+                <p class="verse-note">Many Christians hide behind the trees like Adam and Eve after failing, avoiding prayer for days trying to "clean themselves up" first. Confession is not a frantic attempt to get re-saved—it is a child running back into the light so the Father restores the joy of the table.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: GLOSSARY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Original Root</th>
+                            <th>Plain-English Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Hamartiology</strong></td><td>Greek: <em>hamartia</em> (missing the mark / sin) + <em>logos</em></td><td>The theological study of the nature, origin, and daily effects of sin in Scripture.</td></tr>
+                        <tr><td><strong>Indwelling Sin</strong></td><td>Romans 7:17–20</td><td>The lingering presence of our old selfish inclination inside our mortal body—present in believers, yet stripped of its dominion.</td></tr>
+                        <tr><td><strong>Presence vs. Dominion of Sin</strong></td><td>Romans 6:14; 7–8</td><td>In believers, sin's <em>presence</em> remains until glorification, but its <em>dominion</em> (ruling power) was broken at the cross—like a fierce dog on a short chain.</td></tr>
+                        <tr><td><strong>Advocate (Parakletos)</strong></td><td>Greek: "one called alongside" (1 John 2:1)</td><td>Jesus Christ standing in heaven's courtroom on our behalf, presenting His finished sacrifice whenever we stumble.</td></tr>
+                        <tr><td><strong>Venial vs. Mortal Sin</strong></td><td>Roman Catholic distinction</td><td>A division between lesser sins that weaken grace (venial) and grave sins that sever salvation (mortal)—contrasted with the Reformers' view that all sin requires Christ's grace.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. What does the "fierce dog on a short chain" analogy teach about sin in a Christian's life?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> Sin has completely vanished from the believer's mortal body</label>
+                    <label><input type="radio" name="q1" value="b"> Sin's presence still lingers (Rom 7), yet its dominion is broken (Rom 8)—it only bites when we negligently step into its reach</label>
+                    <label><input type="radio" name="q1" value="c"> Sin still rules the believer's soul completely</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. In the author's story about his friend who resisted the idea that believers still struggle with sin, what did the "giant sheet" represent (2 Cor 3:13–18)?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> The veil of Old Covenant performance-based religion that must deny weakness to survive</label>
+                    <label><input type="radio" name="q2" value="b"> The protection of the Holy Spirit</label>
+                    <label><input type="radio" name="q2" value="c"> The Armor of God</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What is the key difference between the "Courtroom" and the "Father's Living Room" when a Christian sins?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> In the Courtroom our legal standing is settled forever (Rom 8:1); in the Living Room sin chills our daily fellowship until we confess</label>
+                    <label><input type="radio" name="q3" value="b"> Every Tuesday stumble sends the believer back into the Courtroom as condemned</label>
+                    <label><input type="radio" name="q3" value="c"> Sin has zero relational impact on our walk with God</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. How does Hebrews 12:6 describe God's discipline when a believer persists in sin?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> The vengeance of an irritated judge</label>
+                    <label><input type="radio" name="q4" value="b"> The firm, loving correction of a Father who loves us too much to leave us in the mud</label>
+                    <label><input type="radio" name="q4" value="c"> Proof that we were never adopted</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. According to 1 John 1:9, how should a believer respond immediately after stumbling into sin?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> Hide from God in shame for days trying to clean up alone</label>
+                    <label><input type="radio" name="q5" value="b"> Run back into the light in honest confession so the Father restores the joy of fellowship</label>
+                    <label><input type="radio" name="q5" value="c"> Pretend the sin was only a minor "weakness" and ignore it</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item">
+                <div class="question">6. In ______, Paul assures believers: "There is therefore now no condemnation for those who are in Christ Jesus."</div>
+                <div class="answer-line">
+                    <select id="q6">
+                        <option value="">Select...</option>
+                        <option value="Romans 8:1">Romans 8:1</option>
+                        <option value="Ephesians 4:30">Ephesians 4:30</option>
+                        <option value="Hebrews 12:6">Hebrews 12:6</option>
+                    </select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">7. In ______, John reminds us that if we sin, we have an Advocate with the Father, Jesus Christ the righteous.</div>
+                <div class="answer-line">
+                    <select id="q7">
+                        <option value="">Select...</option>
+                        <option value="1 John 2:1">1 John 2:1</option>
+                        <option value="Galatians 5:17">Galatians 5:17</option>
+                        <option value="Genesis 3:5">Genesis 3:5</option>
+                    </select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">8. Unconfessed sin in a believer's life ______ the Holy Spirit (Ephesians 4:30), dulling spiritual joy like radio static.</div>
+                <div class="answer-line">
+                    <select id="q8">
+                        <option value="">Select...</option>
+                        <option value="grieves">grieves</option>
+                        <option value="destroys">destroys</option>
+                        <option value="replaces">replaces</option>
+                    </select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">9. Looking ONLY at Romans 7 produces despair; pretending Romans 7 doesn't exist produces ______.</div>
+                <div class="answer-line">
+                    <select id="q9">
+                        <option value="">Select...</option>
+                        <option value="hypocrisy">hypocrisy</option>
+                        <option value="maturity">maturity</option>
+                        <option value="humility">humility</option>
+                    </select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">10. In ______, Paul confirms the ongoing inner conflict in believers: "the desires of the flesh are against the Spirit."</div>
+                <div class="answer-line">
+                    <select id="q10">
+                        <option value="">Select...</option>
+                        <option value="Galatians 5:17">Galatians 5:17</option>
+                        <option value="Romans 3:23">Romans 3:23</option>
+                        <option value="Psalm 119:103">Psalm 119:103</option>
+                    </select>
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item">
+                <div class="context">11. What is the theological study of the nature and effects of sin called?</div>
+                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">12. In 1 John 2:1, Jesus Christ is called our ______ before the Father whenever we sin.</div>
+                <div class="answer-line"><input type="text" class="q12 wide" placeholder="Type one word..."><span class="feedback" id="fb12"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">13. Complete the contrast: in a believer, sin's presence remains, yet its ______ has been broken.</div>
+                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one word..."><span class="feedback" id="fb13"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">14. Complete 2 Corinthians 3:17: "Where the Spirit of the Lord is, there is ______."</div>
+                <div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">15. Complete Hebrews 12:6: "For the Lord ______ the one he loves."</div>
+                <div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-green">
+                <ul class="clean-list">
+                    
+                    <li>Thinking of the fierce dog on a short chain, in which area of your routine have you been walking voluntarily into the "radius" of temptation through spiritual negligence?</li>
+                    <li>When you fail, has your first impulse been to hide from God in shame (as if you were back in the Courtroom trying to justify yourself) or to run to Him in honest confession (as a child returning to the Father's Living Room)? (1 John 1:9; Romans 8:1)</li>
+                    <li>Looking at your heart today, is there any unconfessed habit that has been grieving the Holy Spirit and stealing the joy of your fellowship with God (Ephesians 4:30)?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['b', 'a', 'a', 'b', 'b'];
+        const ans1Labels = ['Sin\'s presence lingers (Rom 7), yet its dominion is broken (Rom 8)', 'The veil of Old Covenant performance-based religion', 'In the Courtroom our legal standing is settled; in the Living Room sin chills fellowship', 'The firm, loving correction of a Father training us in holiness', 'Run back into the light in honest confession so the Father restores joy'];
+        const ans2 = ['Romans 8:1', '1 John 2:1', 'grieves', 'hypocrisy', 'Galatians 5:17'];
+        const ans3 = [['hamartiology'], ['advocate', 'parakletos'], ['dominion', 'reign', 'rule'], ['freedom', 'liberty'], ['disciplines', 'chastens']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>
