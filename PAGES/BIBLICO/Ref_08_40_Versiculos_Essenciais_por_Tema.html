@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40 Versículos Essenciais em Inglês por Tema · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --ink: #121212; --bg: #FFF9EB; --surface: #FFFFFF; --yellow: #FFD23F; --green-bg: #C8F7DC; --blue-bg: #CDE8FF; --purple-bg: #E5D4FF; --pink-bg: #FFD6E0; --pink-strong: #E11D48; --orange-bg: #FFE4C4; --teal-bg: #CCFBF1; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg); color: var(--ink); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+        .hero { background-color: var(--yellow); border-bottom: 3px solid var(--ink); padding: 20px 24px 42px; }
+        .hero-inner { max-width: 1140px; margin: 0 auto; }
+        .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+        .btn-top, .theme-select { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background-color: var(--surface); color: var(--ink); font-family: inherit; font-weight: 700; font-size: 14px; padding: 9px 15px; border-radius: 10px; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; outline: none; }
+        .level-pill { display: inline-flex; align-items: center; gap: 6px; background-color: var(--pink-bg); font-size: 12px; font-weight: 800; text-transform: uppercase; padding: 5px 12px; border-radius: 8px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); margin-bottom: 14px; }
+        .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; }
+        .hero .subtitle { margin-top: 10px; font-size: 17px; font-weight: 600; color: #2D2A26; max-width: 780px; }
+        .container { flex: 1; max-width: 1140px; width: 100%; margin: 0 auto; padding: 36px 24px 64px; }
+        .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+        .search-wrap { position: relative; flex: 1; min-width: 260px; max-width: 420px; }
+        .search-wrap i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); }
+        .search-input { width: 100%; padding: 12px 16px 12px 44px; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background-color: var(--surface); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); outline: none; }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-btn { font-family: inherit; font-size: 13px; font-weight: 700; padding: 9px 13px; border-radius: 10px; border: 2.5px solid var(--ink); background-color: var(--surface); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
+        .filter-btn.active { background-color: var(--ink); color: var(--yellow); }
+        .v-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .v-card { background-color: var(--surface); border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 20px; }
+        .v-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+        .v-ref { background-color: var(--ink); color: var(--yellow); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 7px; }
+        .cat-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 3px 9px; border-radius: 7px; border: 2px solid var(--ink); }
+        .t-faith { background-color: var(--green-bg); } .t-grace { background-color: var(--pink-bg); } .t-peace { background-color: var(--blue-bg); } .t-strength { background-color: var(--orange-bg); } .t-wisdom { background-color: var(--purple-bg); } .t-prayer { background-color: var(--teal-bg); } .t-hope { background-color: var(--yellow); } .t-love { background-color: var(--pink-bg); }
+        .v-en { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; }
+        .v-pt { font-size: 13.5px; font-style: italic; color: #4B5563; }
+        footer { background-color: var(--ink); color: #FFF9EB; padding: 24px; text-align: center; font-size: 14px; font-weight: 600; }
+        body.reading-mode { --bg: #F4EFE6; --surface: #FFFCF7; --yellow: #EAD9B7; --ink: #2C2621; }
+        body.dark-mode { --bg: #121216; --surface: #1C1C22; --ink: #F3F4F6; --yellow: #2A2518; --green-bg: #162B22; --blue-bg: #162336; --purple-bg: #251B36; --pink-bg: #331822; --orange-bg: #332416; --teal-bg: #132D2B; }
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .v-pt { color: #D4D4D8; }
+        body.dark-mode .v-card, body.dark-mode .search-input, body.dark-mode .filter-btn, body.dark-mode .btn-top, body.dark-mode .theme-select, body.dark-mode .level-pill, body.dark-mode .cat-tag { border-color: #52525B; box-shadow: 4px 4px 0 #000; }
+        body.dark-mode .cat-tag { box-shadow: none; }
+        body.dark-mode .filter-btn.active, body.dark-mode .v-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+        @media (max-width: 768px) { .v-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../ingles-biblico.html" class="btn-top"><i class="fa-solid fa-arrow-left"></i> Voltar para Inglês Bíblico</a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+            <span class="level-pill"><i class="fa-solid fa-book-bookmark"></i> Material de Referência · Inglês Bíblico</span>
+            <h1>40 Versículos Essenciais em Inglês por Tema</h1>
+            <p class="subtitle">Os versículos mais citados da Bíblia em inglês moderno (World English Bible — Domínio Público) com tradução e filtro instantâneo por tema.</p>
+        </div>
+    </header>
+    <main class="container">
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Buscar por referência, palavra em inglês ou português (ex.: John 3:16, peace, força)...">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-theme="all">Todos (40)</button>
+                <button class="filter-btn" data-theme="faith">Fé</button>
+                <button class="filter-btn" data-theme="grace">Graça</button>
+                <button class="filter-btn" data-theme="peace">Paz</button>
+                <button class="filter-btn" data-theme="strength">Força</button>
+                <button class="filter-btn" data-theme="wisdom">Sabedoria</button>
+                <button class="filter-btn" data-theme="prayer">Oração</button>
+                <button class="filter-btn" data-theme="hope">Esperança</button>
+                <button class="filter-btn" data-theme="love">Amor</button>
+            </div>
+        </div>
+        <div class="v-grid" id="vGrid"></div>
+    </main>
+    <footer>Vinícius Piratelli &copy; 2026 · Todos os direitos reservados</footer>
+    <script>
+        const verses = [
+    {
+        "id": 1,
+        "ref": "Genesis 1:1",
+        "en": "In the beginning, God created the heavens and the earth.",
+        "pt": "No princípio, Deus criou os céus e a terra.",
+        "theme": "faith"
+    },
+    {
+        "id": 2,
+        "ref": "Psalm 23:1",
+        "en": "Yahweh is my shepherd: I shall lack nothing.",
+        "pt": "O Senhor é o meu pastor; nada me faltará.",
+        "theme": "peace"
+    },
+    {
+        "id": 3,
+        "ref": "Psalm 27:1",
+        "en": "Yahweh is my light and my salvation. Whom shall I fear?",
+        "pt": "O Senhor é a minha luz e a minha salvação; de quem terei medo?",
+        "theme": "strength"
+    },
+    {
+        "id": 4,
+        "ref": "Psalm 46:1",
+        "en": "God is our refuge and strength, a very present help in trouble.",
+        "pt": "Deus é o nosso refúgio e a nossa fortaleza, auxílio sempre presente na adversidade.",
+        "theme": "strength"
+    },
+    {
+        "id": 5,
+        "ref": "Psalm 56:3",
+        "en": "When I am afraid, I will put my trust in you.",
+        "pt": "Quando eu tiver medo, confiarei em ti.",
+        "theme": "peace"
+    },
+    {
+        "id": 6,
+        "ref": "Psalm 119:105",
+        "en": "Your word is a lamp to my feet, and a light for my path.",
+        "pt": "A tua palavra é lâmpada que ilumina os meus passos e luz que clareia o meu caminho.",
+        "theme": "wisdom"
+    },
+    {
+        "id": 7,
+        "ref": "Proverbs 3:5–6",
+        "en": "Trust in Yahweh with all your heart, and don't lean on your own understanding.",
+        "pt": "Confie no Senhor de todo o seu coração e não se apoie em seu próprio entendimento.",
+        "theme": "wisdom"
+    },
+    {
+        "id": 8,
+        "ref": "Proverbs 15:1",
+        "en": "A gentle answer turns away wrath, but a harsh word stirs up anger.",
+        "pt": "A resposta calma desvia a fúria, mas a palavra ríspida desperta a ira.",
+        "theme": "wisdom"
+    },
+    {
+        "id": 9,
+        "ref": "Isaiah 40:31",
+        "en": "Those who wait for Yahweh will renew their strength.",
+        "pt": "Aqueles que esperam no Senhor renovam as suas forças.",
+        "theme": "strength"
+    },
+    {
+        "id": 10,
+        "ref": "Isaiah 41:10",
+        "en": "Don't you be afraid, for I am with you. I will strengthen you.",
+        "pt": "Não tenha medo, pois estou com você; eu o fortalecerei.",
+        "theme": "strength"
+    },
+    {
+        "id": 11,
+        "ref": "Jeremiah 29:11",
+        "en": "For I know the thoughts that I think toward you, says Yahweh, thoughts of peace, and not of evil, to give you hope and a future.",
+        "pt": "Pois eu bem sei os planos que tenho para vocês, diz o Senhor, planos de fazê-los prosperar e dar-lhes esperança e um futuro.",
+        "theme": "hope"
+    },
+    {
+        "id": 12,
+        "ref": "Joshua 1:9",
+        "en": "Be strong and courageous. Don't be afraid. Don't be dismayed, for Yahweh your God is with you wherever you go.",
+        "pt": "Seja forte e corajoso! Não se apavore nem desanime, pois o Senhor estará com você por onde andar.",
+        "theme": "strength"
+    },
+    {
+        "id": 13,
+        "ref": "Matthew 5:14",
+        "en": "You are the light of the world. A city located on a hill can't be hidden.",
+        "pt": "Vocês são a luz do mundo. Não se pode esconder uma cidade construída sobre um monte.",
+        "theme": "faith"
+    },
+    {
+        "id": 14,
+        "ref": "Matthew 6:33",
+        "en": "Seek first God's Kingdom and his righteousness; and all these things will be given to you as well.",
+        "pt": "Busquem, pois, em primeiro lugar o Reino de Deus e a sua justiça, e todas essas coisas serão acrescentadas a vocês.",
+        "theme": "faith"
+    },
+    {
+        "id": 15,
+        "ref": "Matthew 7:7",
+        "en": "Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you.",
+        "pt": "Peçam, e será dado; busquem, e encontrarão; batam, e a porta será aberta.",
+        "theme": "prayer"
+    },
+    {
+        "id": 16,
+        "ref": "Matthew 11:28",
+        "en": "Come to me, all you who labor and are heavily burdened, and I will give you rest.",
+        "pt": "Venham a mim, todos os que estão cansados e sobrecarregados, e eu darei descanso a vocês.",
+        "theme": "peace"
+    },
+    {
+        "id": 17,
+        "ref": "Matthew 28:19",
+        "en": "Go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit.",
+        "pt": "Portanto, vão e façam discípulos de todas as nações, batizando-os em nome do Pai, do Filho e do Espírito Santo.",
+        "theme": "faith"
+    },
+    {
+        "id": 18,
+        "ref": "John 1:1",
+        "en": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+        "pt": "No princípio era aquele que é a Palavra. Ele estava com Deus, e era Deus.",
+        "theme": "faith"
+    },
+    {
+        "id": 19,
+        "ref": "John 3:16",
+        "en": "For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life.",
+        "pt": "Porque Deus tanto amou o mundo que deu o seu Filho Unigênito, para que todo o que nele crer não pereça, mas tenha a vida eterna.",
+        "theme": "grace"
+    },
+    {
+        "id": 20,
+        "ref": "John 14:6",
+        "en": "Jesus said to him, 'I am the way, the truth, and the life.'",
+        "pt": "Respondeu Jesus: 'Eu sou o caminho, a verdade e a vida.'",
+        "theme": "faith"
+    },
+    {
+        "id": 21,
+        "ref": "John 16:33",
+        "en": "In the world you have oppression; but cheer up! I have overcome the world.",
+        "pt": "Neste mundo vocês terão aflições; contudo, tenham ânimo! Eu venci o mundo.",
+        "theme": "hope"
+    },
+    {
+        "id": 22,
+        "ref": "Romans 3:23",
+        "en": "For all have sinned, and fall short of the glory of God.",
+        "pt": "Pois todos pecaram e estão destituídos da glória de Deus.",
+        "theme": "grace"
+    },
+    {
+        "id": 23,
+        "ref": "Romans 5:8",
+        "en": "God commends his own love toward us, in that while we were yet sinners, Christ died for us.",
+        "pt": "Mas Deus demonstra seu amor por nós: Cristo morreu em nosso favor quando ainda éramos pecadores.",
+        "theme": "grace"
+    },
+    {
+        "id": 24,
+        "ref": "Romans 8:1",
+        "en": "There is therefore now no condemnation to those who are in Christ Jesus.",
+        "pt": "Portanto, agora já não há condenação para os que estão em Cristo Jesus.",
+        "theme": "grace"
+    },
+    {
+        "id": 25,
+        "ref": "Romans 8:28",
+        "en": "We know that all things work together for good for those who love God.",
+        "pt": "Sabemos que Deus age em todas as coisas para o bem daqueles que o amam.",
+        "theme": "hope"
+    },
+    {
+        "id": 26,
+        "ref": "Romans 12:2",
+        "en": "Don't be conformed to this world, but be transformed by the renewing of your mind.",
+        "pt": "Não se amoldem ao padrão deste mundo, mas transformem-se pela renovação da sua mente.",
+        "theme": "wisdom"
+    },
+    {
+        "id": 27,
+        "ref": "1 Corinthians 13:4",
+        "en": "Love is patient and is kind. Love doesn't envy. Love doesn't brag, is not proud.",
+        "pt": "O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha.",
+        "theme": "love"
+    },
+    {
+        "id": 28,
+        "ref": "2 Corinthians 5:7",
+        "en": "For we walk by faith, not by sight.",
+        "pt": "Porque vivemos por fé, e não pelo que vemos.",
+        "theme": "faith"
+    },
+    {
+        "id": 29,
+        "ref": "2 Corinthians 12:9",
+        "en": "My grace is sufficient for you, for my power is made perfect in weakness.",
+        "pt": "Minha graça é suficiente para você, pois o meu poder se aperfeiçoa na fraqueza.",
+        "theme": "grace"
+    },
+    {
+        "id": 30,
+        "ref": "Galatians 5:22",
+        "en": "The fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith.",
+        "pt": "Mas o fruto do Espírito é amor, alegria, paz, paciência, amabilidade, bondade, fidelidade.",
+        "theme": "love"
+    },
+    {
+        "id": 31,
+        "ref": "Ephesians 2:8",
+        "en": "For by grace you have been saved through faith, and that not of yourselves; it is the gift of God.",
+        "pt": "Pois vocês são salvos pela graça, por meio da fé, e isto não vem de vocês, é dom de Deus.",
+        "theme": "grace"
+    },
+    {
+        "id": 32,
+        "ref": "Philippians 4:6",
+        "en": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.",
+        "pt": "Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, apresentem seus pedidos a Deus.",
+        "theme": "prayer"
+    },
+    {
+        "id": 33,
+        "ref": "Philippians 4:13",
+        "en": "I can do all things through Christ, who strengthens me.",
+        "pt": "Tudo posso naquele que me fortalece.",
+        "theme": "strength"
+    },
+    {
+        "id": 34,
+        "ref": "1 Thessalonians 5:16–18",
+        "en": "Always rejoice. Pray without ceasing. In everything give thanks.",
+        "pt": "Alegrem-se sempre. Orem continuamente. Deem graças em todas as circunstâncias.",
+        "theme": "prayer"
+    },
+    {
+        "id": 35,
+        "ref": "2 Timothy 1:7",
+        "en": "For God didn't give us a spirit of fear, but of power, love, and self-control.",
+        "pt": "Pois Deus não nos deu espírito de covardia, mas de poder, de amor e de equilíbrio.",
+        "theme": "strength"
+    },
+    {
+        "id": 36,
+        "ref": "Hebrews 11:1",
+        "en": "Now faith is assurance of things hoped for, proof of things not seen.",
+        "pt": "Ora, a fé é a certeza daquilo que esperamos e a prova das coisas que não vemos.",
+        "theme": "faith"
+    },
+    {
+        "id": 37,
+        "ref": "James 1:5",
+        "en": "If any of you lacks wisdom, let him ask of God, who gives to all liberally.",
+        "pt": "Se algum de vocês tem falta de sabedoria, peça-a a Deus, que a todos dá livremente.",
+        "theme": "wisdom"
+    },
+    {
+        "id": 38,
+        "ref": "1 Peter 5:7",
+        "en": "Casting all your worries on him, because he cares for you.",
+        "pt": "Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês.",
+        "theme": "peace"
+    },
+    {
+        "id": 39,
+        "ref": "1 John 4:19",
+        "en": "We love him, because he first loved us.",
+        "pt": "Nós amamos porque ele nos amou primeiro.",
+        "theme": "love"
+    },
+    {
+        "id": 40,
+        "ref": "Revelation 21:4",
+        "en": "He will wipe away every tear from their eyes. Death will be no more.",
+        "pt": "Ele enxugará dos seus olhos toda lágrima. Não haverá mais morte.",
+        "theme": "hope"
+    }
+];
+        const labels = { faith:"Fé", grace:"Graça", peace:"Paz", strength:"Força", wisdom:"Sabedoria", prayer:"Oração", hope:"Esperança", love:"Amor" };
+        let activeTheme = "all", query = "";
+        function render() {
+            const grid = document.getElementById("vGrid");
+            const list = verses.filter(v => (activeTheme === "all" || v.theme === activeTheme) && (!query || `${v.ref} ${v.en} ${v.pt} ${labels[v.theme]}`.toLowerCase().includes(query)));
+            grid.innerHTML = list.length ? list.map(v => `
+                <article class="v-card">
+                    <div class="v-top"><span class="v-ref">${v.ref}</span><span class="cat-tag t-${v.theme}">${labels[v.theme]}</span></div>
+                    <p class="v-en">"${v.en}"</p>
+                    <p class="v-pt">${v.pt}</p>
+                </article>`).join("") : `<p style="grid-column:1/-1;text-align:center;font-weight:700;padding:32px;">Nenhum versículo encontrado.</p>`;
+        }
+        document.getElementById("searchInput").addEventListener("input", e => { query = e.target.value.toLowerCase().trim(); render(); });
+        document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+            b.classList.add("active"); activeTheme = b.dataset.theme; render();
+        }));
+        function changeTheme(t) { document.body.classList.remove("dark-mode","reading-mode"); if (t!=="light") document.body.classList.add(t+"-mode"); localStorage.setItem("preferredEnglishTheme", t); }
+        document.addEventListener("DOMContentLoaded", () => { const s = localStorage.getItem("preferredEnglishTheme") || "light"; document.getElementById("themeSelect").value = s; changeTheme(s); render(); });
+    </script>
+</body>
+</html>

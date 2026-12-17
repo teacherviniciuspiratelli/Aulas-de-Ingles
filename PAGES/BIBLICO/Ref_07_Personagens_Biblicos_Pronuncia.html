@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personagens Bíblicos em Inglês e Pronúncia · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --blue-bg: #CDE8FF;
+            --purple-bg: #E5D4FF;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg); color: var(--ink); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+        .hero { background-color: var(--yellow); border-bottom: 3px solid var(--ink); padding: 20px 24px 42px; }
+        .hero-inner { max-width: 1140px; margin: 0 auto; }
+        .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+        .btn-top, .theme-select { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background-color: var(--surface); color: var(--ink); font-family: inherit; font-weight: 700; font-size: 14px; padding: 9px 15px; border-radius: 10px; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; outline: none; }
+        .btn-top:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+        .level-pill { display: inline-flex; align-items: center; gap: 6px; background-color: var(--pink-bg); font-size: 12px; font-weight: 800; text-transform: uppercase; padding: 5px 12px; border-radius: 8px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); margin-bottom: 14px; }
+        .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; }
+        .hero .subtitle { margin-top: 10px; font-size: 17px; font-weight: 600; color: #2D2A26; max-width: 780px; }
+        .container { flex: 1; max-width: 1140px; width: 100%; margin: 0 auto; padding: 36px 24px 64px; }
+        .lesson-section { background-color: var(--surface); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); padding: 24px 28px; margin-bottom: 28px; }
+        .lesson-section h2 { font-size: 22px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .sec-badge { width: 36px; height: 36px; border-radius: 9px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); display: grid; place-items: center; color: #FFF; background-color: var(--pink-strong); flex-shrink: 0; }
+        .highlight { background-color: var(--yellow); padding: 1px 7px; border-radius: 6px; border: 1.5px solid var(--ink); font-weight: 800; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+        .stat-card { border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 14px; text-align: center; }
+        .c-yellow { background-color: var(--yellow); } .c-blue { background-color: var(--blue-bg); } .c-green { background-color: var(--green-bg); } .c-pink { background-color: var(--pink-bg); }
+        .stat-num { font-family: 'Fredoka', sans-serif; font-size: 28px; font-weight: 700; }
+        .stat-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; margin-top: 4px; }
+        .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+        .search-wrap { position: relative; flex: 1; min-width: 260px; max-width: 420px; }
+        .search-wrap i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); }
+        .search-input { width: 100%; padding: 12px 16px 12px 44px; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background-color: var(--surface); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); outline: none; }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-btn { font-family: inherit; font-size: 13px; font-weight: 700; padding: 9px 13px; border-radius: 10px; border: 2.5px solid var(--ink); background-color: var(--surface); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
+        .filter-btn.active { background-color: var(--ink); color: var(--yellow); box-shadow: 1px 1px 0 var(--ink); }
+        .table-wrap { overflow-x: auto; border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); background-color: var(--surface); max-height: 680px; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 780px; }
+        thead { position: sticky; top: 0; z-index: 5; }
+        th { background-color: var(--ink); color: var(--yellow); padding: 14px; text-align: left; font-size: 12px; font-weight: 800; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+        td { padding: 12px 14px; border-top: 2px solid var(--ink); font-size: 14px; vertical-align: middle; }
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+        .word-en { font-weight: 800; font-size: 15px; }
+        .hard-badge { display: inline-block; background-color: var(--pink-bg); border: 1.5px solid var(--ink); border-radius: 6px; padding: 1px 6px; font-size: 10px; font-weight: 800; text-transform: uppercase; margin-left: 6px; }
+        .pron-br { font-weight: 800; }
+        .pron-ipa { display: block; font-size: 12px; color: #4B5563; }
+        .test-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; border: 1.5px solid var(--ink); }
+        .t-OT { background-color: var(--blue-bg); } .t-NT { background-color: var(--green-bg); }
+        .table-tip { margin-top: 14px; font-size: 13px; font-weight: 700; color: #4B5563; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        footer { background-color: var(--ink); color: #FFF9EB; padding: 24px; text-align: center; font-size: 14px; font-weight: 600; }
+        body.reading-mode { --bg: #F4EFE6; --surface: #FFFCF7; --yellow: #EAD9B7; --green-bg: #E5EFE6; --blue-bg: #E6EDF3; --pink-bg: #F3E5E7; --ink: #2C2621; }
+        body.dark-mode { --bg: #121216; --surface: #1C1C22; --ink: #F3F4F6; --yellow: #2A2518; --green-bg: #162B22; --blue-bg: #162336; --pink-bg: #331822; }
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .pron-ipa, body.dark-mode .table-tip { color: #D4D4D8; }
+        body.dark-mode .lesson-section, body.dark-mode .stat-card, body.dark-mode .table-wrap, body.dark-mode .search-input, body.dark-mode .filter-btn, body.dark-mode .btn-top, body.dark-mode .theme-select, body.dark-mode .level-pill, body.dark-mode .sec-badge, body.dark-mode .highlight, body.dark-mode .hard-badge, body.dark-mode .test-tag { border-color: #52525B; box-shadow: 4px 4px 0 #000; }
+        body.dark-mode .hard-badge, body.dark-mode .test-tag { box-shadow: none; }
+        body.dark-mode .filter-btn.active, body.dark-mode .highlight { background-color: #FFD23F; color: #121212; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../ingles-biblico.html" class="btn-top"><i class="fa-solid fa-arrow-left"></i> Voltar para Inglês Bíblico</a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+            <span class="level-pill"><i class="fa-solid fa-book-bookmark"></i> Material de Referência · Inglês Bíblico</span>
+            <h1>Personagens Bíblicos em Inglês e Pronúncia</h1>
+            <p class="subtitle">Os 60 personagens mais importantes do Antigo e Novo Testamento com tradução, guia de pronúncia para brasileiros + IPA e alerta para nomes que mudam muito.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="lesson-section">
+            <h2><span class="sec-badge"><i class="fa-solid fa-triangle-exclamation"></i></span> Atenção aos nomes que mais confundem brasileiros!</h2>
+            <p>Alguns nomes mudam completamente do português para o inglês: <span class="highlight">Tiago = James</span>, <span class="highlight">Estêvão = Stephen</span>, <span class="highlight">Noé = Noah</span>, <span class="highlight">Elias = Elijah</span> vs. <span class="highlight">Eliseu = Elisha</span>, e <span class="highlight">Jó = Job (DJÔUB)</span>. Use o filtro <strong>⚠️ Atenção</strong> abaixo para treinar os mais difíceis!</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card c-yellow"><div class="stat-num" id="totalCount">60</div><div class="stat-label">Exibidos</div></div>
+            <div class="stat-card c-blue"><div class="stat-num" id="otCount">0</div><div class="stat-label">Antigo Testamento</div></div>
+            <div class="stat-card c-green"><div class="stat-num" id="ntCount">0</div><div class="stat-label">Novo Testamento</div></div>
+            <div class="stat-card c-pink"><div class="stat-num" id="hardCount">0</div><div class="stat-label">⚠️ Atenção</div></div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Buscar personagem em inglês ou português (ex.: James, Elias, Zaqueu, Phoebe)...">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todos (60)</button>
+                <button class="filter-btn" data-filter="OT">Antigo Test. (35)</button>
+                <button class="filter-btn" data-filter="NT">Novo Test. (25)</button>
+                <button class="filter-btn" data-filter="hard">⚠️ Atenção / Difíceis</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="en">Nome em Inglês <i class="fa-solid fa-sort"></i></th>
+                        <th data-sort="pt">Português <i class="fa-solid fa-sort"></i></th>
+                        <th>Pronúncia (Guia BR + IPA)</th>
+                        <th>Quem é</th>
+                        <th data-sort="test">Test. <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+        <div class="table-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Sílabas em MAIÚSCULAS indicam a sílaba tônica.</span>
+            <span id="visibleInfo"></span>
+        </div>
+    </main>
+
+    <footer>Vinícius Piratelli &copy; 2026 · Todos os direitos reservados</footer>
+
+    <script>
+        const chars = [
+    {
+        "id": 1,
+        "en": "Adam",
+        "pt": "Adão",
+        "br": "É-dâm",
+        "ipa": "/ˈædəm/",
+        "role": "Primeiro homem (Gênesis)",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 2,
+        "en": "Eve",
+        "pt": "Eva",
+        "br": "ÍV",
+        "ipa": "/iːv/",
+        "role": "Primeira mulher (Gênesis)",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 3,
+        "en": "Cain",
+        "pt": "Caim",
+        "br": "KÊIN",
+        "ipa": "/keɪn/",
+        "role": "Filho de Adão e Eva",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 4,
+        "en": "Abel",
+        "pt": "Abel",
+        "br": "ÊI-bôl",
+        "ipa": "/ˈeɪbəl/",
+        "role": "Filho de Adão e Eva",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 5,
+        "en": "Noah",
+        "pt": "Noé",
+        "br": "NÔU-a",
+        "ipa": "/ˈnoʊə/",
+        "role": "Construtor da arca",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 6,
+        "en": "Abraham",
+        "pt": "Abraão",
+        "br": "ÊI-bra-hém",
+        "ipa": "/ˈeɪbrəhæm/",
+        "role": "Patriarca da fé",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 7,
+        "en": "Sarah",
+        "pt": "Sara",
+        "br": "SÉ-ra",
+        "ipa": "/ˈsɛrə/",
+        "role": "Esposa de Abraão",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 8,
+        "en": "Isaac",
+        "pt": "Isaque",
+        "br": "ÁI-zâk",
+        "ipa": "/ˈaɪzək/",
+        "role": "Filho da promessa",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 9,
+        "en": "Jacob",
+        "pt": "Jacó",
+        "br": "DJÊI-kâb",
+        "ipa": "/ˈdʒeɪkəb/",
+        "role": "Patriarca (Israel)",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 10,
+        "en": "Esau",
+        "pt": "Esaú",
+        "br": "Í-só",
+        "ipa": "/ˈiːsɔː/",
+        "role": "Irmão gêmeo de Jacó",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 11,
+        "en": "Joseph",
+        "pt": "José",
+        "br": "DJÔU-zêf",
+        "ipa": "/ˈdʒoʊzəf/",
+        "role": "Governador do Egito",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 12,
+        "en": "Moses",
+        "pt": "Moisés",
+        "br": "MÔU-ziz",
+        "ipa": "/ˈmoʊzɪz/",
+        "role": "Libertador de Israel",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 13,
+        "en": "Aaron",
+        "pt": "Arão",
+        "br": "É-rân",
+        "ipa": "/ˈɛrən/",
+        "role": "Primeiro sumo sacerdote",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 14,
+        "en": "Miriam",
+        "pt": "Miriã",
+        "br": "MÍ-ri-âm",
+        "ipa": "/ˈmɪriəm/",
+        "role": "Profetisa, irmã de Moisés",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 15,
+        "en": "Joshua",
+        "pt": "Josué",
+        "br": "DJÓ-shu-a",
+        "ipa": "/ˈdʒɒʃuə/",
+        "role": "Sucessor de Moisés",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 16,
+        "en": "Rahab",
+        "pt": "Raabe",
+        "br": "RÊI-héb",
+        "ipa": "/ˈreɪhæb/",
+        "role": "Mulher de fé em Jericó",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 17,
+        "en": "Gideon",
+        "pt": "Gideão",
+        "br": "GÍ-di-ân",
+        "ipa": "/ˈɡɪdiən/",
+        "role": "Juiz de Israel",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 18,
+        "en": "Samson",
+        "pt": "Sansão",
+        "br": "SÉM-sân",
+        "ipa": "/ˈsæmsən/",
+        "role": "Juiz de força extraordinária",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 19,
+        "en": "Ruth",
+        "pt": "Rute",
+        "br": "RUTH (th soprado)",
+        "ipa": "/ruːθ/",
+        "role": "Moabita fiel, bisavó de Davi",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 20,
+        "en": "Samuel",
+        "pt": "Samuel",
+        "br": "SÉ-miu-êl",
+        "ipa": "/ˈsæmjuəl/",
+        "role": "Profeta e juiz",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 21,
+        "en": "Saul",
+        "pt": "Saul",
+        "br": "SÓL",
+        "ipa": "/sɔːl/",
+        "role": "Primeiro rei de Israel",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 22,
+        "en": "David",
+        "pt": "Davi",
+        "br": "DÊI-vid",
+        "ipa": "/ˈdeɪvɪd/",
+        "role": "Rei e salmista",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 23,
+        "en": "Goliath",
+        "pt": "Golias",
+        "br": "go-LÁI-âth",
+        "ipa": "/ɡəˈlaɪəθ/",
+        "role": "Gigante filisteu",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 24,
+        "en": "Solomon",
+        "pt": "Salomão",
+        "br": "SÓ-lo-mân",
+        "ipa": "/ˈsɒləmən/",
+        "role": "Rei sábio, construtor do templo",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 25,
+        "en": "Elijah",
+        "pt": "Elias",
+        "br": "i-LÁI-dja",
+        "ipa": "/ɪˈlaɪdʒə/",
+        "role": "Profeta do Monte Carmelo",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 26,
+        "en": "Elisha",
+        "pt": "Eliseu",
+        "br": "i-LÁI-sha",
+        "ipa": "/ɪˈlaɪʃə/",
+        "role": "Sucessor de Elias",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 27,
+        "en": "Job",
+        "pt": "Jó",
+        "br": "DJÔUB (não 'djób'!)",
+        "ipa": "/dʒoʊb/",
+        "role": "Exemplo de perseverança",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 28,
+        "en": "Isaiah",
+        "pt": "Isaías",
+        "br": "ai-ZÉI-a",
+        "ipa": "/aɪˈzeɪə/",
+        "role": "Profeta messiânico",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 29,
+        "en": "Jeremiah",
+        "pt": "Jeremias",
+        "br": "dje-re-MÁI-a",
+        "ipa": "/ˌdʒɛrəˈmaɪə/",
+        "role": "O profeta chorão",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 30,
+        "en": "Ezekiel",
+        "pt": "Ezequiel",
+        "br": "i-ZÍ-ki-êl",
+        "ipa": "/ɪˈziːkiəl/",
+        "role": "Profeta no exílio",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 31,
+        "en": "Daniel",
+        "pt": "Daniel",
+        "br": "DÉ-ni-êl",
+        "ipa": "/ˈdænjəl/",
+        "role": "Profeta na Babilônia",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 32,
+        "en": "Nebuchadnezzar",
+        "pt": "Nabucodonosor",
+        "br": "ne-biu-kâd-NÉ-zâr",
+        "ipa": "/ˌnɛbjʊkədˈnɛzər/",
+        "role": "Rei da Babilônia",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 33,
+        "en": "Jonah",
+        "pt": "Jonas",
+        "br": "DJÔU-na",
+        "ipa": "/ˈdʒoʊnə/",
+        "role": "Profeta enviado a Nínive",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 34,
+        "en": "Esther",
+        "pt": "Ester",
+        "br": "ÉS-târ",
+        "ipa": "/ˈɛstər/",
+        "role": "Rainha que salvou seu povo",
+        "test": "OT",
+        "hard": false
+    },
+    {
+        "id": 35,
+        "en": "Nehemiah",
+        "pt": "Neemias",
+        "br": "ni-he-MÁI-a",
+        "ipa": "/ˌniːəˈmaɪə/",
+        "role": "Reconstrutor dos muros",
+        "test": "OT",
+        "hard": true
+    },
+    {
+        "id": 36,
+        "en": "Jesus",
+        "pt": "Jesus",
+        "br": "DJÍ-zâs",
+        "ipa": "/ˈdʒiːzəs/",
+        "role": "O Cristo / Messias",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 37,
+        "en": "Mary",
+        "pt": "Maria",
+        "br": "MÉ-ri",
+        "ipa": "/ˈmɛri/",
+        "role": "Mãe de Jesus",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 38,
+        "en": "John the Baptist",
+        "pt": "João Batista",
+        "br": "DJÓN dhe BÉP-tist",
+        "ipa": "/dʒɒn ðə ˈbæptɪst/",
+        "role": "Precursor de Jesus",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 39,
+        "en": "Peter",
+        "pt": "Pedro",
+        "br": "PÍ-târ",
+        "ipa": "/ˈpiːtər/",
+        "role": "Apóstolo (Simão Pedro)",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 40,
+        "en": "Andrew",
+        "pt": "André",
+        "br": "ÉN-dru",
+        "ipa": "/ˈændruː/",
+        "role": "Irmão de Pedro",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 41,
+        "en": "James",
+        "pt": "Tiago",
+        "br": "DJÊIMZ",
+        "ipa": "/dʒeɪmz/",
+        "role": "Apóstolo / irmão de Jesus",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 42,
+        "en": "John",
+        "pt": "João",
+        "br": "DJÓN",
+        "ipa": "/dʒɒn/",
+        "role": "Apóstolo amado",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 43,
+        "en": "Philip",
+        "pt": "Filipe",
+        "br": "FÍ-lip",
+        "ipa": "/ˈfɪlɪp/",
+        "role": "Apóstolo",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 44,
+        "en": "Thomas",
+        "pt": "Tomé",
+        "br": "TÓ-mâs",
+        "ipa": "/ˈtɒməs/",
+        "role": "Apóstolo",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 45,
+        "en": "Matthew",
+        "pt": "Mateus",
+        "br": "MÉ-thiu",
+        "ipa": "/ˈmæθjuː/",
+        "role": "Cobrador de impostos e apóstolo",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 46,
+        "en": "Judas Iscariot",
+        "pt": "Judas Iscariotes",
+        "br": "DJÚ-dâs is-KÉ-ri-ât",
+        "ipa": "/ˈdʒuːdəs ɪˈskæriət/",
+        "role": "Traiu Jesus",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 47,
+        "en": "Mary Magdalene",
+        "pt": "Maria Madalena",
+        "br": "MÉ-ri MÉG-da-lin",
+        "ipa": "/ˈmɛri ˈmæɡdəlɪn/",
+        "role": "Primeira testemunha da ressurreição",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 48,
+        "en": "Lazarus",
+        "pt": "Lázaro",
+        "br": "LÉ-za-râs",
+        "ipa": "/ˈlæzərəs/",
+        "role": "Amigo de Jesus ressuscitado",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 49,
+        "en": "Nicodemus",
+        "pt": "Nicodemos",
+        "br": "ni-ko-DÍ-mâs",
+        "ipa": "/ˌnɪkəˈdiːməs/",
+        "role": "Fariseu que visitou Jesus à noite",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 50,
+        "en": "Zacchaeus",
+        "pt": "Zaqueu",
+        "br": "za-KÍ-âs",
+        "ipa": "/zæˈkiːəs/",
+        "role": "Subiu na árvore para ver Jesus",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 51,
+        "en": "Pontius Pilate",
+        "pt": "Pôncio Pilatos",
+        "br": "PÓN-shâs PÁI-lât",
+        "ipa": "/ˈpɒnʃəs ˈpaɪlət/",
+        "role": "Governador romano",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 52,
+        "en": "Stephen",
+        "pt": "Estêvão",
+        "br": "STÍ-vên",
+        "ipa": "/ˈstiːvən/",
+        "role": "Primeiro mártir cristão",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 53,
+        "en": "Paul",
+        "pt": "Paulo",
+        "br": "PÓL",
+        "ipa": "/pɔːl/",
+        "role": "Apóstolo dos gentios (Saulo)",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 54,
+        "en": "Barnabas",
+        "pt": "Barnabé",
+        "br": "BÁR-na-bâs",
+        "ipa": "/ˈbɑːrnəbəs/",
+        "role": "Filho da encorajamento",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 55,
+        "en": "Silas",
+        "pt": "Silas",
+        "br": "SÁI-lâs",
+        "ipa": "/ˈsaɪləs/",
+        "role": "Companheiro de Paulo",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 56,
+        "en": "Timothy",
+        "pt": "Timóteo",
+        "br": "TÍ-mo-thi",
+        "ipa": "/ˈtɪməθi/",
+        "role": "Discípulo e jovem pastor",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 57,
+        "en": "Titus",
+        "pt": "Tito",
+        "br": "TÁI-tâs",
+        "ipa": "/ˈtaɪtəs/",
+        "role": "Líder em Creta",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 58,
+        "en": "Priscilla & Aquila",
+        "pt": "Priscila e Áquila",
+        "br": "pri-SÍ-la & a-KUÍ-la",
+        "ipa": "/prɪˈsɪlə & əˈkwɪlə/",
+        "role": "Casal missionário em Corinto",
+        "test": "NT",
+        "hard": true
+    },
+    {
+        "id": 59,
+        "en": "Lydia",
+        "pt": "Lídia",
+        "br": "LÍ-di-a",
+        "ipa": "/ˈlɪdiə/",
+        "role": "Vendedora de púrpura em Filipos",
+        "test": "NT",
+        "hard": false
+    },
+    {
+        "id": 60,
+        "en": "Phoebe",
+        "pt": "Febe",
+        "br": "FÍ-bi",
+        "ipa": "/ˈfiːbi/",
+        "role": "Diaconisa em Cencreia (Rom. 16)",
+        "test": "NT",
+        "hard": true
+    }
+];
+        let activeFilter = "all", searchQuery = "", sortKey = "id", sortAsc = true;
+
+        function updateStats(list) {
+            document.getElementById("totalCount").textContent = list.length;
+            document.getElementById("otCount").textContent = list.filter(c => c.test === "OT").length;
+            document.getElementById("ntCount").textContent = list.filter(c => c.test === "NT").length;
+            document.getElementById("hardCount").textContent = list.filter(c => c.hard).length;
+            document.getElementById("visibleInfo").textContent = `Mostrando ${list.length} de ${chars.length} personagens`;
+        }
+
+        function renderTable() {
+            let filtered = chars.filter(c => {
+                if (activeFilter === "OT" && c.test !== "OT") return false;
+                if (activeFilter === "NT" && c.test !== "NT") return false;
+                if (activeFilter === "hard" && !c.hard) return false;
+                if (!searchQuery) return true;
+                return `${c.en} ${c.pt} ${c.br} ${c.role}`.toLowerCase().includes(searchQuery);
+            });
+            filtered.sort((a, b) => {
+                let vA = a[sortKey], vB = b[sortKey];
+                if (typeof vA === "string") { vA = vA.toLowerCase(); vB = vB.toLowerCase(); }
+                return vA < vB ? (sortAsc ? -1 : 1) : (vA > vB ? (sortAsc ? 1 : -1) : 0);
+            });
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:36px;font-weight:700;">Nenhum personagem encontrado.</td></tr>`;
+                updateStats(filtered); return;
+            }
+            const frag = document.createDocumentFragment();
+            filtered.forEach(c => {
+                const tr = document.createElement("tr");
+                const badge = c.hard ? `<span class="hard-badge">Atenção</span>` : "";
+                tr.innerHTML = `
+                    <td><strong>${c.id}</strong></td>
+                    <td class="word-en">${c.en}${badge}</td>
+                    <td><strong>${c.pt}</strong></td>
+                    <td><span class="pron-br">${c.br}</span><span class="pron-ipa">${c.ipa}</span></td>
+                    <td>${c.role}</td>
+                    <td><span class="test-tag t-${c.test}">${c.test === "OT" ? "AT" : "NT"}</span></td>
+                `;
+                frag.appendChild(tr);
+            });
+            tbody.appendChild(frag);
+            updateStats(filtered);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value.toLowerCase().trim(); renderTable(); });
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active"); activeFilter = btn.dataset.filter; renderTable();
+        }));
+        document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
+            const k = th.dataset.sort; sortAsc = (sortKey === k) ? !sortAsc : true; sortKey = k; renderTable();
+        }));
+        function changeTheme(t) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (t !== "light") document.body.classList.add(t + "-mode");
+            localStorage.setItem("preferredEnglishTheme", t);
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+            const s = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = s; changeTheme(s); renderTable();
+        });
+    </script>
+</body>
+</html>
