@@ -1062,6 +1062,26 @@
             margin-bottom: 10px;
         }
 
+        .login-remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 0 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            text-align: left;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .login-remember input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
         body.dark-mode .login-card {
             border-color: #52525B;
             box-shadow: 5px 5px 0 #000000;
@@ -1091,6 +1111,11 @@
                 <input id="loginPassInput" class="input-control" type="password" placeholder="••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') handleStudentLogin()">
             </div>
 
+            <label class="login-remember">
+                <input type="checkbox" id="loginRememberCheck" checked>
+                Manter conectado neste dispositivo
+            </label>
+
             <div id="loginError" class="login-error"></div>
 
             <button type="button" id="loginSubmitBtn" class="btn-add" style="width:100%; justify-content:center; padding:12px;" onclick="handleStudentLogin()">
@@ -1113,7 +1138,7 @@
                 </span>
 
                 <div class="topbar-actions">
-                    <a href="./AGENDA.html" class="btn-top btn-coral" title="Agendar ou reagendar aula">
+                    <a href="./AGENDA.html?modo=reposicao" class="btn-top btn-coral" title="Agendar ou reagendar aula">
                         <i class="fa-solid fa-calendar-check"></i>
                         Reagendar Aula
                     </a>
@@ -1175,7 +1200,7 @@
 
         <div id="rescheduleAlert" class="reschedule-alert">
             <span><i class="fa-solid fa-rotate-right"></i> <span id="rescheduleAlertText"></span></span>
-            <a href="./AGENDA.html" class="btn-top btn-coral" style="padding:7px 12px; font-size:12.5px;">
+            <a href="./AGENDA.html?modo=reposicao" class="btn-top btn-coral" style="padding:7px 12px; font-size:12.5px;">
                 <i class="fa-solid fa-calendar-check"></i> Reagendar agora
             </a>
         </div>
@@ -1505,8 +1530,41 @@
             btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Entrar';
         }
 
-        function studentLogout() {
+        function getSavedStudentAuth() {
+            try {
+                const raw = sessionStorage.getItem("studentAuth") || localStorage.getItem("studentAuthPersistent");
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (parsed && parsed.slug && parsed.pass) return parsed;
+            } catch (e) {}
+            return null;
+        }
+
+        function saveUnifiedStudentAuth(slug, pass, studentName) {
+            const rememberEl = document.getElementById("loginRememberCheck");
+            const remember = rememberEl ? rememberEl.checked : Boolean(localStorage.getItem("studentAuthPersistent"));
+            const authObj = {
+                slug,
+                pass,
+                studentName: studentName || formatSlugToName(slug),
+                role: "student",
+                loginAt: Date.now()
+            };
+            const serialized = JSON.stringify(authObj);
+            sessionStorage.setItem("studentAuth", serialized);
+            if (remember) {
+                localStorage.setItem("studentAuthPersistent", serialized);
+            } else {
+                localStorage.removeItem("studentAuthPersistent");
+            }
+        }
+
+        function clearUnifiedStudentAuth() {
             sessionStorage.removeItem("studentAuth");
+            localStorage.removeItem("studentAuthPersistent");
+        }
+
+        function studentLogout() {
+            clearUnifiedStudentAuth();
             currentPass = "";
             document.getElementById("loginPassInput").value = "";
             document.getElementById("logoutBtn").style.display = "none";
@@ -1542,7 +1600,10 @@
                 if (result && result.ok) {
                     hideLoginScreen();
                     if (!isProfessorMode) {
-                        sessionStorage.setItem("studentAuth", JSON.stringify({ slug: STUDENT_SLUG, pass: currentPass }));
+                        const resolvedName = (result.data && result.data.studentName)
+                            ? result.data.studentName
+                            : formatSlugToName(STUDENT_SLUG);
+                        saveUnifiedStudentAuth(STUDENT_SLUG, currentPass, resolvedName);
                         document.getElementById("logoutBtn").style.display = "inline-flex";
                         const cleanUrl = `${window.location.pathname}?aluno=${encodeURIComponent(STUDENT_SLUG)}`;
                         window.history.replaceState({}, "", cleanUrl);
@@ -1576,7 +1637,7 @@
                     setSyncStatus("ok", "Sincronizado");
                     renderAll();
                     if (autoGeneratedPass) scheduleFullSave();                } else if (result && result.authError) {
-                    sessionStorage.removeItem("studentAuth");
+                    clearUnifiedStudentAuth();
                     currentPass = "";
                     showLoginScreen(result.error || "Usuário ou senha incorretos.");
                     setSyncStatus("err", "Acesso negado");
@@ -1655,6 +1716,7 @@
             if (isProfessorMode) {
                 setProfessorMode(false);
                 sessionStorage.removeItem("teacherUnlocked");
+                localStorage.removeItem("teacherUnlockedPersistent");
                 return;
             }
             const pin = prompt("Digite o PIN do professor para editar:");
@@ -1999,8 +2061,11 @@
                         `;
                     } else {
                         row.className = `row-item lesson-row student-view status-${st}`;
+                        const agendaHref = lesson.date
+                            ? `./AGENDA.html?modo=reposicao&data=${encodeURIComponent(lesson.date)}`
+                            : `./AGENDA.html?modo=reposicao`;
                         const actionHtml = st === "reschedule"
-                            ? `<a href="./AGENDA.html" class="btn-status is-reschedule" title="Clique para reagendar esta aula">
+                            ? `<a href="${agendaHref}" class="btn-status is-reschedule" title="Clique para reagendar esta aula">
                                    <i class="${meta.icon}"></i> ${meta.label}
                                </a>`
                             : `<button type="button" class="btn-status ${meta.pillClass}" disabled>
@@ -2393,7 +2458,10 @@
             changeTheme(savedTheme);
 
             const params = new URLSearchParams(window.location.search);
-            if (params.get("prof") === PROFESSOR_PIN) {
+            const hasTeacherSession = sessionStorage.getItem("teacherUnlocked") === "1" ||
+                                      localStorage.getItem("teacherUnlockedPersistent") === "1";
+
+            if (params.get("prof") === PROFESSOR_PIN || (hasTeacherSession && STUDENT_SLUG)) {
                 isProfessorMode = true;
                 document.body.classList.add("prof-mode");
                 const btn = document.getElementById("profModeBtn");
@@ -2403,16 +2471,15 @@
                 return;
             }
 
-            // Tenta restaurar sessão do aluno
-            try {
-                const savedAuth = JSON.parse(sessionStorage.getItem("studentAuth") || "null");
-                if (savedAuth && savedAuth.slug && savedAuth.pass && (!STUDENT_SLUG || savedAuth.slug === STUDENT_SLUG)) {
-                    STUDENT_SLUG = savedAuth.slug;
-                    currentPass = savedAuth.pass;
-                    loadFromCloud(false);
-                    return;
-                }
-            } catch (e) {}
+            // Tenta restaurar sessão unificada do aluno (sessionStorage ou localStorage)
+            const savedAuth = getSavedStudentAuth();
+            if (savedAuth && savedAuth.slug && savedAuth.pass && (!STUDENT_SLUG || savedAuth.slug === STUDENT_SLUG)) {
+                STUDENT_SLUG = savedAuth.slug;
+                currentPass = savedAuth.pass;
+                sessionStorage.setItem("studentAuth", JSON.stringify(savedAuth));
+                loadFromCloud(false);
+                return;
+            }
 
             showLoginScreen("");
         });
