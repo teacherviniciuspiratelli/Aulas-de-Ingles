@@ -1129,6 +1129,37 @@
             </div>
         </div>
     </div>
+
+    <!-- MODAL DE LOGIN DO PROFESSOR -->
+    <div id="profLoginModal" class="login-screen hidden" style="background-color: rgba(18, 18, 18, 0.55); z-index: 1050;">
+        <div class="login-card">
+            <div class="login-icon" style="background-color: var(--purple-bg);"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h2>Modo Professor</h2>
+            <p>Digite sua senha do professor para habilitar a edição deste aluno.</p>
+
+            <div class="login-field">
+                <label class="field-label" for="profPassModalInput">Senha do Professor</label>
+                <input id="profPassModalInput" class="input-control" type="password" placeholder="Digite sua senha" autocomplete="current-password" onkeydown="if(event.key==='Enter') handleProfModalLogin()">
+            </div>
+
+            <label class="login-remember">
+                <input type="checkbox" id="profRememberModal" checked>
+                Manter conectado neste dispositivo
+            </label>
+
+            <div id="profModalError" class="login-error"></div>
+
+            <button type="button" id="profModalSubmitBtn" class="btn-add" style="width:100%; justify-content:center; padding:12px;" onclick="handleProfModalLogin()">
+                <i class="fa-solid fa-unlock"></i> Entrar no Modo Professor
+            </button>
+
+            <div style="margin-top:12px;">
+                <button type="button" onclick="closeProfModal()" style="background:none; border:none; cursor:pointer; font-family:inherit; font-size:13px; font-weight:700; color:var(--muted);">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
     <header class="hero">
         <div class="hero-inner">
             <nav class="topbar">
@@ -1141,6 +1172,10 @@
                     <a href="./AGENDA.html?modo=reposicao" class="btn-top btn-coral" title="Agendar ou reagendar aula">
                         <i class="fa-solid fa-calendar-check"></i>
                         Reagendar Aula
+                    </a>
+                    <a href="./painel.html" class="btn-top prof-only" title="Voltar ao Painel de Alunos">
+                        <i class="fa-solid fa-users-gear"></i>
+                        Painel
                     </a>
                     <a href="../index.html" class="btn-top" title="Ir para o Portal de Aulas">
                         <i class="fa-solid fa-house"></i>
@@ -1366,7 +1401,6 @@
         // CONFIGURAÇÃO DO PROFESSOR
         // ============================================================
         const API_URL = "https://script.google.com/macros/s/AKfycbwcbwtCsgXrkeUnGDmg-jDXGK9CSeqbb8sguPPYMl0mtrLi6LiylIKaUA1ilvuDe3qJVA/exec";
-        const PROFESSOR_PIN = "1090";
 
         const WEEKDAYS_PT = [
             "domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"
@@ -1450,6 +1484,7 @@
 
         let STUDENT_SLUG = getStudentSlug();
         let currentPass = "";
+        let currentProfToken = "";
 
         function getStorageKey() {
             return `studentCloudCache_${STUDENT_SLUG || "anon"}`;
@@ -1563,6 +1598,107 @@
             localStorage.removeItem("studentAuthPersistent");
         }
 
+        function getSavedTeacherAuth() {
+            try {
+                const raw = sessionStorage.getItem("teacherAuth") || localStorage.getItem("teacherAuthPersistent");
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (parsed && parsed.token && (!parsed.expiresAt || parsed.expiresAt > Date.now())) {
+                    return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function saveUnifiedTeacherAuth(token, expiresAt, remember) {
+            const authObj = {
+                token,
+                expiresAt: expiresAt || (Date.now() + (remember ? 7 * 24 : 6) * 60 * 60 * 1000),
+                remember: Boolean(remember),
+                role: "teacher"
+            };
+            const serialized = JSON.stringify(authObj);
+            sessionStorage.setItem("teacherAuth", serialized);
+            localStorage.setItem("teacherAuthPersistent", serialized);
+            sessionStorage.removeItem("teacherUnlocked");
+            localStorage.removeItem("teacherUnlockedPersistent");
+            currentProfToken = token;
+        }
+
+        function clearUnifiedTeacherAuth(revokeOnServer = false) {
+            const existing = currentProfToken || (getSavedTeacherAuth() && getSavedTeacherAuth().token);
+            if (revokeOnServer && existing && isApiConfigured()) {
+                fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "logout_prof", token: existing })
+                }).catch(() => {});
+            }
+            currentProfToken = "";
+            sessionStorage.removeItem("teacherAuth");
+            localStorage.removeItem("teacherAuthPersistent");
+            sessionStorage.removeItem("teacherUnlocked");
+            localStorage.removeItem("teacherUnlockedPersistent");
+        }
+
+        function openProfModal(errorMsg = "") {
+            document.getElementById("profModalError").textContent = errorMsg;
+            document.getElementById("profPassModalInput").value = "";
+            document.getElementById("profLoginModal").classList.remove("hidden");
+            document.getElementById("profPassModalInput").focus();
+        }
+
+        function closeProfModal() {
+            document.getElementById("profLoginModal").classList.add("hidden");
+            document.getElementById("profModalError").textContent = "";
+        }
+
+        async function handleProfModalLogin() {
+            const passInput = document.getElementById("profPassModalInput");
+            const pass = passInput.value.trim();
+            const remember = document.getElementById("profRememberModal").checked;
+            const errEl = document.getElementById("profModalError");
+            const btn = document.getElementById("profModalSubmitBtn");
+
+            if (!pass) {
+                errEl.textContent = "Digite a senha do professor.";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> Verificando...';
+            errEl.textContent = "";
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "login_prof", pass, remember })
+                });
+                const result = await res.json();
+
+                if (result && result.ok && result.token) {
+                    saveUnifiedTeacherAuth(result.token, result.expiresAt, remember);
+                    closeProfModal();
+                    setProfessorMode(true);
+                    if (STUDENT_SLUG) {
+                        loadFromCloud(true);
+                    } else {
+                        window.location.href = "./painel.html";
+                    }
+                } else {
+                    errEl.textContent = (result && result.error) ? result.error : "Senha incorreta.";
+                    passInput.value = "";
+                    passInput.focus();
+                }
+            } catch (e) {
+                console.error(e);
+                errEl.textContent = "Erro de conexão com o servidor.";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-unlock"></i> Entrar no Modo Professor';
+            }
+        }
+
         function studentLogout() {
             clearUnifiedStudentAuth();
             currentPass = "";
@@ -1589,7 +1725,7 @@
             try {
                 let url = `${API_URL}?slug=${encodeURIComponent(STUDENT_SLUG)}&t=${Date.now()}`;
                 if (isProfessorMode) {
-                    url += `&prof=${encodeURIComponent(PROFESSOR_PIN)}`;
+                    url += `&prof=${encodeURIComponent(currentProfToken)}`;
                 } else {
                     url += `&pass=${encodeURIComponent(currentPass)}`;
                 }
@@ -1637,9 +1773,15 @@
                     setSyncStatus("ok", "Sincronizado");
                     renderAll();
                     if (autoGeneratedPass) scheduleFullSave();                } else if (result && result.authError) {
-                    clearUnifiedStudentAuth();
-                    currentPass = "";
-                    showLoginScreen(result.error || "Usuário ou senha incorretos.");
+                    if (isProfessorMode) {
+                        clearUnifiedTeacherAuth(false);
+                        setProfessorMode(false);
+                        openProfModal("Sua sessão de professor expirou. Digite a senha novamente.");
+                    } else {
+                        clearUnifiedStudentAuth();
+                        currentPass = "";
+                        showLoginScreen(result.error || "Usuário ou senha incorretos.");
+                    }
                     setSyncStatus("err", "Acesso negado");
                 } else {
                     setSyncStatus("err", "Erro ao carregar");
@@ -1666,7 +1808,7 @@
                 pushToCloud({
                     action: "save_full",
                     slug: STUDENT_SLUG,
-                    prof: PROFESSOR_PIN,
+                    prof: currentProfToken,
                     data: state
                 });
             }, 650);
@@ -1688,6 +1830,10 @@
                         localStorage.setItem(getStorageKey(), JSON.stringify(state));
                     }
                     setSyncStatus("ok", "Salvo na nuvem");
+                } else if (result && result.authError && isProfessorMode) {
+                    clearUnifiedTeacherAuth(false);
+                    setSyncStatus("err", "Sessão expirada");
+                    openProfModal("Sessão expirada ao salvar. Entre novamente para gravar suas alterações.");
                 } else {
                     setSyncStatus("err", "Erro ao salvar");
                 }
@@ -1715,20 +1861,17 @@
         function toggleProfessorMode() {
             if (isProfessorMode) {
                 setProfessorMode(false);
-                sessionStorage.removeItem("teacherUnlocked");
-                localStorage.removeItem("teacherUnlockedPersistent");
+                clearUnifiedTeacherAuth(true);
                 return;
             }
-            const pin = prompt("Digite o PIN do professor para editar:");
-            if (pin === null) return;
-            if (pin.trim() === PROFESSOR_PIN) {
-                sessionStorage.setItem("teacherUnlocked", "1");
+            const savedTeacher = getSavedTeacherAuth();
+            if (savedTeacher && savedTeacher.token) {
+                currentProfToken = savedTeacher.token;
                 setProfessorMode(true);
-                loadFromCloud(true);
+                if (STUDENT_SLUG) loadFromCloud(true);
+                return;
             }
-            else {
-                alert("PIN incorreto.");
-            }
+            openProfModal("");
         }
 
         // ================= RENDERIZAÇÃO GERAL =================
@@ -2457,18 +2600,19 @@
             document.getElementById("themeSelect").value = savedTheme;
             changeTheme(savedTheme);
 
-            const params = new URLSearchParams(window.location.search);
-            const hasTeacherSession = sessionStorage.getItem("teacherUnlocked") === "1" ||
-                                      localStorage.getItem("teacherUnlockedPersistent") === "1";
-
-            if (params.get("prof") === PROFESSOR_PIN || (hasTeacherSession && STUDENT_SLUG)) {
-                isProfessorMode = true;
-                document.body.classList.add("prof-mode");
-                const btn = document.getElementById("profModeBtn");
-                btn.classList.add("prof-active");
-                btn.innerHTML = '<i class="fa-solid fa-unlock"></i> Saindo do Modo Prof.';
-                loadFromCloud(false);
-                return;
+            const savedTeacher = getSavedTeacherAuth();
+            if (savedTeacher && savedTeacher.token) {
+                currentProfToken = savedTeacher.token;
+                sessionStorage.setItem("teacherAuth", JSON.stringify(savedTeacher));
+                if (STUDENT_SLUG) {
+                    isProfessorMode = true;
+                    document.body.classList.add("prof-mode");
+                    const btn = document.getElementById("profModeBtn");
+                    btn.classList.add("prof-active");
+                    btn.innerHTML = '<i class="fa-solid fa-unlock"></i> Saindo do Modo Prof.';
+                    loadFromCloud(false);
+                    return;
+                }
             }
 
             // Tenta restaurar sessão unificada do aluno (sessionStorage ou localStorage)
