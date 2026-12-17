@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Compass of Faith · Systematic Theology in English</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --teal-strong: #0D9488;
+            --indigo-bg: #E0E7FF;
+            --indigo-strong: #4F46E5;
+            --amber-bg: #FEF08A;
+            --amber-strong: #D97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, .brand-text {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 48px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 34px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            font-weight: 800;
+            font-size: 15px;
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-text {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero p {
+            margin-top: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #2D2A26;
+            max-width: 660px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stat-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 13.5px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 44px;
+        }
+
+        .search-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 13px 16px 13px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .section {
+            margin-bottom: 52px;
+        }
+
+        [data-cat="part1"] { --card-bg: var(--amber-bg); --cat-strong: var(--amber-strong); }
+        [data-cat="part2"] { --card-bg: var(--blue-bg); --cat-strong: var(--blue-strong); }
+        [data-cat="part3"] { --card-bg: var(--green-bg); --cat-strong: var(--green-strong); }
+        [data-cat="part4"] { --card-bg: var(--purple-bg); --cat-strong: var(--purple-strong); }
+        [data-cat="part5"] { --card-bg: var(--pink-bg); --cat-strong: var(--pink-strong); }
+        [data-cat="part6"] { --card-bg: var(--teal-bg); --cat-strong: var(--teal-strong); }
+        [data-cat="part7"] { --card-bg: var(--indigo-bg); --cat-strong: var(--indigo-strong); }
+        [data-cat="part8"] { --card-bg: var(--orange-bg); --cat-strong: var(--orange-strong); }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .section-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background-color: var(--cat-strong);
+            color: #FFFFFF;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.15;
+        }
+
+        .section-desc {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4B5563;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0 var(--ink);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        .card-arrow {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .card:hover .card-arrow {
+            background-color: var(--ink);
+            color: var(--surface);
+        }
+
+        .card p {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1F2937;
+        }
+
+        .card-meta {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            background-color: var(--surface);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 56px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 26px 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Reading Mode */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --amber-bg: #F3EAD3;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --teal-bg: #E4F0EE;
+            --indigo-bg: #E8EAF4;
+            --ink: #2C2621;
+        }
+        body.reading-mode .section-desc, body.reading-mode .card p { color: #4A423A; }
+
+        /* Dark Mode */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --amber-bg: #2E2716;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --teal-bg: #132D2B;
+            --indigo-bg: #1C2038;
+        }
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero p, body.dark-mode .section-desc, body.dark-mode .card p { color: #D4D4D8; }
+        body.dark-mode .card,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .hero-pill,
+        body.dark-mode .stat-chip,
+        body.dark-mode .search-input,
+        body.dark-mode .filter-btn,
+        body.dark-mode .section-icon,
+        body.dark-mode .card-arrow,
+        body.dark-mode .tag,
+        body.dark-mode .empty-state {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+        body.dark-mode .filter-btn.active { background-color: #FFD23F; color: #121212; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 640px) {
+            .hero { padding: 16px 16px 36px; }
+            .container { padding: 28px 16px 48px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="brand">
+                    <span class="brand-badge">VP</span>
+                    <span class="brand-text">Teacher Vinicius Piratelli</span>
+                </a>
+
+                <div class="topbar-actions">
+                    <a href="./ingles-biblico.html" class="btn-top">
+                        <i class="fa-solid fa-book-bible"></i>
+                        Biblical English
+                    </a>
+                    <a href="../index.html" class="btn-top">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Main Portal
+                    </a>
+                    <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                        <option value="light">☀️ Light Mode</option>
+                        <option value="reading">📖 Reading Mode</option>
+                        <option value="dark">🌙 Dark Mode</option>
+                    </select>
+                </div>
+            </nav>
+
+            <div class="hero-content">
+                <div>
+                    <span class="hero-pill">
+                        <i class="fa-solid fa-compass"></i>
+                        Systematic Theology in English
+                    </span>
+                    <h1>The Compass of Faith</h1>
+                    <p>A complete 41-lesson journey through Systematic Theology in English—adapted from <em>A Bússola da Fé</em> by Vinicius Piratelli, with biblical foundations, glossaries, and auto-graded mastery checks.</p>
+                </div>
+
+                <div class="hero-stats">
+                    <span class="stat-chip"><i class="fa-solid fa-layer-group"></i> 8 Parts</span>
+                    <span class="stat-chip"><i class="fa-solid fa-book-open"></i> 41 Lessons</span>
+                    <span class="stat-chip"><i class="fa-solid fa-circle-check"></i> Interactive</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="search-input" class="search-input" type="text" placeholder="Search by lesson, doctrine, Scripture, or theological term...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All (41)</button>
+                <button class="filter-btn" data-filter="part1">Part 1 · Scripture</button>
+                <button class="filter-btn" data-filter="part2">Part 2 · God</button>
+                <button class="filter-btn" data-filter="part3">Part 3 · Creation & Sin</button>
+                <button class="filter-btn" data-filter="part4">Part 4 · Christ</button>
+                <button class="filter-btn" data-filter="part5">Part 5 · Holy Spirit</button>
+                <button class="filter-btn" data-filter="part6">Part 6 · Salvation</button>
+                <button class="filter-btn" data-filter="part7">Part 7 · The Church</button>
+                <button class="filter-btn" data-filter="part8">Part 8 · End Times</button>
+            </div>
+        </div>
+
+        <div id="no-results" class="empty-state hidden">
+            No lessons found matching your search.
+        </div>
+
+        <!-- PART 1: THE MAP -->
+        <section class="section" data-cat="part1">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-book-open"></i></div>
+                <div>
+                    <h2>Part 1: The Map (The Doctrine of Scripture)</h2>
+                    <p class="section-desc">Bibliology — What theology is, inspiration, inerrancy, clarity, sufficiency, canon, and hermeneutics</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./TEOLOGIA/01-What-Is-Theology.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>01. What Is Theology and Why Does It Matter?</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Why everyone is a theologian, the difference between good and bad theology, and how sound doctrine shapes daily life.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 01</span><span class="tag">Bibliology</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/02-Inspiration-and-Inerrancy.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>02. Is the Bible Really God's Voice? Inspiration & Inerrancy</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Theopneustos (God-breathed), dual authorship, verbal plenary inspiration, and why Scripture is completely trustworthy.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 02</span><span class="tag">Inspiration</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/03-Clarity-and-Sufficiency.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>03. The Clarity and Sufficiency of Scripture</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Perspicuity, Sola Scriptura vs. human tradition, and why the Bible gives us everything we need for salvation and godliness.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 03</span><span class="tag">Sola Scriptura</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/04-Canon-and-Hermeneutics.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>04. How We Got the Bible and How to Interpret It</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>The biblical canon, why the Apocrypha was not included, and practical rules of sound hermeneutics (context, genre, Christ-centered reading).</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 04</span><span class="tag">Hermeneutics</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PART 2: THE CREATOR -->
+        <section class="section" data-cat="part2">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-crown"></i></div>
+                <div>
+                    <h2>Part 2: The Creator (The Doctrine of God)</h2>
+                    <p class="section-desc">Theology Proper — God's attributes, the Trinity, providence, prayer, and the unseen realm</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./TEOLOGIA/05-Existence-and-Character-of-God.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>05. The Existence and Character of God</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>General and special revelation, incommunicable vs. communicable attributes, holiness, love, and immutability.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 05</span><span class="tag">Attributes</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/06-The-Trinity.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>06. The Trinity: One God in Three Persons</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>One essence in three distinct Persons, why bad analogies fail, and refuting Modalism, Arianism, and Tritheism.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 06</span><span class="tag">Trinity</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/07-Sovereignty-Providence-Evil.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>07. Sovereignty, Providence, and the Problem of Evil</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>God's preservation and governance, concursus, why a good God allows evil, and resting in Romans 8:28.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 07</span><span class="tag">Providence</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/08-Prayer-and-Relationship.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>08. Prayer and Relationship with the Sovereign God</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Why we pray if God is sovereign, the Lord's Prayer as a roadmap, unanswered prayers, and fellowship with the Father.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 08</span><span class="tag">Prayer</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/09-Angels-Demons-Spiritual-Warfare.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>09. The Unseen Realm: Angels, Demons, and Spiritual Warfare</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Avoiding skepticism and paranoia, dismantling myths about angels, Satan's doctrinal deception, and standing in Christ's victory.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 09</span><span class="tag">Spiritual Warfare</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PART 3: THE STAGE & ACTORS -->
+        <section class="section" data-cat="part3">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-earth-americas"></i></div>
+                <div>
+                    <h2>Part 3: The Stage & The Actors (Creation, Humanity & Sin)</h2>
+                    <p class="section-desc">Creation, Imago Dei, original design, the Fall, daily sin, and idols of the heart</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./TEOLOGIA/10-Creation-of-the-Universe.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>10. The Creation of the Universe: How It All Began</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Creatio ex nihilo, the Triune Creator, seeing Christ's typology in Genesis 1–2, and answering the myth of humans outside Eden.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 10</span><span class="tag">Creation</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/11-Imago-Dei-Who-Are-We.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>11. Made in His Image: Who Are We?</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>The three dimensions of the Imago Dei, how sin marred but never erased God's signature, and restoration into Christ's likeness.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 11</span><span class="tag">Imago Dei</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/12-Man-and-Woman-Original-Design.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>12. Man and Woman: Original Design and Relationships</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Unpacking ezer kenegdo, Complementarianism vs. Egalitarianism, 1 Timothy 2 in context, and speaking truth in Christlike love.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 12</span><span class="tag">Original Design</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/13-The-Fall.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>13. The Fall: What Went Wrong with Our World?</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>High treason in Eden, Total Depravity clarified, answering the fairness of Adam's representation, and Genesis 3:15.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 13</span><span class="tag">The Fall</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/14-Weight-of-Sin.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>14. The Weight of Sin and Its Daily Consequences</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>The ongoing battle of Romans 7–8, the fierce dog on a short chain, the Courtroom vs. the Father's Living Room, and confession.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 14</span><span class="tag">Hamartiology</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/15-Idols-of-the-Heart.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>15. Idols of the Heart: Pet Sins and Modern False Worship</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Exposing modern idolatry as disordered affections, religious hypocrisy, 'pet sins,' and how Christ's love dethrones false gods.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 15</span><span class="tag">Idolatry</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PART 4: THE RESCUER -->
+        <section class="section" data-cat="part4">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-cross"></i></div>
+                <div>
+                    <h2>Part 4: The Rescuer (The Person & Work of Christ)</h2>
+                    <p class="section-desc">Christology — Fully God and fully man, Incarnation, perfect life, the Cross, and the Throne</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./TEOLOGIA/16-Person-of-Jesus.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>16. The Person of Jesus: Fully God, Fully Man</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Five biblical columns of Christ's deity, His unmistakable humanity, the Hypostatic Union, and the five heresies answered at Chalcedon.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 16</span><span class="tag">Hypostatic Union</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/17-The-Incarnation.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>17. The Incarnation: Why Did He Have to Be Born Like Us?</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>From written revelation to flesh and blood, four reasons God entered our quarantine zone, the Virgin Birth, and kenosis.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 17</span><span class="tag">Incarnation</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/18-Life-and-Example-of-Jesus.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>18. The Life and Example of Jesus: Perfect Humanity</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Thirty years of ordinary faithfulness in Nazareth, His baptism, impeccability in the wilderness, and His Active Obedience.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 18</span><span class="tag">Active Obedience</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/19-The-Cross-Atonement.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>19. The Cross: What Really Happened at Calvary?</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Why the cross was never Plan B, four lenses of Atonement, the portrait of Philemon 1:18, and the triumph of Tetelestai.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 19</span><span class="tag">Atonement</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/20-Resurrection-Ascension-Throne.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>20. Resurrection, Ascension, and the Throne</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>The Father's 'Amen' at the empty tomb, Christ's coronation and ongoing intercession, and His threefold office (Prophet, Priest, King).</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 20</span><span class="tag">Resurrection</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PART 5: THE RESTORER -->
+        <section class="section" data-cat="part5">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-fire"></i></div>
+                <div>
+                    <h2>Part 5: The Restorer (The Doctrine of the Holy Spirit)</h2>
+                    <p class="section-desc">Pneumatology — The Third Person of the Trinity, His work in history, fullness, gifts, and fruit</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./TEOLOGIA/21-Who-Is-the-Holy-Spirit.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>21. Who Is the Holy Spirit? The Third Person of the Trinity</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>The Spirit's personhood and full deity, answering ancient heresies, pastoral relief on the 'unforgivable sin,' and turning truth into flavor.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 21</span><span class="tag">Pneumatology</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/22-Spirit-in-History.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>22. The Work of the Spirit in History: From Creation to Your Heart</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Dismantling the 'relay race' myth, tracing the Spirit from Genesis to Jesus and Pentecost, and resting in His four works today.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 22</span><span class="tag">Pentecost</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/23-Baptism-and-Fullness.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>23. Baptism and Fullness: What Does It Mean to Be Filled?</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Comparing Reformed and Pentecostal readings respectfully, living Ephesians 5:18 daily, and discerning the Spirit from mere emotion.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 23</span><span class="tag">Fullness</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/24-Spiritual-Gifts.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>24. Spiritual Gifts: Tools to Serve, Not Trophies to Display</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Three categories of charismata, biblical order in 1 Corinthians 14, Continuationism vs. Cessationism, and why gifts never equal maturity.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 24</span><span class="tag">Charismata</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/25-Fruit-of-the-Spirit.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>25. The Fruit of the Spirit: The Real Proof of Maturity</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Why 'fruit' is singular, all nine facets of Christ's character, abiding in the Vine vs. willpower, and balancing gifts with fruit.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 25</span><span class="tag">Maturity</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PART 6: THE WAY BACK -->
+        <section class="section" data-cat="part6">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-route"></i></div>
+                <div>
+                    <h2>Part 6: The Way Back (The Doctrine of Salvation)</h2>
+                    <p class="section-desc">Soteriology — Election and free will, conversion, justification, adoption, sanctification, disciplines, and eternal security</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./TEOLOGIA/26-Election-and-Free-Will.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>26. Election and Free Will: God's Sovereignty and Our Choice</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Holding Scripture's twin truths together, mystery vs. contradiction, avoiding both extremes, and the four pillars of 'Chosen, Yet Free.'</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 26</span><span class="tag">Soteriology</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/27-Conversion-Faith-Repentance.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>27. Conversion: Faith and Repentance</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>The highway U-turn of repentance and saving faith, why new birth is the starting line, and Luther's call to daily repentance.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 27</span><span class="tag">Conversion</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/28-Justification-and-Adoption.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>28. Justification and Adoption: From the Courtroom to the Father's Table</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>The forensic verdict of Justification by imputation, Sola Fide, the four gifts of Adoption, and Philemon's twin portrait.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 28</span><span class="tag">Sola Fide</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/29-Sanctification.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>29. Sanctification: Becoming Like Jesus</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Justification vs. Sanctification, separating consecration and glorification, avoiding perfectionism and complacency, and Phil 2:12–13.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 29</span><span class="tag">Sanctification</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/30-Workshop-of-Grace.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>30. The Workshop of Grace: Spiritual Disciplines</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>The paid-off house analogy, four practical tools (prayer, fasting, stewardship, good works), and letting grace be our teacher.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 30</span><span class="tag">Disciplines</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/31-Eternal-Security.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>31. Eternal Security: Safe in God's Hands</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Preservation vs. perseverance, five unbreakable promises, answering tough objections, and why security never licenses sin.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 31</span><span class="tag">Security</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PART 7: THE FAMILY -->
+        <section class="section" data-cat="part7">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-church"></i></div>
+                <div>
+                    <h2>Part 7: The Family (The Doctrine of the Church)</h2>
+                    <p class="section-desc">Ecclesiology — Nature of the Church, leadership, discipline, ordinances, and mission</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./TEOLOGIA/32-The-True-Church.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>32. The True Church: What It Is and Why We Need It</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Ekklesia, Invisible vs. Visible Church, why nobody is a solo Christian, leaving Babylon for Jerusalem, and visible love.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 32</span><span class="tag">Ecclesiology</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/33-Church-Government-and-Leadership.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>33. Church Government and Leadership: Shepherds, Not Bosses</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>The two permanent offices (elders and deacons), servant leadership vs. spiritual abuse, and Matthew 18's redemptive discipline.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 33</span><span class="tag">Leadership</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/34-Baptism-and-Lords-Supper.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>34. Baptism and the Lord's Supper: The Visible Gospel</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Why ordinances display grace rather than buy it, Credobaptism vs. Paedobaptism, four views of Communion, and coming without terror.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 34</span><span class="tag">Ordinances</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/35-Mission-of-the-Church.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>35. The Mission of the Church: Worship, Discipleship, and Evangelism</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>The three directions of the Church's mission, the Great Commission's bookends, everyday witnessing, and uniting Word with mercy.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 35</span><span class="tag">Mission</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PART 8: THE HORIZON -->
+        <section class="section" data-cat="part8">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                <div>
+                    <h2>Part 8: The Horizon (The End Times & Conclusion)</h2>
+                    <p class="section-desc">Eschatology — Death, Christ's return, the Millennium, final judgment, New Creation, and living with the Compass</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./TEOLOGIA/36-Death-and-Intermediate-State.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>36. Death and the Intermediate State: What Happens When We Die?</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Immediate conscious presence with Christ, dismantling soul sleep, purgatory, and reincarnation, and grieving with real hope.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 36</span><span class="tag">Eschatology</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/37-Second-Coming-and-Signs.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>37. The Second Coming of Christ and the Signs of the Times</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Four unmistakable marks of the Parousia, why date-setting always fails, birth pains vs. calendars, and calm watchfulness.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 37</span><span class="tag">Parousia</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/38-The-Millennium.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>38. The Millennium: Understanding the Major Views</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Revelation 20 in context, comparing Premillennialism, Amillennialism, and Postmillennialism fairly, and uniting around Christ's victory.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 38</span><span class="tag">Millennium</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/39-Final-Judgment-and-Hell.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>39. The Final Judgment and Hell: Justice and Warning</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Two distinct judgments (Bema Seat vs. Great White Throne), the biblical reality of Hell, answering objections, and the urgency of grace.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 39</span><span class="tag">Final Judgment</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/40-New-Heavens-and-New-Earth.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>40. New Heavens and New Earth: Our Eternal Home</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Dismantling the 'clouds and harps' myth, glorified bodies, vibrant eternal life, and the Beatific Vision of seeing God's face.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 40</span><span class="tag">New Creation</span>
+                    </div>
+                </a>
+                <a href="./TEOLOGIA/41-Conclusion-Living-with-the-Compass.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>41. Living with the Compass in Your Hands</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Uniting all eight parts of Systematic Theology into Orthodoxy, Orthopraxy, and Orthopathy—for the glory of God alone.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Lesson 41</span><span class="tag">Conclusion</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const searchInput = document.getElementById("search-input");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const sections = document.querySelectorAll(".section");
+        const noResults = document.getElementById("no-results");
+        let activeCategory = "all";
+
+        function applyFilters() {
+            const query = searchInput.value.toLowerCase().trim();
+            let totalVisible = 0;
+
+            sections.forEach(section => {
+                const cat = section.dataset.cat;
+                const categoryMatch = activeCategory === "all" || cat === activeCategory;
+                const cards = section.querySelectorAll(".card");
+                let visibleInSection = 0;
+
+                cards.forEach(card => {
+                    const textMatch = card.textContent.toLowerCase().includes(query);
+                    const show = categoryMatch && textMatch;
+                    card.classList.toggle("hidden", !show);
+                    if (show) visibleInSection++;
+                });
+
+                section.classList.toggle("hidden", visibleInSection === 0);
+                totalVisible += visibleInSection;
+            });
+
+            noResults.classList.toggle("hidden", totalVisible > 0);
+        }
+
+        searchInput.addEventListener("input", applyFilters);
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCategory = btn.dataset.filter;
+                applyFilters();
+            });
+        });
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>
