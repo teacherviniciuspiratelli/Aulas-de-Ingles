@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inglês Bíblico · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, .brand-text {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Cabeçalho */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 48px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 34px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            font-weight: 800;
+            font-size: 15px;
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-text {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: #FFFFFF;
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background-color: #FFFFFF;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero p {
+            margin-top: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #2D2A26;
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 13px 22px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn-coral {
+            background-color: var(--coral);
+            color: #FFFFFF;
+        }
+
+        .btn-white {
+            background-color: #FFFFFF;
+            color: var(--ink);
+        }
+
+        /* Container principal */
+        .container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        /* Bloco expansível: Como Funcionam as Aulas */
+        .about-accordion {
+            background-color: #FFFFFF;
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            margin-bottom: 36px;
+            overflow: hidden;
+        }
+
+        .about-trigger {
+            width: 100%;
+            background-color: var(--orange-bg);
+            border: none;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--ink);
+            text-align: left;
+        }
+
+        .about-accordion.open .about-trigger {
+            border-bottom: 2.5px solid var(--ink);
+        }
+
+        .about-trigger-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .about-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--orange-strong);
+            color: #FFFFFF;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .about-trigger h2 {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .about-trigger span {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #3F3F46;
+            margin-top: 2px;
+        }
+
+        .about-chevron {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background-color: #FFFFFF;
+            border: 2px solid var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .about-accordion.open .about-chevron {
+            transform: rotate(180deg);
+        }
+
+        .about-body {
+            display: none;
+            padding: 24px 22px;
+            background-color: #FFFFFF;
+        }
+
+        .about-accordion.open .about-body {
+            display: block;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .about-card {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 16px 18px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .about-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .about-card p, .about-card li {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #27272A;
+            line-height: 1.55;
+        }
+
+        .about-card p + p {
+            margin-top: 8px;
+        }
+
+        .about-card ul {
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* Busca e filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 44px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 440px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 13px 16px 13px 44px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            background-color: #FFFFFF;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            background-color: #FFFFFF;
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Seções */
+        .section {
+            margin-bottom: 52px;
+        }
+
+        [data-cat="a1a2"] { --card-bg: var(--green-bg); --cat-strong: var(--green-strong); }
+        [data-cat="b1b2"] { --card-bg: var(--blue-bg); --cat-strong: var(--blue-strong); }
+        [data-cat="c1c2"] { --card-bg: var(--purple-bg); --cat-strong: var(--purple-strong); }
+        [data-cat="referencia"] { --card-bg: var(--pink-bg); --cat-strong: var(--pink-strong); }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .section-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background-color: var(--cat-strong);
+            color: #FFFFFF;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.15;
+        }
+
+        .section-desc {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4B5563;
+        }
+
+        /* Grade de cards coloridos */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0 var(--ink);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        .card-arrow {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: #FFFFFF;
+            border: 2px solid var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .card:hover .card-arrow {
+            background-color: var(--ink);
+            color: #FFFFFF;
+        }
+
+        .card p {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1F2937;
+        }
+
+        .card-meta {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            background-color: #FFFFFF;
+            color: var(--ink);
+            border: 2px solid var(--ink);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 56px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            background-color: #FFFFFF;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 26px 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 16px 16px 36px; }
+            .container { padding: 28px 16px 48px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="brand">
+                    <span class="brand-badge">VP</span>
+                    <span class="brand-text">Teacher Vinícius Piratelli</span>
+                </a>
+
+                <div class="topbar-actions">
+                    <a href="../index.html" class="btn-top">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Portal Principal
+                    </a>
+                </div>
+            </nav>
+
+            <div class="hero-content">
+                <div>
+                    <span class="hero-pill">
+                        <i class="fa-solid fa-book-bible"></i>
+                        Trilha Especial
+                    </span>
+                    <h1>Inglês Bíblico</h1>
+                    <p>Aulas e materiais de referência para ler, compreender e falar sobre a Bíblia e a teologia em inglês — do básico ao clássico (KJV).</p>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="./aluno-v2.html" class="btn btn-white">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        Área do Aluno
+                    </a>
+                    <a href="./AGENDA.html" class="btn btn-coral">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Agendar Aula
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- COMO FUNCIONAM AS AULAS -->
+        <section id="aboutAccordion" class="about-accordion">
+            <button type="button" class="about-trigger" onclick="toggleAbout()">
+                <div class="about-trigger-left">
+                    <div class="about-icon"><i class="fa-solid fa-circle-info"></i></div>
+                    <div>
+                        <h2>Como Funcionam as Aulas de Inglês Bíblico</h2>
+                        <span>Metodologia, tempo de aprendizado, materiais utilizados e política de reposições</span>
+                    </div>
+                </div>
+                <span class="about-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+
+            <div class="about-body">
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3><i class="fa-solid fa-compass"></i> Metodologia e Níveis</h3>
+                        <p>As aulas são estruturadas para qualquer nível — do <strong>Básico</strong> (narrativas simples e vocabulário essencial da fé) ao <strong>Intermediário</strong> (conversação, devocionais e estudos bíblicos) e <strong>Avançado</strong> (teologia, comparação de traduções, inglês clássico/KJV e pregação).</p>
+                        <p>Além da leitura de passagens, exploramos doutrinas cristãs fundamentais na prática, ajudando você a expressar conceitos como <em>grace, covenant, justification, sanctification</em> e <em>sovereignty</em> com clareza.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <h3><i class="fa-solid fa-clock"></i> Tempo de Aprendizado</h3>
+                        <p>Na primeira aula avaliamos seu nível e objetivo para montar um cronograma personalizado com leitura devocional, áudios da Bíblia, vídeos de estudo, louvores e pregações.</p>
+                        <p>Com engajamento diário — como na academia, onde constância gera resultado — é possível progredir significativamente entre <strong>6 meses e 1 ano</strong>, escolhendo 1 ou 2 aulas semanais.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <h3><i class="fa-solid fa-layer-group"></i> Materiais Utilizados</h3>
+                        <p>Recursos variados adaptados ao seu nível: traduções da Bíblia em inglês (<strong>NIrV, NLT, NIV, ESV e KJV</strong>), estudos doutrinários, vídeos do <strong>BibleProject</strong>, devocionais, livros cristãos, Bíblias em áudio, louvores e apoio gramatical.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <h3><i class="fa-solid fa-rotate-right"></i> Política de Reposições</h3>
+                        <ul>
+                            <li><strong>1 reposição garantida por mês:</strong> em caso de falta do aluno, com aviso prévio.</li>
+                            <li><strong>Segunda reposição:</strong> sujeita à disponibilidade de agenda, também com aviso prévio.</li>
+                            <li><strong>Falta do professor:</strong> reposição garantida ou desconto na mensalidade.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BUSCA E FILTROS -->
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="search-input" class="search-input" type="text" placeholder="Pesquisar por aula, doutrina, tradução ou guia...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="a1a2">A1–A2</button>
+                <button class="filter-btn" data-filter="b1b2">B1–B2</button>
+                <button class="filter-btn" data-filter="c1c2">C1–C2</button>
+                <button class="filter-btn" data-filter="referencia">Referência</button>
+            </div>
+        </div>
+
+        <div id="no-results" class="empty-state hidden">
+            Nenhum conteúdo encontrado para essa busca.
+        </div>
+
+        <!-- A1 - A2 -->
+        <section class="section" data-cat="a1a2">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-seedling"></i></div>
+                <div>
+                    <h2>A1 – A2 (Básico)</h2>
+                    <p class="section-desc">Narrativas simples e vocabulário essencial da fé</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./BIBLICO/01-Essential-Bible-Vocabulary.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>1. Essential Bible Vocabulary &amp; Simple Narratives</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Vocabulário fundamental da fé (criação, milagres, discípulos, oração) em leituras curtas nas versões NIrV e NLT.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Vocabulário</span>
+                        <span class="tag">NIrV · NLT</span>
+                    </div>
+                </a>
+
+                <a href="./BIBLICO/02-Verbs-in-Bible-Stories.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>2. Verbs &amp; Present/Past in Bible Stories</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Simple Present e Past Simple na prática, lendo e recontando parábolas e narrativas dos Evangelhos.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Gramática</span>
+                        <span class="tag">Narrativas</span>
+                    </div>
+                </a>
+
+                <a href="./BIBLICO/03-How-to-Pray-and-Share-Faith.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>3. How to Pray &amp; Talk About Your Faith</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Estruturas simples para orar, agradecer, pedir direção e compartilhar seu testemunho básico em inglês.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Conversação</span>
+                        <span class="tag">Oração</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- B1 - B2 -->
+        <section class="section" data-cat="b1b2">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-tree"></i></div>
+                <div>
+                    <h2>B1 – B2 (Intermediário)</h2>
+                    <p class="section-desc">Conversação, devocionais, estudos bíblicos e doutrinas</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./BIBLICO/04-Devotionals-and-Conversation.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>4. Devotionals &amp; Bible Study Conversation</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Como ler um devocional, responder perguntas de aplicação pessoal e conversar sobre um texto bíblico com fluência.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Conversação</span>
+                        <span class="tag">Devocional</span>
+                    </div>
+                </a>
+
+                <a href="./BIBLICO/05-Core-Christian-Doctrines.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>5. Core Christian Doctrines in English</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Termos teológicos essenciais na prática: grace, covenant, justification, sanctification, redemption e sovereignty.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Doutrina</span>
+                        <span class="tag">Teologia</span>
+                    </div>
+                </a>
+
+                <a href="./BIBLICO/06-Parables-and-Biblical-Idioms.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>6. Parables, Metaphors &amp; Everyday Idioms</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Linguagem figurada nas Escrituras e expressões bíblicas que viraram idioms do inglês moderno (go the extra mile, salt of the earth).</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Expressões</span>
+                        <span class="tag">Interpretação</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- C1 - C2 -->
+        <section class="section" data-cat="c1c2">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+                <div>
+                    <h2>C1 – C2 (Avançado)</h2>
+                    <p class="section-desc">Teologia, comparação de traduções, inglês clássico/KJV e pregação</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./BIBLICO/07-Comparing-Bible-Translations.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>7. Comparing Bible Translations (NLT, NIV, ESV, KJV)</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Equivalência formal vs. dinâmica: analisando nuances de vocabulário, gramática e impacto teológico entre versões.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Traduções</span>
+                        <span class="tag">Análise</span>
+                    </div>
+                </a>
+
+                <a href="./BIBLICO/08-Classical-English-KJV.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>8. Classical English &amp; the King James Version (KJV)</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Domine a leitura do inglês clássico: thou, thee, thy, ye, terminações -eth/-est, verily, behold e wherefore.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Inglês Clássico</span>
+                        <span class="tag">KJV</span>
+                    </div>
+                </a>
+
+                <a href="./BIBLICO/09-Preaching-and-Theology.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>9. Preaching, Teaching &amp; Theological Discussion</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Estrutura retórica, conectivos avançados e vocabulário de exposição bíblica para pregar, ensinar ou debater teologia em inglês.</p>
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Pregação</span>
+                        <span class="tag">Oratória</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- MATERIAL DE REFERÊNCIA -->
+        <section class="section" data-cat="referencia">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                <div>
+                    <h2>Material de Referência Bíblica</h2>
+                    <p class="section-desc">Guias de consulta rápida, glossários e biblioteca de imersão</p>
+                </div>
+            </div>
+            <div class="grid">
+                <a href="./BIBLICO/Ref-Livros-da-Biblia.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>Livros da Bíblia em Inglês e Pronúncia</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Todos os 66 livros com abreviações oficiais e guia prático de pronúncia para nomes difíceis (Deuteronomy, Ecclesiastes, Thessalonians).</p>
+                    </div>
+                    <div class="card-meta"><span class="tag">Pronúncia</span></div>
+                </a>
+
+                <a href="./BIBLICO/Ref-Guia-de-Traducoes.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>Guia de Traduções da Bíblia (NIrV → KJV)</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Comparativo entre NIrV, NLT, NIV, ESV e KJV por nível de inglês, fidelidade literal e melhor contexto de uso.</p>
+                    </div>
+                    <div class="card-meta"><span class="tag">Traduções</span></div>
+                </a>
+
+                <a href="./BIBLICO/Ref-Glossario-Teologico.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>Glossário de Teologia e Doutrina</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Mais de 100 termos essenciais (atonement, covenant, propitiation, providence, righteousness) com tradução e exemplos.</p>
+                    </div>
+                    <div class="card-meta"><span class="tag">Teologia</span></div>
+                </a>
+
+                <a href="./BIBLICO/Ref-Ingles-Classico-KJV.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>Guia Rápido do Inglês Clássico (KJV)</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Tabela de consulta rápida com pronomes antigos, conjugações verbais e termos arcaicos traduzidos para o inglês moderno.</p>
+                    </div>
+                    <div class="card-meta"><span class="tag">KJV</span></div>
+                </a>
+
+                <a href="./BIBLICO/Ref-Frases-Oracao-e-Culto.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>Frases para Oração, Culto e Estudo em Grupo</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Expressões prontas para orar em voz alta, conduzir um pequeno grupo, comentar um sermão e participar de cultos em inglês.</p>
+                    </div>
+                    <div class="card-meta"><span class="tag">Conversação</span></div>
+                </a>
+
+                <a href="./BIBLICO/Ref-Biblioteca-de-Imersao.html" class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>Biblioteca de Imersão (Links e Cronograma)</h3>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        <p>Curadoria com BibleProject, Bíblias em áudio, devocionais, louvores, livros cristãos e canais de pregação por nível.</p>
+                    </div>
+                    <div class="card-meta"><span class="tag">Imersão</span></div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        function toggleAbout() {
+            document.getElementById("aboutAccordion").classList.toggle("open");
+        }
+
+        const searchInput = document.getElementById("search-input");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const sections = document.querySelectorAll(".section");
+        const noResults = document.getElementById("no-results");
+        let activeCategory = "all";
+
+        function applyFilters() {
+            const query = searchInput.value.toLowerCase().trim();
+            let totalVisible = 0;
+
+            sections.forEach(section => {
+                const cat = section.dataset.cat;
+                const categoryMatch = activeCategory === "all" || cat === activeCategory;
+                const cards = section.querySelectorAll(".card");
+                let visibleInSection = 0;
+
+                cards.forEach(card => {
+                    const textMatch = card.textContent.toLowerCase().includes(query);
+                    const show = categoryMatch && textMatch;
+                    card.classList.toggle("hidden", !show);
+                    if (show) visibleInSection++;
+                });
+
+                section.classList.toggle("hidden", visibleInSection === 0);
+                totalVisible += visibleInSection;
+            });
+
+            noResults.classList.toggle("hidden", totalVisible > 0);
+        }
+
+        searchInput.addEventListener("input", applyFilters);
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCategory = btn.dataset.filter;
+                applyFilters();
+            });
+        });
+    </script>
+</body>
+</html>
