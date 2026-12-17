@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Church History, Creeds & Classic Christian Authors · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--bg); color: var(--ink); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+        .hero { background-color: var(--yellow); border-bottom: 3px solid var(--ink); padding: 20px 24px 42px; }
+        .hero-inner { max-width: 960px; margin: 0 auto; }
+        .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+        .btn-top, .theme-select { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background-color: var(--surface); color: var(--ink); font-family: inherit; font-weight: 700; font-size: 14px; padding: 9px 15px; border-radius: 10px; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; outline: none; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+        .btn-top:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+        .level-pill { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 5px 12px; border-radius: 8px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); margin-bottom: 14px; }
+        .pill-green { background-color: var(--green-bg); }
+        .pill-blue { background-color: var(--blue-bg); }
+        .pill-purple { background-color: var(--purple-bg); }
+        .hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 700; line-height: 1.1; }
+        .hero .subtitle { margin-top: 10px; font-size: 17px; font-weight: 600; color: #2D2A26; max-width: 760px; }
+        .container { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 36px 24px 64px; }
+        .lesson-section { background-color: var(--surface); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); padding: 28px; margin-bottom: 28px; }
+        .lesson-section h2 { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .sec-badge { width: 36px; height: 36px; border-radius: 9px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); display: grid; place-items: center; font-size: 15px; color: #FFFFFF; flex-shrink: 0; }
+        .bg-green { background-color: var(--green-strong); } .bg-blue { background-color: var(--blue-strong); } .bg-purple { background-color: var(--purple-strong); } .bg-coral { background-color: var(--coral); } .bg-pink { background-color: var(--pink-strong); }
+        .lesson-section h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .lesson-section p { margin-bottom: 12px; font-size: 15px; }
+        .lesson-section p:last-child { margin-bottom: 0; }
+        .example { background-color: var(--blue-bg); border: 2px solid var(--ink); border-radius: 12px; padding: 16px 18px; margin-top: 14px; }
+        .verse-card { background-color: var(--bg); border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 20px; margin-top: 16px; }
+        .verse-ref { display: inline-block; background-color: var(--ink); color: var(--yellow); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 7px; margin-bottom: 10px; }
+        .verse-en { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+        .verse-pt { font-size: 14px; font-style: italic; color: #374151; margin-bottom: 0; }
+        .highlight { background-color: var(--yellow); color: var(--ink); padding: 1px 6px; border-radius: 5px; border: 1.5px solid var(--ink); font-weight: 800; }
+        .tag-pill { display: inline-block; background-color: var(--surface); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 800; margin-right: 6px; margin-bottom: 4px; }
+        .usage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+        .rule-card { background-color: var(--bg); border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 18px; }
+        .rule-card:nth-child(4n+1) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--purple-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--pink-bg); }
+        .rule-card .example { background-color: var(--surface); margin-top: 10px; }
+        .tip-box { background-color: var(--yellow); border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 18px 20px; margin-bottom: 16px; }
+        .tip-box:last-child { margin-bottom: 0; }
+        .table-wrap { overflow-x: auto; border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); margin-top: 16px; }
+        table { width: 100%; border-collapse: collapse; background-color: var(--surface); }
+        th { background-color: var(--ink); color: var(--yellow); padding: 13px 16px; text-align: left; font-size: 13px; font-weight: 800; text-transform: uppercase; }
+        td { padding: 12px 16px; border-top: 2px solid var(--ink); font-size: 14.5px; font-weight: 600; vertical-align: top; }
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+        .exercise-item { background-color: var(--bg); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); padding: 16px 18px; margin-bottom: 14px; }
+        .exercise-item .question, .exercise-item .context { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+        .options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+        .options label { display: inline-flex; align-items: center; gap: 7px; background-color: var(--surface); border: 2px solid var(--ink); border-radius: 8px; padding: 7px 13px; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .options label:hover { background-color: var(--yellow); }
+        .answer-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .answer-line select, .answer-line input[type="text"] { padding: 10px 14px; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background-color: var(--surface); border: 2px solid var(--ink); border-radius: 8px; outline: none; }
+        .answer-line input[type="text"] { width: 260px; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+        .feedback { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 7px; display: inline-block; margin-top: 4px; }
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); border: 1.5px solid var(--ink); }
+        .button-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+        .button-group.center { justify-content: center; margin: 28px 0 20px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-size: 14px; font-weight: 800; padding: 11px 20px; border-radius: 10px; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); cursor: pointer; }
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFF; }
+        .btn-danger { background-color: var(--coral); color: #FFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+        .section-result, .result-box { margin-top: 16px; padding: 14px 18px; border-radius: 12px; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-weight: 800; text-align: center; display: none; }
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+        .score-display { background-color: var(--surface); border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 16px; text-align: center; font-size: 18px; font-weight: 800; }
+        footer { background-color: var(--ink); color: #FFF9EB; padding: 24px; text-align: center; font-size: 14px; font-weight: 600; }
+        body.reading-mode { --bg: #F4EFE6; --surface: #FFFCF7; --yellow: #EAD9B7; --green-bg: #E5EFE6; --blue-bg: #E6EDF3; --purple-bg: #ECE7F2; --pink-bg: #F3E5E7; --ink: #2C2621; }
+        body.dark-mode { --bg: #121216; --surface: #1C1C22; --ink: #F3F4F6; --yellow: #2A2518; --green-bg: #162B22; --blue-bg: #162336; --purple-bg: #251B36; --pink-bg: #331822; }
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-pt { color: #D4D4D8; }
+        body.dark-mode .lesson-section, body.dark-mode .rule-card, body.dark-mode .verse-card, body.dark-mode .tip-box, body.dark-mode .table-wrap, body.dark-mode .exercise-item, body.dark-mode .options label, body.dark-mode .answer-line input[type="text"], body.dark-mode .answer-line select, body.dark-mode .btn-top, body.dark-mode .theme-select, body.dark-mode .btn, body.dark-mode .section-result, body.dark-mode .result-box, body.dark-mode .score-display, body.dark-mode .level-pill, body.dark-mode .sec-badge, body.dark-mode .highlight, body.dark-mode .tag-pill, body.dark-mode .example, body.dark-mode .feedback { border-color: #52525B; box-shadow: 4px 4px 0 #000; }
+        body.dark-mode .tag-pill { box-shadow: none; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+        @media (max-width: 768px) { .usage-grid { grid-template-columns: 1fr; } .answer-line input[type="text"], .answer-line select { width: 100%; } }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../ingles-biblico.html" class="btn-top"><i class="fa-solid fa-arrow-left"></i> Voltar para Inglês Bíblico</a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+            <span class="level-pill pill-purple"><i class="fa-solid fa-landmark-dome"></i> C1 – C2 · Avançado · Inglês Bíblico 27</span>
+            <h1>Church History, Creeds & Classic Christian Authors</h1>
+            <p class="subtitle">Credo Niceno, Agostinho, a Reforma (Five Solas) e C. S. Lewis: vocabulário histórico-teológico C1–C2.</p>
+        </div>
+    </header>
+    <main class="container">
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-landmark-dome"></i></span> História da Igreja, Credos e Grandes Autores em Inglês</h2>
+            <p>No nível <strong>C1–C2</strong>, ler os clássicos cristãos em inglês — dos credos antigos até a Reforma e C. S. Lewis — amplia dramaticamente seu repertório intelectual e retórico.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Marco / Autor</th>
+                            <th>Conceito-Chave em Inglês</th>
+                            <th>Citação Clássica</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nicene Creed (325/381)</strong></td>
+                            <td><em>Begotten, not made; of one substance (homoousios)</em></td>
+                            <td><em>"True God from true God, begotten, not made."</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Augustine of Hippo</strong></td>
+                            <td><em>Confessions</em> · Graça e desejo humano</td>
+                            <td><em>"You have made us for yourself, O Lord, and our heart is restless until it rests in you."</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>The Reformation (1517)</strong></td>
+                            <td><em>Five Solas</em> (Scripture, Faith, Grace, Christ, Glory)</td>
+                            <td><em>"Here I stand, I can do no other."</em> (Martin Luther)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C. S. Lewis (1898–1963)</strong></td>
+                            <td><em>Mere Christianity</em> · Apologética acessível</td>
+                            <td><em>"I believe in Christianity as I believe that the sun has risen: not only because I see it, but because by it I see everything else."</em></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-list-check"></i></span> Exercício 1: Credos e Clássicos Cristãos (C1–C2)</h2>
+
+            <div class="exercise-item">
+                <div class="question">1. In the Nicene Creed, what does "begotten, not made" affirm about Christ?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="eternal"> He is eternally divine, not a created being</label>
+                    <label><input type="radio" name="q1" value="angel"> He was the first angel created</label>
+                    <label><input type="radio" name="q1" value="human"> He was only a human teacher</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">2. Who wrote "Our heart is restless until it rests in you" in his Confessions?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="Augustine"> Augustine of Hippo</label>
+                    <label><input type="radio" name="q2" value="Lewis"> C. S. Lewis</label>
+                    <label><input type="radio" name="q2" value="Luther"> Martin Luther</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">3. What does "Mere Christianity" (C. S. Lewis's famous book title) mean by "mere"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="core"> Core, essential Christianity shared across traditions</label>
+                    <label><input type="radio" name="q3" value="unimportant"> Unimportant or weak</label>
+                    <label><input type="radio" name="q3" value="new"> Brand-new modern ideas</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+
+            <div class="exercise-item">
+                <div class="question">4. Which of the Five Solas means "by Scripture alone"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="Sola Scriptura"> Sola Scriptura</label>
+                    <label><input type="radio" name="q4" value="Sola Fide"> Sola Fide</label>
+                    <label><input type="radio" name="q4" value="Sola Gratia"> Sola Gratia</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Verificar Exercício 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Verificar Todos</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Resetar</button>
+        </div>
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">4</span> corretas</div>
+        <div class="result-box" id="globalResult"></div>
+
+    </main>
+    <footer>Vinícius Piratelli &copy; 2026 · Todos os direitos reservados</footer>
+    <script>
+
+        const ans1 = ['eternal', 'Augustine', 'core', 'Sola Scriptura'];
+        function checkSec1() {
+            let c = 0;
+            for (let i = 1; i <= 4; i++) {
+                const s = document.querySelector(`input[name="q${i}"]:checked`), fb = document.getElementById(`fb${i}`);
+                if (s) { const ok = s.value === ans1[i-1]; fb.textContent = ok ? '✓ Correto' : '✗ Incorreto'; fb.className = `feedback ${ok?'correct':'incorrect'}`; if (ok) c++; }
+                else { fb.textContent = '⚠️ Selecione'; fb.className = 'feedback waiting'; }
+            }
+            const el = document.getElementById('res1');
+            el.textContent = `Você acertou ${c} de 4 (${Math.round(c/4*100)}%)`;
+            el.className = `section-result ${c===4?'correct':(c>0?'partial':'incorrect')}`;
+            updateGlobalScore();
+        }
+        function updateGlobalScore() {
+            document.getElementById('scoreCount').textContent = document.querySelectorAll('.feedback.correct').length;
+            document.getElementById('totalCount').textContent = document.querySelectorAll('.feedback').length;
+        }
+        function checkAllExercises() {
+            checkSec1();
+            const t = document.querySelectorAll('.feedback').length, c = document.querySelectorAll('.feedback.correct').length;
+            const r = document.getElementById('globalResult');
+            r.textContent = `🎯 Resultado Final: ${c} de ${t} acertos (${Math.round(c/t*100)}%)`;
+            r.className = `result-box ${c===t?'correct':(c>=t/2?'partial':'incorrect')}`;
+        }
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(e => e.checked = false);
+            document.querySelectorAll('.feedback, .section-result').forEach(e => { e.textContent = ''; e.className = e.classList.contains('feedback')?'feedback':'section-result'; });
+            const r = document.getElementById('globalResult'); r.textContent = ''; r.className = 'result-box';
+            updateGlobalScore();
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') document.body.classList.add(theme + '-mode');
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const s = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = s; changeTheme(s);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+</body>
+</html>

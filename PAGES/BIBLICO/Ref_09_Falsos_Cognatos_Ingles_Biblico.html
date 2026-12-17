@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falsos Cognatos e Armadilhas do Inglês Bíblico · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --ink: #121212; --bg: #FFF9EB; --surface: #FFFFFF; --yellow: #FFD23F; --green-bg: #C8F7DC; --blue-bg: #CDE8FF; --purple-bg: #E5D4FF; --pink-bg: #FFD6E0; --pink-strong: #E11D48; --orange-bg: #FFE4C4; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg); color: var(--ink); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+        .hero { background-color: var(--yellow); border-bottom: 3px solid var(--ink); padding: 20px 24px 42px; }
+        .hero-inner { max-width: 1140px; margin: 0 auto; }
+        .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+        .btn-top, .theme-select { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background-color: var(--surface); color: var(--ink); font-family: inherit; font-weight: 700; font-size: 14px; padding: 9px 15px; border-radius: 10px; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; outline: none; }
+        .level-pill { display: inline-flex; align-items: center; gap: 6px; background-color: var(--pink-bg); font-size: 12px; font-weight: 800; text-transform: uppercase; padding: 5px 12px; border-radius: 8px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); margin-bottom: 14px; }
+        .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; }
+        .hero .subtitle { margin-top: 10px; font-size: 17px; font-weight: 600; color: #2D2A26; max-width: 780px; }
+        .container { flex: 1; max-width: 1140px; width: 100%; margin: 0 auto; padding: 36px 24px 64px; }
+        .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+        .search-wrap { position: relative; flex: 1; min-width: 260px; max-width: 420px; }
+        .search-wrap i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); }
+        .search-input { width: 100%; padding: 12px 16px 12px 44px; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background-color: var(--surface); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); outline: none; }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-btn { font-family: inherit; font-size: 13px; font-weight: 700; padding: 9px 13px; border-radius: 10px; border: 2.5px solid var(--ink); background-color: var(--surface); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
+        .filter-btn.active { background-color: var(--ink); color: var(--yellow); }
+        .table-wrap { overflow-x: auto; border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); background-color: var(--surface); max-height: 680px; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 820px; }
+        thead { position: sticky; top: 0; z-index: 5; }
+        th { background-color: var(--ink); color: var(--yellow); padding: 14px; text-align: left; font-size: 12px; font-weight: 800; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+        td { padding: 12px 14px; border-top: 2px solid var(--ink); font-size: 14px; vertical-align: middle; }
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+        .word-en { font-weight: 800; font-size: 15px; }
+        .trap-pill { display: inline-block; background-color: var(--pink-bg); border: 1.5px solid var(--ink); border-radius: 7px; padding: 2px 8px; font-size: 13px; font-weight: 700; text-decoration: line-through; }
+        .fix-pill { display: inline-block; background-color: var(--green-bg); border: 1.5px solid var(--ink); border-radius: 7px; padding: 2px 8px; font-size: 13px; font-weight: 700; }
+        .cat-tag { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 3px 9px; border-radius: 7px; border: 2px solid var(--ink); }
+        .c-church { background-color: var(--blue-bg); } .c-vocab { background-color: var(--green-bg); } .c-kjv { background-color: var(--purple-bg); } .c-pron { background-color: var(--orange-bg); }
+        footer { background-color: var(--ink); color: #FFF9EB; padding: 24px; text-align: center; font-size: 14px; font-weight: 600; }
+        body.reading-mode { --bg: #F4EFE6; --surface: #FFFCF7; --yellow: #EAD9B7; --ink: #2C2621; }
+        body.dark-mode { --bg: #121216; --surface: #1C1C22; --ink: #F3F4F6; --yellow: #2A2518; --green-bg: #162B22; --blue-bg: #162336; --purple-bg: #251B36; --pink-bg: #331822; --orange-bg: #332416; }
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle { color: #D4D4D8; }
+        body.dark-mode .table-wrap, body.dark-mode .search-input, body.dark-mode .filter-btn, body.dark-mode .btn-top, body.dark-mode .theme-select, body.dark-mode .level-pill, body.dark-mode .trap-pill, body.dark-mode .fix-pill, body.dark-mode .cat-tag { border-color: #52525B; box-shadow: 4px 4px 0 #000; }
+        body.dark-mode .trap-pill, body.dark-mode .fix-pill, body.dark-mode .cat-tag { box-shadow: none; }
+        body.dark-mode .filter-btn.active { background-color: #FFD23F; color: #121212; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../ingles-biblico.html" class="btn-top"><i class="fa-solid fa-arrow-left"></i> Voltar para Inglês Bíblico</a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                    <option value="light">☀️ Modo Claro</option>
+                    <option value="reading">📖 Modo Leitura</option>
+                    <option value="dark">🌙 Modo Escuro</option>
+                </select>
+            </nav>
+            <span class="level-pill"><i class="fa-solid fa-book-bookmark"></i> Material de Referência · Inglês Bíblico</span>
+            <h1>Falsos Cognatos e Armadilhas do Inglês Bíblico</h1>
+            <p class="subtitle">35 armadilhas clássicas de vocabulário, igreja, pronúncia e inglês arcaico (KJV) que fazem brasileiros errar — e a forma correta de dizer cada uma.</p>
+        </div>
+    </header>
+    <main class="container">
+        <div class="controls">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" class="search-input" type="text" placeholder="Buscar armadilha (ex.: cult, sin, suffer, Job, assist)...">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-cat="all">Todas (35)</button>
+                <button class="filter-btn" data-cat="church">Igreja &amp; Culto</button>
+                <button class="filter-btn" data-cat="vocab">Vocabulário</button>
+                <button class="filter-btn" data-cat="kjv">Clássico (KJV)</button>
+                <button class="filter-btn" data-cat="pron">Pronúncia &amp; Nomes</button>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="id">#</th>
+                        <th data-sort="en">Termo / Armadilha <i class="fa-solid fa-sort"></i></th>
+                        <th>Parece ser...</th>
+                        <th>Significado Real</th>
+                        <th>Forma Correta / Dica</th>
+                        <th data-sort="cat">Tipo <i class="fa-solid fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </main>
+    <footer>Vinícius Piratelli &copy; 2026 · Todos os direitos reservados</footer>
+    <script>
+        const traps = [
+    {
+        "id": 1,
+        "en": "cult",
+        "trap": "culto da igreja",
+        "real": "seita / culto fanático",
+        "fix": "church service / Sunday service",
+        "cat": "church"
+    },
+    {
+        "id": 2,
+        "en": "sin",
+        "trap": "sim",
+        "real": "pecado / pecar",
+        "fix": "yes",
+        "cat": "vocab"
+    },
+    {
+        "id": 3,
+        "en": "grace",
+        "trap": "graça (piada)",
+        "real": "graça (favor imerecido de Deus)",
+        "fix": "joke / funny",
+        "cat": "vocab"
+    },
+    {
+        "id": 4,
+        "en": "shepherd",
+        "trap": "pastor de igreja",
+        "real": "pastor de ovelhas",
+        "fix": "pastor / minister",
+        "cat": "church"
+    },
+    {
+        "id": 5,
+        "en": "Job",
+        "trap": "emprego ('djób')",
+        "real": "Jó (pronuncia-se DJÔUB)",
+        "fix": "job (/dʒɒb/)",
+        "cat": "pron"
+    },
+    {
+        "id": 6,
+        "en": "Psalm",
+        "trap": "pronunciar o 'p' e o 'l'",
+        "real": "Salmo (pronuncia-se SÁM)",
+        "fix": "Psalms (livro) / Psalm 23 (singular)",
+        "cat": "pron"
+    },
+    {
+        "id": 7,
+        "en": "Revelation",
+        "trap": "Revelations (plural)",
+        "real": "Apocalipse (sempre no singular!)",
+        "fix": "Revelation (sem S)",
+        "cat": "pron"
+    },
+    {
+        "id": 8,
+        "en": "want (KJV)",
+        "trap": "querer",
+        "real": "faltar / precisar de (I shall not want)",
+        "fix": "desire / wish",
+        "cat": "kjv"
+    },
+    {
+        "id": 9,
+        "en": "suffer (KJV)",
+        "trap": "sofrer",
+        "real": "permitir / deixar (Suffer the children)",
+        "fix": "allow / permit",
+        "cat": "kjv"
+    },
+    {
+        "id": 10,
+        "en": "conversation (KJV)",
+        "trap": "conversa / bate-papo",
+        "real": "conduta / estilo de vida",
+        "fix": "conduct / way of life",
+        "cat": "kjv"
+    },
+    {
+        "id": 11,
+        "en": "prevent (KJV)",
+        "trap": "impedir",
+        "real": "preceder / ir adiante (1 Thess. 4:15)",
+        "fix": "precede / go before",
+        "cat": "kjv"
+    },
+    {
+        "id": 12,
+        "en": "charity (KJV)",
+        "trap": "esmola / caridade",
+        "real": "amor ágape (1 Cor. 13)",
+        "fix": "love",
+        "cat": "kjv"
+    },
+    {
+        "id": 13,
+        "en": "quick (KJV)",
+        "trap": "rápido",
+        "real": "vivo (the quick and the dead)",
+        "fix": "alive / living",
+        "cat": "kjv"
+    },
+    {
+        "id": 14,
+        "en": "meat (KJV)",
+        "trap": "carne",
+        "real": "alimento / comida em geral",
+        "fix": "food",
+        "cat": "kjv"
+    },
+    {
+        "id": 15,
+        "en": "pray TO vs. FOR",
+        "trap": "orar PARA alguém",
+        "real": "pray TO God / pray FOR someone",
+        "fix": "I will pray FOR you",
+        "cat": "church"
+    },
+    {
+        "id": 16,
+        "en": "thank you BY",
+        "trap": "obrigado POR",
+        "real": "sempre Thank you FOR (+ -ing)",
+        "fix": "Thank you FOR helping me",
+        "cat": "church"
+    },
+    {
+        "id": 17,
+        "en": "assist",
+        "trap": "assistir ao culto",
+        "real": "ajudar / auxiliar",
+        "fix": "attend a service",
+        "cat": "church"
+    },
+    {
+        "id": 18,
+        "en": "attend",
+        "trap": "atender",
+        "real": "frequentar / participar do culto",
+        "fix": "serve / answer",
+        "cat": "church"
+    },
+    {
+        "id": 19,
+        "en": "parents",
+        "trap": "parentes",
+        "real": "pais (pai e mãe)",
+        "fix": "relatives",
+        "cat": "vocab"
+    },
+    {
+        "id": 20,
+        "en": "apology / apologetics",
+        "trap": "pedir desculpas (em teologia)",
+        "real": "defesa racional da fé (1 Pet. 3:15)",
+        "fix": "say sorry / apologize",
+        "cat": "vocab"
+    },
+    {
+        "id": 21,
+        "en": "pretend",
+        "trap": "pretender",
+        "real": "fingir",
+        "fix": "intend / plan",
+        "cat": "vocab"
+    },
+    {
+        "id": 22,
+        "en": "realize",
+        "trap": "realizar (um milagre)",
+        "real": "perceber / dar-se conta",
+        "fix": "perform / accomplish",
+        "cat": "vocab"
+    },
+    {
+        "id": 23,
+        "en": "stranger",
+        "trap": "estrangeiro",
+        "real": "desconhecido / forasteiro",
+        "fix": "foreigner",
+        "cat": "vocab"
+    },
+    {
+        "id": 24,
+        "en": "sensible",
+        "trap": "sensível",
+        "real": "sensato / prudente",
+        "fix": "sensitive",
+        "cat": "vocab"
+    },
+    {
+        "id": 25,
+        "en": "anthem",
+        "trap": "antena",
+        "real": "hino (nacional ou coral)",
+        "fix": "antenna",
+        "cat": "church"
+    },
+    {
+        "id": 26,
+        "en": "hymn",
+        "trap": "pronunciar o 'n'",
+        "real": "hino (o 'n' é mudo: HÍM)",
+        "fix": "hymnal (hinário)",
+        "cat": "pron"
+    },
+    {
+        "id": 27,
+        "en": "sovereign",
+        "trap": "pronunciar o 'g'",
+        "real": "soberano (o 'g' é mudo: SÓ-vrin)",
+        "fix": "sovereignty (SÓ-vrin-ti)",
+        "cat": "pron"
+    },
+    {
+        "id": 28,
+        "en": "James",
+        "trap": "Jaime",
+        "real": "Tiago (irmão de Jesus / apóstolo)",
+        "fix": "James",
+        "cat": "pron"
+    },
+    {
+        "id": 29,
+        "en": "Stephen",
+        "trap": "Estefânio",
+        "real": "Estêvão (pronuncia-se STÍ-vên)",
+        "fix": "Stephen",
+        "cat": "pron"
+    },
+    {
+        "id": 30,
+        "en": "Elijah vs. Elisha",
+        "trap": "confundir os dois",
+        "real": "Elijah = Elias · Elisha = Eliseu",
+        "fix": "i-LÁI-dja vs. i-LÁI-sha",
+        "cat": "pron"
+    },
+    {
+        "id": 31,
+        "en": "testimony",
+        "trap": "testemunho (só tribunal)",
+        "real": "testemunho de fé / relato pessoal",
+        "fix": "share your testimony",
+        "cat": "church"
+    },
+    {
+        "id": 32,
+        "en": "fellowship",
+        "trap": "bolsa de estudos",
+        "real": "comunhão cristã (koinonia)",
+        "fix": "scholarship",
+        "cat": "church"
+    },
+    {
+        "id": 33,
+        "en": "stewardship",
+        "trap": "comissário de bordo",
+        "real": "mordomia cristã (gestão fiel)",
+        "fix": "flight attendant",
+        "cat": "vocab"
+    },
+    {
+        "id": 34,
+        "en": "mourning",
+        "trap": "manhã (morning)",
+        "real": "luto / pranto (Rev. 21:4)",
+        "fix": "morning",
+        "cat": "vocab"
+    },
+    {
+        "id": 35,
+        "en": "desert vs. dessert",
+        "trap": "confundir os dois",
+        "real": "desert = deserto · dessert = sobremesa",
+        "fix": "wilderness / desert",
+        "cat": "vocab"
+    }
+];
+        const labels = { church:"Igreja", vocab:"Vocabulário", kjv:"KJV", pron:"Pronúncia" };
+        let activeCat = "all", q = "", sortKey = "id", sortAsc = true;
+        function render() {
+            let list = traps.filter(t => (activeCat === "all" || t.cat === activeCat) && (!q || `${t.en} ${t.trap} ${t.real} ${t.fix}`.toLowerCase().includes(q)));
+            list.sort((a,b) => { let vA=a[sortKey], vB=b[sortKey]; if(typeof vA==="string"){vA=vA.toLowerCase();vB=vB.toLowerCase();} return vA<vB?(sortAsc?-1:1):(vA>vB?(sortAsc?1:-1):0); });
+            const tb = document.getElementById("tableBody");
+            tb.innerHTML = list.length ? list.map(t => `
+                <tr>
+                    <td><strong>${t.id}</strong></td>
+                    <td class="word-en">${t.en}</td>
+                    <td><span class="trap-pill">${t.trap}</span></td>
+                    <td><strong>${t.real}</strong></td>
+                    <td><span class="fix-pill">${t.fix}</span></td>
+                    <td><span class="cat-tag c-${t.cat}">${labels[t.cat]}</span></td>
+                </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;padding:36px;font-weight:700;">Nenhuma armadilha encontrada.</td></tr>`;
+        }
+        document.getElementById("searchInput").addEventListener("input", e => { q = e.target.value.toLowerCase().trim(); render(); });
+        document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); activeCat = b.dataset.cat; render(); }));
+        document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => { const k = th.dataset.sort; sortAsc = (sortKey === k) ? !sortAsc : true; sortKey = k; render(); }));
+        function changeTheme(t) { document.body.classList.remove("dark-mode","reading-mode"); if (t!=="light") document.body.classList.add(t+"-mode"); localStorage.setItem("preferredEnglishTheme", t); }
+        document.addEventListener("DOMContentLoaded", () => { const s = localStorage.getItem("preferredEnglishTheme") || "light"; document.getElementById("themeSelect").value = s; changeTheme(s); render(); });
+    </script>
+</body>
+</html>
