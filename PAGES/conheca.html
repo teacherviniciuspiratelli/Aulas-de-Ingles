@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conheça o Portal · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --muted: #52525B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, .brand-text {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 48px;
+        }
+
+        .hero-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 34px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            font-weight: 800;
+            font-size: 15px;
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-text {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-top, .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 50px);
+            line-height: 1.08;
+            max-width: 820px;
+        }
+
+        .hero p {
+            margin-top: 14px;
+            font-size: 16.5px;
+            font-weight: 500;
+            color: #2D2A26;
+            max-width: 720px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            text-decoration: none;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 13px 22px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-coral { background-color: var(--coral); color: #FFFFFF; }
+        .btn-green { background-color: var(--green-bg); color: var(--ink); }
+        .btn-white { background-color: var(--surface); color: var(--ink); }
+        .btn-yellow { background-color: var(--yellow); color: #121212; }
+        .btn-purple { background-color: var(--purple-strong); color: #FFFFFF; }
+
+        /* ================= CONTAINER ================= */
+        .container {
+            flex: 1;
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 72px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* Números de destaque */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+        }
+
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.05;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .stat-sub {
+            font-size: 12.5px;
+            font-weight: 600;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        /* Seções de conteúdo */
+        .section-block {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 26px 24px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .sec-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .ic-green { background-color: var(--green-strong); }
+        .ic-blue { background-color: var(--blue-strong); }
+        .ic-purple { background-color: var(--purple-strong); }
+        .ic-pink { background-color: var(--pink-strong); }
+        .ic-orange { background-color: var(--orange-strong); }
+
+        .section-head h2 {
+            font-size: clamp(22px, 3vw, 28px);
+            line-height: 1.15;
+        }
+
+        .section-sub {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* Abas do catálogo */
+        .catalog-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .cat-tab {
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 10px 16px;
+            border-radius: 11px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--bg);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.12s ease, background-color 0.12s ease;
+        }
+
+        .cat-tab:hover {
+            transform: translate(-1px, -1px);
+        }
+
+        .cat-tab.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .catalog-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+        }
+
+        .cat-green { background-color: var(--green-bg); }
+        .cat-blue { background-color: var(--blue-bg); }
+        .cat-purple { background-color: var(--purple-bg); }
+        .cat-pink { background-color: var(--pink-bg); }
+        .cat-orange { background-color: var(--orange-bg); }
+
+        .catalog-card h4 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .card-sub {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .topic-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .topic-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .topic-list li::before {
+            content: "✓";
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .lang-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 18px;
+        }
+
+        .lang-pill {
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background-color: var(--yellow);
+            color: #121212;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .highlight-note {
+            background-color: var(--blue-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Comparativo Membro vs Aluno Particular */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+        }
+
+        .plan-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .plan-card.p-member { background-color: var(--blue-bg); }
+        .plan-card.p-student { background-color: var(--green-bg); }
+
+        .plan-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            padding: 4px 10px;
+            margin-bottom: 10px;
+        }
+
+        .plan-card h3 {
+            font-size: 23px;
+            margin-bottom: 6px;
+        }
+
+        /* ================= BLOCO PIX + CADASTRO ================= */
+        .access-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .pix-box {
+            background-color: var(--green-bg);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 6px 6px 0 var(--ink);
+            padding: 24px;
+        }
+
+        .pix-box h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pix-box p {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .pix-key-card {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            padding: 14px;
+            margin: 14px 0;
+        }
+
+        .pix-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .pix-value {
+            font-size: 15.5px;
+            font-weight: 800;
+            word-break: break-all;
+            margin-bottom: 10px;
+        }
+
+        .pix-meta {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .pix-qr-wrap {
+            text-align: center;
+            margin: 14px 0;
+        }
+
+        .pix-qr-wrap img {
+            max-width: 190px;
+            width: 100%;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            background: #FFFFFF;
+            padding: 6px;
+        }
+
+        .pix-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Formulário de Cadastro */
+        .signup-box {
+            background-color: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 6px 6px 0 var(--ink);
+            padding: 26px 24px;
+        }
+
+        .signup-box h2 {
+            font-size: 25px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .signup-sub {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-field {
+            margin-bottom: 12px;
+        }
+
+        .form-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .input-control {
+            width: 100%;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 10px;
+            padding: 10px 12px;
+            outline: none;
+        }
+
+        .input-control:focus {
+            background-color: var(--surface);
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .slug-preview {
+            margin-top: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .remember-row input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--ink);
+        }
+
+        .form-msg {
+            font-size: 13.5px;
+            font-weight: 800;
+            min-height: 22px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+        }
+
+        .form-msg.err {
+            color: var(--coral);
+        }
+
+        .form-msg.ok {
+            background-color: var(--green-bg);
+            border: 2px solid var(--ink);
+            padding: 12px 14px;
+            color: var(--ink);
+        }
+
+        .form-msg.pending {
+            background-color: var(--orange-bg);
+            border: 2px solid var(--ink);
+            padding: 12px 14px;
+            color: var(--ink);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+            --muted: #5C5248;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --muted: #A1A1AA;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero p {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .hero-pill,
+        body.dark-mode .btn,
+        body.dark-mode .stat-card,
+        body.dark-mode .section-block,
+        body.dark-mode .sec-icon,
+        body.dark-mode .cat-tab,
+        body.dark-mode .catalog-card,
+        body.dark-mode .highlight-note,
+        body.dark-mode .plan-card,
+        body.dark-mode .plan-badge,
+        body.dark-mode .pix-box,
+        body.dark-mode .pix-key-card,
+        body.dark-mode .signup-box,
+        body.dark-mode .input-control {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .cat-tab.active,
+        body.dark-mode .btn-yellow {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 860px) {
+            .access-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 16px 16px 36px; }
+            .container { padding: 24px 16px 56px; }
+            .section-block, .pix-box, .signup-box { padding: 20px 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="brand">
+                    <span class="brand-badge">VP</span>
+                    <span class="brand-text">Teacher Vinícius Piratelli</span>
+                </a>
+
+                <div class="topbar-actions">
+                    <a href="../index.html" class="btn-top">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Já tenho acesso
+                    </a>
+                    <a href="./AGENDA.html?modo=teste" class="btn-top">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Aula Teste
+                    </a>
+                    <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                        <option value="light">☀️ Claro</option>
+                        <option value="reading">📖 Leitura</option>
+                        <option value="dark">🌙 Escuro</option>
+                    </select>
+                </div>
+            </nav>
+
+            <span class="hero-pill">
+                <i class="fa-solid fa-sparkles"></i>
+                Biblioteca Interativa · Inglês &amp; Teologia
+            </span>
+
+            <h1>Conheça tudo o que você encontra dentro do Portal</h1>
+            <p>
+                Mais de <strong>140 aulas e guias interativos</strong> reunidos em um só lugar:
+                Inglês Geral do básico ao avançado, Inglês Bíblico, Materiais de Referência
+                e o curso completo de Teologia Sistemática (<em>A Bússola da Fé</em>) disponível em <strong>6 idiomas</strong>.
+            </p>
+
+            <div class="hero-cta-row">
+                <a href="#criar-acesso" class="btn btn-coral">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Criar meu acesso ao Portal
+                </a>
+                <a href="#catalogo" class="btn btn-white">
+                    <i class="fa-solid fa-list-check"></i>
+                    Ver lista completa de aulas
+                </a>
+                <a href="#pix" class="btn btn-green">
+                    <i class="fa-solid fa-heart"></i>
+                    Apoiar com Pix
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- RESUMO EM NÚMEROS -->
+        <section class="stats-grid">
+            <div class="stat-card c-green">
+                <div class="stat-num">45</div>
+                <div class="stat-label">Aulas de Inglês Geral</div>
+                <div class="stat-sub">Do A1 (Básico) ao C2 (Avançado)</div>
+            </div>
+            <div class="stat-card c-pink">
+                <div class="stat-num">18</div>
+                <div class="stat-label">Guias de Referência</div>
+                <div class="stat-sub">Verbos, phrasal verbs, pronúncia e mais</div>
+            </div>
+            <div class="stat-card c-blue">
+                <div class="stat-num">36</div>
+                <div class="stat-label">Inglês Bíblico</div>
+                <div class="stat-sub">27 aulas por nível + 9 guias bíblicos</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num">41</div>
+                <div class="stat-label">Teologia em 6 Idiomas</div>
+                <div class="stat-sub">EN · PT · ES · FR · IT · DE</div>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO COMPLETO -->
+        <section id="catalogo" class="section-block">
+            <div class="section-head">
+                <span class="sec-icon ic-blue"><i class="fa-solid fa-book-open"></i></span>
+                <div>
+                    <h2>Lista completa de conteúdos do Portal</h2>
+                    <p class="section-sub">Clique nas abas abaixo para explorar todas as aulas e guias disponíveis.</p>
+                </div>
+            </div>
+
+            <div class="catalog-tabs" role="tablist">
+                <button type="button" class="cat-tab active" onclick="openTab('tab-ingles', this)">
+                    <i class="fa-solid fa-language"></i> Inglês Geral (45)
+                </button>
+                <button type="button" class="cat-tab" onclick="openTab('tab-referencia', this)">
+                    <i class="fa-solid fa-book-bookmark"></i> Referência (18)
+                </button>
+                <button type="button" class="cat-tab" onclick="openTab('tab-biblico', this)">
+                    <i class="fa-solid fa-book-bible"></i> Inglês Bíblico (36)
+                </button>
+                <button type="button" class="cat-tab" onclick="openTab('tab-teologia', this)">
+                    <i class="fa-solid fa-compass"></i> Teologia · 6 Idiomas (41)
+                </button>
+            </div>
+
+            <!-- ABA 1: INGLÊS GERAL -->
+            <div id="tab-ingles" class="tab-panel active">
+                <div class="highlight-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Inclui também a página <strong>Cronograma e Links para Estudo</strong> com recomendações de leitura, vídeos, séries, áudio e rotina prática para evoluir todos os dias.
+                </div>
+                <div class="catalog-grid">
+                    <div class="catalog-card cat-green">
+                        <h4>A1 – A2 · Básico (15 aulas)</h4>
+                        <p class="card-sub">Fundamentos essenciais para montar frases com segurança.</p>
+                        <ul class="topic-list">
+                            <li>Verb to Be</li>
+                            <li>DO e DOES</li>
+                            <li>Simple Present (He, She, It)</li>
+                            <li>Question Words</li>
+                            <li>Any &amp; Some</li>
+                            <li>Countable and Uncountable Nouns</li>
+                            <li>Preposições</li>
+                            <li>Present Continuous</li>
+                            <li>Past Simple</li>
+                            <li>There is &amp; There are</li>
+                            <li>Articles: A, An &amp; The</li>
+                            <li>Future: Will vs. Going to</li>
+                            <li>Pronouns &amp; Possessives</li>
+                            <li>This, That, These &amp; Those</li>
+                            <li>Frequency Adverbs</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-blue">
+                        <h4>B1 – B2 · Intermediário (15 aulas)</h4>
+                        <p class="card-sub">Expansão de vocabulário, tempos verbais e fluência real.</p>
+                        <ul class="topic-list">
+                            <li>Comparative and Superlative</li>
+                            <li>Conditional Sentences</li>
+                            <li>O sufixo -ISH</li>
+                            <li>The Word "EVEN"</li>
+                            <li>Gerund vs Infinitive</li>
+                            <li>Modal Verbs</li>
+                            <li>Passive Voice</li>
+                            <li>Present Perfect</li>
+                            <li>Question Tag</li>
+                            <li>Sufixos em Inglês</li>
+                            <li>Used to &amp; Would</li>
+                            <li>Verb to Get</li>
+                            <li>Relative Clauses</li>
+                            <li>Narrative Tenses</li>
+                            <li>So, Such, Too &amp; Enough</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-purple">
+                        <h4>C1 – C2 · Avançado (15 aulas)</h4>
+                        <p class="card-sub">Domínio, precisão, expressões idiomáticas e nuances.</p>
+                        <ul class="topic-list">
+                            <li>English Tenses Review</li>
+                            <li>Idioms and Expressions</li>
+                            <li>Neither e Either</li>
+                            <li>Phrasal Verbs</li>
+                            <li>Rather</li>
+                            <li>Reported Speech</li>
+                            <li>Inversion &amp; Emphasis</li>
+                            <li>Wish &amp; Unreal Past</li>
+                            <li>Advanced Connectors</li>
+                            <li>Participle Clauses</li>
+                            <li>Ellipsis &amp; Substitution</li>
+                            <li>Subjunctive Mood</li>
+                            <li>Collocations &amp; Nuanced Vocabulary</li>
+                            <li>Hedging &amp; Tentative Language</li>
+                            <li>Nuanced &amp; Dependent Prepositions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 2: MATERIAIS DE REFERÊNCIA -->
+            <div id="tab-referencia" class="tab-panel">
+                <div class="catalog-grid">
+                    <div class="catalog-card cat-pink">
+                        <h4>Listas Essenciais de Vocabulário</h4>
+                        <p class="card-sub">Consulta rápida para enriquecer fala e escrita.</p>
+                        <ul class="topic-list">
+                            <li>200 Expressões de Tempo</li>
+                            <li>500 Verbos em Inglês</li>
+                            <li>300 Colocações Comuns</li>
+                            <li>500 Adjetivos</li>
+                            <li>500 Phrasal Verbs</li>
+                            <li>500 Substantivos</li>
+                            <li>Business Vocabulary</li>
+                            <li>Common Mistakes</li>
+                            <li>Formal vs Informal English</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-orange">
+                        <h4>Pronúncia, Viagens e Armadilhas</h4>
+                        <p class="card-sub">Falsos cognatos, contrações faladas, conectivos e situações reais.</p>
+                        <ul class="topic-list">
+                            <li>Homófonos em Inglês</li>
+                            <li>Regras de Pronúncia</li>
+                            <li>150 Falsos Cognatos</li>
+                            <li>200 Advérbios Essenciais</li>
+                            <li>Conectivos e Palavras de Transição</li>
+                            <li>Inglês Real: Contrações &amp; Gírias</li>
+                            <li>Inglês para Viagens</li>
+                            <li>Prefixos e Formação de Palavras</li>
+                            <li>Palavras que Confundem</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 3: INGLÊS BÍBLICO -->
+            <div id="tab-biblico" class="tab-panel">
+                <div class="highlight-note">
+                    <i class="fa-solid fa-book-bible"></i>
+                    Trilha preparada para ler a Bíblia, orar, conversar sobre fé, comparar traduções (NIrV, NLT, NIV, ESV e KJV) e até pregar ou ensinar em inglês.
+                </div>
+                <div class="catalog-grid">
+                    <div class="catalog-card cat-green">
+                        <h4>Bíblico A1 – A2 (9 aulas)</h4>
+                        <p class="card-sub">Narrativas simples, milagres, oração e vocabulário essencial.</p>
+                        <ul class="topic-list">
+                            <li>Essential Bible Vocabulary &amp; Simple Narratives</li>
+                            <li>Verbs &amp; Present/Past in Bible Stories</li>
+                            <li>How to Pray &amp; Talk About Your Faith</li>
+                            <li>People, Places &amp; Church Vocabulary</li>
+                            <li>Commands, Promises &amp; Future (Will / Going to)</li>
+                            <li>Psalms, Worship &amp; Feelings in English</li>
+                            <li>Questions &amp; Everyday Bible Conversations</li>
+                            <li>Miracles of Jesus: Action Verbs &amp; Time Expressions</li>
+                            <li>Fruit of the Spirit: Adjectives &amp; Daily Habits</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-blue">
+                        <h4>Bíblico B1 – B2 (9 aulas)</h4>
+                        <p class="card-sub">Devocionais, epístolas, hinos, doutrinas e phrasal verbs.</p>
+                        <ul class="topic-list">
+                            <li>Devotionals &amp; Bible Study Conversation</li>
+                            <li>Core Christian Doctrines in English</li>
+                            <li>Parables, Metaphors &amp; Everyday Idioms</li>
+                            <li>Understanding Paul's Letters (Connectors &amp; Logic)</li>
+                            <li>Old Testament Stories &amp; Reported Speech</li>
+                            <li>Worship Songs, Hymns &amp; Poetic Language</li>
+                            <li>The Sermon on the Mount: Conditionals &amp; Modals</li>
+                            <li>Phrasal Verbs in Christian Life &amp; Bible Study</li>
+                            <li>Book of Acts: Missions, Culture &amp; Travel Vocabulary</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-purple">
+                        <h4>Bíblico C1 – C2 (9 aulas)</h4>
+                        <p class="card-sub">Traduções, KJV, hermenêutica, apologética e pregação.</p>
+                        <ul class="topic-list">
+                            <li>Comparing Bible Translations (NLT, NIV, ESV, KJV)</li>
+                            <li>Classical English &amp; the King James Version (KJV)</li>
+                            <li>Preaching, Teaching &amp; Theological Discussion</li>
+                            <li>Hebrew Poetry, Parallelism &amp; Wisdom Literature</li>
+                            <li>Apocalyptic Imagery &amp; Prophecy (Daniel &amp; Revelation)</li>
+                            <li>Apologetics, Worldview &amp; Answering Tough Questions</li>
+                            <li>Biblical Hermeneutics &amp; Exegesis in English</li>
+                            <li>Biblical Covenants &amp; Redemptive History</li>
+                            <li>Church History, Creeds &amp; Classic Christian Authors</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-pink">
+                        <h4>Referência Bíblica (9 guias)</h4>
+                        <p class="card-sub">Pronúncia dos 66 livros, personagens, glossário e 40 versículos.</p>
+                        <ul class="topic-list">
+                            <li>Livros da Bíblia em Inglês e Pronúncia</li>
+                            <li>Guia de Traduções da Bíblia (NIrV → KJV)</li>
+                            <li>Glossário de Teologia e Doutrina</li>
+                            <li>Guia Rápido do Inglês Clássico (KJV)</li>
+                            <li>Frases para Oração, Culto e Estudo em Grupo</li>
+                            <li>Biblioteca de Imersão (Links e Cronograma)</li>
+                            <li>Personagens Bíblicos em Inglês e Pronúncia</li>
+                            <li>40 Versículos Essenciais em Inglês por Tema</li>
+                            <li>Falsos Cognatos e Armadilhas do Inglês Bíblico</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 4: TEOLOGIA EM 6 IDIOMAS -->
+            <div id="tab-teologia" class="tab-panel">
+                <div class="highlight-note">
+                    <i class="fa-solid fa-globe"></i>
+                    <strong>Não precisa falar inglês para estudar Teologia!</strong> O curso <em>The Compass of Faith</em> (baseado no livro <em>A Bússola da Fé</em>, de Vinícius Piratelli) possui <strong>tradutor integrado em 6 idiomas</strong> com proteção de termos originais em grego, hebraico e latim, além de <strong>15 exercícios autocorrigíveis</strong> e reflexão semanal em cada uma das 41 aulas.
+                </div>
+
+                <div class="lang-badges">
+                    <span class="lang-pill">🌐 Inglês</span>
+                    <span class="lang-pill">🇧🇷 Português</span>
+                    <span class="lang-pill">🇪🇸 Espanhol</span>
+                    <span class="lang-pill">🇫🇷 Francês</span>
+                    <span class="lang-pill">🇮🇹 Italiano</span>
+                    <span class="lang-pill">🇩🇪 Alemão</span>
+                </div>
+
+                <div class="catalog-grid">
+
+                    <div class="catalog-card cat-purple">
+                        <h4>Parte 1 · As Escrituras (4 aulas)</h4>
+                        <p class="card-sub">O que é teologia, inspiração, inerrância, clareza, suficiência, cânon e hermenêutica</p>
+                        <ul class="topic-list">
+                            <li>01. What Is Theology and Why Does It Matter?</li>
+                            <li>02. Is the Bible Really God's Voice? Inspiration & Inerrancy</li>
+                            <li>03. The Clarity and Sufficiency of Scripture</li>
+                            <li>04. How We Got the Bible and How to Interpret It</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-purple">
+                        <h4>Parte 2 · A Doutrina de Deus (5 aulas)</h4>
+                        <p class="card-sub">Existência e atributos de Deus, Trindade, soberania, providência, oração e batalha espiritual</p>
+                        <ul class="topic-list">
+                            <li>05. The Existence and Character of God</li>
+                            <li>06. The Trinity: One God in Three Persons</li>
+                            <li>07. Sovereignty, Providence, and the Problem of Evil</li>
+                            <li>08. Prayer and Relationship with the Sovereign God</li>
+                            <li>09. The Unseen Realm: Angels, Demons, and Spiritual Warfare</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-purple">
+                        <h4>Parte 3 · Criação, Humanidade e Pecado (6 aulas)</h4>
+                        <p class="card-sub">Criação do universo, Imago Dei, homem e mulher, a Queda, peso do pecado e ídolos do coração</p>
+                        <ul class="topic-list">
+                            <li>10. The Creation of the Universe: How It All Began</li>
+                            <li>11. Made in His Image: Who Are We?</li>
+                            <li>12. Man and Woman: Original Design and Relationships</li>
+                            <li>13. The Fall: What Went Wrong with Our World?</li>
+                            <li>14. The Weight of Sin and Its Daily Consequences</li>
+                            <li>15. Idols of the Heart: Pet Sins and Modern False Worship</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-purple">
+                        <h4>Parte 4 · A Pessoa e Obra de Cristo (5 aulas)</h4>
+                        <p class="card-sub">Plenamente Deus e homem, Encarnação, vida perfeita, a Cruz, Ressurreição e Trono</p>
+                        <ul class="topic-list">
+                            <li>16. The Person of Jesus: Fully God, Fully Man</li>
+                            <li>17. The Incarnation: Why Did He Have to Be Born Like Us?</li>
+                            <li>18. The Life and Example of Jesus: Perfect Humanity</li>
+                            <li>19. The Cross: What Really Happened at Calvary?</li>
+                            <li>20. Resurrection, Ascension, and the Throne</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-purple">
+                        <h4>Parte 5 · O Espírito Santo (5 aulas)</h4>
+                        <p class="card-sub">Quem é o Espírito Santo, sua obra na história, plenitude, dons espirituais e Fruto do Espírito</p>
+                        <ul class="topic-list">
+                            <li>21. Who Is the Holy Spirit? The Third Person of the Trinity</li>
+                            <li>22. The Work of the Spirit in History: From Creation to Your Heart</li>
+                            <li>23. Baptism and Fullness: What Does It Mean to Be Filled?</li>
+                            <li>24. Spiritual Gifts: Tools to Serve, Not Trophies to Display</li>
+                            <li>25. The Fruit of the Spirit: The Real Proof of Maturity</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-purple">
+                        <h4>Parte 6 · A Doutrina da Salvação (6 aulas)</h4>
+                        <p class="card-sub">Eleição e livre-arbítrio, conversão, justificação e adoção, santificação, disciplinas e segurança eterna</p>
+                        <ul class="topic-list">
+                            <li>26. Election and Free Will: God's Sovereignty and Our Choice</li>
+                            <li>27. Conversion: Faith and Repentance</li>
+                            <li>28. Justification and Adoption: From the Courtroom to the Father's Table</li>
+                            <li>29. Sanctification: Becoming Like Jesus</li>
+                            <li>30. The Workshop of Grace: Spiritual Disciplines</li>
+                            <li>31. Eternal Security: Safe in God's Hands</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-purple">
+                        <h4>Parte 7 · A Doutrina da Igreja (4 aulas)</h4>
+                        <p class="card-sub">A verdadeira Igreja, liderança, batismo e Ceia do Senhor, e a missão da Igreja</p>
+                        <ul class="topic-list">
+                            <li>32. The True Church: What It Is and Why We Need It</li>
+                            <li>33. Church Government and Leadership: Shepherds, Not Bosses</li>
+                            <li>34. Baptism and the Lord's Supper: The Visible Gospel</li>
+                            <li>35. The Mission of the Church: Worship, Discipleship, and Evangelism</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-purple">
+                        <h4>Parte 8 · Escatologia e Conclusão (6 aulas)</h4>
+                        <p class="card-sub">Morte e estado intermediário, Segunda Vinda, Milênio, Juízo Final, Novos Céus e Nova Terra</p>
+                        <ul class="topic-list">
+                            <li>36. Death and the Intermediate State: What Happens When We Die?</li>
+                            <li>37. The Second Coming of Christ and the Signs of the Times</li>
+                            <li>38. The Millennium: Understanding the Major Views</li>
+                            <li>39. The Final Judgment and Hell: Justice and Warning</li>
+                            <li>40. New Heavens and New Earth: Our Eternal Home</li>
+                            <li>41. Living with the Compass in Your Hands</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEMBRO DO PORTAL vs ALUNO PARTICULAR -->
+        <section class="section-block">
+            <div class="section-head">
+                <span class="sec-icon ic-green"><i class="fa-solid fa-graduation-cap"></i></span>
+                <div>
+                    <h2>Acesso de Membro vs. Aluno Particular</h2>
+                    <p class="section-sub">Entenda a diferença entre acessar os materiais do portal e fazer aulas particulares ao vivo.</p>
+                </div>
+            </div>
+
+            <div class="compare-grid">
+                <div class="plan-card p-member">
+                    <div>
+                        <span class="plan-badge">Acesso ao Conteúdo</span>
+                        <h3>Membro do Portal</h3>
+                        <p class="card-sub">Ideal para estudar no seu próprio ritmo com apoio voluntário via Pix.</p>
+                        <ul class="topic-list">
+                            <li>45 aulas de Inglês Geral (A1 ao C2)</li>
+                            <li>18 guias completos de Referência e vocabulário</li>
+                            <li>36 aulas e guias de Inglês Bíblico</li>
+                            <li>41 aulas de Teologia Sistemática em 6 idiomas</li>
+                            <li>Cronograma e links recomendados para estudo solo</li>
+                            <li>Modo Claro, Modo Leitura e Modo Escuro</li>
+                        </ul>
+                    </div>
+                    <a href="#criar-acesso" class="btn btn-yellow" style="width:100%;">
+                        <i class="fa-solid fa-user-plus"></i> Criar minha conta de Membro
+                    </a>
+                </div>
+
+                <div class="plan-card p-student">
+                    <div>
+                        <span class="plan-badge">Acompanhamento Ao Vivo</span>
+                        <h3>Aluno Particular</h3>
+                        <p class="card-sub">Tudo o que o Membro tem, mais acompanhamento individual com o Teacher Vinícius.</p>
+                        <ul class="topic-list">
+                            <li>Todo o conteúdo do Portal liberado</li>
+                            <li>Aulas particulares ao vivo (1x ou 2x por semana)</li>
+                            <li>Área do Aluno exclusiva com registro mensal de aulas</li>
+                            <li>Lousa individual de anotações (Google Docs)</li>
+                            <li>Plano semanal personalizado de estudos com checklist</li>
+                            <li>Sistema rápido de reagendamento e reposição</li>
+                        </ul>
+                    </div>
+                    <a href="./AGENDA.html?modo=teste" class="btn btn-coral" style="width:100%;">
+                        <i class="fa-solid fa-calendar-check"></i> Agendar Aula Teste
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PIX + FORMULÁRIO DE CADASTRO -->
+        <section id="criar-acesso" class="access-grid">
+
+            <!-- CARD PIX -->
+            <div id="pix" class="pix-box">
+                <h2>
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    Apoie este projeto via Pix
+                </h2>
+                <p>
+                    Todo este conteúdo de Inglês, Inglês Bíblico e Teologia em 6 idiomas é produzido e mantido de forma independente.
+                    Se este material está abençoando seus estudos, considere contribuir com <strong>qualquer valor via Pix</strong>.
+                </p>
+
+                <div class="pix-key-card">
+                    <div class="pix-label">Chave Pix (<span id="pixTypeText">Chave</span>)</div>
+                    <div id="pixKeyDisplay" class="pix-value">Configurar chave Pix</div>
+                    <div id="pixHolderDisplay" class="pix-meta"></div>
+
+                    <div id="pixQrWrap" class="pix-qr-wrap hidden">
+                        <img id="pixQrImg" src="" alt="QR Code Pix">
+                    </div>
+
+                    <div class="pix-actions">
+                        <button type="button" id="copyPixBtn" class="btn btn-yellow" style="width:100%;" onclick="copyPixKey()">
+                            <i class="fa-regular fa-copy"></i> Copiar Chave Pix
+                        </button>
+                        <a id="whatsPixBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-white" style="width:100%;">
+                            <i class="fa-brands fa-whatsapp"></i> Enviar comprovante / falar no WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <p style="font-size:12.5px; margin-bottom:0; opacity:0.85;">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Ao criar sua conta ao lado, seu usuário fica salvo com segurança na plataforma para você acessar de qualquer dispositivo.
+                </p>
+            </div>
+
+            <!-- CARD CADASTRO DE MEMBRO -->
+            <div class="signup-box">
+                <h2>
+                    <i class="fa-solid fa-user-plus"></i>
+                    Crie seu acesso de Membro
+                </h2>
+                <p class="signup-sub">
+                    Escolha seu usuário e senha para entrar no portal e acessar todas as aulas e materiais.
+                </p>
+
+                <form id="memberSignupForm" onsubmit="handleMemberSignup(event)">
+                    <div class="form-grid">
+                        <div class="form-field full">
+                            <label class="field-label" for="regName">Seu nome *</label>
+                            <input id="regName" class="input-control" type="text" placeholder="Ex.: Maria Silva" autocomplete="name" required>
+                        </div>
+
+                        <div class="form-field full">
+                            <label class="field-label" for="regContact">WhatsApp ou E-mail (opcional)</label>
+                            <input id="regContact" class="input-control" type="text" placeholder="Ex.: (11) 99999-9999 ou email@exemplo.com">
+                        </div>
+
+                        <div class="form-field full">
+                            <label class="field-label" for="regUser">Escolha seu usuário de login *</label>
+                            <input id="regUser" class="input-control" type="text" placeholder="Ex.: maria-silva" autocomplete="username" oninput="updateSlugPreview(this.value)" required>
+                            <div id="slugPreview" class="slug-preview">Use letras e números (sem espaços ou acentos).</div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="field-label" for="regPass">Crie uma senha *</label>
+                            <input id="regPass" class="input-control" type="password" placeholder="Mín. 4 caracteres" autocomplete="new-password" minlength="4" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="field-label" for="regPassConfirm">Confirme a senha *</label>
+                            <input id="regPassConfirm" class="input-control" type="password" placeholder="Repita a senha" autocomplete="new-password" minlength="4" required>
+                        </div>
+                    </div>
+
+                    <label class="remember-row">
+                        <input type="checkbox" id="regRemember" checked>
+                        Manter conectado neste dispositivo
+                    </label>
+
+                    <div id="signupMsg" class="form-msg"></div>
+
+                    <button type="submit" id="signupBtn" class="btn btn-coral" style="width:100%;">
+                        <i class="fa-solid fa-rocket"></i> Criar minha conta e acessar o Portal
+                    </button>
+                </form>
+
+                <div style="margin-top:16px; text-align:center; font-size:13.5px; font-weight:700;">
+                    Já criou sua conta?
+                    <a href="../index.html" style="color:var(--blue-strong); text-decoration:underline;">Entrar agora</a>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        // ============================================================
+        // CONFIGURAÇÃO DO PIX E DA PLANILHA (EDITE APENAS OS DADOS DO PIX)
+        // ============================================================
+        const API_URL = "https://script.google.com/macros/s/AKfycbwcbwtCsgXrkeUnGDmg-jDXGK9CSeqbb8sguPPYMl0mtrLi6LiylIKaUA1ilvuDe3qJVA/exec";
+        const SEU_WHATSAPP = "5511996270172";
+
+        const PIX_CONFIG = {
+            tipo: "Aleatória",   // Ex.: "Celular", "E-mail" ou "Chave Aleatória"
+            chave: "00020126580014BR.GOV.BCB.PIX0136ed80cc6d-3ae0-4d3d-afe8-3bd495980ffb5204000053039865802BR5925Vinicius Piratelli Tome d6009SAO PAULO62140510xtOs6e780L6304C222",    // <-- Troque pela sua chave Pix real!
+            titular: "Vinícius Piratelli",          // Nome que aparece no banco
+            banco: "Nubank",                              // Opcional: Ex.: "Nubank" ou "Inter"
+            qrCodeImg: "./pix-qr.png"                           // Opcional: Ex.: "./pix-qr.png" se quiser exibir QR Code
+        };
+
+        function normalizeSlug(raw) {
+            return String(raw || "").trim()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "");
+        }
+
+        function openTab(tabId, btn) {
+            document.querySelectorAll(".cat-tab").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            const panel = document.getElementById(tabId);
+            if (panel) panel.classList.add("active");
+        }
+
+        function updateSlugPreview(raw) {
+            const preview = document.getElementById("slugPreview");
+            const clean = normalizeSlug(raw);
+            if (!raw.trim()) {
+                preview.textContent = "Use letras e números (sem espaços ou acentos).";
+                return;
+            }
+            preview.innerHTML = `Seu usuário de login será: <strong>${clean || "..."}</strong>`;
+        }
+
+        function setupPixBox() {
+            document.getElementById("pixTypeText").textContent = PIX_CONFIG.tipo || "Pix";
+            document.getElementById("pixKeyDisplay").textContent = PIX_CONFIG.chave;
+
+            const holderParts = [];
+            if (PIX_CONFIG.titular) holderParts.push(`Titular: ${PIX_CONFIG.titular}`);
+            if (PIX_CONFIG.banco) holderParts.push(`Banco: ${PIX_CONFIG.banco}`);
+            document.getElementById("pixHolderDisplay").textContent = holderParts.join(" · ");
+
+            if (PIX_CONFIG.qrCodeImg) {
+                const img = document.getElementById("pixQrImg");
+                img.src = PIX_CONFIG.qrCodeImg;
+                img.onload = () => document.getElementById("pixQrWrap").classList.remove("hidden");
+            }
+
+            const whatsMsg = "Olá, Teacher Vinícius! Fiz uma contribuição via Pix para apoiar o Portal de Aulas e Teologia.";
+            document.getElementById("whatsPixBtn").href = `https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(whatsMsg)}`;
+        }
+
+        function copyPixKey() {
+            const btn = document.getElementById("copyPixBtn");
+            const chave = PIX_CONFIG.chave;
+            if (!chave || chave === "COLOQUE-SUA-CHAVE-PIX-AQUI") {
+                alert("A chave Pix ainda não foi configurada pelo professor.");
+                return;
+            }
+            navigator.clipboard.writeText(chave).then(() => {
+                const orig = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Chave Pix copiada!';
+                setTimeout(() => { btn.innerHTML = orig; }, 2200);
+            }).catch(() => {
+                prompt("Copie a chave Pix abaixo:", chave);
+            });
+        }
+
+        function saveMemberSession(authObj, remember) {
+            const serialized = JSON.stringify(authObj);
+            sessionStorage.setItem("studentAuth", serialized);
+            if (remember) {
+                localStorage.setItem("studentAuthPersistent", serialized);
+            } else {
+                localStorage.removeItem("studentAuthPersistent");
+            }
+        }
+
+        async function handleMemberSignup(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("regName").value.trim();
+            const contact = document.getElementById("regContact").value.trim();
+            const rawUser = document.getElementById("regUser").value.trim();
+            const pass = document.getElementById("regPass").value.trim();
+            const passConfirm = document.getElementById("regPassConfirm").value.trim();
+            const remember = document.getElementById("regRemember").checked;
+            const msgEl = document.getElementById("signupMsg");
+            const btn = document.getElementById("signupBtn");
+
+            const slug = normalizeSlug(rawUser);
+
+            msgEl.className = "form-msg";
+            msgEl.textContent = "";
+
+            if (name.length < 2) {
+                msgEl.className = "form-msg err";
+                msgEl.textContent = "Informe seu nome.";
+                return;
+            }
+            if (slug.length < 3) {
+                msgEl.className = "form-msg err";
+                msgEl.textContent = "Escolha um usuário com pelo menos 3 letras ou números.";
+                return;
+            }
+            if (pass.length < 4) {
+                msgEl.className = "form-msg err";
+                msgEl.textContent = "A senha deve ter pelo menos 4 caracteres.";
+                return;
+            }
+            if (pass !== passConfirm) {
+                msgEl.className = "form-msg err";
+                msgEl.textContent = "As senhas não coincidem. Confira e tente novamente.";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> Criando seu acesso...';
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "register_member",
+                        slug,
+                        name,
+                        contact,
+                        pass
+                    })
+                });
+                const result = await res.json();
+
+                if (result && result.ok) {
+                    if (result.status === "pending") {
+                        const whatsApproval = `Olá, Teacher Vinícius! Acabei de criar meu cadastro de membro no portal (usuário: ${slug}) e gostaria de liberar meu acesso.`;
+                        msgEl.className = "form-msg pending";
+                        msgEl.innerHTML = `
+                            <i class="fa-solid fa-clock"></i>
+                            <strong>Cadastro criado!</strong> Seu usuário <code>${slug}</code> foi registrado e aguarda liberação do professor.<br>
+                            <a href="https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(whatsApproval)}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:8px; color:var(--ink); text-decoration:underline;">
+                                Avisar no WhatsApp para liberação rápida →
+                            </a>
+                        `;
+                        document.getElementById("memberSignupForm").reset();
+                        updateSlugPreview("");
+                    } else {
+                        const authObj = {
+                            slug,
+                            pass,
+                            studentName: result.studentName || name,
+                            role: "member",
+                            loginAt: Date.now()
+                        };
+                        saveMemberSession(authObj, remember);
+                        msgEl.className = "form-msg ok";
+                        msgEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> <strong>Conta criada com sucesso!</strong> Redirecionando para o Portal...`;
+                        setTimeout(() => {
+                            window.location.href = "../index.html";
+                        }, 900);
+                    }
+                } else {
+                    msgEl.className = "form-msg err";
+                    msgEl.textContent = (result && result.error) ? result.error : "Não foi possível criar sua conta. Tente outro usuário.";
+                }
+            } catch (err) {
+                console.error(err);
+                msgEl.className = "form-msg err";
+                msgEl.textContent = "Erro de conexão com o servidor. Confira se o Apps Script já foi atualizado.";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Criar minha conta e acessar o Portal';
+            }
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            setupPixBox();
+        });
+    </script>
+</body>
+</html>
