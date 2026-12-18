@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conheça o Portal · Teacher Vinícius Piratelli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --muted: #52525B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, .brand-text {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 48px;
+        }
+
+        .hero-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 34px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--coral);
+            color: #FFFFFF;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            font-weight: 800;
+            font-size: 15px;
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-text {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-top, .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 50px);
+            line-height: 1.08;
+            max-width: 820px;
+        }
+
+        .hero p {
+            margin-top: 14px;
+            font-size: 16.5px;
+            font-weight: 500;
+            color: #2D2A26;
+            max-width: 720px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            text-decoration: none;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 13px 22px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .btn-coral { background-color: var(--coral); color: #FFFFFF; }
+        .btn-green { background-color: var(--green-bg); color: var(--ink); }
+        .btn-white { background-color: var(--surface); color: var(--ink); }
+        .btn-yellow { background-color: var(--yellow); color: #121212; }
+        .btn-purple { background-color: var(--purple-strong); color: #FFFFFF; }
+
+        /* ================= CONTAINER ================= */
+        .container {
+            flex: 1;
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 72px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* Números de destaque */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+        }
+
+        .stat-card.c-green { background-color: var(--green-bg); }
+        .stat-card.c-blue { background-color: var(--blue-bg); }
+        .stat-card.c-purple { background-color: var(--purple-bg); }
+        .stat-card.c-pink { background-color: var(--pink-bg); }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.05;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .stat-sub {
+            font-size: 12.5px;
+            font-weight: 600;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        /* Bloco de Recursos Multimídia (Podcast IA + HQ) */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 16px;
+        }
+
+        .media-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 15px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .media-card.m-podcast { background-color: var(--orange-bg); }
+        .media-card.m-comic { background-color: var(--yellow); color: #121212; }
+        .media-card.m-practice { background-color: var(--green-bg); }
+
+        .media-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .media-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-tag {
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background-color: var(--surface);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            padding: 3px 9px;
+            white-space: nowrap;
+        }
+
+        .media-card p {
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .media-scope {
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 2px dashed rgba(18, 18, 18, 0.25);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .rollout-footnote {
+            margin-top: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        /* Seções de conteúdo */
+        .section-block {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 26px 24px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .sec-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .ic-green { background-color: var(--green-strong); }
+        .ic-blue { background-color: var(--blue-strong); }
+        .ic-purple { background-color: var(--purple-strong); }
+        .ic-pink { background-color: var(--pink-strong); }
+        .ic-orange { background-color: var(--orange-strong); }
+
+        .section-head h2 {
+            font-size: clamp(22px, 3vw, 28px);
+            line-height: 1.15;
+        }
+
+        .section-sub {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* Abas do catálogo */
+        .catalog-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .cat-tab {
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 10px 16px;
+            border-radius: 11px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--bg);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.12s ease, background-color 0.12s ease;
+        }
+
+        .cat-tab:hover {
+            transform: translate(-1px, -1px);
+        }
+
+        .cat-tab.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .catalog-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+        }
+
+        .cat-green { background-color: var(--green-bg); }
+        .cat-blue { background-color: var(--blue-bg); }
+        .cat-purple { background-color: var(--purple-bg); }
+        .cat-pink { background-color: var(--pink-bg); }
+        .cat-orange { background-color: var(--orange-bg); }
+
+        .catalog-card h4 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .card-sub {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .topic-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .topic-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .topic-list li::before {
+            content: "✓";
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .lang-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 18px;
+        }
+
+        .lang-pill {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background-color: var(--surface);
+            color: var(--ink);
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+        }
+
+        .lang-pill:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+            background-color: var(--yellow);
+            color: #121212;
+        }
+
+        .lang-pill.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .highlight-note {
+            background-color: var(--blue-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Comparativo Membro vs Aluno Particular */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+        }
+
+        .plan-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .plan-card.p-member { background-color: var(--blue-bg); }
+        .plan-card.p-student { background-color: var(--green-bg); }
+
+        .plan-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            padding: 4px 10px;
+            margin-bottom: 10px;
+        }
+
+        .plan-card h3 {
+            font-size: 23px;
+            margin-bottom: 6px;
+        }
+
+        /* ================= BLOCO PIX + CADASTRO ================= */
+        .access-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .pix-box {
+            background-color: var(--green-bg);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 6px 6px 0 var(--ink);
+            padding: 24px;
+        }
+
+        .pix-box h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pix-box p {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .pix-key-card {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            padding: 14px;
+            margin: 14px 0;
+        }
+
+        .pix-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .pix-value {
+            font-size: 15.5px;
+            font-weight: 800;
+            word-break: break-all;
+            margin-bottom: 10px;
+        }
+
+        .pix-meta {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .pix-amounts-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .pix-amounts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .amount-btn {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 11px 8px;
+            border-radius: 11px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+        }
+
+        .amount-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .amount-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .custom-amount-wrap {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .custom-amount-prefix {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .custom-amount-input {
+            width: 100%;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 11px;
+            padding: 10px 12px 10px 42px;
+            box-shadow: 3px 3px 0 var(--ink);
+            outline: none;
+        }
+
+        .custom-amount-input:focus {
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .custom-amount-hint {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+            opacity: 0.8;
+        }
+
+        .pix-qr-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin: 12px 0 14px;
+        }
+
+        .pix-qr-canvas {
+            background: #FFFFFF;
+            padding: 10px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pix-qr-canvas img,
+        .pix-qr-canvas canvas {
+            display: block;
+            max-width: 176px;
+            height: auto;
+        }
+
+        .pix-qr-caption {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--muted);
+        }
+
+        .btn-sub-copy {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            background-color: var(--bg);
+            color: var(--ink);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .btn-sub-copy:hover {
+            transform: translate(-1px, -1px);
+        }
+
+        .pix-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Formulário de Cadastro */
+        .signup-box {
+            background-color: var(--surface);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 6px 6px 0 var(--ink);
+            padding: 26px 24px;
+        }
+
+        .signup-box h2 {
+            font-size: 25px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .signup-sub {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-field {
+            margin-bottom: 12px;
+        }
+
+        .form-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .input-control {
+            width: 100%;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 10px;
+            padding: 10px 12px;
+            outline: none;
+        }
+
+        .input-control:focus {
+            background-color: var(--surface);
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .slug-preview {
+            margin-top: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .remember-row input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--ink);
+        }
+
+        .form-msg {
+            font-size: 13.5px;
+            font-weight: 800;
+            min-height: 22px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+        }
+
+        .form-msg.err {
+            color: var(--coral);
+        }
+
+        .form-msg.ok {
+            background-color: var(--green-bg);
+            border: 2px solid var(--ink);
+            padding: 12px 14px;
+            color: var(--ink);
+        }
+
+        .form-msg.pending {
+            background-color: var(--orange-bg);
+            border: 2px solid var(--ink);
+            padding: 12px 14px;
+            color: var(--ink);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+            --muted: #5C5248;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --muted: #A1A1AA;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero p {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .media-card.m-comic {
+            background-color: #2E2716;
+            color: #F3F4F6;
+        }
+
+        body.dark-mode .media-scope {
+            border-top-color: rgba(243, 244, 246, 0.22);
+        }
+
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .hero-pill,
+        body.dark-mode .btn,
+        body.dark-mode .stat-card,
+        body.dark-mode .media-card,
+        body.dark-mode .status-tag,
+        body.dark-mode .section-block,
+        body.dark-mode .sec-icon,
+        body.dark-mode .cat-tab,
+        body.dark-mode .catalog-card,
+        body.dark-mode .highlight-note,
+        body.dark-mode .plan-card,
+        body.dark-mode .plan-badge,
+        body.dark-mode .pix-box,
+        body.dark-mode .amount-btn,
+        body.dark-mode .custom-amount-input,
+        body.dark-mode .btn-sub-copy,
+        body.dark-mode .pix-key-card,
+        body.dark-mode .signup-box,
+        body.dark-mode .input-control {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+
+        body.dark-mode .lang-pill {
+            border-color: #52525B;
+            box-shadow: 3px 3px 0 #000000;
+        }
+
+        body.dark-mode .cat-tab.active,
+        body.dark-mode .lang-pill.active,
+        body.dark-mode .amount-btn.active,
+        body.dark-mode .btn-yellow {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
+        @media (max-width: 860px) {
+            .access-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 16px 16px 36px; }
+            .container { padding: 24px 16px 56px; }
+            .section-block, .pix-box, .signup-box { padding: 20px 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../index.html" class="brand">
+                    <span class="brand-badge">VP</span>
+                    <span class="brand-text">Teacher Vinícius Piratelli</span>
+                </a>
+
+                <div class="topbar-actions">
+                    <a href="../index.html" class="btn-top">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Já tenho acesso
+                    </a>
+                    <a href="./AGENDA.html?modo=teste" class="btn-top">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Aula Teste
+                    </a>
+                    <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                        <option value="light">☀️ Claro</option>
+                        <option value="reading">📖 Leitura</option>
+                        <option value="dark">🌙 Escuro</option>
+                    </select>
+                </div>
+            </nav>
+
+            <span class="hero-pill">
+                <i class="fa-solid fa-sparkles"></i>
+                Biblioteca Interativa · Inglês &amp; Teologia
+            </span>
+
+            <h1>Conheça tudo o que você encontra dentro do Portal</h1>
+            <p>
+                Mais de <strong>140 aulas e guias interativos</strong> reunidos em um só lugar:
+                Inglês Geral do básico ao avançado (com <strong>áudio podcast em IA + HQ ilustrada</strong> dentro das aulas),
+                Inglês Bíblico, Materiais de Referência e o curso completo de Teologia Sistemática
+                (<em>A Bússola da Fé</em>) em <strong>6 idiomas</strong> com <strong>podcast explicativo</strong>.
+            </p>
+
+            <div class="hero-cta-row">
+                <a href="#criar-acesso" class="btn btn-coral">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Criar meu acesso ao Portal
+                </a>
+                <a href="#catalogo" class="btn btn-white">
+                    <i class="fa-solid fa-list-check"></i>
+                    Ver lista completa de aulas
+                </a>
+                <a href="#pix" class="btn btn-green">
+                    <i class="fa-solid fa-heart"></i>
+                    Apoiar com Pix
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- RESUMO EM NÚMEROS -->
+        <section class="stats-grid">
+            <div class="stat-card c-green">
+                <div class="stat-num">45</div>
+                <div class="stat-label">Aulas de Inglês Geral</div>
+                <div class="stat-sub">A1 ao C2 · com Podcast IA + HQ*</div>
+            </div>
+            <div class="stat-card c-pink">
+                <div class="stat-num">18</div>
+                <div class="stat-label">Guias de Referência</div>
+                <div class="stat-sub">Consulta rápida (listas e regras)</div>
+            </div>
+            <div class="stat-card c-blue">
+                <div class="stat-num">36</div>
+                <div class="stat-label">Inglês Bíblico</div>
+                <div class="stat-sub">27 aulas com Podcast IA* + 9 guias</div>
+            </div>
+            <div class="stat-card c-purple">
+                <div class="stat-num">41</div>
+                <div class="stat-label">Teologia em 6 Idiomas</div>
+                <div class="stat-sub">EN · PT · ES · FR · IT · DE + Podcast IA*</div>
+            </div>
+        </section>
+
+        <!-- RECURSOS INTERATIVOS DENTRO DAS AULAS -->
+        <section class="section-block">
+            <div class="section-head">
+                <span class="sec-icon ic-orange"><i class="fa-solid fa-headphones"></i></span>
+                <div>
+                    <h2>Muito além de texto: Podcast com IA e HQs dentro das aulas</h2>
+                    <p class="section-sub">Recursos pensados para você ouvir, visualizar e fixar cada conteúdo com leveza.</p>
+                </div>
+            </div>
+
+            <div class="media-grid">
+                <div class="media-card m-podcast">
+                    <div class="media-top">
+                        <span class="media-title"><i class="fa-solid fa-podcast"></i> Podcast Explicativo (IA)</span>
+                        <span class="status-tag">Em implantação</span>
+                    </div>
+                    <p>
+                        Cada aula ganha um <strong>áudio em formato podcast gerado por IA</strong> explicando o tema de forma clara e envolvente — perfeito para revisar ouvindo no celular, no trânsito ou caminhando.
+                    </p>
+                    <div class="media-scope">
+                        <i class="fa-solid fa-check"></i> Inglês Geral (45 aulas) · Inglês Bíblico (27 aulas) · Teologia (41 capítulos)<br>
+                        <span style="opacity:0.78;">Não aplicado aos materiais de referência escrita.</span>
+                    </div>
+                </div>
+
+                <div class="media-card m-comic">
+                    <div class="media-top">
+                        <span class="media-title"><i class="fa-solid fa-book-open-reader"></i> HQ Ilustrada da Aula</span>
+                        <span class="status-tag">Em implantação</span>
+                    </div>
+                    <p>
+                        Histórias em quadrinhos criadas especialmente sobre o conteúdo de cada lição (como <em>Verb to Be</em> e demais tópicos), ajudando você a memorizar regras e evitar armadilhas comuns de forma visual e divertida.
+                    </p>
+                    <div class="media-scope">
+                        <i class="fa-solid fa-check"></i> Exclusivo das 45 aulas de Inglês Geral (A1 ao C2).
+                    </div>
+                </div>
+
+                <div class="media-card m-practice">
+                    <div class="media-top">
+                        <span class="media-title"><i class="fa-solid fa-circle-check"></i> Prática Interativa</span>
+                        <span class="status-tag">Disponível</span>
+                    </div>
+                    <p>
+                        Exercícios autocorrigíveis com feedback imediato dentro das aulas, tradutor em 6 idiomas no curso de Teologia e leitura confortável nos modos <strong>Claro</strong>, <strong>Leitura</strong> e <strong>Escuro</strong>.
+                    </p>
+                    <div class="media-scope">
+                        <i class="fa-solid fa-check"></i> Acesso direto pelo navegador no celular, tablet ou computador.
+                    </div>
+                </div>
+            </div>
+
+            <p class="rollout-footnote">
+                <i class="fa-solid fa-sparkles"></i>
+                *Os áudios de podcast (IA) e as HQs ilustradas estão em <strong>implantação progressiva</strong> e são adicionados continuamente diretamente dentro das páginas das aulas, sem custo extra para quem já tem acesso.
+            </p>
+        </section>
+
+        <!-- CATÁLOGO COMPLETO -->
+        <section id="catalogo" class="section-block">
+            <div class="section-head">
+                <span class="sec-icon ic-blue"><i class="fa-solid fa-book-open"></i></span>
+                <div>
+                    <h2>Lista completa de conteúdos do Portal</h2>
+                    <p class="section-sub">Clique nas abas abaixo para explorar todas as aulas e guias disponíveis.</p>
+                </div>
+            </div>
+
+            <div class="catalog-tabs" role="tablist">
+                <button type="button" class="cat-tab active" onclick="openTab('tab-ingles', this)">
+                    <i class="fa-solid fa-language"></i> Inglês Geral (45)
+                </button>
+                <button type="button" class="cat-tab" onclick="openTab('tab-referencia', this)">
+                    <i class="fa-solid fa-book-bookmark"></i> Referência (18)
+                </button>
+                <button type="button" class="cat-tab" onclick="openTab('tab-biblico', this)">
+                    <i class="fa-solid fa-book-bible"></i> Inglês Bíblico (36)
+                </button>
+                <button type="button" class="cat-tab" onclick="openTab('tab-teologia', this)">
+                    <i class="fa-solid fa-compass"></i> Teologia · 6 Idiomas (41)
+                </button>
+            </div>
+
+            <!-- ABA 1: INGLÊS GERAL -->
+            <div id="tab-ingles" class="tab-panel active">
+                <div class="highlight-note">
+                    <i class="fa-solid fa-headphones"></i>
+                    <strong>Podcast IA + HQ ilustrada em cada aula:</strong> além das explicações, tabelas e exercícios práticos, as 45 aulas de Inglês Geral estão recebendo <strong>áudio em formato podcast (IA)</strong> + <strong>história em quadrinhos (HQ)</strong> sobre o conteúdo (em fase de implantação). Inclui também a página <strong>Cronograma e Links para Estudo</strong>.
+                </div>
+                <div class="catalog-grid">
+                    <div class="catalog-card cat-green">
+                        <h4>A1 – A2 · Básico (15 aulas)</h4>
+                        <p class="card-sub">Fundamentos essenciais para montar frases com segurança.</p>
+                        <ul class="topic-list">
+                            <li>Verb to Be</li>
+                            <li>DO e DOES</li>
+                            <li>Simple Present (He, She, It)</li>
+                            <li>Question Words</li>
+                            <li>Any &amp; Some</li>
+                            <li>Countable and Uncountable Nouns</li>
+                            <li>Preposições</li>
+                            <li>Present Continuous</li>
+                            <li>Past Simple</li>
+                            <li>There is &amp; There are</li>
+                            <li>Articles: A, An &amp; The</li>
+                            <li>Future: Will vs. Going to</li>
+                            <li>Pronouns &amp; Possessives</li>
+                            <li>This, That, These &amp; Those</li>
+                            <li>Frequency Adverbs</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-blue">
+                        <h4>B1 – B2 · Intermediário (15 aulas)</h4>
+                        <p class="card-sub">Expansão de vocabulário, tempos verbais e fluência real.</p>
+                        <ul class="topic-list">
+                            <li>Comparative and Superlative</li>
+                            <li>Conditional Sentences</li>
+                            <li>O sufixo -ISH</li>
+                            <li>The Word "EVEN"</li>
+                            <li>Gerund vs Infinitive</li>
+                            <li>Modal Verbs</li>
+                            <li>Passive Voice</li>
+                            <li>Present Perfect</li>
+                            <li>Question Tag</li>
+                            <li>Sufixos em Inglês</li>
+                            <li>Used to &amp; Would</li>
+                            <li>Verb to Get</li>
+                            <li>Relative Clauses</li>
+                            <li>Narrative Tenses</li>
+                            <li>So, Such, Too &amp; Enough</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-purple">
+                        <h4>C1 – C2 · Avançado (15 aulas)</h4>
+                        <p class="card-sub">Domínio, precisão, expressões idiomáticas e nuances.</p>
+                        <ul class="topic-list">
+                            <li>English Tenses Review</li>
+                            <li>Idioms and Expressions</li>
+                            <li>Neither e Either</li>
+                            <li>Phrasal Verbs</li>
+                            <li>Rather</li>
+                            <li>Reported Speech</li>
+                            <li>Inversion &amp; Emphasis</li>
+                            <li>Wish &amp; Unreal Past</li>
+                            <li>Advanced Connectors</li>
+                            <li>Participle Clauses</li>
+                            <li>Ellipsis &amp; Substitution</li>
+                            <li>Subjunctive Mood</li>
+                            <li>Collocations &amp; Nuanced Vocabulary</li>
+                            <li>Hedging &amp; Tentative Language</li>
+                            <li>Nuanced &amp; Dependent Prepositions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 2: MATERIAIS DE REFERÊNCIA -->
+            <div id="tab-referencia" class="tab-panel">
+                <div class="highlight-note">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <strong>Guias de consulta rápida:</strong> listas completas de vocabulário, verbos, phrasal verbs, pronúncia e armadilhas para consultar sempre que precisar. <em>Por serem materiais de referência escrita, não incluem podcast nem HQ.</em>
+                </div>
+                <div class="catalog-grid">
+                    <div class="catalog-card cat-pink">
+                        <h4>Listas Essenciais de Vocabulário</h4>
+                        <p class="card-sub">Consulta rápida para enriquecer fala e escrita.</p>
+                        <ul class="topic-list">
+                            <li>200 Expressões de Tempo</li>
+                            <li>500 Verbos em Inglês</li>
+                            <li>300 Colocações Comuns</li>
+                            <li>500 Adjetivos</li>
+                            <li>500 Phrasal Verbs</li>
+                            <li>500 Substantivos</li>
+                            <li>Business Vocabulary</li>
+                            <li>Common Mistakes</li>
+                            <li>Formal vs Informal English</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-orange">
+                        <h4>Pronúncia, Viagens e Armadilhas</h4>
+                        <p class="card-sub">Falsos cognatos, contrações faladas, conectivos e situações reais.</p>
+                        <ul class="topic-list">
+                            <li>Homófonos em Inglês</li>
+                            <li>Regras de Pronúncia</li>
+                            <li>150 Falsos Cognatos</li>
+                            <li>200 Advérbios Essenciais</li>
+                            <li>Conectivos e Palavras de Transição</li>
+                            <li>Inglês Real: Contrações &amp; Gírias</li>
+                            <li>Inglês para Viagens</li>
+                            <li>Prefixos e Formação de Palavras</li>
+                            <li>Palavras que Confundem</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 3: INGLÊS BÍBLICO -->
+            <div id="tab-biblico" class="tab-panel">
+                <div class="highlight-note">
+                    <i class="fa-solid fa-book-bible"></i>
+                    Trilha preparada para ler a Bíblia, orar, conversar sobre fé, comparar traduções (NIrV, NLT, NIV, ESV e KJV) e até pregar ou ensinar em inglês. As <strong>27 aulas por nível</strong> também estão recebendo <strong>áudio em formato podcast (IA)</strong> explicando cada lição (em implantação; os 9 guias de Referência Bíblica são de consulta escrita).
+                </div>
+                <div class="catalog-grid">
+                    <div class="catalog-card cat-green">
+                        <h4>Bíblico A1 – A2 (9 aulas)</h4>
+                        <p class="card-sub">Narrativas simples, milagres, oração e vocabulário essencial.</p>
+                        <ul class="topic-list">
+                            <li>Essential Bible Vocabulary &amp; Simple Narratives</li>
+                            <li>Verbs &amp; Present/Past in Bible Stories</li>
+                            <li>How to Pray &amp; Talk About Your Faith</li>
+                            <li>People, Places &amp; Church Vocabulary</li>
+                            <li>Commands, Promises &amp; Future (Will / Going to)</li>
+                            <li>Psalms, Worship &amp; Feelings in English</li>
+                            <li>Questions &amp; Everyday Bible Conversations</li>
+                            <li>Miracles of Jesus: Action Verbs &amp; Time Expressions</li>
+                            <li>Fruit of the Spirit: Adjectives &amp; Daily Habits</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-blue">
+                        <h4>Bíblico B1 – B2 (9 aulas)</h4>
+                        <p class="card-sub">Devocionais, epístolas, hinos, doutrinas e phrasal verbs.</p>
+                        <ul class="topic-list">
+                            <li>Devotionals &amp; Bible Study Conversation</li>
+                            <li>Core Christian Doctrines in English</li>
+                            <li>Parables, Metaphors &amp; Everyday Idioms</li>
+                            <li>Understanding Paul's Letters (Connectors &amp; Logic)</li>
+                            <li>Old Testament Stories &amp; Reported Speech</li>
+                            <li>Worship Songs, Hymns &amp; Poetic Language</li>
+                            <li>The Sermon on the Mount: Conditionals &amp; Modals</li>
+                            <li>Phrasal Verbs in Christian Life &amp; Bible Study</li>
+                            <li>Book of Acts: Missions, Culture &amp; Travel Vocabulary</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-purple">
+                        <h4>Bíblico C1 – C2 (9 aulas)</h4>
+                        <p class="card-sub">Traduções, KJV, hermenêutica, apologética e pregação.</p>
+                        <ul class="topic-list">
+                            <li>Comparing Bible Translations (NLT, NIV, ESV, KJV)</li>
+                            <li>Classical English &amp; the King James Version (KJV)</li>
+                            <li>Preaching, Teaching &amp; Theological Discussion</li>
+                            <li>Hebrew Poetry, Parallelism &amp; Wisdom Literature</li>
+                            <li>Apocalyptic Imagery &amp; Prophecy (Daniel &amp; Revelation)</li>
+                            <li>Apologetics, Worldview &amp; Answering Tough Questions</li>
+                            <li>Biblical Hermeneutics &amp; Exegesis in English</li>
+                            <li>Biblical Covenants &amp; Redemptive History</li>
+                            <li>Church History, Creeds &amp; Classic Christian Authors</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-card cat-pink">
+                        <h4>Referência Bíblica (9 guias)</h4>
+                        <p class="card-sub">Pronúncia dos 66 livros, personagens, glossário e 40 versículos.</p>
+                        <ul class="topic-list">
+                            <li>Livros da Bíblia em Inglês e Pronúncia</li>
+                            <li>Guia de Traduções da Bíblia (NIrV → KJV)</li>
+                            <li>Glossário de Teologia e Doutrina</li>
+                            <li>Guia Rápido do Inglês Clássico (KJV)</li>
+                            <li>Frases para Oração, Culto e Estudo em Grupo</li>
+                            <li>Biblioteca de Imersão (Links e Cronograma)</li>
+                            <li>Personagens Bíblicos em Inglês e Pronúncia</li>
+                            <li>40 Versículos Essenciais em Inglês por Tema</li>
+                            <li>Falsos Cognatos e Armadilhas do Inglês Bíblico</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 4: TEOLOGIA EM 6 IDIOMAS -->
+            <div id="tab-teologia" class="tab-panel">
+                <div class="highlight-note">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="theologyLangNote"></span>
+                </div>
+
+                <div class="lang-badges" role="group" aria-label="Escolher idioma da lista de Teologia">
+                    <button type="button" class="lang-pill active" data-tlang="pt" onclick="setTheologyCatalogLang('pt', this)">🇧🇷 Português</button>
+                    <button type="button" class="lang-pill" data-tlang="en" onclick="setTheologyCatalogLang('en', this)">🌐 English</button>
+                    <button type="button" class="lang-pill" data-tlang="es" onclick="setTheologyCatalogLang('es', this)">🇪🇸 Español</button>
+                    <button type="button" class="lang-pill" data-tlang="fr" onclick="setTheologyCatalogLang('fr', this)">🇫🇷 Français</button>
+                    <button type="button" class="lang-pill" data-tlang="it" onclick="setTheologyCatalogLang('it', this)">🇮🇹 Italiano</button>
+                    <button type="button" class="lang-pill" data-tlang="de" onclick="setTheologyCatalogLang('de', this)">🇩🇪 Deutsch</button>
+                </div>
+
+                <div id="theologyCatalogGrid" class="catalog-grid"></div>
+            </div>
+        </section>
+
+        <!-- MEMBRO DO PORTAL vs ALUNO PARTICULAR -->
+        <section class="section-block">
+            <div class="section-head">
+                <span class="sec-icon ic-green"><i class="fa-solid fa-graduation-cap"></i></span>
+                <div>
+                    <h2>Acesso de Membro vs. Aluno Particular</h2>
+                    <p class="section-sub">Entenda a diferença entre acessar os materiais do portal e fazer aulas particulares ao vivo.</p>
+                </div>
+            </div>
+
+            <div class="compare-grid">
+                <div class="plan-card p-member">
+                    <div>
+                        <span class="plan-badge">Acesso ao Conteúdo</span>
+                        <h3>Membro do Portal</h3>
+                        <p class="card-sub">Ideal para estudar no seu próprio ritmo com apoio voluntário via Pix.</p>
+                        <ul class="topic-list">
+                            <li>45 aulas de Inglês Geral (A1 ao C2) com Podcast IA + HQ ilustrada*</li>
+                            <li>18 guias completos de Referência e vocabulário</li>
+                            <li>36 conteúdos de Inglês Bíblico (27 aulas com Podcast IA* + 9 guias)</li>
+                            <li>41 capítulos de Teologia em 6 idiomas com Podcast IA*</li>
+                            <li>Cronograma e links recomendados para estudo solo</li>
+                            <li>Modo Claro, Modo Leitura e Modo Escuro</li>
+                        </ul>
+                    </div>
+                    <a href="#criar-acesso" class="btn btn-yellow" style="width:100%;">
+                        <i class="fa-solid fa-user-plus"></i> Criar minha conta de Membro
+                    </a>
+                </div>
+
+                <div class="plan-card p-student">
+                    <div>
+                        <span class="plan-badge">Acompanhamento Ao Vivo</span>
+                        <h3>Aluno Particular</h3>
+                        <p class="card-sub">Tudo o que o Membro tem, mais acompanhamento individual com o Teacher Vinícius.</p>
+                        <ul class="topic-list">
+                            <li>Todo o conteúdo do Portal liberado</li>
+                            <li>Aulas particulares ao vivo (1x ou 2x por semana)</li>
+                            <li>Área do Aluno exclusiva com registro mensal de aulas</li>
+                            <li>Lousa individual de anotações (Google Docs)</li>
+                            <li>Plano semanal personalizado de estudos com checklist</li>
+                            <li>Sistema rápido de reagendamento e reposição</li>
+                        </ul>
+                    </div>
+                    <a href="./AGENDA.html?modo=teste" class="btn btn-coral" style="width:100%;">
+                        <i class="fa-solid fa-calendar-check"></i> Agendar Aula Teste
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PIX + FORMULÁRIO DE CADASTRO -->
+        <section id="criar-acesso" class="access-grid">
+
+            <!-- CARD PIX -->
+            <div id="pix" class="pix-box">
+                <h2>
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    Apoie este projeto via Pix
+                </h2>
+                <p>
+                    Todo este conteúdo de Inglês, Inglês Bíblico e Teologia em 6 idiomas é produzido de forma independente.
+                    Escolha um valor sugerido ou digite o quanto puder contribuir:
+                </p>
+
+                <div class="pix-amounts-label">Escolha ou digite um valor</div>
+                <div class="pix-amounts-grid" role="group" aria-label="Valores sugeridos de contribuição">
+                    <button type="button" class="amount-btn" data-amount="50" onclick="selectPixAmount(50, this)">R$ 50</button>
+                    <button type="button" class="amount-btn" data-amount="100" onclick="selectPixAmount(100, this)">R$ 100</button>
+                    <button type="button" class="amount-btn" data-amount="150" onclick="selectPixAmount(150, this)">R$ 150</button>
+                </div>
+
+                <div class="custom-amount-wrap">
+                    <span class="custom-amount-prefix">R$</span>
+                    <input id="customPixAmount" class="custom-amount-input" type="text" inputmode="decimal" placeholder="Outro valor (ex.: 25,00)" oninput="handleCustomAmountInput(this.value)" aria-label="Digitar outro valor em reais">
+                    <div class="custom-amount-hint">Ou deixe em branco para digitar o valor direto no app do seu banco.</div>
+                </div>
+
+                <div class="pix-key-card">
+                    <div class="pix-label">Chave Pix (<span id="pixTypeText">Chave</span>)</div>
+                    <div id="pixKeyDisplay" class="pix-value">Configurar chave Pix</div>
+                    <div id="pixHolderDisplay" class="pix-meta"></div>
+
+                    <div id="pixQrWrap" class="pix-qr-wrap hidden">
+                        <div id="pixQrCanvas" class="pix-qr-canvas"></div>
+                        <div id="pixQrCaption" class="pix-qr-caption">Escaneie no app do seu banco</div>
+                    </div>
+
+                    <div class="pix-actions">
+                        <button type="button" id="copyPixCodeBtn" class="btn btn-yellow" style="width:100%;" onclick="copyPixBrCode()">
+                            <i class="fa-solid fa-qrcode"></i> Copiar Pix Copia e Cola
+                        </button>
+                        <button type="button" id="copyPixKeyBtn" class="btn-sub-copy" onclick="copyPixKeyOnly()">
+                            <i class="fa-regular fa-copy"></i> Copiar apenas a chave Pix
+                        </button>
+                        <a id="whatsPixBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-white" style="width:100%;">
+                            <i class="fa-brands fa-whatsapp"></i> Enviar comprovante / falar no WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <p style="font-size:12.5px; margin-bottom:0; opacity:0.85;">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Ao criar sua conta ao lado, seu usuário fica salvo com segurança na plataforma para você acessar de qualquer dispositivo.
+                </p>
+            </div>
+
+            <!-- CARD CADASTRO DE MEMBRO -->
+            <div class="signup-box">
+                <h2>
+                    <i class="fa-solid fa-user-plus"></i>
+                    Crie seu acesso de Membro
+                </h2>
+                <p class="signup-sub">
+                    Escolha seu usuário e senha para entrar no portal e acessar todas as aulas e materiais.
+                </p>
+
+                <form id="memberSignupForm" onsubmit="handleMemberSignup(event)">
+                    <div class="form-grid">
+                        <div class="form-field full">
+                            <label class="field-label" for="regName">Seu nome *</label>
+                            <input id="regName" class="input-control" type="text" placeholder="Ex.: Maria Silva" autocomplete="name" required>
+                        </div>
+
+                        <div class="form-field full">
+                            <label class="field-label" for="regContact">WhatsApp ou E-mail (opcional)</label>
+                            <input id="regContact" class="input-control" type="text" placeholder="Ex.: (11) 99999-9999 ou email@exemplo.com">
+                        </div>
+
+                        <div class="form-field full">
+                            <label class="field-label" for="regUser">Escolha seu usuário de login *</label>
+                            <input id="regUser" class="input-control" type="text" placeholder="Ex.: maria-silva" autocomplete="username" oninput="updateSlugPreview(this.value)" required>
+                            <div id="slugPreview" class="slug-preview">Use letras e números (sem espaços ou acentos).</div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="field-label" for="regPass">Crie uma senha *</label>
+                            <input id="regPass" class="input-control" type="password" placeholder="Mín. 4 caracteres" autocomplete="new-password" minlength="4" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="field-label" for="regPassConfirm">Confirme a senha *</label>
+                            <input id="regPassConfirm" class="input-control" type="password" placeholder="Repita a senha" autocomplete="new-password" minlength="4" required>
+                        </div>
+                    </div>
+
+                    <label class="remember-row">
+                        <input type="checkbox" id="regRemember" checked>
+                        Manter conectado neste dispositivo
+                    </label>
+
+                    <div id="signupMsg" class="form-msg"></div>
+
+                    <button type="submit" id="signupBtn" class="btn btn-coral" style="width:100%;">
+                        <i class="fa-solid fa-rocket"></i> Criar minha conta e acessar o Portal
+                    </button>
+                </form>
+
+                <div style="margin-top:16px; text-align:center; font-size:13.5px; font-weight:700;">
+                    Já criou sua conta?
+                    <a href="../index.html" style="color:var(--blue-strong); text-decoration:underline;">Entrar agora</a>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Vinícius Piratelli &copy; 2026 · Todos os direitos reservados
+    </footer>
+
+    <script>
+        // ============================================================
+        // CONFIGURAÇÃO DO PIX E DA PLANILHA (EDITE APENAS PIX_CONFIG)
+        // ============================================================
+        const API_URL = "https://script.google.com/macros/s/AKfycbwcbwtCsgXrkeUnGDmg-jDXGK9CSeqbb8sguPPYMl0mtrLi6LiylIKaUA1ilvuDe3qJVA/exec";
+        const SEU_WHATSAPP = "5511996270172";
+
+         const PIX_CONFIG = {
+            tipo: "Chave Aleatória",                         // Ex.: "Celular", "E-mail", "CPF" ou "Chave Aleatória"
+            chave: "ed80cc6d-3ae0-4d3d-afe8-3bd495980ffb",    // <-- Troque pela sua chave Pix real!
+                                                    // Dica: se for celular, use +55 + DDD + número (ex.: "+5511996270172")
+                                                    // Se for CPF, use só os 11 números sem pontos/traços.
+            titular: "Vinícius Piratelli",          // Seu nome (máx. 25 caracteres)
+            cidade: "Tremembé/SP",                    // Sua cidade (máx. 15 caracteres)
+            banco: "Nubank",                              // Opcional: Ex.: "Nubank", "Inter", "Itaú"
+            descricao: "Apoio Portal Aulas",        // Descrição curta que aparece no Pix
+            valorPadrao: 50                        // Valor inicial selecionado: 50, 100, 150 ou null
+        };
+
+        let selectedPixAmount = null;
+        let currentBrCode = "";
+
+        function normalizeSlug(raw) {
+            return String(raw || "").trim()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "");
+        }
+
+        // ================= CATÁLOGO DE TEOLOGIA INTERATIVO EM 6 IDIOMAS =================
+        const THEOLOGY_CATALOG = {"pt": {"note": "<strong>Não precisa falar inglês para estudar Teologia!</strong> O curso <em>The Compass of Faith</em> (baseado no livro <em>A Bússola da Fé</em>, de Vinícius Piratelli) possui <strong>tradutor integrado em 6 idiomas</strong> com proteção de termos originais em grego, hebraico e latim, <strong>15 exercícios autocorrigíveis</strong>, reflexão semanal e <strong>áudio em formato podcast (IA)</strong> em implantação para cada um dos 41 capítulos. Clique nos idiomas abaixo para ver os temas:", "parts": [{"title": "Parte 1 · O Mapa — As Escrituras (4 aulas)", "desc": "Bibliologia — O que é teologia, inspiração, inerrância, clareza, suficiência, cânon e hermenêutica", "lessons": ["01. O que é Teologia e por que ela importa?", "02. A Bíblia é realmente a voz de Deus? Inspiração e Inerrância", "03. A Clareza e a Suficiência das Escrituras", "04. Como recebemos a Bíblia e como interpretá-la"]}, {"title": "Parte 2 · O Criador — A Doutrina de Deus (5 aulas)", "desc": "Teologia Própria — Atributos de Deus, Trindade, soberania, providência, oração e batalha espiritual", "lessons": ["05. A Existência e o Caráter de Deus", "06. A Trindade: Um só Deus em Três Pessoas", "07. Soberania, Providência e o Problema do Mal", "08. Oração e Relacionamento com o Deus Soberano", "09. O Mundo Invisível: Anjos, Demônios e Batalha Espiritual"]}, {"title": "Parte 3 · O Palco e os Atores — Criação, Humanidade e Pecado (6 aulas)", "desc": "Criação, Imago Dei, propósito original, a Queda, o peso do pecado e ídolos do coração", "lessons": ["10. A Criação do Universo: Como Tudo Começou", "11. Feitos à Sua Imagem: Quem Somos Nós?", "12. Homem e Mulher: Propósito Original e Relacionamentos", "13. A Queda: O que deu errado com o nosso mundo?", "14. O Peso do Pecado e suas Consequências Diárias", "15. Ídolos do Coração: Pecados de Estimação e Falsa Adoração Moderna"]}, {"title": "Parte 4 · O Resgatador — A Pessoa e Obra de Cristo (5 aulas)", "desc": "Cristologia — Plenamente Deus e plenamente homem, Encarnação, vida perfeita, a Cruz e o Trono", "lessons": ["16. A Pessoa de Jesus: Plenamente Deus, Plenamente Homem", "17. A Encarnação: Por que Ele precisou nascer como nós?", "18. A Vida e o Exemplo de Jesus: Humanidade Perfeita", "19. A Cruz: O que realmente aconteceu no Calvário?", "20. Ressurreição, Ascensão e o Trono"]}, {"title": "Parte 5 · O Restaurador — A Doutrina do Espírito Santo (5 aulas)", "desc": "Pneumatologia — A Terceira Pessoa da Trindade, Sua obra na história, plenitude, dons e fruto", "lessons": ["21. Quem é o Espírito Santo? A Terceira Pessoa da Trindade", "22. A Obra do Espírito na História: Da Criação ao Seu Coração", "23. Batismo e Plenitude: O que significa ser cheio do Espírito?", "24. Dons Espirituais: Ferramentas para Servir, não Troféus para Exibir", "25. O Fruto do Espírito: A Verdadeira Prova de Maturidade"]}, {"title": "Parte 6 · O Caminho de Volta — A Doutrina da Salvação (6 aulas)", "desc": "Soteriologia — Eleição e livre-arbítrio, conversão, justificação, adoção, santificação, disciplinas e segurança eterna", "lessons": ["26. Eleição e Livre-Arbítrio: A Soberania de Deus e a Nossa Escolha", "27. Conversão: Fé e Arrependimento", "28. Justificação e Adoção: Do Tribunal à Mesa do Pai", "29. Santificação: Tornando-se Semelhante a Jesus", "30. A Oficina da Graça: Disciplinas Espirituais", "31. Segurança Eterna: Seguros nas Mãos de Deus"]}, {"title": "Parte 7 · A Família — A Doutrina da Igreja (5 aulas)", "desc": "Eclesiologia — Natureza da Igreja, propósito e governo, ordenanças, família e discipulado, e adoração bíblica", "lessons": ["32. A Verdadeira Igreja: O que é e por que precisamos dela", "33. Propósito e Governo da Igreja: Missão, Pastores e Ordem", "34. Batismo e Ceia do Senhor: O Evangelho Visível", "35. Vida em Família e Discipulado: Vivendo o Evangelho em Casa", "36. A Adoração que Agrada a Deus: Em Espírito e em Verdade"]}, {"title": "Parte 8 · O Horizonte — Escatologia (5 aulas)", "desc": "Escatologia — Estado Intermediário, Arrebatamento, Grande Tribulação, Segunda Vinda e Milênio, Juízo Final e Nova Criação", "lessons": ["37. O Estado Intermediário: O que acontece quando morremos?", "38. O Arrebatamento: Arrebatados ao Encontro do Senhor", "39. A Grande Tribulação: Provações, Engano e Soberania de Deus", "40. A Segunda Vinda de Cristo e o Milênio", "41. O Juízo Final e a Nova Criação: Nosso Lar Eterno"]}]}, "en": {"note": "<strong>You don’t need to speak English to study Theology!</strong> <em>The Compass of Faith</em> (based on <em>A Bússola da Fé</em> by Vinicius Piratelli) features a <strong>built-in 6-language translator</strong> protecting original Greek, Hebrew, and Latin terms, <strong>15 auto-graded exercises</strong>, a weekly reflection, and an <strong>AI podcast audio explanation</strong> rolling out for all 41 chapters. Click any language below to preview all topics:", "parts": [{"title": "Part 1 · The Map — The Doctrine of Scripture (4 lessons)", "desc": "Bibliology — What theology is, inspiration, inerrancy, clarity, sufficiency, canon, and hermeneutics", "lessons": ["01. What Is Theology and Why Does It Matter?", "02. Is the Bible Really God's Voice? Inspiration & Inerrancy", "03. The Clarity and Sufficiency of Scripture", "04. How We Got the Bible and How to Interpret It"]}, {"title": "Part 2 · The Creator — The Doctrine of God (5 lessons)", "desc": "Theology Proper — God's attributes, the Trinity, providence, prayer, and the unseen realm", "lessons": ["05. The Existence and Character of God", "06. The Trinity: One God in Three Persons", "07. Sovereignty, Providence, and the Problem of Evil", "08. Prayer and Relationship with the Sovereign God", "09. The Unseen Realm: Angels, Demons, and Spiritual Warfare"]}, {"title": "Part 3 · The Stage & The Actors — Creation, Humanity & Sin (6 lessons)", "desc": "Creation, Imago Dei, original design, the Fall, daily sin, and idols of the heart", "lessons": ["10. The Creation of the Universe: How It All Began", "11. Made in His Image: Who Are We?", "12. Man and Woman: Original Design and Relationships", "13. The Fall: What Went Wrong with Our World?", "14. The Weight of Sin and Its Daily Consequences", "15. Idols of the Heart: Pet Sins and Modern False Worship"]}, {"title": "Part 4 · The Rescuer — The Person & Work of Christ (5 lessons)", "desc": "Christology — Fully God and fully man, Incarnation, perfect life, the Cross, and the Throne", "lessons": ["16. The Person of Jesus: Fully God, Fully Man", "17. The Incarnation: Why Did He Have to Be Born Like Us?", "18. The Life and Example of Jesus: Perfect Humanity", "19. The Cross: What Really Happened at Calvary?", "20. Resurrection, Ascension, and the Throne"]}, {"title": "Part 5 · The Restorer — The Doctrine of the Holy Spirit (5 lessons)", "desc": "Pneumatology — The Third Person of the Trinity, His work in history, fullness, gifts, and fruit", "lessons": ["21. Who Is the Holy Spirit? The Third Person of the Trinity", "22. The Work of the Spirit in History: From Creation to Your Heart", "23. Baptism and Fullness: What Does It Mean to Be Filled?", "24. Spiritual Gifts: Tools to Serve, Not Trophies to Display", "25. The Fruit of the Spirit: The Real Proof of Maturity"]}, {"title": "Part 6 · The Way Back — The Doctrine of Salvation (6 lessons)", "desc": "Soteriology — Election and free will, conversion, justification, adoption, sanctification, disciplines, and eternal security", "lessons": ["26. Election and Free Will: God's Sovereignty and Our Choice", "27. Conversion: Faith and Repentance", "28. Justification and Adoption: From the Courtroom to the Father's Table", "29. Sanctification: Becoming Like Jesus", "30. The Workshop of Grace: Spiritual Disciplines", "31. Eternal Security: Safe in God's Hands"]}, {"title": "Part 7 · The Family — The Doctrine of the Church (5 lessons)", "desc": "Ecclesiology — Nature of the Church, purpose and government, ordinances, family discipleship, and biblical worship", "lessons": ["32. The True Church: What It Is and Why We Need It", "33. Church Purpose and Government: Mission, Shepherds, and Order", "34. Baptism and the Lord's Supper: The Visible Gospel", "35. Family Life and Discipleship: Living the Gospel at Home", "36. Worship That Pleases God: In Spirit and in Truth"]}, {"title": "Part 8 · The Horizon — The End Times (5 lessons)", "desc": "Eschatology — The Intermediate State, the Rapture, the Great Tribulation, Christ's Return and Millennium, and New Creation", "lessons": ["37. The Intermediate State: What Happens When We Die?", "38. The Rapture: Caught Up to Meet the Lord", "39. The Great Tribulation: Trials, Deception, and God's Sovereignty", "40. The Second Coming and the Millennium", "41. The Final Judgment and New Creation: Our Eternal Home"]}]}, "es": {"note": "<strong>¡No necesitas hablar inglés para estudiar Teología!</strong> El curso <em>The Compass of Faith</em> (basado en <em>A Bússola da Fé</em>, de Vinícius Piratelli) incluye un <strong>traductor integrado en 6 idiomas</strong> que protege términos en griego, hebreo y latín, <strong>15 ejercicios autocorregibles</strong>, reflexión semanal y <strong>audio en formato podcast (IA)</strong> en implementación para cada uno de los 41 capítulos. Haz clic en un idioma abajo:", "parts": [{"title": "Parte 1 · El Mapa — La Doctrina de las Escrituras (4 lecciones)", "desc": "Bibliología — Qué es la teología, inspiración, inerrancia, claridad, suficiencia, canon y hermenéutica", "lessons": ["01. ¿Qué es la Teología y por qué importa?", "02. ¿Es la Biblia realmente la voz de Dios? Inspiración e Inerrancia", "03. La Claridad y la Suficiencia de las Escrituras", "04. Cómo recibimos la Biblia y cómo interpretarla"]}, {"title": "Parte 2 · El Creador — La Doctrina de Dios (5 lecciones)", "desc": "Teología Propia — Atributos de Dios, Trinidad, soberanía, providencia, oración y guerra espiritual", "lessons": ["05. La Existencia y el Carácter de Dios", "06. La Trinidad: Un solo Dios en Tres Personas", "07. Soberanía, Providencia y el Problema del Mal", "08. Oración y Relación con el Dios Soberano", "09. El Mundo Invisible: Ángeles, Demonios y Guerra Espiritual"]}, {"title": "Parte 3 · El Escenario y los Actores — Creación, Humanidad y Pecado (6 lecciones)", "desc": "Creación, Imago Dei, diseño original, la Caída, el peso del pecado e ídolos del corazón", "lessons": ["10. La Creación del Universo: Cómo Empezó Todo", "11. Hechos a Su Imagen: ¿Quiénes Somos?", "12. Hombre y Mujer: Diseño Original y Relaciones", "13. La Caída: ¿Qué salió mal en nuestro mundo?", "14. El Peso del Pecado y sus Consecuencias Diarias", "15. Ídolos del Corazón: Pecados Consentidos y Falsa Adoración Moderna"]}, {"title": "Parte 4 · El Rescatador — La Persona y Obra de Cristo (5 lecciones)", "desc": "Cristología — Plenamente Dios y plenamente hombre, Encarnación, vida perfecta, la Cruz y el Trono", "lessons": ["16. La Persona de Jesús: Plenamente Dios, Plenamente Hombre", "17. La Encarnación: ¿Por qué tuvo que nacer como nosotros?", "18. La Vida y el Ejemplo de Jesús: Humanidad Perfecta", "19. La Cruz: ¿Qué ocurrió realmente en el Calvario?", "20. Resurrección, Ascensión y el Trono"]}, {"title": "Parte 5 · El Restaurador — La Doctrina del Espíritu Santo (5 lecciones)", "desc": "Pneumatología — La Tercera Persona de la Trinidad, Su obra en la historia, plenitud, dones y fruto", "lessons": ["21. ¿Quién es el Espíritu Santo? La Tercera Persona de la Trinidad", "22. La Obra del Espíritu en la Historia: De la Creación a tu Corazón", "23. Bautismo y Plenitud: ¿Qué significa ser lleno del Espíritu?", "24. Dones Espirituales: Herramientas para Servir, no Trofeos para Exhibir", "25. El Fruto del Espíritu: La Verdadera Prueba de Madurez"]}, {"title": "Parte 6 · El Camino de Regreso — La Doctrina de la Salvación (6 lecciones)", "desc": "Soteriología — Elección y libre albedrío, conversión, justificación, adopción, santificación, disciplinas y seguridad eterna", "lessons": ["26. Elección y Libre Albedrío: La Soberanía de Dios y Nuestra Decisión", "27. Conversión: Fe y Arrepentimiento", "28. Justificación y Adopción: Del Tribunal a la Mesa del Padre", "29. Santificación: Llegar a Ser Como Jesús", "30. El Taller de la Gracia: Disciplinas Espirituales", "31. Seguridad Eterna: Seguros en las Manos de Dios"]}, {"title": "Parte 7 · La Familia — La Doctrina de la Iglesia (5 lecciones)", "desc": "Eclesiología — Naturaleza de la Iglesia, propósito y gobierno, ordenanzas, familia y discipulado, y adoración bíblica", "lessons": ["32. La Verdadera Iglesia: Qué es y por qué la necesitamos", "33. Propósito y Gobierno de la Iglesia: Misión, Pastores y Orden", "34. Bautismo y Cena del Señor: El Evangelio Visible", "35. Vida Familiar y Discipulado: Viviendo el Evangelio en Casa", "36. La Adoración que Agrada a Dios: En Espíritu y en Verdad"]}, {"title": "Parte 8 · El Horizonte — Escatología (5 lecciones)", "desc": "Escatología — Estado Intermedio, Arrebatamiento, Gran Tribulación, Segunda Venida y Milenio, Juicio Final y Nueva Creación", "lessons": ["37. El Estado Intermedio: ¿Qué sucede cuando morimos?", "38. El Arrebatamiento: Arrebatados al Encuentro del Señor", "39. La Gran Tribulación: Pruebas, Engaño y Soberanía de Dios", "40. La Segunda Venida de Cristo y el Milenio", "41. El Juicio Final y la Nueva Creación: Nuestro Hogar Eterno"]}]}, "fr": {"note": "<strong>Pas besoin de parler anglais pour étudier la Théologie !</strong> Le cours <em>The Compass of Faith</em> (adapté de <em>A Bússola da Fé</em> de Vinícius Piratelli) dispose d’un <strong>traducteur intégré en 6 langues</strong> protégeant les termes grecs, hébreux et latins, <strong>15 exercices autocorrigés</strong>, une réflexion hebdomadaire et un <strong>podcast audio (IA)</strong> en cours de déploiement pour chacun des 41 chapitres. Cliquez sur une langue ci-dessous :", "parts": [{"title": "Partie 1 · La Carte — La Doctrine des Écritures (4 leçons)", "desc": "Bibliologie — Qu'est-ce que la théologie, inspiration, inerrance, clarté, suffisance, canon et herméneutique", "lessons": ["01. Qu'est-ce que la théologie et pourquoi est-elle essentielle ?", "02. La Bible est-elle vraiment la voix de Dieu ? Inspiration et Inerrance", "03. La Clarté et la Suffisance des Écritures", "04. Comment nous avons reçu la Bible et comment l'interpréter"]}, {"title": "Partie 2 · Le Créateur — La Doctrine de Dieu (5 leçons)", "desc": "Théologie propre — Attributs de Dieu, Trinité, souveraineté, providence, prière et combat spirituel", "lessons": ["05. L'Existence et le Caractère de Dieu", "06. La Trinité : Un seul Dieu en Trois Personnes", "07. Souveraineté, Providence et le Problème du Mal", "08. Prière et Relation avec le Dieu Souverain", "09. Le Monde Invisible : Anges, Démons et Combat Spirituel"]}, {"title": "Partie 3 · La Scène et les Acteurs — Création, Humanité et Péché (6 leçons)", "desc": "Création, Imago Dei, dessein originel, la Chute, le poids du péché et les idoles du cœur", "lessons": ["10. La Création de l'Univers : Comment Tout a Commencé", "11. Faits à Son Image : Qui Sommes-Nous ?", "12. Homme et Femme : Dessein Originel et Relations", "13. La Chute : Qu'est-ce qui a mal tourné dans notre monde ?", "14. Le Poids du Péché et ses Conséquences Quotidiennes", "15. Les Idoles du Cœur : Péchés Mignons et Fausse Adoration Moderne"]}, {"title": "Partie 4 · Le Sauveur — La Personne et l'Œuvre de Christ (5 leçons)", "desc": "Christologie — Pleinement Dieu et pleinement homme, Incarnation, vie parfaite, la Croix et le Trône", "lessons": ["16. La Personne de Jésus : Pleinement Dieu, Pleinement Homme", "17. L'Incarnation : Pourquoi devait-il naître comme nous ?", "18. La Vie et l'Exemple de Jésus : Une Humanité Parfaite", "19. La Croix : Que s'est-il réellement passé au Calvaire ?", "20. Résurrection, Ascension et le Trône"]}, {"title": "Partie 5 · Le Restaurateur — La Doctrine du Saint-Esprit (5 leçons)", "desc": "Pneumatologie — La Troisième Personne de la Trinité, Son œuvre dans l'histoire, plénitude, dons et fruit", "lessons": ["21. Qui est le Saint-Esprit ? La Troisième Personne de la Trinité", "22. L'Œuvre de l'Esprit dans l'Histoire : De la Création à Votre Cœur", "23. Baptême et Plénitude : Que signifie être rempli de l'Esprit ?", "24. Les Dons Spirituels : Des Outils pour Servir, pas des Trophées", "25. Le Fruit de l'Esprit : La Véritable Preuve de Maturité"]}, {"title": "Partie 6 · Le Chemin du Retour — La Doctrine du Salut (6 leçons)", "desc": "Sotériologie — Élection et libre arbitre, conversion, justification, adoption, sanctification, disciplines et sécurité éternelle", "lessons": ["26. Élection et Libre Arbitre : La Souveraineté de Dieu et Notre Choix", "27. Conversion : Foi et Repentance", "28. Justification et Adoption : Du Tribunal à la Table du Père", "29. Sanctification : Devenir Semblable à Jésus", "30. L'Atelier de la Grâce : Les Disciplines Spirituelles", "31. Sécurité Éternelle : En Sûreté dans les Mains de Dieu"]}, {"title": "Partie 7 · La Famille — La Doctrine de l'Église (5 leçons)", "desc": "Ecclésiologie — Nature de l'Église, mission et gouvernement, ordonnances, vie de famille et adoration biblique", "lessons": ["32. La Véritable Église : Ce qu'elle est et pourquoi nous en avons besoin", "33. Mission et Gouvernement de l'Église : Bergers, Service et Ordre", "34. Baptême et Cène du Seigneur : L'Évangile Visible", "35. Vie de Famille et Discipulat : Vivre l'Évangile à la Maison", "36. L'Adoration qui Plaît à Dieu : En Esprit et en Vérité"]}, {"title": "Partie 8 · L'Horizon — Les Temps de la Fin (5 leçons)", "desc": "Eschatologie — État Intermédiaire, Enlèvement, Grande Tribulation, Retour de Christ et Millénium, Nouvelle Création", "lessons": ["37. L'État Intermédiaire : Que se passe-t-il après la mort ?", "38. L'Enlèvement : Enlevés à la Rencontre du Seigneur", "39. La Grande Tribulation : Épreuves, Séduction et Souveraineté de Dieu", "40. Le Second Avènement de Christ et le Millénium", "41. Le Jugement Dernier et la Nouvelle Création : Notre Demeure Éternelle"]}]}, "it": {"note": "<strong>Non serve parlare inglese per studiare Teologia!</strong> Il corso <em>The Compass of Faith</em> (tratto da <em>A Bússola da Fé</em> di Vinícius Piratelli) include un <strong>traduttore integrato in 6 lingue</strong> che protegge termini greci, ebraici e latini, <strong>15 esercizi autocorrettivi</strong>, riflessione settimanale e <strong>audio podcast (IA)</strong> in fase di rilascio per tutti i 41 capitoli. Clicca su una lingua qui sotto:", "parts": [{"title": "Parte 1 · La Mappa — La Dottrina della Scrittura (4 lezioni)", "desc": "Bibliologia — Cos'è la teologia, ispirazione, inerranza, chiarezza, sufficienza, canone ed ermeneutica", "lessons": ["01. Cos'è la Teologia e perché è così importante?", "02. La Bibbia è davvero la voce di Dio? Ispirazione e Inerranza", "03. La Chiarezza e la Sufficienza delle Scritture", "04. Come abbiamo ricevuto la Bibbia e come interpretarla"]}, {"title": "Parte 2 · Il Creatore — La Dottrina di Dio (5 lezioni)", "desc": "Teologia Propria — Attributi di Dio, Trinità, sovranità, provvidenza, preghiera e combattimento spirituale", "lessons": ["05. L'Esistenza e il Carattere di Dio", "06. La Trinità: Un solo Dio in Tre Persone", "07. Sovranità, Provvidenza e il Problema del Male", "08. Preghiera e Relazione con il Dio Sovrano", "09. Il Mondo Invisibile: Angeli, Demoni e Combattimento Spirituale"]}, {"title": "Parte 3 · Il Palcoscenico e gli Attori — Creazione, Umanità e Peccato (6 lezioni)", "desc": "Creazione, Imago Dei, progetto originale, la Caduta, il peso del peccato e gli idoli del cuore", "lessons": ["10. La Creazione dell'Universo: Come Tutto ebbe Inizio", "11. Fatti a Sua Immagine: Chi Siamo Noi?", "12. Uomo e Donna: Progetto Originale e Relazioni", "13. La Caduta: Cosa è andato storto nel nostro mondo?", "14. Il Peso del Peccato e le sue Conseguenze Quotidiane", "15. Gli Idoli del Cuore: Peccati Tollerati e Falsa Adorazione Moderna"]}, {"title": "Parte 4 · Il Salvatore — La Persona e l'Opera di Cristo (5 lezioni)", "desc": "Cristologia — Pienamente Dio e pienamente uomo, Incarnazione, vita perfetta, la Croce e il Trono", "lessons": ["16. La Persona di Gesù: Pienamente Dio, Pienamente Uomo", "17. L'Incarnazione: Perché dovette nascere come noi?", "18. La Vita e l'Esempio di Gesù: Umanità Perfetta", "19. La Croce: Cosa accadde realmente sul Calvario?", "20. Risurrezione, Ascensione e il Trono"]}, {"title": "Parte 5 · Il Restauratore — La Dottrina dello Spirito Santo (5 lezioni)", "desc": "Pneumatologia — La Terza Persona della Trinità, la Sua opera nella storia, pienezza, doni e frutto", "lessons": ["21. Chi è lo Spirito Santo? La Terza Persona della Trinità", "22. L'Opera dello Spirito nella Storia: Dalla Creazione al Tuo Cuore", "23. Battesimo e Pienezza: Cosa significa essere ripieni dello Spirito?", "24. I Doni Spirituali: Strumenti per Servire, non Trofei da Esibire", "25. Il Frutto dello Spirito: La Vera Prova di Maturità"]}, {"title": "Parte 6 · La Via del Ritorno — La Dottrina della Salvezza (6 lezioni)", "desc": "Soteriologia — Elezione e libero arbitrio, conversione, giustificazione, adozione, santificazione, discipline e sicurezza eterna", "lessons": ["26. Elezione e Libero Arbitrio: La Sovranità di Dio e la Nostra Scelta", "27. Conversione: Fede e Ravvedimento", "28. Giustificazione e Adozione: Dal Tribunale alla Tavola del Padre", "29. Santificazione: Diventare Simili a Gesù", "30. L'Officina della Grazia: Le Discipline Spirituali", "31. Sicurezza Eterna: Al Sicuro nelle Mani di Dio"]}, {"title": "Parte 7 · La Famiglia — La Dottrina della Chiesa (5 lezioni)", "desc": "Ecclesiologia — Natura della Chiesa, scopo e governo, ordinanze, famiglia e discepolato, e adorazione biblica", "lessons": ["32. La Vera Chiesa: Cos'è e perché ne abbiamo bisogno", "33. Scopo e Governo della Chiesa: Missione, Pastori e Ordine", "34. Battesimo e Cena del Signore: Il Vangelo Visibile", "35. Vita Familiare e Discepolato: Vivere il Vangelo a Casa", "36. L'Adorazione che Piace a Dio: In Spirito e Verità"]}, {"title": "Parte 8 · L'Orizzonte — Gli Ultimi Tempi (5 lezioni)", "desc": "Escatologia — Stato Intermedio, Rapimento, Grande Tribolazione, Seconda Venuta e Millennio, Nuova Creazione", "lessons": ["37. Lo Stato Intermedio: Cosa succede quando moriamo?", "38. Il Rapimento: Rapiti incontro al Signore", "39. La Grande Tribolazione: Prove, Inganno e Sovranità di Dio", "40. La Seconda Venuta di Cristo e il Millennio", "41. Il Giudizio Finale e la Nuova Creazione: La Nostra Casa Eterna"]}]}, "de": {"note": "<strong>Sie müssen kein Englisch sprechen, um Theologie zu studieren!</strong> Der Kurs <em>The Compass of Faith</em> (basierend auf <em>A Bússola da Fé</em> von Vinícius Piratelli) bietet einen <strong>integrierten Übersetzer für 6 Sprachen</strong> mit Schutz griechischer, hebräischer und lateinischer Fachbegriffe, <strong>15 selbstkorrigierende Übungen</strong>, eine wöchentliche Reflexion sowie <strong>KI-Podcast-Audio</strong> im Aufbau für alle 41 Kapitel. Klicken Sie unten auf eine Sprache:", "parts": [{"title": "Teil 1 · Die Karte — Die Lehre von der Heiligen Schrift (4 Lektionen)", "desc": "Bibliologie — Was Theologie ist, Inspiration, Irrtumslosigkeit, Klarheit, Genugsamkeit, Kanon und Hermeneutik", "lessons": ["01. Was ist Theologie und warum ist sie so wichtig?", "02. Ist die Bibel wirklich Gottes Stimme? Inspiration und Irrtumslosigkeit", "03. Die Klarheit und Genugsamkeit der Schrift", "04. Wie wir die Bibel erhielten und wie man sie auslegt"]}, {"title": "Teil 2 · Der Schöpfer — Die Lehre von Gott (5 Lektionen)", "desc": "Gotteslehre — Eigenschaften Gottes, Dreieinigkeit, Souveränität, Vorsehung, Gebet und geistlicher Kampf", "lessons": ["05. Die Existenz und der Charakter Gottes", "06. Die Dreieinigkeit: Ein Gott in Drei Personen", "07. Souveränität, Vorsehung und das Problem des Bösen", "08. Gebet und Beziehung zum souveränen Gott", "09. Die unsichtbare Welt: Engel, Dämonen und geistlicher Kampf"]}, {"title": "Teil 3 · Bühne & Akteure — Schöpfung, Mensch & Sünde (6 Lektionen)", "desc": "Schöpfung, Imago Dei, ursprünglicher Entwurf, der Sündenfall, tägliche Sünde und Götzen des Herzens", "lessons": ["10. Die Schöpfung des Universums: Wie alles begann", "11. Nach Seinem Bild geschaffen: Wer sind wir?", "12. Mann und Frau: Ursprünglicher Entwurf und Beziehungen", "13. Der Sündenfall: Was ging in unserer Welt schief?", "14. Die Last der Sünde und ihre täglichen Folgen", "15. Götzen des Herzens: Liebgewonnene Sünden und moderner Götzendienst"]}, {"title": "Teil 4 · Der Retter — Person & Werk Christi (5 Lektionen)", "desc": "Christologie — Ganz Gott und ganz Mensch, Menschwerdung, vollkommenes Leben, das Kreuz und der Thron", "lessons": ["16. Die Person Jesu: Ganz Gott, ganz Mensch", "17. Die Menschwerdung: Warum musste Er wie wir geboren werden?", "18. Das Leben und Vorbild Jesu: Vollkommene Menschlichkeit", "19. Das Kreuz: Was geschah wirklich auf Golgatha?", "20. Auferstehung, Himmelfahrt und der Thron"]}, {"title": "Teil 5 · Der Wiederhersteller — Die Lehre vom Heiligen Geist (5 Lektionen)", "desc": "Pneumatologie — Die Dritte Person der Dreieinigkeit, Sein Wirken in der Geschichte, Fülle, Gaben und Frucht", "lessons": ["21. Wer ist der Heilige Geist? Die Dritte Person der Dreieinigkeit", "22. Das Wirken des Geistes in der Geschichte: Von der Schöpfung bis in dein Herz", "23. Geistestaufe und Fülle: Was bedeutet es, erfüllt zu sein?", "24. Geistliche Gaben: Werkzeuge zum Dienen, keine Trophäen", "25. Die Frucht des Geistes: Der wahre Beweis geistlicher Reife"]}, {"title": "Teil 6 · Der Weg zurück — Die Lehre vom Heil (6 Lektionen)", "desc": "Soteriologie — Erwählung und freier Wille, Bekehrung, Rechtfertigung, Adoption, Heiligung, geistliche Disziplinen und Heilsgewissheit", "lessons": ["26. Erwählung und freier Wille: Gottes Souveränität und unsere Entscheidung", "27. Bekehrung: Glaube und Buße", "28. Rechtfertigung und Adoption: Vom Gerichtssaal an den Tisch des Vaters", "29. Heiligung: Jesus immer ähnlicher werden", "30. Die Werkstatt der Gnade: Geistliche Disziplinen", "31. Ewige Sicherheit: Geborgen in Gottes Händen"]}, {"title": "Teil 7 · Die Familie — Die Lehre von der Gemeinde (5 Lektionen)", "desc": "Ekklesiologie — Wesen der Gemeinde, Auftrag und Leitung, Ordnungen, Familie & Jüngerschaft und biblische Anbetung", "lessons": ["32. Die wahre Gemeinde: Was sie ist und warum wir sie brauchen", "33. Auftrag und Leitung der Gemeinde: Mission, Hirten und Ordnung", "34. Taufe und Abendmahl des Herrn: Das sichtbare Evangelium", "35. Familienleben und Jüngerschaft: Das Evangelium zu Hause leben", "36. Anbetung, die Gott gefällt: Im Geist und in der Wahrheit"]}, {"title": "Teil 8 · Der Horizont — Die Endzeit (5 Lektionen)", "desc": "Eschatologie — Zwischenzustand, Entrückung, Große Trübsal, Wiederkunft & Tausendjähriges Reich, Endgericht und Neue Schöpfung", "lessons": ["37. Der Zwischenzustand: Was geschieht, wenn wir sterben?", "38. Die Entrückung: Entrückt zur Begegnung mit dem Herrn", "39. Die Große Trübsal: Prüfungen, Verführung und Gottes Souveränität", "40. Die Wiederkunft Christi und das Tausendjährige Reich", "41. Das Endgericht und die Neue Schöpfung: Unsere ewige Heimat"]}]}};
+
+        function escapeHtmlSimple(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function setTheologyCatalogLang(lang, btn) {
+            const data = THEOLOGY_CATALOG[lang] || THEOLOGY_CATALOG.pt;
+            document.querySelectorAll(".lang-pill[data-tlang]").forEach(b => {
+                b.classList.toggle("active", b.dataset.tlang === lang);
+            });
+            const noteEl = document.getElementById("theologyLangNote");
+            const gridEl = document.getElementById("theologyCatalogGrid");
+            if (noteEl) noteEl.innerHTML = data.note;
+            if (gridEl) {
+                gridEl.innerHTML = data.parts.map(part => `
+                    <div class="catalog-card cat-purple">
+                        <h4>${escapeHtmlSimple(part.title)}</h4>
+                        <p class="card-sub">${escapeHtmlSimple(part.desc)}</p>
+                        <ul class="topic-list">
+                            ${part.lessons.map(item => `<li>${escapeHtmlSimple(item)}</li>`).join("")}
+                        </ul>
+                    </div>
+                `).join("");
+            }
+        }
+
+        function openTab(tabId, btn) {
+            document.querySelectorAll(".cat-tab").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            const panel = document.getElementById(tabId);
+            if (panel) panel.classList.add("active");
+        }
+
+        function updateSlugPreview(raw) {
+            const preview = document.getElementById("slugPreview");
+            const clean = normalizeSlug(raw);
+            if (!raw.trim()) {
+                preview.textContent = "Use letras e números (sem espaços ou acentos).";
+                return;
+            }
+            preview.innerHTML = `Seu usuário de login será: <strong>${clean || "..."}</strong>`;
+        }
+
+        // ================= GERADOR OFICIAL DE PIX COPIA E COLA (BACEN / EMV) =================
+        function isPixConfigured() {
+            const k = String(PIX_CONFIG.chave || "").trim();
+            return Boolean(k && k !== "COLOQUE-SUA-CHAVE-PIX-AQUI");
+        }
+
+        function sanitizePixAscii(str, maxLen) {
+            return String(str || "")
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^A-Za-z0-9 .\-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim()
+                .slice(0, maxLen);
+        }
+
+        function emvField(id, value) {
+            const val = String(value);
+            const len = String(val.length).padStart(2, "0");
+            return `${id}${len}${val}`;
+        }
+
+        function crc16CCITT(payload) {
+            const bytes = new TextEncoder().encode(payload);
+            let crc = 0xFFFF;
+            for (let i = 0; i < bytes.length; i++) {
+                crc ^= (bytes[i] << 8);
+                for (let b = 0; b < 8; b++) {
+                    if (crc & 0x8000) {
+                        crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+                    } else {
+                        crc = (crc << 1) & 0xFFFF;
+                    }
+                }
+            }
+            return crc.toString(16).toUpperCase().padStart(4, "0");
+        }
+
+        function buildPixBrCode(amount) {
+            if (!isPixConfigured()) return "";
+
+            const key = String(PIX_CONFIG.chave).trim();
+            const gui = emvField("00", "br.gov.bcb.pix");
+            const keyField = emvField("01", key);
+
+            // Campo 26 tem limite de 99 caracteres no padrão EMV
+            let merchantAccount = gui + keyField;
+            const desc = sanitizePixAscii(PIX_CONFIG.descricao || "", 35);
+            if (desc) {
+                const descField = emvField("02", desc);
+                if ((merchantAccount + descField).length <= 99) {
+                    merchantAccount += descField;
+                }
+            }
+
+            const merchantName = (sanitizePixAscii(PIX_CONFIG.titular || "VINICIUS PIRATELLI", 25) || "VINICIUS PIRATELLI").toUpperCase();
+            const merchantCity = (sanitizePixAscii(PIX_CONFIG.cidade || "SAO PAULO", 15) || "SAO PAULO").toUpperCase();
+
+            let payload = "";
+            payload += emvField("00", "01");                        // Payload Format Indicator
+            payload += emvField("26", merchantAccount);             // Merchant Account Info (Pix)
+            payload += emvField("52", "0000");                      // Merchant Category Code
+            payload += emvField("53", "986");                       // Currency (BRL)
+            if (typeof amount === "number" && isFinite(amount) && amount > 0) {
+                payload += emvField("54", amount.toFixed(2));       // Transaction Amount
+            }
+            payload += emvField("58", "BR");                        // Country Code
+            payload += emvField("59", merchantName);                // Merchant Name
+            payload += emvField("60", merchantCity);                // Merchant City
+            payload += emvField("62", emvField("05", "***"));       // Additional Data (txid estático)
+            payload += "6304";                                      // CRC16 ID + length
+
+            return payload + crc16CCITT(payload);
+        }
+
+        function formatBRL(val) {
+            return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function parseCustomAmount(raw) {
+            let clean = String(raw || "").replace(/[^\d,.]/g, "").trim();
+            if (!clean) return null;
+
+            // Se tiver vírgula, trata vírgula como separador decimal (padrão BR)
+            if (clean.includes(",")) {
+                clean = clean.replace(/\./g, "").replace(",", ".");
+            }
+            const num = parseFloat(clean);
+            if (!isFinite(num) || num <= 0) return null;
+            return Math.min(Math.round(num * 100) / 100, 99999.99);
+        }
+
+        function selectPixAmount(amount, btn) {
+            const customInput = document.getElementById("customPixAmount");
+            const wasActive = btn && btn.classList.contains("active");
+
+            document.querySelectorAll(".amount-btn").forEach(b => b.classList.remove("active"));
+            customInput.value = "";
+
+            if (wasActive) {
+                // Clicar de novo desmarca e deixa valor livre
+                selectedPixAmount = null;
+            } else {
+                selectedPixAmount = amount;
+                if (btn) btn.classList.add("active");
+            }
+
+            refreshPixUI();
+        }
+
+        function handleCustomAmountInput(raw) {
+            document.querySelectorAll(".amount-btn").forEach(b => b.classList.remove("active"));
+            selectedPixAmount = parseCustomAmount(raw);
+            refreshPixUI();
+        }
+
+        function refreshPixUI() {
+            const copyCodeBtn = document.getElementById("copyPixCodeBtn");
+            const qrWrap = document.getElementById("pixQrWrap");
+            const qrCanvas = document.getElementById("pixQrCanvas");
+            const qrCaption = document.getElementById("pixQrCaption");
+            const whatsBtn = document.getElementById("whatsPixBtn");
+
+            const hasAmount = typeof selectedPixAmount === "number" && selectedPixAmount > 0;
+            const amountText = hasAmount ? formatBRL(selectedPixAmount) : "valor livre";
+
+            copyCodeBtn.innerHTML = hasAmount
+                ? `<i class="fa-solid fa-qrcode"></i> Copiar Pix Copia e Cola (${amountText})`
+                : `<i class="fa-solid fa-qrcode"></i> Copiar Pix Copia e Cola (valor livre)`;
+
+            const whatsMsg = hasAmount
+                ? `Olá, Teacher Vinícius! Fiz uma contribuição de ${amountText} via Pix para apoiar o Portal de Aulas e Teologia.`
+                : `Olá, Teacher Vinícius! Fiz uma contribuição via Pix para apoiar o Portal de Aulas e Teologia.`;
+            whatsBtn.href = `https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(whatsMsg)}`;
+
+            currentBrCode = buildPixBrCode(selectedPixAmount);
+
+            if (currentBrCode && typeof QRCode !== "undefined") {
+                qrCanvas.innerHTML = "";
+                new QRCode(qrCanvas, {
+                    text: currentBrCode,
+                    width: 176,
+                    height: 176,
+                    colorDark: "#121212",
+                    colorLight: "#FFFFFF",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+                qrCaption.textContent = hasAmount
+                    ? `QR Code Pix · ${amountText}`
+                    : `QR Code Pix · Valor livre no app do banco`;
+                qrWrap.classList.remove("hidden");
+            } else {
+                qrWrap.classList.add("hidden");
+            }
+        }
+
+        function setupPixBox() {
+            document.getElementById("pixTypeText").textContent = PIX_CONFIG.tipo || "Pix";
+            document.getElementById("pixKeyDisplay").textContent = PIX_CONFIG.chave;
+
+            const holderParts = [];
+            if (PIX_CONFIG.titular) holderParts.push(`Titular: ${PIX_CONFIG.titular}`);
+            if (PIX_CONFIG.banco) holderParts.push(`Banco: ${PIX_CONFIG.banco}`);
+            document.getElementById("pixHolderDisplay").textContent = holderParts.join(" · ");
+
+            if (PIX_CONFIG.valorPadrao) {
+                const defaultBtn = document.querySelector(`.amount-btn[data-amount="${PIX_CONFIG.valorPadrao}"]`);
+                if (defaultBtn) {
+                    selectedPixAmount = PIX_CONFIG.valorPadrao;
+                    defaultBtn.classList.add("active");
+                }
+            }
+            refreshPixUI();
+        }
+
+        function copyTextWithFeedback(text, btn, successLabel) {
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> ${successLabel}`;
+                setTimeout(() => { btn.innerHTML = orig; }, 2200);
+            }).catch(() => {
+                prompt("Copie o código abaixo:", text);
+            });
+        }
+
+        function copyPixBrCode() {
+            const btn = document.getElementById("copyPixCodeBtn");
+            if (!isPixConfigured()) {
+                alert("A chave Pix ainda não foi configurada pelo professor.");
+                return;
+            }
+            const code = currentBrCode || buildPixBrCode(selectedPixAmount);
+            copyTextWithFeedback(code, btn, "Pix Copia e Cola copiado!");
+        }
+
+        function copyPixKeyOnly() {
+            const btn = document.getElementById("copyPixKeyBtn");
+            if (!isPixConfigured()) {
+                alert("A chave Pix ainda não foi configurada pelo professor.");
+                return;
+            }
+            copyTextWithFeedback(String(PIX_CONFIG.chave).trim(), btn, "Chave Pix copiada!");
+        }
+
+        function saveMemberSession(authObj, remember) {
+            const serialized = JSON.stringify(authObj);
+            sessionStorage.setItem("studentAuth", serialized);
+            if (remember) {
+                localStorage.setItem("studentAuthPersistent", serialized);
+            } else {
+                localStorage.removeItem("studentAuthPersistent");
+            }
+        }
+
+        async function handleMemberSignup(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("regName").value.trim();
+            const contact = document.getElementById("regContact").value.trim();
+            const rawUser = document.getElementById("regUser").value.trim();
+            const pass = document.getElementById("regPass").value.trim();
+            const passConfirm = document.getElementById("regPassConfirm").value.trim();
+            const remember = document.getElementById("regRemember").checked;
+            const msgEl = document.getElementById("signupMsg");
+            const btn = document.getElementById("signupBtn");
+
+            const slug = normalizeSlug(rawUser);
+
+            msgEl.className = "form-msg";
+            msgEl.textContent = "";
+
+            if (name.length < 2) {
+                msgEl.className = "form-msg err";
+                msgEl.textContent = "Informe seu nome.";
+                return;
+            }
+            if (slug.length < 3) {
+                msgEl.className = "form-msg err";
+                msgEl.textContent = "Escolha um usuário com pelo menos 3 letras ou números.";
+                return;
+            }
+            if (pass.length < 4) {
+                msgEl.className = "form-msg err";
+                msgEl.textContent = "A senha deve ter pelo menos 4 caracteres.";
+                return;
+            }
+            if (pass !== passConfirm) {
+                msgEl.className = "form-msg err";
+                msgEl.textContent = "As senhas não coincidem. Confira e tente novamente.";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> Criando seu acesso...';
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "register_member",
+                        slug,
+                        name,
+                        contact,
+                        pass
+                    })
+                });
+                const result = await res.json();
+
+                if (result && result.ok) {
+                    if (result.status === "pending") {
+                        const whatsApproval = `Olá, Teacher Vinícius! Acabei de criar meu cadastro de membro no portal (usuário: ${slug}) e gostaria de liberar meu acesso.`;
+                        msgEl.className = "form-msg pending";
+                        msgEl.innerHTML = `
+                            <i class="fa-solid fa-clock"></i>
+                            <strong>Cadastro criado!</strong> Seu usuário <code>${slug}</code> foi registrado e aguarda liberação do professor.<br>
+                            <a href="https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(whatsApproval)}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:8px; color:var(--ink); text-decoration:underline;">
+                                Avisar no WhatsApp para liberação rápida →
+                            </a>
+                        `;
+                        document.getElementById("memberSignupForm").reset();
+                        updateSlugPreview("");
+                    } else {
+                        const authObj = {
+                            slug,
+                            pass,
+                            studentName: result.studentName || name,
+                            role: "member",
+                            loginAt: Date.now()
+                        };
+                        saveMemberSession(authObj, remember);
+                        msgEl.className = "form-msg ok";
+                        msgEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> <strong>Conta criada com sucesso!</strong> Redirecionando para o Portal...`;
+                        setTimeout(() => {
+                            window.location.href = "../index.html";
+                        }, 900);
+                    }
+                } else {
+                    msgEl.className = "form-msg err";
+                    msgEl.textContent = (result && result.error) ? result.error : "Não foi possível criar sua conta. Tente outro usuário.";
+                }
+            } catch (err) {
+                console.error(err);
+                msgEl.className = "form-msg err";
+                msgEl.textContent = "Erro de conexão com o servidor. Confira se o Apps Script já foi atualizado.";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Criar minha conta e acessar o Portal';
+            }
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        window.addEventListener("load", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+            setTheologyCatalogLang("pt");
+            setupPixBox();
+        });
+    </script>
+</body>
+</html>

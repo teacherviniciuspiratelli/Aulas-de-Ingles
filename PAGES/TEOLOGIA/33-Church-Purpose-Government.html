@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Living with the Compass in Your Hands · The Compass of Faith</title>
+    <title>The Purpose and Government of the Church · The Compass of Faith</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -121,8 +121,7 @@
             margin-bottom: 14px;
         }
 
-        .pill-orange { background-color: var(--orange-bg); }
-        .pill-blue { background-color: var(--blue-bg); }
+        .pill-indigo { background-color: var(--indigo-bg); }
 
         .hero h1 {
             font-size: clamp(30px, 5vw, 46px);
@@ -185,7 +184,6 @@
         .bg-coral { background-color: var(--coral); }
         .bg-pink { background-color: var(--pink-strong); }
         .bg-orange { background-color: var(--orange-strong); }
-        .bg-teal { background-color: var(--teal-strong); }
         .bg-indigo { background-color: var(--indigo-strong); }
 
         .lesson-section h3 {
@@ -212,12 +210,10 @@
             margin-top: 16px;
         }
 
-        .info-card.c-orange { background-color: var(--orange-bg); }
-        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-indigo { background-color: var(--indigo-bg); }
         .info-card.c-blue { background-color: var(--blue-bg); }
-        .info-card.c-purple { background-color: var(--purple-bg); }
-        .info-card.c-pink { background-color: var(--pink-bg); }
-        .info-card.c-teal { background-color: var(--teal-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
 
         .usage-grid {
             display: grid;
@@ -238,12 +234,34 @@
             padding: 18px;
         }
 
-        .rule-card:nth-child(4n+1) { background-color: var(--orange-bg); }
+        .rule-card:nth-child(4n+1) { background-color: var(--indigo-bg); }
         .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
         .rule-card:nth-child(4n+3) { background-color: var(--green-bg); }
         .rule-card:nth-child(4n+4) { background-color: var(--purple-bg); }
 
         .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--indigo-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--indigo-strong);
+            margin-bottom: 6px;
+        }
 
         .verse-card {
             background-color: var(--bg);
@@ -507,7 +525,6 @@
             --purple-bg: #ECE7F2;
             --pink-bg: #F3E5E7;
             --orange-bg: #F2E8DC;
-            --teal-bg: #E4F0EE;
             --indigo-bg: #E8EAF4;
             --ink: #2C2621;
         }
@@ -524,7 +541,6 @@
             --purple-bg: #251B36;
             --pink-bg: #331822;
             --orange-bg: #332416;
-            --teal-bg: #132D2B;
             --indigo-bg: #1C2038;
         }
 
@@ -533,6 +549,7 @@
         body.dark-mode .lesson-section,
         body.dark-mode .info-card,
         body.dark-mode .rule-card,
+        body.dark-mode .story-box,
         body.dark-mode .verse-card,
         body.dark-mode .tip-box,
         body.dark-mode .table-wrap,
@@ -553,6 +570,7 @@
             border-color: #52525B;
             box-shadow: 4px 4px 0 #000000;
         }
+        body.dark-mode .story-box { border-left-color: #4F46E5; }
         body.dark-mode th { background-color: #27272A; color: #FFD23F; }
         body.dark-mode td { border-top-color: #3F3F46; }
         body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
@@ -582,108 +600,95 @@
                     <option value="dark">🌙 Dark Mode</option>
                 </select>
             </nav>
-            <span class="level-pill pill-blue">
-                <i class="fa-solid fa-compass"></i>
-                Conclusion · Lesson 41
+            <span class="level-pill pill-indigo">
+                <i class="fa-solid fa-church"></i>
+                Part 7: The Family · Lesson 33
             </span>
-            <h1>Living with the Compass in Your Hands</h1>
-            <p class="subtitle">Uniting all eight parts of Systematic Theology into Orthodoxy, Orthopraxy, and Orthopathy—for the glory of God alone.</p>
+            <h1>The Purpose and Government of the Church</h1>
+            <p class="subtitle">Order that protects, not a cage that traps: three directions of the Church, biblical offices, Hegai's humility, and redemptive discipline.</p>
         </div>
     </header>
 
     <main class="container">
 
-        <!-- SECTION 1: THE FULL MAP OF YOUR JOURNEY (ALL 8 PARTS) -->
+        <!-- SECTION 1: THREE DIRECTIONS OF THE CHURCH -->
         <section class="lesson-section">
-            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-compass"></i></span> 1. Stepping Back to See the Whole Masterpiece</h2>
-            <p>Congratulations—you have walked through all forty lessons of <strong>The Compass of Faith</strong>! Notice what happened along the way: Systematic Theology was never a dry shelf of academic trivia. Every single doctrine connects to every other doctrine, forming one breathtaking story of a Triune God redeeming a broken world for His glory:</p>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Part</th>
-                            <th>Theological Area</th>
-                            <th>Core Takeaway You Carry Forward</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><strong>Part 1: The Map</strong></td><td>Bibliology</td><td>Scripture is God-breathed, truthful, clear, and our final authority above every human tradition.</td></tr>
-                        <tr><td><strong>Part 2: The Creator</strong></td><td>Theology Proper</td><td>One eternal Triune God—holy, loving, sovereign, and guiding history with wise providence.</td></tr>
-                        <tr><td><strong>Part 3: The Stage &amp; Actors</strong></td><td>Creation, Humanity &amp; Sin</td><td>We bear the Creator's <em>Imago Dei</em>, yet Eden's rebellion fractured our world and hearts.</td></tr>
-                        <tr><td><strong>Part 4: The Rescuer</strong></td><td>Christology</td><td>Jesus—100% God and 100% Man—lived, died (<em>Tetelestai!</em>), rose, and intercedes on the throne.</td></tr>
-                        <tr><td><strong>Part 5: The Restorer</strong></td><td>Pneumatology</td><td>The Holy Spirit indwells us permanently, empowers service with gifts, and grows Christ's Fruit.</td></tr>
-                        <tr><td><strong>Part 6: The Way Back</strong></td><td>Soteriology</td><td>By grace through faith alone we are justified, adopted, sanctified daily, and eternally secure.</td></tr>
-                        <tr><td><strong>Part 7: The Family</strong></td><td>Ecclesiology</td><td>Nobody is a solo Christian—we grow, worship, take the ordinances, and serve together in the Church.</td></tr>
-                        <tr><td><strong>Part 8: The Horizon</strong></td><td>Eschatology</td><td>Death is defeated, Christ is returning in glory, justice will prevail, and we will see His face forever.</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- SECTION 2: ORTHODOXY, ORTHOPRAXY, ORTHOPATHY -->
-        <section class="lesson-section">
-            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-heart-pulse"></i></span> 2. Head, Hands, and Heart: Sound Doctrine Always Bends the Knee</h2>
-            <p>Paul warned the Corinthians: <em>"Knowledge puffs up, but love builds up"</em> (<strong>1 Corinthians 8:1</strong>). If studying theology only makes you proud, argumentative online, or cold toward struggling people, you missed the entire point! True Christian maturity unites three essential words:</p>
+            <h2><span class="sec-badge bg-indigo"><i class="fa-solid fa-compass"></i></span> 1. Three Directions: Why the Local Church Exists</h2>
+            <p>When a new car leaves the factory, its parts do not fight for the spotlight—engine, brakes, steering wheel, and bumpers work in harmony under clear direction. In the same way, God gave the local church a clear purpose and structure so the Body neither collapses into chaos nor hardens into an authoritarian cage. A healthy church points in <strong>three inseparable directions</strong>:</p>
 
             <div class="usage-grid three-col">
                 <div class="rule-card">
-                    <h3>1. Orthodoxy (Head)</h3>
-                    <p><strong>Right belief:</strong> Grounded in the clear teaching of Scripture so you are no longer tossed to and fro by every trendy wind of doctrine (<strong>Ephesians 4:14</strong>).</p>
+                    <h3>1. Upward (Worship)</h3>
+                    <p>First and foremost, the church exists to glorify God in spirit and truth (<strong>John 4:24</strong>), celebrating Christ's cross and resurrection. Without worship at the center, church turns into human entertainment.</p>
                 </div>
                 <div class="rule-card">
-                    <h3>2. Orthopraxy (Hands)</h3>
-                    <p><strong>Right practice:</strong> Being doers of the Word, not hearers only (<strong>James 1:22</strong>)—integrity at work, patience at home, generosity, and humble service in church.</p>
+                    <h3>2. Inward (Edification &amp; Care)</h3>
+                    <p>Believers grow together in Scripture, bear one another's burdens, and care for the weakest and least visible members (<strong>1 Corinthians 12</strong>).</p>
                 </div>
                 <div class="rule-card">
-                    <h3>3. Orthopathy (Heart)</h3>
-                    <p><strong>Right affections:</strong> Sound doctrine warming your soul into deeper love for God and neighbor (<strong>1 Timothy 1:5</strong>). Every genuine theology lesson ends in <strong>doxology</strong>—worship!</p>
+                    <h3>3. Outward (Mission &amp; Witness)</h3>
+                    <p>Jesus never called His people to hide behind four walls—He sends us out to proclaim the Gospel, make disciples, and love our neighbors in action (<strong>Matthew 28:18–20</strong>).</p>
                 </div>
-            </div>
-
-            <div class="verse-card">
-                <span class="verse-ref">Romans 11:36 · ESV</span>
-                <p class="verse-en">"For <span class="highlight">from him</span> and <span class="highlight">through him</span> and <span class="highlight">to him</span> are all things. To him be glory forever. Amen."</p>
-                <p class="verse-note">After eleven towering chapters of the deepest theology ever written, Paul does not take a bow—he breaks out into song! Theology is fuel for worship.</p>
             </div>
         </section>
 
-        <!-- SECTION 3: KEEPING THE COMPASS CALIBRATED -->
+        <!-- SECTION 2: CHURCH GOVERNMENT & TWO BIBLICAL OFFICES -->
         <section class="lesson-section">
-            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-route"></i></span> 3. Three Lifelong Habits to Keep Your Compass Calibrated</h2>
-            <div class="tip-box">
-                <h3>🧭 Walking Forward Into Monday Morning</h3>
-                <ul class="clean-list">
-                    <li><strong>1. Stay in the Map daily:</strong> Never let a book <em>about</em> the Bible replace the Bible itself. Open Scripture every morning asking the Spirit to turn truth into flavor.</li>
-                    <li><strong>2. Walk with the Family:</strong> Stay planted in a healthy, Bible-teaching local church—sharing meals, bearing burdens, and using your gifts to build up others.</li>
-                    <li><strong>3. Keep your eyes on the Horizon:</strong> Live every ordinary Monday with eternal perspective, praying the final prayer of Scripture: <em>"Amen. Come, Lord Jesus!"</em> (<strong>Revelation 22:20</strong>).</li>
-                </ul>
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-sitemap"></i></span> 2. Church Government: A Living Skeleton, Not Cold Bureaucracy</h2>
+            <p>Biblical church government is not authoritarianism or party politics—it is a structure of care and order (<em>"all things should be done decently and in order,"</em> <strong>1 Cor 14:40</strong>) designed to equip the saints for ministry (<strong>Eph 4:11–12</strong>). Across church history, three main models emerged:</p>
+
+            <div class="usage-grid three-col">
+                <div class="rule-card">
+                    <h3>Episcopal</h3>
+                    <p>Hierarchical oversight by bishops supervising regions and congregations, emphasizing visible unity and historical continuity.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>Congregational</h3>
+                    <p>Emphasizes the priesthood of all believers, placing final earthly decisions in the gathered local assembly.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>Presbyterial (Plurality of Elders)</h3>
+                    <p>The balanced model held here while preserving local autonomy: a <strong>team of spiritually mature elders</strong> accountable to Scripture who shepherd together.</p>
+                </div>
             </div>
 
-            <div class="info-card c-blue">
-                <h3>✨ Closing Benediction (Jude 24–25)</h3>
-                <p><em>"Now to him who is able to keep you from stumbling and to present you blameless before the presence of his glory with great joy, to the only God, our Savior, through Jesus Christ our Lord, be glory, majesty, dominion, and authority, before all time and now and forever. Amen."</em> — <strong>Soli Deo Gloria!</strong></p>
+            <p style="margin-top:16px;">In the New Testament, <strong>elder</strong> (<em>presbyteros</em>), <strong>overseer/bishop</strong> (<em>episkopos</em>), and <strong>pastor</strong> (<em>poimen</em>) describe the exact same spiritual oversight office (<strong>Acts 20:17, 28; 1 Pet 5:1–3</strong>). Alongside them serve <strong>deacons</strong> (<em>diakonos</em>, "servants") dedicated to practical, material, and mercy care (<strong>Acts 6:1–6; 1 Tim 3:8–13</strong>).</p>
+        </section>
+
+        <!-- SECTION 3: WHEN THE CHAIR BECOMES AN IDOL — HEGAI, DISCIPLINE & GENERATIONS -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-coral"><i class="fa-solid fa-chair"></i></span> 3. Stepping Down from the Chair, Redemptive Discipline &amp; Generations</h2>
+            <p>True maturity is measured not only by how much we do for God, but by what we are willing to lose for Him. Nicodemus came at night protecting his reputation (John 3), and rulers loved human glory more than God's glory (<strong>John 12:42–43</strong>)—whereas Christ emptied Himself to take the form of a servant (<strong>Phil 2:5–7</strong>). Biblical authority is never a throne of vanity; it is a <strong>servant's apron</strong>.</p>
+
+            <div class="info-card c-indigo">
+                <h3>👑 The Example of Hegai (Book of Esther)</h3>
+                <p>In the book of Esther, <strong>Hegai</strong> was the custodian charged with preparing the brides for King Ahasuerus—making them radiant for the King without ever touching what belonged to the throne. Every Christian leader shares Hegai's calling: <strong>prepare the Bride (the Church) for Christ</strong>, never using the pulpit to chase applause, titles, or personal glory.</p>
+            </div>
+
+            <div class="story-box">
+                <span class="story-label"><i class="fa-solid fa-heart"></i> Author's Note · Stepping Down from the Pedestal</span>
+                <p>I know firsthand how our own ego tries to sit on that throne. Once, up front during a service, I grew irritated over a music issue and reacted sharply—and regretted it immediately. Before the service even ended, I stood before the entire congregation and asked forgiveness publicly. Left to my own pride, I never would have done that—but when Christ rules the heart, the Spirit compels us to step down from the pedestal and choose truth over reputation.</p>
+            </div>
+
+            <div class="tip-box">
+                <h3>🛡️ Loving Discipline &amp; Honoring Older Generations</h3>
+                <p><strong>Church discipline</strong> (<strong>Matt 18:15–17; Gal 6:1; Heb 12:6</strong>) is never cruel shaming—it protects Christ's witness and rescues a wandering brother, always aiming at restoration. And in a youth-obsessed culture, Scripture honors <strong>older, seasoned believers</strong> as sturdy beams supporting younger generations through wisdom, prayer, and steady faithfulness (<strong>1 Tim 5:1–2; Titus 2:2–4</strong>).</p>
             </div>
         </section>
 
         <!-- SECTION 4: GLOSSARY -->
         <section class="lesson-section">
-            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Course-Wide Final Glossary</h2>
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
             <div class="table-wrap">
                 <table>
                     <thead>
-                        <tr>
-                            <th>Term</th>
-                            <th>Original Root</th>
-                            <th>Plain-English Definition</th>
-                        </tr>
+                        <tr><th>Term</th><th>Original Root</th><th>Plain-English Definition</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>Orthodoxy</strong></td><td>Greek: <em>orthos</em> (right) + <em>doxa</em> (belief)</td><td>Right, biblically faithful doctrine anchored in Scripture.</td></tr>
-                        <tr><td><strong>Orthopraxy</strong></td><td>Greek: <em>orthos</em> (right) + <em>praxis</em> (practice)</td><td>Right Christian living—obeying the Gospel in daily conduct at home, work, and church (James 1:22).</td></tr>
-                        <tr><td><strong>Orthopathy</strong></td><td>Greek: <em>orthos</em> (right) + <em>pathos</em> (affections)</td><td>Right, Spirit-shaped affections—humility, joy, compassion, and love for God and neighbor (1 Tim 1:5).</td></tr>
-                        <tr><td><strong>Doxology</strong></td><td>Greek: <em>doxa</em> (glory) + <em>logos</em> (word)</td><td>A hymn or outburst of praise to God—the rightful destination of all true theology (Romans 11:36).</td></tr>
-                        <tr><td><strong>Soli Deo Gloria</strong></td><td>Latin: "Glory to God Alone"</td><td>The crowning Reformation motto declaring that every part of creation and redemption exists for God's glory alone.</td></tr>
+                        <tr><td><strong>Elder / Overseer / Pastor</strong></td><td><em>presbyteros, episkopos, poimen</em></td><td>Three New Testament titles for the same office of spiritual oversight, teaching, and shepherding (Acts 20:17, 28).</td></tr>
+                        <tr><td><strong>Deacon</strong></td><td>Greek: <em>diakonos</em> ("servant")</td><td>Church office dedicated to practical, logistical, and mercy care so the congregation thrives in order (Acts 6:1–6).</td></tr>
+                        <tr><td><strong>Plurality of Elders</strong></td><td>Presbyterial model</td><td>Shared leadership by a team of qualified, accountable elders safeguarding the local church from solo authoritarianism.</td></tr>
+                        <tr><td><strong>Church Discipline</strong></td><td>Matt 18:15–17; Gal 6:1</td><td>Gentle, step-by-step confrontation aimed at protecting the church's witness and restoring a wandering brother.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -695,47 +700,47 @@
             <p>Choose the most biblically accurate answer for each question:</p>
             
             <div class="exercise-item">
-                <div class="question">1. What warning does 1 Corinthians 8:1 give to anyone studying theology?</div>
+                <div class="question">1. What are the three complementary directions for which every healthy local church exists?</div>
                 <div class="options">
-                    <label><input type="radio" name="q1" value="a"> "Knowledge puffs up, but love builds up"—doctrine without love breeds pride instead of Christlikeness</label>
-                    <label><input type="radio" name="q1" value="b"> Christians should avoid learning theology completely</label>
-                    <label><input type="radio" name="q1" value="c"> Only seminary professors should read Paul's letters</label>
+                    <label><input type="radio" name="q1" value="a"> Upward (worship), Inward (edification and mutual care), and Outward (mission and witness)</label>
+                    <label><input type="radio" name="q1" value="b"> Entertainment, fundraising, and political debates</label>
+                    <label><input type="radio" name="q1" value="c"> Focusing exclusively inward as a closed club</label>
                 </div>
                 <span class="feedback" id="fb1"></span>
             </div>
             <div class="exercise-item">
-                <div class="question">2. How do Orthodoxy, Orthopraxy, and Orthopathy work together in a healthy Christian life?</div>
+                <div class="question">2. In the New Testament, how do the titles elder, overseer/bishop, and pastor relate (Acts 20:17, 28)?</div>
                 <div class="options">
-                    <label><input type="radio" name="q2" value="a"> Right belief (head), right practice (hands), and right affections/love (heart) united as one</label>
-                    <label><input type="radio" name="q2" value="b"> Right belief alone is enough without love or obedience</label>
-                    <label><input type="radio" name="q2" value="c"> Right feelings replace the need for Scripture</label>
+                    <label><input type="radio" name="q2" value="a"> They describe the exact same office of spiritual oversight, biblical teaching, and shepherding</label>
+                    <label><input type="radio" name="q2" value="b"> They are three separate ranks of political hierarchy</label>
+                    <label><input type="radio" name="q2" value="c"> Only Old Testament priests held them</label>
                 </div>
                 <span class="feedback" id="fb2"></span>
             </div>
             <div class="exercise-item">
-                <div class="question">3. What happens at the end of Romans 11 (Romans 11:36) after eleven chapters of Paul's deepest theology?</div>
+                <div class="question">3. What does Hegai's role in the book of Esther teach Christian leaders?</div>
                 <div class="options">
-                    <label><input type="radio" name="q3" value="a"> Paul breaks out into doxology (worship): "For from him and through him and to him are all things!"</label>
-                    <label><input type="radio" name="q3" value="b"> Paul tells the church to argue over secondary details</label>
-                    <label><input type="radio" name="q3" value="c"> Paul says doctrine has no practical application</label>
+                    <label><input type="radio" name="q3" value="a"> Prepare the Bride (the Church) for the King without ever seeking personal glory or touching what belongs to Christ</label>
+                    <label><input type="radio" name="q3" value="b"> Use the pulpit to build personal fame and titles</label>
+                    <label><input type="radio" name="q3" value="c"> Avoid accountability to the congregation</label>
                 </div>
                 <span class="feedback" id="fb3"></span>
             </div>
             <div class="exercise-item">
-                <div class="question">4. Which part of our eight-part course focused on the Person and Work of Jesus Christ (Christology)?</div>
+                <div class="question">4. What are the two biblical purposes of church discipline (Matthew 18:15–17; Galatians 6:1)?</div>
                 <div class="options">
-                    <label><input type="radio" name="q4" value="a"> Part 4: The Rescuer</label>
-                    <label><input type="radio" name="q4" value="b"> Part 1: The Map</label>
-                    <label><input type="radio" name="q4" value="c"> Part 7: The Family</label>
+                    <label><input type="radio" name="q4" value="a"> Public humiliation and permanent banishment</label>
+                    <label><input type="radio" name="q4" value="b"> Protecting Christ's witness and lovingly restoring a brother walking toward danger</label>
+                    <label><input type="radio" name="q4" value="c"> Silencing anyone who asks questions</label>
                 </div>
                 <span class="feedback" id="fb4"></span>
             </div>
             <div class="exercise-item">
-                <div class="question">5. What are the three lifelong habits recommended to keep your spiritual compass calibrated?</div>
+                <div class="question">5. How does Scripture instruct the church to view older, seasoned believers (1 Tim 5:1–2; Titus 2:2–4)?</div>
                 <div class="options">
-                    <label><input type="radio" name="q5" value="a"> Stay in the Map (Scripture) daily, walk with the Family (local church), and keep your eyes on the Horizon (Christ's return)</label>
-                    <label><input type="radio" name="q5" value="b"> Rely only on theology books without opening the Bible</label>
-                    <label><input type="radio" name="q5" value="c"> Practice faith solo on the living-room couch</label>
+                    <label><input type="radio" name="q5" value="a"> As sturdy beams supporting younger generations with wisdom, prayer, and steady faithfulness</label>
+                    <label><input type="radio" name="q5" value="b"> As retired spectators with no ongoing role</label>
+                    <label><input type="radio" name="q5" value="c"> Only by their workplace productivity</label>
                 </div>
                 <span class="feedback" id="fb5"></span>
             </div>
@@ -749,62 +754,37 @@
             <p>Select the correct term or concept to complete each statement:</p>
             
             <div class="exercise-item">
-                <div class="question">6. Right Christian practice—being doers of the Word and not hearers only (James 1:22)—is called ______.</div>
+                <div class="question">6. In ______, Paul summarizes church order: "All things should be done decently and in order."</div>
                 <div class="answer-line">
-                    <select id="q6">
-                        <option value="">Select...</option>
-                        <option value="Orthopraxy">Orthopraxy</option>
-                        <option value="Orthodoxy">Orthodoxy</option>
-                        <option value="Doxology">Doxology</option>
-                    </select>
+                    <select id="q6"><option value="">Select...</option><option value="1 Corinthians 14:40">1 Corinthians 14:40</option><option value="Genesis 1:1">Genesis 1:1</option><option value="Psalm 23:1">Psalm 23:1</option></select>
                     <span class="feedback" id="fb6"></span>
                 </div>
             </div>
             <div class="exercise-item">
-                <div class="question">7. Right, Spirit-shaped affections of love, humility, and joy (1 Tim 1:5) are called ______.</div>
+                <div class="question">7. In ______, Paul explains leadership's goal: "to equip the saints for the work of ministry."</div>
                 <div class="answer-line">
-                    <select id="q7">
-                        <option value="">Select...</option>
-                        <option value="Orthopathy">Orthopathy</option>
-                        <option value="Orthodoxy">Orthodoxy</option>
-                        <option value="Eschatology">Eschatology</option>
-                    </select>
+                    <select id="q7"><option value="">Select...</option><option value="Ephesians 4:11–12">Ephesians 4:11–12</option><option value="Acts 2:4">Acts 2:4</option><option value="Romans 5:1">Romans 5:1</option></select>
                     <span class="feedback" id="fb7"></span>
                 </div>
             </div>
             <div class="exercise-item">
-                <div class="question">8. The crowning Latin Reformation motto meaning "Glory to God Alone" is ______.</div>
+                <div class="question">8. The model of shared team leadership by mature elders accountable to Scripture is ______.</div>
                 <div class="answer-line">
-                    <select id="q8">
-                        <option value="">Select...</option>
-                        <option value="Soli Deo Gloria">Soli Deo Gloria</option>
-                        <option value="Sola Fide">Sola Fide</option>
-                        <option value="Imago Dei">Imago Dei</option>
-                    </select>
+                    <select id="q8"><option value="">Select...</option><option value="Presbyterial">Presbyterial</option><option value="Episcopal">Episcopal</option><option value="Autocratic">Autocratic</option></select>
                     <span class="feedback" id="fb8"></span>
                 </div>
             </div>
             <div class="exercise-item">
-                <div class="question">9. The closing prayer of the entire Bible in ______ is: "Amen. Come, Lord Jesus!"</div>
+                <div class="question">9. In John 12:42–43, many rulers feared losing their position because they loved human ______ more than God's.</div>
                 <div class="answer-line">
-                    <select id="q9">
-                        <option value="">Select...</option>
-                        <option value="Revelation 22:20">Revelation 22:20</option>
-                        <option value="Genesis 1:1">Genesis 1:1</option>
-                        <option value="Matthew 3:15">Matthew 3:15</option>
-                    </select>
+                    <select id="q9"><option value="">Select...</option><option value="glory">glory</option><option value="discipline">discipline</option><option value="service">service</option></select>
                     <span class="feedback" id="fb9"></span>
                 </div>
             </div>
             <div class="exercise-item">
-                <div class="question">10. In ______, Paul warns that sound doctrine keeps us from being "tossed to and fro by the waves and carried about by every wind of doctrine."</div>
+                <div class="question">10. Biblical authority is never a throne of vanity; it is a servant's ______.</div>
                 <div class="answer-line">
-                    <select id="q10">
-                        <option value="">Select...</option>
-                        <option value="Ephesians 4:14">Ephesians 4:14</option>
-                        <option value="Psalm 16:11">Psalm 16:11</option>
-                        <option value="Jude 24">Jude 24</option>
-                    </select>
+                    <select id="q10"><option value="">Select...</option><option value="apron">apron</option><option value="cage">cage</option><option value="scepter">scepter</option></select>
                     <span class="feedback" id="fb10"></span>
                 </div>
             </div>
@@ -818,23 +798,23 @@
             <p>Type the exact theological term or concept described below:</p>
             
             <div class="exercise-item">
-                <div class="context">11. What Greek-rooted word means "right belief" anchored in Scripture?</div>
-                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div>
+                <div class="context">11. What was the name of the custodian in Esther who prepared the brides for the king without touching what belonged to the throne?</div>
+                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one name..."><span class="feedback" id="fb11"></span></div>
             </div>
             <div class="exercise-item">
-                <div class="context">12. What word means an outburst of praise and glory to God—the rightful destination of all theology?</div>
+                <div class="context">12. What does the Greek word <em>diakonos</em> (deacon) literally mean?</div>
                 <div class="answer-line"><input type="text" class="q12 wide" placeholder="Type one word..."><span class="feedback" id="fb12"></span></div>
             </div>
             <div class="exercise-item">
-                <div class="context">13. What three-word Latin motto means "Glory to God Alone"?</div>
-                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type three words..."><span class="feedback" id="fb13"></span></div>
+                <div class="context">13. Complete 1 Corinthians 14:40: "All things should be done decently and in ______."</div>
+                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one word..."><span class="feedback" id="fb13"></span></div>
             </div>
             <div class="exercise-item">
-                <div class="context">14. Complete 1 Corinthians 8:1: "Knowledge puffs up, but ______ builds up."</div>
+                <div class="context">14. What is the ultimate goal of biblical church discipline (Matt 18:15–17; Gal 6:1)—never humiliation, always ______?</div>
                 <div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div>
             </div>
             <div class="exercise-item">
-                <div class="context">15. Complete Romans 11:36: "For from him and through him and to him are all things. To him be ______ forever."</div>
+                <div class="context">15. What Greek word meaning "shepherd" is translated "pastor"?</div>
                 <div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div>
             </div>
     
@@ -852,12 +832,12 @@
 
         <section class="lesson-section">
             <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
-            <div class="info-card c-blue">
+            <div class="info-card c-indigo">
                 <ul class="clean-list">
                     
-                    <li>Looking back across all 41 lessons of <em>The Compass of Faith</em>, which single biblical doctrine reshaped your walk with God the most?</li>
-                    <li>Which of the three dimensions—Orthodoxy (head), Orthopraxy (hands), or Orthopathy (heart)—do you feel God inviting you to strengthen in the coming months?</li>
-                    <li>Who is one person in your life (a family member, friend, or church brother/sister) with whom you can share what you learned on this journey?</li>
+                    <li>Looking at the three directions of the church (upward in worship, inward in mutual care, outward in mission), which one needs more attention in your life and congregation today?</li>
+                    <li>Have you viewed church leadership and order as God's help to protect and build up your faith, or do you carry distrust from past painful experiences (Ephesians 4:11–12; Hebrews 13:17)?</li>
+                    <li>Is there any title, spotlight, or "chair" of recognition you need to step down from to serve more humbly like Christ (Philippians 2:5–7)?</li>
     
                 </ul>
             </div>
@@ -869,10 +849,10 @@
     </footer>
 
     <script>
-        const ans1 = ['a', 'a', 'a', 'a', 'a'];
-        const ans1Labels = ['Knowledge puffs up, but love builds up—doctrine without love breeds pride', 'Right belief (head), right practice (hands), and right affections (heart) united', 'Paul breaks out into doxology (worship): From him and through him and to him are all things!', 'Part 4: The Rescuer', 'Stay in the Map daily, walk with the Family, and keep your eyes on the Horizon'];
-        const ans2 = ['Orthopraxy', 'Orthopathy', 'Soli Deo Gloria', 'Revelation 22:20', 'Ephesians 4:14'];
-        const ans3 = [['orthodoxy'], ['doxology'], ['soli deo gloria'], ['love'], ['glory']];
+        const ans1 = ['a', 'a', 'a', 'b', 'a'];
+        const ans1Labels = ['Upward (worship), Inward (edification and care), and Outward (mission and witness)', 'They describe the exact same office of spiritual oversight, teaching, and shepherding', 'Prepare the Bride (the Church) for the King without seeking personal glory', 'Protecting Christ\'s witness and lovingly restoring a brother walking toward danger', 'As sturdy beams supporting younger generations with wisdom, prayer, and faithfulness'];
+        const ans2 = ['1 Corinthians 14:40', 'Ephesians 4:11–12', 'Presbyterial', 'glory', 'apron'];
+        const ans3 = [['hegai'], ['servant'], ['order'], ['restoration', 'repentance'], ['poimen']];
         function normalize(text) {
             return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
         }
@@ -984,6 +964,6 @@
             if (typeof updateGlobalScore === 'function') updateGlobalScore();
         });
     </script>
-<script src="../theology-translator.js"></script>
+    <script src="../theology-translator.js"></script>
 </body>
 </html>

@@ -87,17 +87,36 @@
         .pin-input {
             width: 100%;
             font-family: inherit;
-            font-size: 20px;
-            font-weight: 800;
-            text-align: center;
-            letter-spacing: 0.25em;
-            padding: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: left;
+            padding: 12px 14px;
             border: 2.5px solid var(--ink);
             border-radius: 12px;
             background-color: var(--bg);
             color: var(--ink);
             outline: none;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            cursor: pointer;
+            text-align: left;
+            user-select: none;
+        }
+
+        .remember-row input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--ink);
+            cursor: pointer;
         }
 
         .pin-error {
@@ -509,10 +528,14 @@
         <div class="lock-card">
             <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
             <h1>Painel do Professor</h1>
-            <p>Digite seu PIN para acessar a lista de alunos.</p>
-            <input id="pinInput" class="pin-input" type="password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') unlockPanel()">
+            <p>Digite sua senha do professor para acessar a lista de alunos.</p>
+            <input id="pinInput" class="pin-input" type="password" placeholder="Senha do professor" autocomplete="current-password" onkeydown="if(event.key==='Enter') unlockPanel()">
+            <label class="remember-row">
+                <input type="checkbox" id="rememberPanel" checked>
+                Manter conectado neste dispositivo
+            </label>
             <div id="pinError" class="pin-error"></div>
-            <button type="button" class="btn-action btn-yellow" style="width:100%;" onclick="unlockPanel()">
+            <button type="button" id="unlockBtn" class="btn-action btn-yellow" style="width:100%;" onclick="unlockPanel()">
                 <i class="fa-solid fa-unlock"></i> Entrar
             </button>
         </div>
@@ -600,8 +623,7 @@
 
     <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbwcbwtCsgXrkeUnGDmg-jDXGK9CSeqbb8sguPPYMl0mtrLi6LiylIKaUA1ilvuDe3qJVA/exec";
-        const PROFESSOR_PIN = "1090";
-        const STUDENT_PAGE = "./aluno-v2.html"; // Se renomear para aluno.html, troque aqui
+        const STUDENT_PAGE = "./aluno-v2.html";
 
         let allStudents = [];
 
@@ -618,6 +640,44 @@
             return `${parts[2]}/${parts[1]}/${parts[0].slice(-2)}`;
         }
 
+        function getSavedTeacherAuth() {
+            try {
+                const raw = sessionStorage.getItem("teacherAuth") || localStorage.getItem("teacherAuthPersistent");
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (parsed && parsed.token && (!parsed.expiresAt || parsed.expiresAt > Date.now())) {
+                    return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function getTeacherToken() {
+            const auth = getSavedTeacherAuth();
+            return auth ? auth.token : "";
+        }
+
+        function saveTeacherSession(token, expiresAt, remember) {
+            const authObj = {
+                token,
+                expiresAt: expiresAt || (Date.now() + (remember ? 7 * 24 : 6) * 60 * 60 * 1000),
+                remember: Boolean(remember),
+                role: "teacher"
+            };
+            const serialized = JSON.stringify(authObj);
+            sessionStorage.setItem("teacherAuth", serialized);
+            localStorage.setItem("teacherAuthPersistent", serialized);
+            sessionStorage.removeItem("teacherUnlocked");
+            localStorage.removeItem("teacherUnlockedPersistent");
+            return authObj;
+        }
+
+        function clearTeacherSession() {
+            sessionStorage.removeItem("teacherAuth");
+            localStorage.removeItem("teacherAuthPersistent");
+            sessionStorage.removeItem("teacherUnlocked");
+            localStorage.removeItem("teacherUnlockedPersistent");
+        }
+
         function getStudentFullUrl(slug) {
             const url = new URL(STUDENT_PAGE, window.location.href);
             url.searchParams.set("aluno", slug);
@@ -627,40 +687,81 @@
         function getProfessorEditUrl(slug) {
             const url = new URL(STUDENT_PAGE, window.location.href);
             url.searchParams.set("aluno", slug);
-            url.searchParams.set("prof", PROFESSOR_PIN);
             return url.toString();
         }
 
-        // ================= BLOQUEIO POR PIN =================
-        function unlockPanel() {
+        async function unlockPanel() {
             const input = document.getElementById("pinInput");
+            const remember = document.getElementById("rememberPanel").checked;
             const err = document.getElementById("pinError");
-            if (input.value.trim() === PROFESSOR_PIN) {
-                sessionStorage.setItem("teacherUnlocked", "1");
-                document.getElementById("lockScreen").classList.add("hidden");
-                err.textContent = "";
-                loadStudents();
-            } else {
-                err.textContent = "PIN incorreto.";
-                input.value = "";
+            const btn = document.getElementById("unlockBtn");
+            const pass = input.value.trim();
+
+            if (!pass) {
+                err.textContent = "Digite sua senha.";
                 input.focus();
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> Verificando...';
+            err.textContent = "";
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "login_prof", pass, remember })
+                });
+                const result = await res.json();
+
+                if (result && result.ok && result.token) {
+                    saveTeacherSession(result.token, result.expiresAt, remember);
+                    input.value = "";
+                    document.getElementById("lockScreen").classList.add("hidden");
+                    loadStudents();
+                } else {
+                    err.textContent = (result && result.error) ? result.error : "Senha incorreta.";
+                    input.value = "";
+                    input.focus();
+                }
+            } catch (e) {
+                console.error(e);
+                err.textContent = "Erro de conexão com a planilha.";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-unlock"></i> Entrar';
             }
         }
 
-        function lockPanel() {
-            sessionStorage.removeItem("teacherUnlocked");
+        function lockPanel(msg = "") {
+            const token = getTeacherToken();
+            if (token) {
+                fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "logout_prof", token })
+                }).catch(() => {});
+            }
+            clearTeacherSession();
             document.getElementById("pinInput").value = "";
+            document.getElementById("pinError").textContent = msg;
             document.getElementById("lockScreen").classList.remove("hidden");
             document.getElementById("pinInput").focus();
         }
 
-        // ================= CARREGAR ALUNOS =================
         async function loadStudents() {
+            const token = getTeacherToken();
+            if (!token) {
+                lockPanel("");
+                return;
+            }
+
             const container = document.getElementById("studentsContainer");
             container.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;"><i class="fa-solid fa-rotate fa-spin"></i> Carregando alunos da planilha...</div>';
 
             try {
-                const res = await fetch(`${API_URL}?action=list_all&prof=${encodeURIComponent(PROFESSOR_PIN)}&t=${Date.now()}`);
+                const res = await fetch(`${API_URL}?action=list_all&prof=${encodeURIComponent(token)}&t=${Date.now()}`);
                 const data = await res.json();
                 if (data && data.ok && Array.isArray(data.students)) {
                     allStudents = data.students.sort((a, b) =>
@@ -668,6 +769,11 @@
                     );
                     updateTotals();
                     renderStudents();
+                } else if (data && data.authError) {
+                    clearTeacherSession();
+                    document.getElementById("pinError").textContent = "Sua sessão expirou. Entre novamente.";
+                    document.getElementById("lockScreen").classList.remove("hidden");
+                    document.getElementById("pinInput").focus();
                 } else {
                     container.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Não foi possível carregar a lista. Confira se o Apps Script foi implantado com a nova versão.</div>';
                 }
@@ -765,7 +871,6 @@
             return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
         }
 
-        // ================= TEMAS =================
         function changeTheme(theme) {
             document.body.classList.remove("dark-mode", "reading-mode");
             if (theme !== "light") document.body.classList.add(theme + "-mode");
@@ -777,7 +882,9 @@
             document.getElementById("themeSelect").value = savedTheme;
             changeTheme(savedTheme);
 
-            if (sessionStorage.getItem("teacherUnlocked") === "1") {
+            const savedTeacher = getSavedTeacherAuth();
+            if (savedTeacher) {
+                sessionStorage.setItem("teacherAuth", JSON.stringify(savedTeacher));
                 document.getElementById("lockScreen").classList.add("hidden");
                 loadStudents();
             } else {

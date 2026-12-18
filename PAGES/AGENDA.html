@@ -12,6 +12,7 @@
         :root {
             --ink: #121212;
             --bg: #FFF9EB;
+            --surface: #FFFFFF;
             --yellow: #FFD23F;
             --coral: #FF595E;
             --green-bg: #C8F7DC;
@@ -20,6 +21,7 @@
             --purple-bg: #E5D4FF;
             --pink-bg: #FFD6E0;
             --orange-bg: #FFE4C4;
+            --muted: #52525B;
         }
 
         * {
@@ -57,10 +59,11 @@
 
         .topbar {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 32px;
+            gap: 14px;
+            margin-bottom: 28px;
         }
 
         .topbar-actions {
@@ -97,25 +100,43 @@
             font-weight: 700;
         }
 
-        .btn-voltar {
+        .btn-voltar, .theme-select {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             text-decoration: none;
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             color: var(--ink);
+            font-family: inherit;
             font-weight: 700;
-            font-size: 14px;
-            padding: 9px 16px;
+            font-size: 13.5px;
+            padding: 9px 14px;
             border-radius: 10px;
             border: 2.5px solid var(--ink);
             box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
             transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
         .btn-voltar:hover {
             transform: translate(-2px, -2px);
             box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .student-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 12px;
+            background-color: var(--green-bg);
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
         }
 
         .hero h1 {
@@ -161,7 +182,7 @@
             font-weight: 800;
             border-radius: 12px;
             border: 2.5px solid var(--ink);
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             color: var(--ink);
             box-shadow: 4px 4px 0 var(--ink);
             cursor: pointer;
@@ -202,15 +223,16 @@
         .reposicao-sub {
             font-size: 14px;
             font-weight: 600;
-            color: #2D2A26;
+            color: var(--ink);
+            opacity: 0.85;
             margin-bottom: 14px;
         }
 
         .reposicao-campos {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-}
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
 
         .campo-grupo label {
             display: block;
@@ -228,20 +250,16 @@
             font-size: 15px;
             font-weight: 700;
             color: var(--ink);
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             border: 2px solid var(--ink);
             border-radius: 10px;
             box-shadow: 3px 3px 0 var(--ink);
             outline: none;
         }
 
-        .campo-grupo input:focus {
-            background-color: #FFFDF7;
-        }
-
         /* Estado de carregamento / erro */
         .status-box {
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             border: 2.5px solid var(--ink);
             border-radius: 14px;
             box-shadow: 4px 4px 0 var(--ink);
@@ -251,7 +269,7 @@
             font-size: 15px;
         }
 
-        /* Blocos de dias (alternando as cores do portal) */
+        /* Blocos de dias */
         .dia-bloco {
             margin-bottom: 18px;
             padding: 20px;
@@ -292,7 +310,7 @@
             font-weight: 700;
             border: 2px solid var(--ink);
             border-radius: 10px;
-            background-color: #FFFFFF;
+            background-color: var(--surface);
             color: var(--ink);
             box-shadow: 3px 3px 0 var(--ink);
             cursor: pointer;
@@ -386,6 +404,67 @@
             font-weight: 600;
         }
 
+        /* ================= MODO LEITURA ================= */
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --ink: #2C2621;
+        }
+
+        /* ================= MODO ESCURO ================= */
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+        }
+
+        body.dark-mode .hero {
+            background-color: #1C1C22;
+            border-bottom-color: #3F3F46;
+        }
+
+        body.dark-mode .hero p,
+        body.dark-mode .barra-sub {
+            color: #D4D4D8;
+        }
+
+        body.dark-mode .btn-voltar,
+        body.dark-mode .theme-select,
+        body.dark-mode .student-badge,
+        body.dark-mode .tipo-btn,
+        body.dark-mode .reposicao-box,
+        body.dark-mode .campo-grupo input,
+        body.dark-mode .status-box,
+        body.dark-mode .dia-bloco,
+        body.dark-mode .slot-btn,
+        body.dark-mode .barra-confirmar,
+        body.dark-mode .btn-whats {
+            border-color: #52525B;
+            box-shadow: 3px 3px 0 #000000;
+        }
+
+        body.dark-mode .slot-btn.selecionado {
+            background-color: #FFD23F;
+            color: #121212;
+        }
+
+        body.dark-mode footer {
+            background-color: #09090B;
+            border-top: 2px solid #27272A;
+        }
+
         @media (max-width: 640px) {
             .hero { padding: 16px 16px 32px; }
             .container { padding: 24px 16px 120px; }
@@ -406,16 +485,26 @@
                     <span class="brand-text">Teacher Vinícius Piratelli</span>
                 </a>
                 <div class="topbar-actions">
-                    <a href="./aluno-v2.html" class="btn-voltar">
+                    <a id="linkAreaAluno" href="./aluno-v2.html" class="btn-voltar">
                         <i class="fa-solid fa-graduation-cap"></i>
                         Área do Aluno
                     </a>
                     <a href="../index.html" class="btn-voltar">
                         <i class="fa-solid fa-arrow-left"></i>
-                        Voltar para o Portal
+                        Portal
                     </a>
+                    <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
+                        <option value="light">☀️ Claro</option>
+                        <option value="reading">📖 Leitura</option>
+                        <option value="dark">🌙 Escuro</option>
+                    </select>
                 </div>
             </nav>
+
+            <div id="studentBadge" class="student-badge hidden">
+                <i class="fa-solid fa-user-check"></i>
+                <span id="studentBadgeText"></span>
+            </div>
 
             <h1>Horários Disponíveis</h1>
             <p id="instrucao-texto">
@@ -426,34 +515,34 @@
 
     <main class="container">
         <div class="tipo-aula">
-            <button class="tipo-btn ativo" onclick="selecionarTipo('Aula Teste', this)">
+            <button id="btnTipoTeste" class="tipo-btn ativo" onclick="selecionarTipo('Aula Teste', this)">
                 <i class="fa-solid fa-star"></i>
                 Aula Teste
             </button>
-            <button class="tipo-btn" onclick="selecionarTipo('Aula Semanal', this)">
+            <button id="btnTipoSemanal" class="tipo-btn" onclick="selecionarTipo('Aula Semanal', this)">
                 <i class="fa-solid fa-repeat"></i>
                 Aula Semanal
             </button>
-            <button class="tipo-btn" onclick="selecionarTipo('Reposição/Reagendar', this)">
+            <button id="btnTipoReposicao" class="tipo-btn" onclick="selecionarTipo('Reposição/Reagendar', this)">
                 <i class="fa-solid fa-calendar-day"></i>
                 Reposição/Reagendar
             </button>
         </div>
 
         <!-- Campos extras para Reposição/Reagendar -->
-<div id="reposicao-box" class="reposicao-box hidden">
-    <div class="reposicao-titulo">
-        <i class="fa-solid fa-clock-rotate-left"></i>
-        Qual aula você não conseguirá fazer?
-    </div>
-    <p class="reposicao-sub">Informe a data da sua aula original e depois escolha abaixo o novo horário para repor ou reagendar:</p>
-    <div class="reposicao-campos">
-        <div class="campo-grupo">
-            <label for="data-falta">Dia que não poderá fazer</label>
-            <input type="date" id="data-falta" onchange="atualizarBarra()">
+        <div id="reposicao-box" class="reposicao-box hidden">
+            <div class="reposicao-titulo">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Qual aula você não conseguirá fazer?
+            </div>
+            <p class="reposicao-sub">Informe a data da sua aula original e depois escolha abaixo o novo horário para repor ou reagendar:</p>
+            <div class="reposicao-campos">
+                <div class="campo-grupo">
+                    <label for="data-falta">Dia que não poderá fazer</label>
+                    <input type="date" id="data-falta" onchange="atualizarBarra()">
+                </div>
+            </div>
         </div>
-    </div>
-</div>
 
         <div id="agenda-lista" class="status-box">
             <i class="fa-solid fa-circle-notch fa-spin" style="margin-right: 8px;"></i>
@@ -482,6 +571,22 @@
         const SEU_WHATSAPP = "5511996270172";
         let tipoSelecionado = "Aula Teste";
         let horariosSelecionados = [];
+        let loggedStudent = null;
+
+        function getSavedStudentAuth() {
+            try {
+                const raw = sessionStorage.getItem("studentAuth") || localStorage.getItem("studentAuthPersistent");
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (parsed && parsed.slug) return parsed;
+            } catch (e) {}
+            return null;
+        }
+
+        function formatSlugToName(slug) {
+            if (!slug) return "";
+            return slug.split(/[-_\s]+/).filter(Boolean)
+                .map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+        }
 
         function formatarDataBR(dataISO) {
             if (!dataISO) return "";
@@ -490,28 +595,28 @@
         }
 
         function selecionarTipo(tipo, btn) {
-    tipoSelecionado = tipo;
-    horariosSelecionados = [];
-    document.querySelectorAll(".tipo-btn").forEach(b => b.classList.remove("ativo"));
-    btn.classList.add("ativo");
-    document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("selecionado"));
+            tipoSelecionado = tipo;
+            horariosSelecionados = [];
+            document.querySelectorAll(".tipo-btn").forEach(b => b.classList.remove("ativo"));
+            if (btn) btn.classList.add("ativo");
+            document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("selecionado"));
 
-    const instrucao = document.getElementById("instrucao-texto");
-    const reposicaoBox = document.getElementById("reposicao-box");
+            const instrucao = document.getElementById("instrucao-texto");
+            const reposicaoBox = document.getElementById("reposicao-box");
 
-    if (tipo === "Aula Semanal") {
-        instrucao.textContent = "Selecione 1, 2 ou mais horários por semana e confirme pelo WhatsApp.";
-        reposicaoBox.classList.add("hidden");
-    } else if (tipo === "Reposição/Reagendar") {
-        instrucao.textContent = "Informe o dia da aula que não conseguirá fazer e escolha abaixo o novo horário para repor ou reagendar.";
-        reposicaoBox.classList.remove("hidden");
-    } else {
-        instrucao.textContent = "Escolha o melhor horário para sua aula teste e confirme pelo WhatsApp.";
-        reposicaoBox.classList.add("hidden");
-    }
+            if (tipo === "Aula Semanal") {
+                instrucao.textContent = "Selecione 1, 2 ou mais horários por semana e confirme pelo WhatsApp.";
+                reposicaoBox.classList.add("hidden");
+            } else if (tipo === "Reposição/Reagendar") {
+                instrucao.textContent = "Informe o dia da aula que não conseguirá fazer e escolha abaixo o novo horário para repor ou reagendar.";
+                reposicaoBox.classList.remove("hidden");
+            } else {
+                instrucao.textContent = "Escolha o melhor horário para sua aula teste e confirme pelo WhatsApp.";
+                reposicaoBox.classList.add("hidden");
+            }
 
-    atualizarBarra();
-}
+            atualizarBarra();
+        }
 
         function alternarHorario(data, hora, btn) {
             const chave = `${data} às ${hora}`;
@@ -539,58 +644,62 @@
         }
 
         function atualizarBarra() {
-    const barra = document.getElementById("barra-confirmar");
-    const resumo = document.getElementById("resumo-selecao");
-    const sub = document.getElementById("resumo-sub");
+            const barra = document.getElementById("barra-confirmar");
+            const resumo = document.getElementById("resumo-selecao");
+            const sub = document.getElementById("resumo-sub");
 
-    if (horariosSelecionados.length === 0) {
-        barra.classList.add("hidden");
-        return;
-    }
+            if (horariosSelecionados.length === 0) {
+                barra.classList.add("hidden");
+                return;
+            }
 
-    barra.classList.remove("hidden");
+            barra.classList.remove("hidden");
 
-    if (tipoSelecionado === "Reposição/Reagendar") {
-        const dataFalta = document.getElementById("data-falta").value;
-        resumo.textContent = `Reposição/Reagendar: ${horariosSelecionados[0]}`;
-        if (dataFalta) {
-            sub.textContent = `Substituindo aula do dia ${formatarDataBR(dataFalta)}`;
-        } else {
-            sub.textContent = "Preencha acima o dia da aula que não poderá fazer";
+            if (tipoSelecionado === "Reposição/Reagendar") {
+                const dataFalta = document.getElementById("data-falta").value;
+                resumo.textContent = `Reposição/Reagendar: ${horariosSelecionados[0]}`;
+                if (dataFalta) {
+                    sub.textContent = `Substituindo aula do dia ${formatarDataBR(dataFalta)}`;
+                } else {
+                    sub.textContent = "Preencha acima o dia da aula que não poderá fazer";
+                }
+            } else if (horariosSelecionados.length === 1) {
+                resumo.textContent = `${tipoSelecionado}: ${horariosSelecionados[0]}`;
+                sub.textContent = "Clique para enviar no WhatsApp";
+            } else {
+                resumo.textContent = `${tipoSelecionado} (${horariosSelecionados.length} horários selecionados)`;
+                sub.textContent = "Clique para enviar no WhatsApp";
+            }
         }
-    } else if (horariosSelecionados.length === 1) {
-        resumo.textContent = `${tipoSelecionado}: ${horariosSelecionados[0]}`;
-        sub.textContent = "Clique para enviar no WhatsApp";
-    } else {
-        resumo.textContent = `${tipoSelecionado} (${horariosSelecionados.length} horários selecionados)`;
-        sub.textContent = "Clique para enviar no WhatsApp";
-    }
-}
 
         function enviarWhatsApp() {
-    if (horariosSelecionados.length === 0) return;
+            if (horariosSelecionados.length === 0) return;
 
-    let msg = "";
+            const studentName = loggedStudent
+                ? (loggedStudent.studentName || formatSlugToName(loggedStudent.slug))
+                : "";
+            const saudacao = studentName ? `Olá! Sou ${studentName}. ` : "Olá! ";
+            let msg = "";
 
-    if (tipoSelecionado === "Reposição/Reagendar") {
-        const dataFalta = document.getElementById("data-falta").value;
+            if (tipoSelecionado === "Reposição/Reagendar") {
+                const dataFalta = document.getElementById("data-falta").value;
 
-        if (!dataFalta) {
-            alert("Por favor, informe o dia da aula que você não conseguirá fazer.");
-            document.getElementById("data-falta").focus();
-            return;
+                if (!dataFalta) {
+                    alert("Por favor, informe o dia da aula que você não conseguirá fazer.");
+                    document.getElementById("data-falta").focus();
+                    return;
+                }
+
+                msg = `${saudacao}Preciso fazer uma reposição/reagendamento de aula:\n• Aula que não conseguirei fazer: ${formatarDataBR(dataFalta)}\n• Novo horário: ${horariosSelecionados[0]}`;
+            } else if (horariosSelecionados.length === 1) {
+                msg = `${saudacao}Gostaria de agendar uma ${tipoSelecionado} no dia ${horariosSelecionados[0]}.`;
+            } else {
+                const lista = horariosSelecionados.map(h => `• ${h}`).join("\n");
+                msg = `${saudacao}Gostaria de agendar ${horariosSelecionados.length} aulas semanais nos seguintes horários:\n${lista}`;
+            }
+
+            window.open(`https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
         }
-
-        msg = `Olá! Preciso fazer uma reposição/reagendamento de aula:\n• Aula que não conseguirei fazer: ${formatarDataBR(dataFalta)}\n• Novo horário: ${horariosSelecionados[0]}`;
-    } else if (horariosSelecionados.length === 1) {
-        msg = `Olá! Gostaria de agendar uma ${tipoSelecionado} no dia ${horariosSelecionados[0]}.`;
-    } else {
-        const lista = horariosSelecionados.map(h => `• ${h}`).join("\n");
-        msg = `Olá! Gostaria de agendar ${horariosSelecionados.length} aulas semanais nos seguintes horários:\n${lista}`;
-    }
-
-    window.open(`https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
-}
 
         async function carregarAgenda() {
             const container = document.getElementById("agenda-lista");
@@ -622,7 +731,51 @@
             }
         }
 
-        carregarAgenda();
+        function changeTheme(theme) {
+            document.body.classList.remove("dark-mode", "reading-mode");
+            if (theme !== "light") {
+                document.body.classList.add(theme + "-mode");
+            }
+            localStorage.setItem("preferredEnglishTheme", theme);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
+            document.getElementById("themeSelect").value = savedTheme;
+            changeTheme(savedTheme);
+
+            // Detecta sessão do aluno logado no portal
+            loggedStudent = getSavedStudentAuth();
+            if (loggedStudent) {
+                const displayName = loggedStudent.studentName || formatSlugToName(loggedStudent.slug);
+                document.getElementById("studentBadgeText").textContent = `Agendando como ${displayName}`;
+                document.getElementById("studentBadge").classList.remove("hidden");
+                document.getElementById("linkAreaAluno").href = `./aluno-v2.html?aluno=${encodeURIComponent(loggedStudent.slug)}`;
+            }
+
+            // Lê parâmetros da URL (?modo=reposicao&data=YYYY-MM-DD)
+            const params = new URLSearchParams(window.location.search);
+            const modo = (params.get("modo") || "").toLowerCase();
+            const dataParam = params.get("data") || "";
+
+            if (modo === "reposicao" || modo === "reagendar") {
+                selecionarTipo("Reposição/Reagendar", document.getElementById("btnTipoReposicao"));
+            } else if (modo === "semanal") {
+                selecionarTipo("Aula Semanal", document.getElementById("btnTipoSemanal"));
+            } else if (modo === "teste") {
+                selecionarTipo("Aula Teste", document.getElementById("btnTipoTeste"));
+            } else if (loggedStudent) {
+                // Se o aluno já está logado e não especificou modo, abre direto em Reposição/Reagendar
+                selecionarTipo("Reposição/Reagendar", document.getElementById("btnTipoReposicao"));
+            }
+
+            if (/^\d{4}-\d{2}-\d{2}$/.test(dataParam)) {
+                document.getElementById("data-falta").value = dataParam;
+                atualizarBarra();
+            }
+
+            carregarAgenda();
+        });
     </script>
 </body>
 </html>
