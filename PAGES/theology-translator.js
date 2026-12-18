@@ -5,6 +5,7 @@
 (function () {
     'use strict';
 
+    const SCRIPT_SRC = document.currentScript ? document.currentScript.src : '';
     const STORAGE_KEY = 'preferredTheologyLang';
 
     const LANGUAGES = [
@@ -184,6 +185,19 @@
             [/\bDer Kompass von Glauben\b/g, 'Der Kompass des Glaubens']
         ]
     };
+
+    function injectFavicon() {
+        if (document.querySelector('link[rel*="icon"]')) return;
+        const iconUrl = SCRIPT_SRC
+            ? new URL('../favicon.png', SCRIPT_SRC).href
+            : '../favicon.png';
+
+        const link = document.createElement('link');
+        link.rel = 'icon';
+        link.type = 'image/png';
+        link.href = iconUrl;
+        document.head.appendChild(link);
+    }
 
     function injectStyles() {
         const style = document.createElement('style');
@@ -391,7 +405,6 @@
             }
         }
 
-        // Wrap fixed text in notranslate so Google Translate stops re-translating it
         nodesToUpdate.forEach(({ node: textNode, val }) => {
             if (!textNode.parentNode) return;
             const span = document.createElement('span');
@@ -415,7 +428,6 @@
                 observer = null;
             }
             applyGlossaryFixes(lang);
-            // One delayed pass for any late-translated nodes, without looping
             fixTimer = setTimeout(() => applyGlossaryFixes(lang), 1200);
         };
 
@@ -451,7 +463,6 @@
         setGoogleCookie(lang);
         updateSelector(lang);
 
-        // Reload cleanly when returning to English or switching between two translated languages
         if (lang === 'en' || isAlreadyTranslated) {
             window.location.reload();
             return;
@@ -530,6 +541,7 @@
     }
 
     function init() {
+        injectFavicon();
         injectStyles();
         protectTheologicalTerms();
         mountSwitcherUI();
