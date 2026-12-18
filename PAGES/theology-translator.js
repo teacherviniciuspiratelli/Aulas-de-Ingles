@@ -1,20 +1,12 @@
 /**
  * The Compass of Faith — Theology Translator (EN | PT | ES | FR | IT | DE)
  * Lightweight drop-in script for GitHub Pages (all 41 lessons + hub).
- *
- * Features:
- * 1. Neo-brutalist language selector matching Light, Reading, and Dark modes.
- * 2. Protects Greek, Hebrew, Latin, and Bible-version terms with class="notranslate".
- * 3. Post-translation theological glossary fixer for PT, ES, FR, IT, and DE.
- * 4. Persists chosen language across all 41 lessons via cookie + localStorage.
- * 5. Easy to extend: add new languages in the LANGUAGES array below.
  */
 (function () {
     'use strict';
 
     const STORAGE_KEY = 'preferredTheologyLang';
 
-    // To add more languages in the future, just add an entry here (and optional rules in GLOSSARY_FIXES)
     const LANGUAGES = [
         { code: 'en', short: 'EN', label: '🌐 EN · English' },
         { code: 'pt', short: 'PT', label: '🇧🇷 PT · Português' },
@@ -26,7 +18,6 @@
 
     const SUPPORTED_CODES = new Set(LANGUAGES.map(l => l.code));
 
-    // Terms preserved untouched in their original Greek, Hebrew, Latin, or proper form
     const PROTECTED_TERMS = [
         'Soli Deo Gloria',
         'Sola Scriptura',
@@ -109,7 +100,6 @@
         'NIrV'
     ];
 
-    // Post-translation theological corrections (Google Translate quirks -> accurate theology)
     const GLOSSARY_FIXES = {
         pt: [
             [/\bJantar do Senhor\b/g, 'Ceia do Senhor'],
@@ -199,14 +189,18 @@
         const style = document.createElement('style');
         style.id = 'theology-translator-styles';
         style.textContent = `
-            /* Hide default Google Translate bar & tooltips completely */
+            /* Hide default Google Translate bar, tooltips, and floating spinner */
             .goog-te-banner-frame,
             iframe.goog-te-banner-frame,
             .skiptranslate > iframe,
             #goog-gt-tt,
             .goog-te-balloon-frame,
             .goog-tooltip,
-            .goog-tooltip:hover {
+            .goog-tooltip:hover,
+            .goog-te-spinner-pos,
+            .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+            .VIpgJd-ZVi9od-aZ2wEe-wOHMyf-ti6hGc,
+            .VIpgJd-ZVi9od-ORHb-OEVmcd {
                 display: none !important;
                 visibility: hidden !important;
             }
@@ -324,7 +318,6 @@
             });
         });
 
-        // Also protect footer name and theme select
         const themeSel = document.getElementById('themeSelect');
         if (themeSel) themeSel.classList.add('notranslate');
         const footer = document.querySelector('footer');
@@ -381,6 +374,7 @@
             }
         });
 
+        const nodesToUpdate = [];
         let node;
         while ((node = walker.nextNode())) {
             let val = node.nodeValue;
@@ -393,9 +387,18 @@
                 }
             }
             if (changed) {
-                node.nodeValue = val;
+                nodesToUpdate.push({ node, val });
             }
         }
+
+        // Wrap fixed text in notranslate so Google Translate stops re-translating it
+        nodesToUpdate.forEach(({ node: textNode, val }) => {
+            if (!textNode.parentNode) return;
+            const span = document.createElement('span');
+            span.className = 'notranslate';
+            span.textContent = val;
+            textNode.parentNode.replaceChild(span, textNode);
+        });
     }
 
     let fixTimer = null;
@@ -403,29 +406,35 @@
 
     function startGlossaryObserver(lang) {
         if (observer) observer.disconnect();
+        clearTimeout(fixTimer);
         if (lang === 'en') return;
 
-        const scheduleFix = () => {
-            clearTimeout(fixTimer);
-            fixTimer = setTimeout(() => {
-                if (observer) observer.disconnect();
-                applyGlossaryFixes(lang);
-                if (observer) {
-                    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-                }
-            }, 450);
+        const runFixAndStop = () => {
+            if (observer) {
+                observer.disconnect();
+                observer = null;
+            }
+            applyGlossaryFixes(lang);
+            // One delayed pass for any late-translated nodes, without looping
+            fixTimer = setTimeout(() => applyGlossaryFixes(lang), 1200);
         };
 
-        observer = new MutationObserver(scheduleFix);
-        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-        scheduleFix();
+        observer = new MutationObserver(() => {
+            clearTimeout(fixTimer);
+            fixTimer = setTimeout(runFixAndStop, 600);
+        });
+
+        observer.observe(document.body, { childList: true, subtree: true });
+        fixTimer = setTimeout(runFixAndStop, 1000);
     }
 
     function triggerGoogleTranslate(lang, retries = 0) {
         const combo = document.querySelector('.goog-te-combo');
         if (combo) {
-            combo.value = lang;
-            combo.dispatchEvent(new Event('change'));
+            if (combo.value !== lang) {
+                combo.value = lang;
+                combo.dispatchEvent(new Event('change'));
+            }
             startGlossaryObserver(lang);
         } else if (retries < 25) {
             setTimeout(() => triggerGoogleTranslate(lang, retries + 1), 200);
@@ -434,15 +443,17 @@
 
     function switchLanguage(lang) {
         if (!SUPPORTED_CODES.has(lang)) lang = 'en';
-        const current = getActiveLang();
+        const isAlreadyTranslated =
+            document.documentElement.classList.contains('translated-ltr') ||
+            document.documentElement.classList.contains('translated-rtl');
+
         localStorage.setItem(STORAGE_KEY, lang);
         setGoogleCookie(lang);
         updateSelector(lang);
 
-        if (lang === 'en') {
-            if (current !== 'en' || document.documentElement.classList.contains('translated-ltr')) {
-                window.location.reload();
-            }
+        // Reload cleanly when returning to English or switching between two translated languages
+        if (lang === 'en' || isAlreadyTranslated) {
+            window.location.reload();
             return;
         }
 
@@ -467,7 +478,6 @@
 
         select.addEventListener('change', () => switchLanguage(select.value));
 
-        // Insert right next to themeSelect cleanly
         const parent = themeSelect.parentElement;
         if (parent && parent.classList.contains('topbar-actions')) {
             parent.insertBefore(select, themeSelect);
@@ -483,6 +493,11 @@
     }
 
     function loadGoogleTranslateScript() {
+        const savedLang = getActiveLang();
+        if (savedLang && savedLang !== 'en') {
+            setGoogleCookie(savedLang);
+        }
+
         const holder = document.createElement('div');
         holder.id = 'google_translate_element';
         holder.style.display = 'none';
@@ -498,10 +513,13 @@
                 'google_translate_element'
             );
 
-            const savedLang = getActiveLang();
             if (savedLang && savedLang !== 'en') {
-                setGoogleCookie(savedLang);
-                triggerGoogleTranslate(savedLang);
+                startGlossaryObserver(savedLang);
+                setTimeout(() => {
+                    if (!document.documentElement.classList.contains('translated-ltr')) {
+                        triggerGoogleTranslate(savedLang);
+                    }
+                }, 400);
             }
         };
 
