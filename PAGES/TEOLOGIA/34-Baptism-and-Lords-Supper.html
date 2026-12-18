@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baptism and the Lord's Supper: Visible Marks of Grace · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --teal-strong: #0D9488;
+            --indigo-bg: #E0E7FF;
+            --indigo-strong: #4F46E5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-indigo { background-color: var(--indigo-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+        .bg-indigo { background-color: var(--indigo-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 13px;
+            font-size: 15.2px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-indigo { background-color: var(--indigo-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .usage-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--indigo-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--purple-bg); }
+
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--indigo-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--indigo-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-note {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --indigo-bg: #E8EAF4;
+            --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --indigo-bg: #1C2038;
+        }
+
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .story-box,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+        body.dark-mode .story-box { border-left-color: #4F46E5; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill pill-indigo">
+                <i class="fa-solid fa-church"></i>
+                Part 7: The Family · Lesson 34
+            </span>
+            <h1>Baptism and the Lord's Supper: Visible Marks of Grace</h1>
+            <p class="subtitle">The apartment keys analogy, why only two ordinances, Acts 2:38 clarified, avoiding evangelical superstition, and the mirror of the heart.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SECTION 1: THE APARTMENT KEYS & WHY ONLY TWO ORDINANCES -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-indigo"><i class="fa-solid fa-key"></i></span> 1. The Apartment Keys: Why Christ Instituted Only Two Ordinances</h2>
+            <p>Imagine signing the deed for a new apartment and holding the keys in your hand. The home is already yours! Yet until you move in, turn on the lights, arrange the furniture, and invite neighbors over for coffee, outsiders still think you are a wanderer. In the Christian life, <strong>Baptism</strong> and the <strong>Lord's Supper</strong> are not the deed that buys your eternal home—Christ's blood already paid that—they are the visible marks declaring to the world whom you belong to and keeping your walk alive in family.</p>
+            <p>Historic/Reformed churches often call them <span class="highlight">Sacraments</span> (visible means of grace), while Baptists and many Pentecostals prefer <span class="highlight">Ordinances</span> (commands ordered directly by Jesus). Either way, Jesus instituted <strong>specifically two</strong>: Baptism (<strong>Matt 28:19</strong>) and the Lord's Supper (<strong>Luke 22:19–20; 1 Cor 11:23–26</strong>). What about <strong>marriage</strong> and <strong>anointing with oil</strong>? Marriage is a sacred creation covenant (Gen 2:24; Eph 5:31–32), and anointing with oil is a biblical practice of faith in praying for the sick (James 5:14–15)—both deeply honored, yet neither was instituted by Christ as a church ordinance symbolizing His death and resurrection.</p>
+        </section>
+
+        <!-- SECTION 2: DOES BAPTISM SAVE? (ACTS 2:38) -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-water"></i></span> 2. Does Water Baptism Save? Understanding Acts 2:38</h2>
+            <p>Water has zero magical power to wash away sin from an unrepentant heart—we are saved by grace through faith in Christ alone (<strong>Eph 2:8–9; Rom 5:1</strong>). The repentant thief on the cross never stepped into baptismal waters, yet Jesus promised him: <em>"Today you will be with me in paradise"</em> (<strong>Luke 23:43</strong>).</p>
+
+            <div class="verse-card">
+                <span class="verse-ref">Acts 2:38 · ESV</span>
+                <p class="verse-en">"Repent and be baptized every one of you in the name of Jesus Christ <span class="highlight">for</span> [Greek: <em>eis</em>] the forgiveness of your sins."</p>
+                <p class="verse-note">In Greek, the preposition <em>eis</em> does not always mean "in order to buy/obtain"—it often means <strong>"because of / in view of"</strong> a reality already received. Just as a wedding ceremony celebrates and makes public a love already born in the heart, baptism publicly declares the forgiveness already received by repentance and faith in Christ.</p>
+            </div>
+
+            <div class="story-box">
+                <span class="story-label"><i class="fa-solid fa-child"></i> Author's Note · Waiting for Conscious Faith</span>
+                <p>My wife and I lived this firsthand with our own son. Around ages nine and ten, we already saw genuine sensitivity to the Holy Spirit, and by many church customs he could have been baptized right away. Still, we chose not to rush him. We opened Scripture together and talked deeply about who Jesus truly is. Only when we were certain he understood that baptism is not about checking a box or joining a club—but publicly declaring Christ was already born in his heart—was he baptized with full awareness.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE LORD'S SUPPER — SYMBOL, PRESENCE & EVANGELICAL SUPERSTITION -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-coral"><i class="fa-solid fa-bread-slice"></i></span> 3. The Lord's Supper: Reverence Without Superstition</h2>
+            <div class="usage-grid three-col">
+                <div class="rule-card">
+                    <h3>1. Transubstantiation</h3>
+                    <p><strong>Roman Catholic:</strong> Teaches bread and wine literally change substance into Christ's physical body and blood during consecration.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. Spiritual Presence</h3>
+                    <p><strong>Reformed:</strong> Rejects physical change, yet affirms Christ is truly present spiritually by the Spirit to nourish sincere believers' faith.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>3. Symbolic Memorial</h3>
+                    <p><strong>Zwingli / Baptist / Pentecostal:</strong> Bread and cup are sacred symbols calling us to remember Christ's once-for-all sacrifice with gratitude (<strong>Luke 22:19</strong>).</p>
+                </div>
+            </div>
+
+            <div class="tip-box" style="margin-top:16px;">
+                <h3>⚠️ A Surprising Evangelical Irony</h3>
+                <p>Many evangelical churches loudly reject transubstantiation—insisting bread is just bread and grape juice is just juice—yet act with superstitious panic if a crumb falls on the floor, or even bury leftover bread and juice in the church garden as if burying a literal body! Reverence and hygiene are good; superstition is not. The sacredness never lies in wheat molecules—it lies in the living Christ!</p>
+            </div>
+
+            <div class="info-card c-indigo">
+                <h3>🪞 A Mirror of the Heart (1 Corinthians 10:17; 11:26–29)</h3>
+                <p>Missing Communion due to illness or travel never cancels your salvation (<strong>John 10:28–29</strong>), and Paul's warning in 1 Cor 11:27–29 addresses fatherly discipline for treating the Table with arrogance or division. Still, neither ordinance is "optional": persistently refusing baptism raises a red flag about true conversion, and refusing the Table out of bitterness against brothers exposes a broken bond with Christ's Body.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: GLOSSARY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Term</th><th>Original Root</th><th>Plain-English Definition</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Ordinance / Sacrament</strong></td><td>Matt 28:19; 1 Cor 11:23–26</td><td>The two visible marks of grace instituted directly by Christ: Water Baptism and the Lord's Supper.</td></tr>
+                        <tr><td><strong>Preposition <em>Eis</em> (Acts 2:38)</strong></td><td>Greek: "because of / in view of"</td><td>Shows baptism is our public response <em>because of</em> forgiveness already received through repentance and faith.</td></tr>
+                        <tr><td><strong>Transubstantiation</strong></td><td>Roman Catholic doctrine</td><td>The belief that consecrated bread and wine literally transform in substance into Christ's physical body and blood.</td></tr>
+                        <tr><td><strong>Spiritual Presence / Memorial</strong></td><td>Reformed &amp; Zwinglian views</td><td>Protestant views affirming the elements remain physical symbols pointing to Christ's finished sacrifice on the cross.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. What does the "apartment deed and keys" analogy teach about Baptism and the Lord's Supper?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> They do not buy our eternal home (Christ's blood did), but publicly display whom we belong to and keep our walk alive in family</label>
+                    <label><input type="radio" name="q1" value="b"> They are the legal payment that purchases salvation</label>
+                    <label><input type="radio" name="q1" value="c"> They are unimportant and optional</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Why are marriage and anointing with oil NOT classified as church ordinances alongside Baptism and the Lord's Supper?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> Both are deeply honored in Scripture, yet only Baptism and the Lord's Supper were instituted by Christ to symbolize His death and resurrection</label>
+                    <label><input type="radio" name="q2" value="b"> Because the Bible does not value marriage or praying for the sick</label>
+                    <label><input type="radio" name="q2" value="c"> Because the New Testament forbids anointing with oil</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. How does the repentant thief on the cross (Luke 23:43) prove water baptism does not save magically?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> He was never baptized in water, yet Jesus promised him "Today you will be with me in paradise" through faith alone</label>
+                    <label><input type="radio" name="q3" value="b"> He was baptized right before his arrest</label>
+                    <label><input type="radio" name="q3" value="c"> Luke 23:43 was only a parable</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What evangelical irony does this chapter warn against regarding the Lord's Supper?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> Rejecting transubstantiation in theory while acting with superstitious panic over dropped crumbs or burying leftover bread and juice</label>
+                    <label><input type="radio" name="q4" value="b"> Keeping the Communion table clean and organized</label>
+                    <label><input type="radio" name="q4" value="c"> Remembering Christ's sacrifice with gratitude</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What does persistently refusing Baptism or the Lord's Supper (without real impediment) reveal?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> It acts as a mirror raising a serious warning about whether true conversion or a living bond with Christ's Body exists</label>
+                    <label><input type="radio" name="q5" value="b"> That missing one Sunday due to illness cancels eternal life</label>
+                    <label><input type="radio" name="q5" value="c"> Nothing at all</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item">
+                <div class="question">6. In ______, the Greek preposition <em>eis</em> points to baptism as our public response <em>because of</em> forgiveness received by repentance.</div>
+                <div class="answer-line">
+                    <select id="q6"><option value="">Select...</option><option value="Acts 2:38">Acts 2:38</option><option value="Genesis 2:24">Genesis 2:24</option><option value="James 5:14">James 5:14</option></select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">7. The Roman Catholic doctrine that bread and wine literally change substance into Christ's physical body and blood is ______.</div>
+                <div class="answer-line">
+                    <select id="q7"><option value="">Select...</option><option value="Transubstantiation">Transubstantiation</option><option value="Spiritual Presence">Spiritual Presence</option><option value="Memorial">Memorial</option></select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">8. In ______, Paul connects the one loaf to the unity of the Church: "we who are many are one body, for we all partake of the one bread."</div>
+                <div class="answer-line">
+                    <select id="q8"><option value="">Select...</option><option value="1 Corinthians 10:17">1 Corinthians 10:17</option><option value="Luke 23:43">Luke 23:43</option><option value="Matthew 28:19">Matthew 28:19</option></select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">9. Praying for the sick with anointing of oil is a biblical practice of faith and pastoral care found in ______.</div>
+                <div class="answer-line">
+                    <select id="q9"><option value="">Select...</option><option value="James 5:14–15">James 5:14–15</option><option value="Romans 5:1">Romans 5:1</option><option value="1 Cor 14:40">1 Cor 14:40</option></select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">10. The ______ view (associated with Zwingli) emphasizes bread and cup as sacred symbols remembering Calvary.</div>
+                <div class="answer-line">
+                    <select id="q10"><option value="">Select...</option><option value="Memorial">Memorial</option><option value="Transubstantiation">Transubstantiation</option><option value="Presbyterial">Presbyterial</option></select>
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item">
+                <div class="context">11. What Greek preposition in Acts 2:38 can mean "because of / in view of" forgiveness already received?</div>
+                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">12. Complete Luke 22:19: "Do this in ______ of me."</div>
+                <div class="answer-line"><input type="text" class="q12 wide" placeholder="Type one word..."><span class="feedback" id="fb12"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">13. How many church ordinances did Jesus Christ directly institute for His Church? (Type a word or number)</div>
+                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type your answer..."><span class="feedback" id="fb13"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">14. Reverence and hygiene at the Lord's Table are good, but panicking over dropped crumbs is ______.</div>
+                <div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">15. Complete 1 Corinthians 11:26: "You proclaim the Lord's ______ until he comes."</div>
+                <div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-indigo">
+                <ul class="clean-list">
+                    
+                    <li>If you have already believed in Jesus, have you taken the public step of water baptism in obedience to Him, or is there hidden hesitation you need to bring before the Lord (Matthew 28:19; Romans 6:4)?</li>
+                    <li>When you partake of the Lord's Supper, do you approach the table with healthy reverence, gratitude, and a clean heart toward your brothers—avoiding both cold routine and superstition (1 Corinthians 11:26–29)?</li>
+                    <li>How can you honor vital biblical practices (like marriage and praying with anointing) without ever treating any ritual as having magical power to save the soul?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['a', 'a', 'a', 'a', 'a'];
+        const ans1Labels = ['They publicly display whom we belong to and keep our walk alive in family', 'Only Baptism and the Lord\'s Supper were instituted by Christ to symbolize His death and resurrection', 'He was never baptized in water, yet Jesus promised him paradise through faith alone', 'Rejecting transubstantiation in theory while acting with superstitious panic over crumbs', 'It acts as a mirror raising a warning about true conversion or our bond with the Body'];
+        const ans2 = ['Acts 2:38', 'Transubstantiation', '1 Corinthians 10:17', 'James 5:14–15', 'Memorial'];
+        const ans3 = [['eis'], ['remembrance', 'memory'], ['two', '2'], ['superstition'], ['death']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+    <script src="../theology-translator.js"></script>
+</body>
+</html>

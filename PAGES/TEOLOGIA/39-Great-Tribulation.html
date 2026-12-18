@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Great Tribulation and God's Judgments · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner { max-width: 960px; margin: 0 auto; }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+            background-color: var(--orange-bg);
+        }
+
+        .hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 700; line-height: 1.1; color: var(--ink); }
+        .hero .subtitle { margin-top: 10px; font-size: 17px; font-weight: 600; color: #2D2A26; max-width: 780px; }
+
+        .container { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 36px 24px 64px; }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+        .lesson-section p { margin-bottom: 13px; font-size: 15.2px; }
+        .lesson-section p:last-child { margin-bottom: 0; }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+
+        .usage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+        .usage-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--orange-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--purple-bg); }
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--orange-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--orange-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+        .verse-note { font-size: 14px; color: #374151; margin-bottom: 0; }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list { margin: 8px 0 0 20px; font-size: 15px; font-weight: 500; }
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table { width: 100%; border-collapse: collapse; background-color: var(--surface); }
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        td { padding: 12px 16px; border-top: 2px solid var(--ink); font-size: 14.5px; font-weight: 500; vertical-align: top; }
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+        .exercise-item .question, .exercise-item .context { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+
+        .options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+        .options label:hover { background-color: var(--yellow); transform: translateY(-1px); }
+        .options input[type="radio"] { accent-color: var(--ink); cursor: pointer; }
+
+        .answer-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .answer-line select, .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 7px; display: inline-block; margin-top: 4px; }
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+        .button-group.center { justify-content: center; margin: 28px 0 20px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result, .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer { background-color: var(--ink); color: #FFF9EB; padding: 24px; text-align: center; font-size: 14px; font-weight: 600; }
+
+        body.reading-mode {
+            --bg: #F4EFE6; --surface: #FFFCF7; --yellow: #EAD9B7;
+            --green-bg: #E5EFE6; --blue-bg: #E6EDF3; --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7; --orange-bg: #F2E8DC; --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216; --surface: #1C1C22; --ink: #F3F4F6; --yellow: #2A2518;
+            --green-bg: #162B22; --blue-bg: #162336; --purple-bg: #251B36;
+            --pink-bg: #331822; --orange-bg: #332416;
+        }
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section, body.dark-mode .info-card, body.dark-mode .rule-card,
+        body.dark-mode .story-box, body.dark-mode .verse-card, body.dark-mode .tip-box,
+        body.dark-mode .table-wrap, body.dark-mode .exercise-item, body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"], body.dark-mode .answer-line select,
+        body.dark-mode .btn-top, body.dark-mode .theme-select, body.dark-mode .btn,
+        body.dark-mode .section-result, body.dark-mode .result-box, body.dark-mode .score-display,
+        body.dark-mode .level-pill, body.dark-mode .sec-badge, body.dark-mode .highlight,
+        body.dark-mode .feedback { border-color: #52525B; box-shadow: 4px 4px 0 #000000; }
+        body.dark-mode .story-box { border-left-color: #EA580C; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill">
+                <i class="fa-solid fa-hourglass-half"></i>
+                Part 8: The Destination · Lesson 39
+            </span>
+            <h1>The Great Tribulation and God's Judgments</h1>
+            <p class="subtitle">Recalling Christ's ambassadors, Daniel's 70 Weeks prophetic clock, the dual purpose of the Tribulation, and the Restrainer.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-orange"><i class="fa-solid fa-flag"></i></span> 1. Recalling the Ambassadors: Common Trials vs. the Great Tribulation</h2>
+            <p>Before a nation declares war on a hostile territory, it follows one diplomatic protocol: <strong>it recalls its ambassadors home to safety.</strong> Paul calls believers <em>"ambassadors for Christ"</em> (<strong>2 Cor 5:20</strong>) serving in today's Day of Grace. When the King recalls His Church at the Rapture, the world enters the <span class="highlight">Great Tribulation</span>—not the ordinary trials believers face in every century (John 16:33), but an unprecedented, future seven-year crisis: <em>"For then there will be great tribulation, such as has not been from the beginning of the world until now, no, and never will be"</em> (<strong>Matthew 24:21; Dan 12:1; Jer 30:7</strong>).</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-stopwatch"></i></span> 2. The Prophetic Clock: Daniel's 70 Weeks (Daniel 9:24–27)</h2>
+            <p>Where do the seven years come from? In <strong>Daniel 9:24–27</strong>, the angel Gabriel revealed <strong>70 "weeks" (sevens) of years = 490 years</strong> decreed specifically for Israel and Jerusalem:</p>
+            <div class="info-card c-orange">
+                <ul class="clean-list">
+                    <li><strong>1. Starting Point (444 BC):</strong> King Artaxerxes's decree to Nehemiah authorizing the rebuilding of Jerusalem's walls (<strong>Nehemiah 2:1–6</strong>).</li>
+                    <li><strong>2. First 69 Weeks (483 prophetic years):</strong> Using the biblical 360-day prophetic year (cf. 42 months = 1,260 days in Revelation), 483 × 360 = <strong>173,880 days</strong>—calculated by scholars like <strong>Harold Hoehner</strong> and <strong>Sir Robert Anderson</strong> (cited by John Walvoord) from March 5, 444 BC to <strong>March 30, AD 33</strong>, the very day of Jesus's Triumphal Entry into Jerusalem!</li>
+                    <li><strong>3. The Pause (The Church Age):</strong> After week 69, Messiah is "cut off" (the cross) and Jerusalem is destroyed (AD 70)—pausing Israel's prophetic clock during the present Church Age.</li>
+                    <li><strong>4. The 70th Week (Final 7 Years):</strong> Resumes after the Rapture—3.5 years of false peace under the Antichrist's covenant with Israel, broken at the midpoint by the "abomination of desolation" launching 3.5 years (42 months / 1,260 days) of extreme persecution and global judgment (<strong>Dan 9:27; Matt 24:15–21</strong>).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-coral"><i class="fa-solid fa-gavel"></i></span> 3. Dual Purpose, the Restrainer &amp; Salvation Amid Judgment</h2>
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>Dual Purpose of the Tribulation</h3>
+                    <p><strong>1. Judge a rebellious world</strong> through the progressive Seven Seals, Seven Trumpets, and Seven Bowls (<strong>Rev 6–18</strong>). <strong>2. Awaken and restore Israel</strong>—the <em>"time of distress for Jacob; yet he shall be saved out of it"</em> (<strong>Jer 30:7; Zech 12:10</strong>). Remarkably, the word "Church" disappears from earth across Revelation 4–18!</p>
+                </div>
+                <div class="rule-card">
+                    <h3>The Restrainer &amp; Tribulation Saints</h3>
+                    <p>In <strong>2 Thessalonians 2:6–8</strong>, the Antichrist cannot be revealed until the <strong>Restrainer</strong> (the Holy Spirit's unique restraining ministry through the indwelt Church) steps aside at the Rapture. Yet the omnipresent Spirit still convicts sinners: <strong>144,000 Israelites</strong> and a great multitude from all nations come to Christ (<strong>Rev 7</strong>), facing severe martyrdom.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Term</th><th>Original Root</th><th>Plain-English Definition</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Great Tribulation</strong></td><td>Matt 24:21; Dan 9:27</td><td>The future, literal 7-year period (Daniel's 70th week) of global divine judgment and Israel's spiritual awakening.</td></tr>
+                        <tr><td><strong>Daniel's 70 Weeks</strong></td><td>Daniel 9:24–27</td><td>490 prophetic years decreed for Israel—69 fulfilled up to Christ's Triumphal Entry, 1 remaining after the Church Age.</td></tr>
+                        <tr><td><strong>The Restrainer</strong></td><td>2 Thessalonians 2:6–8</td><td>The Holy Spirit's present restraining influence against lawlessness through the indwelt Church, removed at the Rapture.</td></tr>
+                        <tr><td><strong>Abomination of Desolation</strong></td><td>Dan 9:27; Matt 24:15</td><td>The Antichrist's midpoint desecration of the rebuilt temple, breaking his covenant and triggering the final 3.5 years.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item"><div class="question">1. What does the "recalling the ambassadors" analogy (2 Corinthians 5:20) illustrate?</div><div class="options"><label><input type="radio" name="q1" value="a"> Just as a king recalls his ambassadors before war begins, Christ recalls His Church at the Rapture before the Great Tribulation's judgment falls</label><label><input type="radio" name="q1" value="b"> Believers should stop sharing the Gospel today</label><label><input type="radio" name="q1" value="c"> The Church has already been in the Great Tribulation for 2,000 years</label></div><span class="feedback" id="fb1"></span></div>
+            <div class="exercise-item"><div class="question">2. What event fulfilled the exact end of the first 69 weeks (173,880 days) of Daniel 9:25?</div><div class="options"><label><input type="radio" name="q2" value="a"> Jesus's Triumphal Entry into Jerusalem presenting Himself publicly as Messiah (March 30, AD 33)</label><label><input type="radio" name="q2" value="b"> The Council of Nicaea in AD 325</label><label><input type="radio" name="q2" value="c"> The birth of Moses</label></div><span class="feedback" id="fb2"></span></div>
+            <div class="exercise-item"><div class="question">3. What is the dual biblical purpose of the 7-year Great Tribulation?</div><div class="options"><label><input type="radio" name="q3" value="a"> To punish and purify the Church</label><label><input type="radio" name="q3" value="b"> To judge a rebellious world (Rev 6–18) AND to awaken and restore Israel to her Messiah (Jer 30:7; Zech 12:10)</label><label><input type="radio" name="q3" value="c"> To prove God lost control of history</label></div><span class="feedback" id="fb3"></span></div>
+            <div class="exercise-item"><div class="question">4. Who is the "Restrainer" holding back the full revelation of the Antichrist today (2 Thessalonians 2:6–8)?</div><div class="options"><label><input type="radio" name="q4" value="a"> The Holy Spirit operating through His unique restraining ministry in the indwelt Church</label><label><input type="radio" name="q4" value="b"> The ancient Roman Senate</label><label><input type="radio" name="q4" value="c"> Modern human politicians</label></div><span class="feedback" id="fb4"></span></div>
+            <div class="exercise-item"><div class="question">5. Will anyone be saved during the Great Tribulation after the Rapture?</div><div class="options"><label><input type="radio" name="q5" value="a"> Yes—the omnipresent Spirit still convicts sinners, and Revelation 7 shows 144,000 Israelites and a great multitude saved</label><label><input type="radio" name="q5" value="b"> No—nobody can be saved once the Tribulation starts</label><label><input type="radio" name="q5" value="c"> Only people who never heard the Gospel before</label></div><span class="feedback" id="fb5"></span></div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item"><div class="question">6. The starting point of Daniel's 70 Weeks (444 BC) was King Artaxerxes's decree to Nehemiah in ______.</div><div class="answer-line"><select id="q6"><option value="">Select...</option><option value="Nehemiah 2:1–6">Nehemiah 2:1–6</option><option value="Genesis 1:1">Genesis 1:1</option><option value="Acts 1:8">Acts 1:8</option></select><span class="feedback" id="fb6"></span></div></div>
+            <div class="exercise-item"><div class="question">7. In ______, Jeremiah calls the Great Tribulation "a time of distress for Jacob; yet he shall be saved out of it."</div><div class="answer-line"><select id="q7"><option value="">Select...</option><option value="Jeremiah 30:7">Jeremiah 30:7</option><option value="Psalm 23:1">Psalm 23:1</option><option value="John 14:3">John 14:3</option></select><span class="feedback" id="fb7"></span></div></div>
+            <div class="exercise-item"><div class="question">8. Across chapters 4 to 18 of ______, the word "Church" disappears completely from the earth.</div><div class="answer-line"><select id="q8"><option value="">Select...</option><option value="Revelation">Revelation</option><option value="Romans">Romans</option><option value="Ephesians">Ephesians</option></select><span class="feedback" id="fb8"></span></div></div>
+            <div class="exercise-item"><div class="question">9. The three progressive series of divine judgments in Revelation 6–18 are the Seven Seals, Seven Trumpets, and Seven ______.</div><div class="answer-line"><select id="q9"><option value="">Select...</option><option value="Bowls">Bowls</option><option value="Crowns">Crowns</option><option value="Pillars">Pillars</option></select><span class="feedback" id="fb9"></span></div></div>
+            <div class="exercise-item"><div class="question">10. In ______, Jesus confirms the Great Tribulation is unique: "such as has not been from the beginning of the world until now."</div><div class="answer-line"><select id="q10"><option value="">Select...</option><option value="Matthew 24:21">Matthew 24:21</option><option value="1 Cor 15:51">1 Cor 15:51</option><option value="Luke 23:43">Luke 23:43</option></select><span class="feedback" id="fb10"></span></div></div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item"><div class="context">11. In 2 Corinthians 5:20, Paul calls believers "______ for Christ" representing the King in foreign territory.</div><div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div></div>
+            <div class="exercise-item"><div class="context">12. How many years make up the final 70th week of Daniel (the Great Tribulation)? (Number or word)</div><div class="answer-line"><input type="text" class="q12 wide" placeholder="Type your answer..."><span class="feedback" id="fb12"></span></div></div>
+            <div class="exercise-item"><div class="context">13. Which Old Testament prophet received the 70 Weeks prophecy from the angel Gabriel in chapter 9?</div><div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one name..."><span class="feedback" id="fb13"></span></div></div>
+            <div class="exercise-item"><div class="context">14. How many days are in a biblical prophetic year (42 months = 1,260 days)?</div><div class="answer-line"><input type="text" class="q14 wide" placeholder="Type number..."><span class="feedback" id="fb14"></span></div></div>
+            <div class="exercise-item"><div class="context">15. What title is given to the Holy Spirit's role holding back lawlessness in 2 Thessalonians 2:6–7? (The ______)</div><div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div></div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-orange">
+                <ul class="clean-list">
+                    
+                    <li>Seeing the precision with which God fulfilled the first 69 weeks of Daniel right up to Messiah's arrival, how does His historical faithfulness strengthen your trust in His personal promises today (Daniel 9:24–27)?</li>
+                    <li>Thinking of the image of an ambassador representing the King in foreign territory (2 Corinthians 5:20), how are you using today's "Day of Grace" to reflect Christ at work and home?</li>
+                    <li>Who close to you still does not know Jesus and needs you to begin praying urgently this week for real opportunities to share the Gospel (1 Thessalonians 5:9)?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['a', 'a', 'b', 'a', 'a'];
+        const ans1Labels = ['Christ recalls His Church at the Rapture before the Great Tribulation\'s judgment falls', 'Jesus\'s Triumphal Entry into Jerusalem (March 30, AD 33)', 'Judge a rebellious world AND awaken and restore Israel to her Messiah', 'The Holy Spirit operating through His restraining ministry in the indwelt Church', 'Yes—144,000 Israelites and a great multitude from all nations are saved'];
+        const ans2 = ['Nehemiah 2:1–6', 'Jeremiah 30:7', 'Revelation', 'Bowls', 'Matthew 24:21'];
+        const ans3 = [['ambassadors'], ['7', 'seven'], ['daniel'], ['360'], ['restrainer']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+        function checkAllExercises() {
+            checkSec1(); checkSec2(); checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = ''; res.className = 'result-box';
+            updateGlobalScore();
+        }
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') document.body.classList.add(theme + '-mode');
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+    <script src="../theology-translator.js"></script>
+</body>
+</html>

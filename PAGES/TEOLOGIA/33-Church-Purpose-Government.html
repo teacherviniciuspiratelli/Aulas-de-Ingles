@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Purpose and Government of the Church · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --teal-strong: #0D9488;
+            --indigo-bg: #E0E7FF;
+            --indigo-strong: #4F46E5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-indigo { background-color: var(--indigo-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+        .bg-indigo { background-color: var(--indigo-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 13px;
+            font-size: 15.2px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-indigo { background-color: var(--indigo-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .usage-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--indigo-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--purple-bg); }
+
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--indigo-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--indigo-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-note {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --indigo-bg: #E8EAF4;
+            --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --indigo-bg: #1C2038;
+        }
+
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .story-box,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+        body.dark-mode .story-box { border-left-color: #4F46E5; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill pill-indigo">
+                <i class="fa-solid fa-church"></i>
+                Part 7: The Family · Lesson 33
+            </span>
+            <h1>The Purpose and Government of the Church</h1>
+            <p class="subtitle">Order that protects, not a cage that traps: three directions of the Church, biblical offices, Hegai's humility, and redemptive discipline.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SECTION 1: THREE DIRECTIONS OF THE CHURCH -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-indigo"><i class="fa-solid fa-compass"></i></span> 1. Three Directions: Why the Local Church Exists</h2>
+            <p>When a new car leaves the factory, its parts do not fight for the spotlight—engine, brakes, steering wheel, and bumpers work in harmony under clear direction. In the same way, God gave the local church a clear purpose and structure so the Body neither collapses into chaos nor hardens into an authoritarian cage. A healthy church points in <strong>three inseparable directions</strong>:</p>
+
+            <div class="usage-grid three-col">
+                <div class="rule-card">
+                    <h3>1. Upward (Worship)</h3>
+                    <p>First and foremost, the church exists to glorify God in spirit and truth (<strong>John 4:24</strong>), celebrating Christ's cross and resurrection. Without worship at the center, church turns into human entertainment.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. Inward (Edification &amp; Care)</h3>
+                    <p>Believers grow together in Scripture, bear one another's burdens, and care for the weakest and least visible members (<strong>1 Corinthians 12</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>3. Outward (Mission &amp; Witness)</h3>
+                    <p>Jesus never called His people to hide behind four walls—He sends us out to proclaim the Gospel, make disciples, and love our neighbors in action (<strong>Matthew 28:18–20</strong>).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CHURCH GOVERNMENT & TWO BIBLICAL OFFICES -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-sitemap"></i></span> 2. Church Government: A Living Skeleton, Not Cold Bureaucracy</h2>
+            <p>Biblical church government is not authoritarianism or party politics—it is a structure of care and order (<em>"all things should be done decently and in order,"</em> <strong>1 Cor 14:40</strong>) designed to equip the saints for ministry (<strong>Eph 4:11–12</strong>). Across church history, three main models emerged:</p>
+
+            <div class="usage-grid three-col">
+                <div class="rule-card">
+                    <h3>Episcopal</h3>
+                    <p>Hierarchical oversight by bishops supervising regions and congregations, emphasizing visible unity and historical continuity.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>Congregational</h3>
+                    <p>Emphasizes the priesthood of all believers, placing final earthly decisions in the gathered local assembly.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>Presbyterial (Plurality of Elders)</h3>
+                    <p>The balanced model held here while preserving local autonomy: a <strong>team of spiritually mature elders</strong> accountable to Scripture who shepherd together.</p>
+                </div>
+            </div>
+
+            <p style="margin-top:16px;">In the New Testament, <strong>elder</strong> (<em>presbyteros</em>), <strong>overseer/bishop</strong> (<em>episkopos</em>), and <strong>pastor</strong> (<em>poimen</em>) describe the exact same spiritual oversight office (<strong>Acts 20:17, 28; 1 Pet 5:1–3</strong>). Alongside them serve <strong>deacons</strong> (<em>diakonos</em>, "servants") dedicated to practical, material, and mercy care (<strong>Acts 6:1–6; 1 Tim 3:8–13</strong>).</p>
+        </section>
+
+        <!-- SECTION 3: WHEN THE CHAIR BECOMES AN IDOL — HEGAI, DISCIPLINE & GENERATIONS -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-coral"><i class="fa-solid fa-chair"></i></span> 3. Stepping Down from the Chair, Redemptive Discipline &amp; Generations</h2>
+            <p>True maturity is measured not only by how much we do for God, but by what we are willing to lose for Him. Nicodemus came at night protecting his reputation (John 3), and rulers loved human glory more than God's glory (<strong>John 12:42–43</strong>)—whereas Christ emptied Himself to take the form of a servant (<strong>Phil 2:5–7</strong>). Biblical authority is never a throne of vanity; it is a <strong>servant's apron</strong>.</p>
+
+            <div class="info-card c-indigo">
+                <h3>👑 The Example of Hegai (Book of Esther)</h3>
+                <p>In the book of Esther, <strong>Hegai</strong> was the custodian charged with preparing the brides for King Ahasuerus—making them radiant for the King without ever touching what belonged to the throne. Every Christian leader shares Hegai's calling: <strong>prepare the Bride (the Church) for Christ</strong>, never using the pulpit to chase applause, titles, or personal glory.</p>
+            </div>
+
+            <div class="story-box">
+                <span class="story-label"><i class="fa-solid fa-heart"></i> Author's Note · Stepping Down from the Pedestal</span>
+                <p>I know firsthand how our own ego tries to sit on that throne. Once, up front during a service, I grew irritated over a music issue and reacted sharply—and regretted it immediately. Before the service even ended, I stood before the entire congregation and asked forgiveness publicly. Left to my own pride, I never would have done that—but when Christ rules the heart, the Spirit compels us to step down from the pedestal and choose truth over reputation.</p>
+            </div>
+
+            <div class="tip-box">
+                <h3>🛡️ Loving Discipline &amp; Honoring Older Generations</h3>
+                <p><strong>Church discipline</strong> (<strong>Matt 18:15–17; Gal 6:1; Heb 12:6</strong>) is never cruel shaming—it protects Christ's witness and rescues a wandering brother, always aiming at restoration. And in a youth-obsessed culture, Scripture honors <strong>older, seasoned believers</strong> as sturdy beams supporting younger generations through wisdom, prayer, and steady faithfulness (<strong>1 Tim 5:1–2; Titus 2:2–4</strong>).</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: GLOSSARY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Term</th><th>Original Root</th><th>Plain-English Definition</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Elder / Overseer / Pastor</strong></td><td><em>presbyteros, episkopos, poimen</em></td><td>Three New Testament titles for the same office of spiritual oversight, teaching, and shepherding (Acts 20:17, 28).</td></tr>
+                        <tr><td><strong>Deacon</strong></td><td>Greek: <em>diakonos</em> ("servant")</td><td>Church office dedicated to practical, logistical, and mercy care so the congregation thrives in order (Acts 6:1–6).</td></tr>
+                        <tr><td><strong>Plurality of Elders</strong></td><td>Presbyterial model</td><td>Shared leadership by a team of qualified, accountable elders safeguarding the local church from solo authoritarianism.</td></tr>
+                        <tr><td><strong>Church Discipline</strong></td><td>Matt 18:15–17; Gal 6:1</td><td>Gentle, step-by-step confrontation aimed at protecting the church's witness and restoring a wandering brother.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. What are the three complementary directions for which every healthy local church exists?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> Upward (worship), Inward (edification and mutual care), and Outward (mission and witness)</label>
+                    <label><input type="radio" name="q1" value="b"> Entertainment, fundraising, and political debates</label>
+                    <label><input type="radio" name="q1" value="c"> Focusing exclusively inward as a closed club</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. In the New Testament, how do the titles elder, overseer/bishop, and pastor relate (Acts 20:17, 28)?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> They describe the exact same office of spiritual oversight, biblical teaching, and shepherding</label>
+                    <label><input type="radio" name="q2" value="b"> They are three separate ranks of political hierarchy</label>
+                    <label><input type="radio" name="q2" value="c"> Only Old Testament priests held them</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What does Hegai's role in the book of Esther teach Christian leaders?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> Prepare the Bride (the Church) for the King without ever seeking personal glory or touching what belongs to Christ</label>
+                    <label><input type="radio" name="q3" value="b"> Use the pulpit to build personal fame and titles</label>
+                    <label><input type="radio" name="q3" value="c"> Avoid accountability to the congregation</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What are the two biblical purposes of church discipline (Matthew 18:15–17; Galatians 6:1)?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> Public humiliation and permanent banishment</label>
+                    <label><input type="radio" name="q4" value="b"> Protecting Christ's witness and lovingly restoring a brother walking toward danger</label>
+                    <label><input type="radio" name="q4" value="c"> Silencing anyone who asks questions</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. How does Scripture instruct the church to view older, seasoned believers (1 Tim 5:1–2; Titus 2:2–4)?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> As sturdy beams supporting younger generations with wisdom, prayer, and steady faithfulness</label>
+                    <label><input type="radio" name="q5" value="b"> As retired spectators with no ongoing role</label>
+                    <label><input type="radio" name="q5" value="c"> Only by their workplace productivity</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item">
+                <div class="question">6. In ______, Paul summarizes church order: "All things should be done decently and in order."</div>
+                <div class="answer-line">
+                    <select id="q6"><option value="">Select...</option><option value="1 Corinthians 14:40">1 Corinthians 14:40</option><option value="Genesis 1:1">Genesis 1:1</option><option value="Psalm 23:1">Psalm 23:1</option></select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">7. In ______, Paul explains leadership's goal: "to equip the saints for the work of ministry."</div>
+                <div class="answer-line">
+                    <select id="q7"><option value="">Select...</option><option value="Ephesians 4:11–12">Ephesians 4:11–12</option><option value="Acts 2:4">Acts 2:4</option><option value="Romans 5:1">Romans 5:1</option></select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">8. The model of shared team leadership by mature elders accountable to Scripture is ______.</div>
+                <div class="answer-line">
+                    <select id="q8"><option value="">Select...</option><option value="Presbyterial">Presbyterial</option><option value="Episcopal">Episcopal</option><option value="Autocratic">Autocratic</option></select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">9. In John 12:42–43, many rulers feared losing their position because they loved human ______ more than God's.</div>
+                <div class="answer-line">
+                    <select id="q9"><option value="">Select...</option><option value="glory">glory</option><option value="discipline">discipline</option><option value="service">service</option></select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">10. Biblical authority is never a throne of vanity; it is a servant's ______.</div>
+                <div class="answer-line">
+                    <select id="q10"><option value="">Select...</option><option value="apron">apron</option><option value="cage">cage</option><option value="scepter">scepter</option></select>
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item">
+                <div class="context">11. What was the name of the custodian in Esther who prepared the brides for the king without touching what belonged to the throne?</div>
+                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one name..."><span class="feedback" id="fb11"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">12. What does the Greek word <em>diakonos</em> (deacon) literally mean?</div>
+                <div class="answer-line"><input type="text" class="q12 wide" placeholder="Type one word..."><span class="feedback" id="fb12"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">13. Complete 1 Corinthians 14:40: "All things should be done decently and in ______."</div>
+                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one word..."><span class="feedback" id="fb13"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">14. What is the ultimate goal of biblical church discipline (Matt 18:15–17; Gal 6:1)—never humiliation, always ______?</div>
+                <div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">15. What Greek word meaning "shepherd" is translated "pastor"?</div>
+                <div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-indigo">
+                <ul class="clean-list">
+                    
+                    <li>Looking at the three directions of the church (upward in worship, inward in mutual care, outward in mission), which one needs more attention in your life and congregation today?</li>
+                    <li>Have you viewed church leadership and order as God's help to protect and build up your faith, or do you carry distrust from past painful experiences (Ephesians 4:11–12; Hebrews 13:17)?</li>
+                    <li>Is there any title, spotlight, or "chair" of recognition you need to step down from to serve more humbly like Christ (Philippians 2:5–7)?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['a', 'a', 'a', 'b', 'a'];
+        const ans1Labels = ['Upward (worship), Inward (edification and care), and Outward (mission and witness)', 'They describe the exact same office of spiritual oversight, teaching, and shepherding', 'Prepare the Bride (the Church) for the King without seeking personal glory', 'Protecting Christ\'s witness and lovingly restoring a brother walking toward danger', 'As sturdy beams supporting younger generations with wisdom, prayer, and faithfulness'];
+        const ans2 = ['1 Corinthians 14:40', 'Ephesians 4:11–12', 'Presbyterial', 'glory', 'apron'];
+        const ans3 = [['hegai'], ['servant'], ['order'], ['restoration', 'repentance'], ['poimen']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+    <script src="../theology-translator.js"></script>
+</body>
+</html>

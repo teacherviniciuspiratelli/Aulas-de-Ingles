@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Life: Fellowship, Discipleship, and Mutual Care · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+            --teal-bg: #CCFBF1;
+            --teal-strong: #0D9488;
+            --indigo-bg: #E0E7FF;
+            --indigo-strong: #4F46E5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .pill-indigo { background-color: var(--indigo-bg); }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .hero .subtitle {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2D2A26;
+            max-width: 780px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 24px 64px;
+        }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+        .bg-indigo { background-color: var(--indigo-strong); }
+
+        .lesson-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .lesson-section p {
+            margin-bottom: 13px;
+            font-size: 15.2px;
+        }
+
+        .lesson-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-indigo { background-color: var(--indigo-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+        .info-card.c-orange { background-color: var(--orange-bg); }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .usage-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--indigo-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--purple-bg); }
+
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--indigo-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--indigo-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .verse-note {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list {
+            margin: 8px 0 0 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+        }
+
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--ink);
+            font-size: 14.5px;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .exercise-item .question,
+        .exercise-item .context {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .answer-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .answer-line select,
+        .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button-group.center {
+            justify-content: center;
+            margin: 28px 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result,
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            background-color: var(--ink);
+            color: #FFF9EB;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        body.reading-mode {
+            --bg: #F4EFE6;
+            --surface: #FFFCF7;
+            --yellow: #EAD9B7;
+            --green-bg: #E5EFE6;
+            --blue-bg: #E6EDF3;
+            --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7;
+            --orange-bg: #F2E8DC;
+            --indigo-bg: #E8EAF4;
+            --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216;
+            --surface: #1C1C22;
+            --ink: #F3F4F6;
+            --yellow: #2A2518;
+            --green-bg: #162B22;
+            --blue-bg: #162336;
+            --purple-bg: #251B36;
+            --pink-bg: #331822;
+            --orange-bg: #332416;
+            --indigo-bg: #1C2038;
+        }
+
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section,
+        body.dark-mode .info-card,
+        body.dark-mode .rule-card,
+        body.dark-mode .story-box,
+        body.dark-mode .verse-card,
+        body.dark-mode .tip-box,
+        body.dark-mode .table-wrap,
+        body.dark-mode .exercise-item,
+        body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"],
+        body.dark-mode .answer-line select,
+        body.dark-mode .btn-top,
+        body.dark-mode .theme-select,
+        body.dark-mode .btn,
+        body.dark-mode .section-result,
+        body.dark-mode .result-box,
+        body.dark-mode .score-display,
+        body.dark-mode .level-pill,
+        body.dark-mode .sec-badge,
+        body.dark-mode .highlight,
+        body.dark-mode .feedback {
+            border-color: #52525B;
+            box-shadow: 4px 4px 0 #000000;
+        }
+        body.dark-mode .story-box { border-left-color: #4F46E5; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill pill-indigo">
+                <i class="fa-solid fa-church"></i>
+                Part 7: The Family · Lesson 35
+            </span>
+            <h1>Family Life: Fellowship, Discipleship, and Mutual Care</h1>
+            <p class="subtitle">The home as God's first sanctuary, discipleship through beholding Christ, seeing Jesus in one another, and open-table hospitality.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SECTION 1: THE HOME AS FIRST SANCTUARY & TRINITARIAN DESIGN -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-indigo"><i class="fa-solid fa-house-heart"></i></span> 1. The Dinner Table: God's First Laboratory of Faith</h2>
+            <p>No child learns their native language sitting at a desk memorizing grammar charts—they absorb how to speak, laugh, handle frustration, and treat people simply by watching those who live at home. For the first three centuries of Christianity, when confessing Jesus could cost your life, the main center of discipleship was not a grand cathedral—it was the <strong>dinner table of ordinary homes</strong>. Your house is not just a dormitory between workdays; it is a small sanctuary reflecting the Trinity's unity and complementary roles (<strong>1 Cor 11:3; Eph 5:25, 32</strong>).</p>
+        </section>
+
+        <!-- SECTION 2: DISCIPLESHIP BEGINS WITH BEHOLDING -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-eye"></i></span> 2. Discipleship at Home Begins with Beholding</h2>
+            <p>Many parents feel crushed by the phrase "family discipleship," imagining formal theology lectures in the living room or endless lists of rules. Author <strong>Samuel Whitefield</strong> (<em>Discipleship Begins with Beholding</em>) nails a liberating truth: biblical discipleship is never mere behavior modification. You can raise polite children who pass Sunday-school quizzes yet never see the beauty of Jesus!</p>
+
+            <div class="verse-card">
+                <span class="verse-ref">2 Corinthians 3:18 &amp; Deuteronomy 6:6–7 · ESV</span>
+                <p class="verse-en">"We all, with unveiled face, <span class="highlight">beholding the glory of the Lord</span>, are being transformed into the same image." — "These words... shall be <span class="highlight">on your heart</span>. You shall teach them diligently to your children, and shall talk of them when you sit in your house, and when you walk by the way."</p>
+                <p class="verse-note">We become like what we behold and find beautiful (<strong>Ps 37:4; Isa 55:1–2</strong>). Notice Moses's order in Deuteronomy 6: first the Word lives in <em>your</em> heart, and then it overflows naturally over breakfast, on the drive to school, and in bedtime prayers.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SEEING JESUS IN ONE ANOTHER, HOSPITALITY & GENERATIONS -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-people-roof"></i></span> 3. Seeing Jesus in One Another, Open Tables &amp; Generations</h2>
+            <p>There are facets of Christ's beauty you will never discover alone in a quiet room—you only behold them reflected in fellow believers: a patient brother bearing with your rush, a spouse forgiving a sharp word, or a church friend dropping off a meal when your family is sick. And the inevitable friction at home is not failure—it is the crucible where apologizing to our kids and choosing reconciliation over pride puts flesh and blood on the Gospel.</p>
+
+            <div class="usage-grid">
+                <div class="rule-card">
+                    <h3>1. Hospitality Without Perfectionism</h3>
+                    <p>We live surrounded by lonely people—singles, widows, students far from home, new believers. Opening your table for simple coffee or Sunday lunch requires zero magazine-perfect decor; your table is a missionary tool showing nobody walks alone.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. Honor Between Generations</h3>
+                    <p>Christian faith is a relay race: grandparents and older saints carry living stories of God's faithfulness that younger believers need, while younger believers bring energy and practical care to honor those who walked ahead.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: GLOSSARY -->
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Term</th><th>Original Root</th><th>Plain-English Definition</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Beholding (Contemplation)</strong></td><td>2 Corinthians 3:18</td><td>Gazing on the beauty and glory of Christ so the Spirit transforms our desires from the inside out—beyond mere rule-keeping.</td></tr>
+                        <tr><td><strong>Home Discipleship</strong></td><td>Deuteronomy 6:6–7</td><td>Letting God's Word overflow naturally from parents' hearts into everyday family conversations, meals, and routines.</td></tr>
+                        <tr><td><strong>Gospel Hospitality</strong></td><td>Open-table ministry</td><td>Welcoming lonely neighbors, singles, widows, and brothers into ordinary home fellowship without perfectionism.</td></tr>
+                        <tr><td><strong>Intergenerational Faith</strong></td><td>Relay-race principle</td><td>Older and younger generations walking side by side—sharing stories of God's faithfulness and practical care.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. According to Samuel Whitefield's insight and 2 Corinthians 3:18, what is the true engine of biblical discipleship at home?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> Beholding the beauty and glory of Christ so hearts are transformed—not merely enforcing external rules</label>
+                    <label><input type="radio" name="q1" value="b"> Giving formal academic lectures in the living room</label>
+                    <label><input type="radio" name="q1" value="c"> Repressing every desire with strict prohibitions</label>
+                </div>
+                <span class="feedback" id="fb1"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What crucial order does Moses establish for family discipleship in Deuteronomy 6:6–7?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> First God's Word must be on the parents' own hearts, and then it overflows naturally into everyday conversations</label>
+                    <label><input type="radio" name="q2" value="b"> Leave all spiritual instruction strictly to Sunday school teachers</label>
+                    <label><input type="radio" name="q2" value="c"> Only talk about God during formal church services</label>
+                </div>
+                <span class="feedback" id="fb2"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Why is inevitable everyday friction at home NOT a sign of spiritual failure?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> Because it becomes the crucible where apologizing, forgiving, and choosing reconciliation put flesh and blood on the Gospel</label>
+                    <label><input type="radio" name="q3" value="b"> Because Christian families never need to ask forgiveness</label>
+                    <label><input type="radio" name="q3" value="c"> Because masks are easier to keep at home</label>
+                </div>
+                <span class="feedback" id="fb3"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What does Gospel hospitality require?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> A magazine-perfect house and expensive catering</label>
+                    <label><input type="radio" name="q4" value="b"> Simply opening your ordinary table to lonely neighbors, singles, widows, and brothers without perfectionism</label>
+                    <label><input type="radio" name="q4" value="c"> Hosting only your closest relatives</label>
+                </div>
+                <span class="feedback" id="fb4"></span>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Why does this chapter compare Christian faith across generations to a "relay race"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> Older saints pass on living stories of God's faithfulness while younger believers bring energy and practical care</label>
+                    <label><input type="radio" name="q5" value="b"> Each age group should meet in completely separate churches</label>
+                    <label><input type="radio" name="q5" value="c"> Older generations have nothing left to contribute</label>
+                </div>
+                <span class="feedback" id="fb5"></span>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item">
+                <div class="question">6. Author ______ wrote <em>Discipleship Begins with Beholding</em>, showing we become like what we find beautiful.</div>
+                <div class="answer-line">
+                    <select id="q6"><option value="">Select...</option><option value="Samuel Whitefield">Samuel Whitefield</option><option value="Pelagius">Pelagius</option><option value="John Bunyan">John Bunyan</option></select>
+                    <span class="feedback" id="fb6"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">7. In ______, God invites hungry hearts to stop spending energy on what does not satisfy and eat what truly nourishes.</div>
+                <div class="answer-line">
+                    <select id="q7"><option value="">Select...</option><option value="Isaiah 55:1–2">Isaiah 55:1–2</option><option value="Amos 5:21">Amos 5:21</option><option value="Acts 2:38">Acts 2:38</option></select>
+                    <span class="feedback" id="fb7"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">8. In ______, David writes: "Delight yourself in the LORD, and he will give you the desires of your heart."</div>
+                <div class="answer-line">
+                    <select id="q8"><option value="">Select...</option><option value="Psalm 37:4">Psalm 37:4</option><option value="Luke 23:43">Luke 23:43</option><option value="1 Cor 14:40">1 Cor 14:40</option></select>
+                    <span class="feedback" id="fb8"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">9. During the first three centuries of persecution, the main center of Christian formation was the ______.</div>
+                <div class="answer-line">
+                    <select id="q9"><option value="">Select...</option><option value="dinner table">dinner table</option><option value="cathedral">cathedral</option><option value="stadium">stadium</option></select>
+                    <span class="feedback" id="fb9"></span>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">10. In ______, Paul describes husbands loving sacrificially as Christ loved the Church, making marriage a living portrait of the Gospel.</div>
+                <div class="answer-line">
+                    <select id="q10"><option value="">Select...</option><option value="Ephesians 5:25, 32">Ephesians 5:25, 32</option><option value="Genesis 1:1">Genesis 1:1</option><option value="Hebrews 12:6">Hebrews 12:6</option></select>
+                    <span class="feedback" id="fb10"></span>
+                </div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item">
+                <div class="context">11. Complete 2 Corinthians 3:18: "With unveiled face, ______ the glory of the Lord, we are being transformed."</div>
+                <div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">12. What practice of welcoming lonely people around an ordinary meal is called a missionary tool in this lesson?</div>
+                <div class="answer-line"><input type="text" class="q12 wide" placeholder="Type one word..."><span class="feedback" id="fb12"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">13. In Deuteronomy 6:6, where must God's words reside FIRST before parents teach them to their children? (Your ______)</div>
+                <div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one word..."><span class="feedback" id="fb13"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">14. Complete Psalm 37:4: "______ yourself in the LORD."</div>
+                <div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div>
+            </div>
+            <div class="exercise-item">
+                <div class="context">15. Complete the image: God planned your home not as a dormitory, but as a small ______.</div>
+                <div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div>
+            </div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-indigo">
+                <ul class="clean-list">
+                    
+                    <li>Looking honestly at your home routine, do those living with you see mainly demands for "good behavior," or do they behold in you a genuine delight in the beauty of Jesus (2 Corinthians 3:18; Psalm 37:4)?</li>
+                    <li>In which ordinary moment of your day (breakfast, driving, bedtime) can you restore simple, natural conversations about God's Word (Deuteronomy 6:6–7)?</li>
+                    <li>Who in your church or neighborhood is battling loneliness and could be invited to your table this week as a concrete expression of God's family?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['a', 'a', 'a', 'b', 'a'];
+        const ans1Labels = ['Beholding the beauty and glory of Christ so hearts are transformed', 'First God\'s Word must be on parents\' own hearts, then overflow naturally', 'It becomes the crucible where apologizing and forgiving put flesh on the Gospel', 'Simply opening your ordinary table to lonely neighbors and brothers without perfectionism', 'Older saints pass on stories of faithfulness while younger believers bring energy and care'];
+        const ans2 = ['Samuel Whitefield', 'Isaiah 55:1–2', 'Psalm 37:4', 'dinner table', 'Ephesians 5:25, 32'];
+        const ans3 = [['beholding', 'contemplating'], ['hospitality'], ['heart'], ['delight'], ['sanctuary']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function checkAllExercises() {
+            checkSec1();
+            checkSec2();
+            checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = '';
+            res.className = 'result-box';
+            updateGlobalScore();
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') {
+                document.body.classList.add(theme + '-mode');
+            }
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+    <script src="../theology-translator.js"></script>
+</body>
+</html>

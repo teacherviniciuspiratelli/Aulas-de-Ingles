@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Blessed Hope: The Rapture of the Church · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner { max-width: 960px; margin: 0 auto; }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+            background-color: var(--orange-bg);
+        }
+
+        .hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 700; line-height: 1.1; color: var(--ink); }
+        .hero .subtitle { margin-top: 10px; font-size: 17px; font-weight: 600; color: #2D2A26; max-width: 780px; }
+
+        .container { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 36px 24px 64px; }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+        .lesson-section p { margin-bottom: 13px; font-size: 15.2px; }
+        .lesson-section p:last-child { margin-bottom: 0; }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+
+        .usage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+        .usage-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--orange-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--purple-bg); }
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--orange-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--orange-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+        .verse-note { font-size: 14px; color: #374151; margin-bottom: 0; }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list { margin: 8px 0 0 20px; font-size: 15px; font-weight: 500; }
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table { width: 100%; border-collapse: collapse; background-color: var(--surface); }
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        td { padding: 12px 16px; border-top: 2px solid var(--ink); font-size: 14.5px; font-weight: 500; vertical-align: top; }
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+        .exercise-item .question, .exercise-item .context { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+
+        .options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+        .options label:hover { background-color: var(--yellow); transform: translateY(-1px); }
+        .options input[type="radio"] { accent-color: var(--ink); cursor: pointer; }
+
+        .answer-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .answer-line select, .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 7px; display: inline-block; margin-top: 4px; }
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+        .button-group.center { justify-content: center; margin: 28px 0 20px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result, .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer { background-color: var(--ink); color: #FFF9EB; padding: 24px; text-align: center; font-size: 14px; font-weight: 600; }
+
+        body.reading-mode {
+            --bg: #F4EFE6; --surface: #FFFCF7; --yellow: #EAD9B7;
+            --green-bg: #E5EFE6; --blue-bg: #E6EDF3; --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7; --orange-bg: #F2E8DC; --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216; --surface: #1C1C22; --ink: #F3F4F6; --yellow: #2A2518;
+            --green-bg: #162B22; --blue-bg: #162336; --purple-bg: #251B36;
+            --pink-bg: #331822; --orange-bg: #332416;
+        }
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section, body.dark-mode .info-card, body.dark-mode .rule-card,
+        body.dark-mode .story-box, body.dark-mode .verse-card, body.dark-mode .tip-box,
+        body.dark-mode .table-wrap, body.dark-mode .exercise-item, body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"], body.dark-mode .answer-line select,
+        body.dark-mode .btn-top, body.dark-mode .theme-select, body.dark-mode .btn,
+        body.dark-mode .section-result, body.dark-mode .result-box, body.dark-mode .score-display,
+        body.dark-mode .level-pill, body.dark-mode .sec-badge, body.dark-mode .highlight,
+        body.dark-mode .feedback { border-color: #52525B; box-shadow: 4px 4px 0 #000000; }
+        body.dark-mode .story-box { border-left-color: #EA580C; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill">
+                <i class="fa-solid fa-hourglass-half"></i>
+                Part 8: The Destination · Lesson 38
+            </span>
+            <h1>The Blessed Hope: The Rapture of the Church</h1>
+            <p class="subtitle">Maranatha, the three core Rapture passages, Rapture vs. Second Coming in Glory, and the three pillars of Pre-Tribulationism.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-orange"><i class="fa-solid fa-cloud-arrow-up"></i></span> 1. Maranatha! What Happens at the Rapture?</h2>
+            <p>Early persecuted Christians whispered one Aramaic word to encourage each other: <strong><em>Maranatha!</em></strong> ("Come, Lord!" — <strong>1 Cor 16:22</strong>). They were not watching a calendar for the Antichrist—they were watching the sky for a Person. Paul calls this our <em>"blessed hope"</em> (<strong>Titus 2:13</strong>): the <span class="highlight">Rapture</span> (from Greek <em>harpazo</em> in 1 Thess 4:17, "to snatch up / rescue swiftly"). Three core passages paint the full picture:</p>
+            <div class="usage-grid three-col">
+                <div class="rule-card">
+                    <h3>1. The Father's House (John 14:1–3)</h3>
+                    <p>Jesus promised: <em>"I will come again and will take you to myself, that where I am you may be also"</em>—taking His disciples from earth to the Father's house in heaven.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. Instant Transformation (1 Cor 15:51–52)</h3>
+                    <p><em>"We shall not all sleep, but we shall all be changed, in a moment, in the twinkling of an eye, at the last trumpet"</em>—mortal bodies instantly glorified.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>3. Meeting in the Air (1 Thess 4:13–18)</h3>
+                    <p>The dead in Christ rise first; then living believers are caught up together with them in the clouds to meet the Lord in the air—<em>"encourage one another with these words."</em></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-table-columns"></i></span> 2. Rapture vs. Second Coming in Glory (John Walvoord)</h2>
+            <p>As theologian <strong>John F. Walvoord</strong> demonstrates in <em>The Rapture</em>, Scripture distinguishes two stages of Christ's coming:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>The Rapture of the Church</th><th>The Second Coming in Glory</th></tr></thead>
+                    <tbody>
+                        <tr><td>Jesus comes <strong>for</strong> His Church and meets us in the air (1 Thess 4:17)</td><td>Jesus returns <strong>with</strong> His saints and stands on the Mount of Olives (Zech 14:4)</td></tr>
+                        <tr><td>Living believers are transformed and taken to heaven (John 14:3)</td><td>No rapture; Christ remains on earth to establish His Kingdom</td></tr>
+                        <tr><td><strong>Imminent:</strong> can happen at any moment with no prior signs</td><td>Preceded by specific, unmistakable signs (Matt 24:15–30)</td></tr>
+                        <tr><td>Concerns only believers in Christ of this age</td><td>Affects believers, unbelievers, and Satan (who is bound)</td></tr>
+                        <tr><td>Occurs <strong>before</strong> the outpouring of wrath (1 Thess 5:9)</td><td>Occurs <strong>immediately after</strong> the Great Tribulation (Matt 24:29)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-shield"></i></span> 3. Four Views &amp; Why We Hold Pre-Tribulationism</h2>
+            <p>Sincere believers hold different views on the Rapture's timing relative to the 7-year Tribulation: <strong>Post-tribulationism</strong> (at the end), <strong>Mid-tribulationism</strong> (at 3.5 years), <strong>Partial Rapture</strong> (only "watchful" Christians—contradicting grace and 1 Cor 15:51), and <strong>Pre-tribulationism</strong> (held here), anchored on three biblical pillars:</p>
+            <div class="info-card c-orange">
+                <ul class="clean-list">
+                    <li><strong>1. Imminence:</strong> The NT calls us to expect Christ today (Titus 2:13; 1 Thess 1:10)—impossible if we first had to wait for the Antichrist's 7-year covenant.</li>
+                    <li><strong>2. Deliverance from the hour of wrath:</strong> <em>"God has not destined us for wrath"</em> (<strong>1 Thess 5:9</strong>) and <em>"I will keep you from the hour of trial that is coming on the whole world"</em> (<strong>Rev 3:10</strong>).</li>
+                    <li><strong>3. Heavenly events before the return:</strong> Between the Rapture and Christ's earthly return, the Church appears at the Bema Seat for rewards (<strong>2 Cor 5:10</strong>) and the Marriage Supper of the Lamb (<strong>Rev 19:7–8</strong>).</li>
+                </ul>
+                <p style="margin-top:10px;">This blessed hope never breeds laziness—it produces <strong>purity of life</strong> (<strong>1 John 3:3</strong>), real comfort in grief, and urgency in witness.</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Term</th><th>Original Root</th><th>Plain-English Definition</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Rapture (<em>Harpazo</em>)</strong></td><td>Greek: "caught up / snatched away"</td><td>The imminent event when Christ descends into the air to resurrect dead saints and transform living believers (1 Thess 4:17).</td></tr>
+                        <tr><td><strong>Pre-Tribulationism</strong></td><td>1 Thess 5:9; Rev 3:10</td><td>The view that Christ will rapture the Church <em>before</em> the 7-year Great Tribulation begins.</td></tr>
+                        <tr><td><strong>Imminence</strong></td><td>Titus 2:13; 1 Thess 1:10</td><td>The truth that Christ's coming for His Church could occur at any moment, with no unfulfilled sign required first.</td></tr>
+                        <tr><td><strong>Maranatha</strong></td><td>Aramaic: "Come, Lord!" (1 Cor 16:22)</td><td>The early Church's joyful greeting and prayer anticipating Christ's return.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item"><div class="question">1. What does the Greek verb <em>harpazo</em> (1 Thessalonians 4:17) literally mean?</div><div class="options"><label><input type="radio" name="q1" value="a"> To snatch up suddenly or rescue swiftly out of danger</label><label><input type="radio" name="q1" value="b"> To stay on earth forever</label><label><input type="radio" name="q1" value="c"> To fall asleep in the grave</label></div><span class="feedback" id="fb1"></span></div>
+            <div class="exercise-item"><div class="question">2. What is a key contrast between the Rapture and the Second Coming in Glory?</div><div class="options"><label><input type="radio" name="q2" value="a"> At the Rapture Jesus meets the Church in the air (1 Thess 4:17); at the Second Coming He returns with His saints to the Mount of Olives (Zech 14:4)</label><label><input type="radio" name="q2" value="b"> Both happen at the exact same moment with no distinction</label><label><input type="radio" name="q2" value="c"> The Second Coming has no prior signs while the Rapture has many</label></div><span class="feedback" id="fb2"></span></div>
+            <div class="exercise-item"><div class="question">3. Why does this lesson reject the "Partial Rapture" view?</div><div class="options"><label><input type="radio" name="q3" value="a"> It undermines grace and divides Christ's Body by works, contradicting 1 Corinthians 15:51 ("we shall ALL be changed")</label><label><input type="radio" name="q3" value="b"> Because no Christians will be raptured</label><label><input type="radio" name="q3" value="c"> Because only Old Testament prophets are raptured</label></div><span class="feedback" id="fb3"></span></div>
+            <div class="exercise-item"><div class="question">4. Which three biblical pillars support Pre-Tribulationism?</div><div class="options"><label><input type="radio" name="q4" value="a"> Imminence, promised deliverance from the hour of wrath (1 Thess 5:9; Rev 3:10), and heavenly events (Bema Seat &amp; Marriage Supper) before returning</label><label><input type="radio" name="q4" value="b"> Fear of ordinary persecution and quitting daily jobs</label><label><input type="radio" name="q4" value="c"> Setting exact calendar dates for the end</label></div><span class="feedback" id="fb4"></span></div>
+            <div class="exercise-item"><div class="question">5. According to 1 John 3:3, what practical fruit does the blessed hope produce in a believer's life today?</div><div class="options"><label><input type="radio" name="q5" value="a"> Purity of life ("everyone who thus hopes in him purifies himself"), comfort in grief, and urgency in witness</label><label><input type="radio" name="q5" value="b"> Spiritual laziness waiting on a mountaintop</label><label><input type="radio" name="q5" value="c"> Constant panic over the news</label></div><span class="feedback" id="fb5"></span></div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item"><div class="question">6. In ______, Paul calls the Rapture our "blessed hope."</div><div class="answer-line"><select id="q6"><option value="">Select...</option><option value="Titus 2:13">Titus 2:13</option><option value="Genesis 1:1">Genesis 1:1</option><option value="Psalm 23:1">Psalm 23:1</option></select><span class="feedback" id="fb6"></span></div></div>
+            <div class="exercise-item"><div class="question">7. In ______, Jesus promises: "I will come again and will take you to myself, that where I am you may be also."</div><div class="answer-line"><select id="q7"><option value="">Select...</option><option value="John 14:1–3">John 14:1–3</option><option value="Zechariah 14:4">Zechariah 14:4</option><option value="Acts 2:38">Acts 2:38</option></select><span class="feedback" id="fb7"></span></div></div>
+            <div class="exercise-item"><div class="question">8. In ______, Jesus promises the faithful church: "I will keep you from the hour of trial that is coming on the whole world."</div><div class="answer-line"><select id="q8"><option value="">Select...</option><option value="Revelation 3:10">Revelation 3:10</option><option value="Matthew 24:29">Matthew 24:29</option><option value="Romans 5:1">Romans 5:1</option></select><span class="feedback" id="fb8"></span></div></div>
+            <div class="exercise-item"><div class="question">9. Theologian ______ wrote <em>The Rapture</em>, detailing the biblical contrasts between the Rapture and the Second Coming in Glory.</div><div class="answer-line"><select id="q9"><option value="">Select...</option><option value="John F. Walvoord">John F. Walvoord</option><option value="Pelagius">Pelagius</option><option value="Arius">Arius</option></select><span class="feedback" id="fb9"></span></div></div>
+            <div class="exercise-item"><div class="question">10. The truth that Christ could come for His Church at any moment with no prior sign required is called ______.</div><div class="answer-line"><select id="q10"><option value="">Select...</option><option value="imminence">imminence</option><option value="purgatory">purgatory</option><option value="liturgy">liturgy</option></select><span class="feedback" id="fb10"></span></div></div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item"><div class="context">11. What Greek verb in 1 Thessalonians 4:17 means "caught up / snatched away"?</div><div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div></div>
+            <div class="exercise-item"><div class="context">12. What Aramaic word in 1 Corinthians 16:22 means "Come, Lord!"?</div><div class="answer-line"><input type="text" class="q12 wide" placeholder="Type one word..."><span class="feedback" id="fb12"></span></div></div>
+            <div class="exercise-item"><div class="context">13. Complete 1 Thessalonians 5:9: "For God has not destined us for ______, but to obtain salvation."</div><div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one word..."><span class="feedback" id="fb13"></span></div></div>
+            <div class="exercise-item"><div class="context">14. Complete 1 Corinthians 15:52: "We shall all be changed, in a moment, in the twinkling of an ______."</div><div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div></div>
+            <div class="exercise-item"><div class="context">15. Complete 1 John 3:3: "Everyone who thus hopes in him ______ himself as he is pure."</div><div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div></div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-orange">
+                <ul class="clean-list">
+                    
+                    <li>Thinking about the real possibility that Jesus could return even today, what rises first in your heart: joy and longing for the Bridegroom, or anxiety because you are clinging too tightly to earthly things (Titus 2:13)?</li>
+                    <li>How does 1 John 3:3 ("everyone who thus hopes in him purifies himself") challenge a specific attitude, habit, or relationship in your week?</li>
+                    <li>How does knowing separation from believing loved ones is temporary (1 Thessalonians 4:13–18) renew your hope and energy to serve the Lord today?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['a', 'a', 'a', 'a', 'a'];
+        const ans1Labels = ['To snatch up suddenly or rescue swiftly out of danger', 'At the Rapture Jesus meets the Church in the air; at the Second Coming He returns to the Mount of Olives', 'It undermines grace and contradicts 1 Cor 15:51 (we shall ALL be changed)', 'Imminence, deliverance from the hour of wrath, and heavenly events before returning', 'Purity of life, comfort in grief, and urgency in witness'];
+        const ans2 = ['Titus 2:13', 'John 14:1–3', 'Revelation 3:10', 'John F. Walvoord', 'imminence'];
+        const ans3 = [['harpazo'], ['maranatha'], ['wrath'], ['eye'], ['purifies']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+        function checkAllExercises() {
+            checkSec1(); checkSec2(); checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = ''; res.className = 'result-box';
+            updateGlobalScore();
+        }
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') document.body.classList.add(theme + '-mode');
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+    <script src="../theology-translator.js"></script>
+</body>
+</html>

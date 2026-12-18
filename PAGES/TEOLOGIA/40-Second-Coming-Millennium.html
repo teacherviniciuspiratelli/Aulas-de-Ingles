@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Glorious Return and the Millennial Kingdom · The Compass of Faith</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #121212;
+            --bg: #FFF9EB;
+            --surface: #FFFFFF;
+            --yellow: #FFD23F;
+            --coral: #FF595E;
+            --green-bg: #C8F7DC;
+            --green-strong: #10B981;
+            --blue-bg: #CDE8FF;
+            --blue-strong: #2563EB;
+            --purple-bg: #E5D4FF;
+            --purple-strong: #7C3AED;
+            --pink-bg: #FFD6E0;
+            --pink-strong: #E11D48;
+            --orange-bg: #FFE4C4;
+            --orange-strong: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+
+        .hero {
+            background-color: var(--yellow);
+            border-bottom: 3px solid var(--ink);
+            padding: 20px 24px 42px;
+        }
+
+        .hero-inner { max-width: 960px; margin: 0 auto; }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-top:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+
+        .theme-select {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--surface);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 14px;
+            background-color: var(--orange-bg);
+        }
+
+        .hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 700; line-height: 1.1; color: var(--ink); }
+        .hero .subtitle { margin-top: 10px; font-size: 17px; font-weight: 600; color: #2D2A26; max-width: 780px; }
+
+        .container { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 36px 24px 64px; }
+
+        .lesson-section {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--ink);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .bg-green { background-color: var(--green-strong); }
+        .bg-blue { background-color: var(--blue-strong); }
+        .bg-purple { background-color: var(--purple-strong); }
+        .bg-coral { background-color: var(--coral); }
+        .bg-pink { background-color: var(--pink-strong); }
+        .bg-orange { background-color: var(--orange-strong); }
+
+        .lesson-section h3 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+        .lesson-section p { margin-bottom: 13px; font-size: 15.2px; }
+        .lesson-section p:last-child { margin-bottom: 0; }
+
+        .info-card {
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .info-card.c-orange { background-color: var(--orange-bg); }
+        .info-card.c-blue { background-color: var(--blue-bg); }
+        .info-card.c-green { background-color: var(--green-bg); }
+
+        .usage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+        .usage-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+
+        .rule-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px;
+        }
+
+        .rule-card:nth-child(4n+1) { background-color: var(--orange-bg); }
+        .rule-card:nth-child(4n+2) { background-color: var(--blue-bg); }
+        .rule-card:nth-child(4n+3) { background-color: var(--green-bg); }
+        .rule-card:nth-child(4n+4) { background-color: var(--purple-bg); }
+        .rule-card p { font-size: 14.5px; }
+
+        .story-box {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-left: 8px solid var(--orange-strong);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--orange-strong);
+            margin-bottom: 6px;
+        }
+
+        .verse-card {
+            background-color: var(--bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .verse-ref {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .verse-en { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+        .verse-note { font-size: 14px; color: #374151; margin-bottom: 0; }
+
+        .highlight {
+            background-color: var(--yellow);
+            color: var(--ink);
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+        }
+
+        .clean-list { margin: 8px 0 0 20px; font-size: 15px; font-weight: 500; }
+        .clean-list li { margin-bottom: 9px; }
+        .clean-list li:last-child { margin-bottom: 0; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 16px;
+        }
+
+        table { width: 100%; border-collapse: collapse; background-color: var(--surface); }
+        th {
+            background-color: var(--ink);
+            color: var(--yellow);
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        td { padding: 12px 16px; border-top: 2px solid var(--ink); font-size: 14.5px; font-weight: 500; vertical-align: top; }
+        tbody tr:nth-child(even) { background-color: var(--bg); }
+
+        .tip-box {
+            background-color: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+        .tip-box:last-child { margin-bottom: 0; }
+
+        .exercise-item {
+            background-color: var(--bg);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+        .exercise-item .question, .exercise-item .context { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+
+        .options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+        .options label:hover { background-color: var(--yellow); transform: translateY(-1px); }
+        .options input[type="radio"] { accent-color: var(--ink); cursor: pointer; }
+
+        .answer-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .answer-line select, .answer-line input[type="text"] {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            outline: none;
+        }
+        .answer-line select { min-width: 240px; cursor: pointer; }
+        .answer-line input[type="text"].wide { flex: 1; min-width: 240px; }
+
+        .feedback { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 7px; display: inline-block; margin-top: 4px; }
+        .feedback:empty { display: none; }
+        .feedback.correct { background-color: var(--green-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.incorrect { background-color: var(--pink-bg); color: var(--ink); border: 1.5px solid var(--ink); }
+        .feedback.waiting { background-color: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
+
+        .button-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+        .button-group.center { justify-content: center; margin: 28px 0 20px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn-success { background-color: var(--green-strong); color: #FFFFFF; }
+        .btn-danger { background-color: var(--coral); color: #FFFFFF; }
+        .btn-secondary { background-color: var(--surface); color: var(--ink); }
+
+        .section-result, .result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 800;
+            text-align: center;
+            display: none;
+        }
+        .section-result.correct, .result-box.correct { background-color: var(--green-bg); display: block; }
+        .section-result.partial, .result-box.partial { background-color: var(--yellow); display: block; }
+        .section-result.incorrect, .result-box.incorrect { background-color: var(--pink-bg); display: block; }
+
+        .score-display {
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 28px;
+        }
+
+        footer { background-color: var(--ink); color: #FFF9EB; padding: 24px; text-align: center; font-size: 14px; font-weight: 600; }
+
+        body.reading-mode {
+            --bg: #F4EFE6; --surface: #FFFCF7; --yellow: #EAD9B7;
+            --green-bg: #E5EFE6; --blue-bg: #E6EDF3; --purple-bg: #ECE7F2;
+            --pink-bg: #F3E5E7; --orange-bg: #F2E8DC; --ink: #2C2621;
+        }
+        body.reading-mode th { color: #FFFCF7; }
+        body.reading-mode .verse-note { color: #5C5248; }
+
+        body.dark-mode {
+            --bg: #121216; --surface: #1C1C22; --ink: #F3F4F6; --yellow: #2A2518;
+            --green-bg: #162B22; --blue-bg: #162336; --purple-bg: #251B36;
+            --pink-bg: #331822; --orange-bg: #332416;
+        }
+        body.dark-mode .hero { background-color: #1C1C22; border-bottom-color: #3F3F46; }
+        body.dark-mode .hero .subtitle, body.dark-mode .verse-note { color: #D4D4D8; }
+        body.dark-mode .lesson-section, body.dark-mode .info-card, body.dark-mode .rule-card,
+        body.dark-mode .story-box, body.dark-mode .verse-card, body.dark-mode .tip-box,
+        body.dark-mode .table-wrap, body.dark-mode .exercise-item, body.dark-mode .options label,
+        body.dark-mode .answer-line input[type="text"], body.dark-mode .answer-line select,
+        body.dark-mode .btn-top, body.dark-mode .theme-select, body.dark-mode .btn,
+        body.dark-mode .section-result, body.dark-mode .result-box, body.dark-mode .score-display,
+        body.dark-mode .level-pill, body.dark-mode .sec-badge, body.dark-mode .highlight,
+        body.dark-mode .feedback { border-color: #52525B; box-shadow: 4px 4px 0 #000000; }
+        body.dark-mode .story-box { border-left-color: #EA580C; }
+        body.dark-mode th { background-color: #27272A; color: #FFD23F; }
+        body.dark-mode td { border-top-color: #3F3F46; }
+        body.dark-mode .highlight, body.dark-mode .verse-ref { background-color: #FFD23F; color: #121212; }
+        body.dark-mode .options label:hover { background-color: #27272A; }
+        body.dark-mode footer { background-color: #09090B; border-top: 2px solid #27272A; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 16px 16px 32px; }
+            .container { padding: 24px 16px 48px; }
+            .lesson-section { padding: 20px; }
+            .usage-grid, .usage-grid.three-col { grid-template-columns: 1fr; }
+            .answer-line input[type="text"], .answer-line select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <nav class="topbar">
+                <a href="../teologia-em-ingles.html" class="btn-top">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Theology in English
+                </a>
+                <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Select theme">
+                    <option value="light">☀️ Light Mode</option>
+                    <option value="reading">📖 Reading Mode</option>
+                    <option value="dark">🌙 Dark Mode</option>
+                </select>
+            </nav>
+            <span class="level-pill">
+                <i class="fa-solid fa-hourglass-half"></i>
+                Part 8: The Destination · Lesson 40
+            </span>
+            <h1>The Glorious Return and the Millennial Kingdom</h1>
+            <p class="subtitle">Christ's feet on the Mount of Olives, three millennial views, why literal interpretation matters, and the Sabbath of History.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-orange"><i class="fa-solid fa-crown"></i></span> 1. When the King Steps Back Onto the Earth</h2>
+            <p>At the climax of the Great Tribulation, the sky tears open: Jesus Christ returns physically, visibly, and unmistakably <em>"as the lightning comes from the east and shines as far as the west"</em> (<strong>Matthew 24:27; Rev 19:11–16</strong>), accompanied by mighty angels and His glorified Church, planting His feet on the <strong>Mount of Olives</strong> in Jerusalem (<strong>Zechariah 14:4</strong>). Instantly, three decisive events unfold:</p>
+            <div class="usage-grid three-col">
+                <div class="rule-card">
+                    <h3>1. Defeat of the Antichrist</h3>
+                    <p>Christ kills the lawless one <em>"with the breath of his mouth"</em> (<strong>2 Thess 2:8</strong>) and casts the beast and false prophet into the lake of fire (<strong>Rev 19:20</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>2. Binding of Satan</h3>
+                    <p>An angel binds Satan in the abyss for <strong>1,000 years</strong> so he cannot deceive the nations during Messiah's reign (<strong>Rev 20:1–3</strong>).</p>
+                </div>
+                <div class="rule-card">
+                    <h3>3. Judgment &amp; Resurrection</h3>
+                    <p>Christ judges Tribulation survivors (sheep and goats, <strong>Matt 25:31–46</strong>; Israel, <strong>Ezek 20:34–38</strong>), and OT saints and Tribulation martyrs rise to reign with Him (<strong>Dan 12:1–2; Rev 20:4</strong>).</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-map"></i></span> 2. Three Millennial Maps &amp; the Key of Literal Interpretation</h2>
+            <p>Revelation 20 mentions "a thousand years" (Latin <em>mille</em> + <em>annus</em>) six times. Three major views emerged across history: <strong>Postmillennialism</strong> (Gospel brings a golden age before Christ returns—weakened by 20th-century World Wars), <strong>Amillennialism</strong> (Augustine/Reformed—views the 1,000 years symbolically as the present age, struggling to explain how Satan is "bound" while prowling like a roaring lion in <strong>1 Pet 5:8</strong>), and <strong>Dispensational Premillennialism</strong> (held here, rooted in early fathers like Papias, Justin Martyr, and Irenaeus, and articulated by <strong>John F. Walvoord</strong> in <em>The Millennial Kingdom</em>).</p>
+            <p>Why Premillennialism? Because we apply the exact same <strong>literal, historical-grammatical hermeneutic</strong> to Second Coming prophecies that God fulfilled literally in First Coming prophecies (Bethlehem, virgin birth, pierced hands)—honoring Gabriel's promise to Mary that Jesus will literally sit on <em>"the throne of his father David"</em> (<strong>Luke 1:32–33; Acts 1:6–7</strong>).</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-sun"></i></span> 3. Four Marks of the "Sabbath of History" &amp; Living Today</h2>
+            <div class="info-card c-orange">
+                <ul class="clean-list">
+                    <li><strong>1. Righteous government from Jerusalem:</strong> Zero corruption—Christ rules all nations with justice (<strong>Ps 2:9; Isa 11:1–5</strong>).</li>
+                    <li><strong>2. Full restoration of Israel:</strong> God's covenants with Abraham and David are irrevocable (<strong>Rom 11:29; Zeph 3:14–17</strong>).</li>
+                    <li><strong>3. Renewed creation &amp; longevity:</strong> With Satan bound and the curse largely lifted, nature flourishes and someone dying at 100 is considered a youth (<strong>Isaiah 65:20–25</strong>).</li>
+                    <li><strong>4. Saints reigning with Christ:</strong> Glorified saints administer the Kingdom alongside the King (<strong>Rev 20:4–6</strong>).</li>
+                </ul>
+                <p style="margin-top:10px;">Today, this hope frees us from vengeance (<strong>2 Thess 1:6–7</strong>) and dignifies diligent daily work rather than quitting our jobs (<strong>2 Thess 3:10–13</strong>).</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-book-bookmark"></i></span> 4. Theological Glossary</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Term</th><th>Original Root</th><th>Plain-English Definition</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Millennium</strong></td><td>Latin: <em>mille</em> (1,000) + <em>annus</em> (year)</td><td>Christ's literal, visible 1,000-year earthly reign of peace and justice after His Glorious Return (Rev 20).</td></tr>
+                        <tr><td><strong>Premillennialism</strong></td><td>Early Church &amp; Dispensational view</td><td>Christ returns physically <em>before</em> the Millennium to fulfill literal Old Testament kingdom promises.</td></tr>
+                        <tr><td><strong>Amillennialism</strong></td><td>Prefix <em>a-</em> ("no literal")</td><td>Interprets "1,000 years" symbolically as Christ's present spiritual reign during the Church Age.</td></tr>
+                        <tr><td><strong>Postmillennialism</strong></td><td>Prefix <em>post-</em> ("after")</td><td>Teaches the Church will usher in a golden era of peace, after which Christ returns.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="lesson-section" id="sec1">
+            <h2><span class="sec-badge bg-green"><i class="fa-solid fa-list-check"></i></span> Exercise 1: Doctrinal Comprehension</h2>
+            <p>Choose the most biblically accurate answer for each question:</p>
+            
+            <div class="exercise-item"><div class="question">1. Where does Zechariah 14:4 prophesy Christ's feet will physically stand at His Glorious Return?</div><div class="options"><label><input type="radio" name="q1" value="a"> On the Mount of Olives in Jerusalem</label><label><input type="radio" name="q1" value="b"> Only invisibly in the clouds</label><label><input type="radio" name="q1" value="c"> In Rome</label></div><span class="feedback" id="fb1"></span></div>
+            <div class="exercise-item"><div class="question">2. What happens to Satan at the beginning of the 1,000-year reign (Revelation 20:1–3)?</div><div class="options"><label><input type="radio" name="q2" value="a"> He is bound in the abyss for 1,000 years so he cannot deceive the nations</label><label><input type="radio" name="q2" value="b"> He continues roaming freely as a roaring lion</label><label><input type="radio" name="q2" value="c"> He is already permanently annihilated before the Millennium</label></div><span class="feedback" id="fb2"></span></div>
+            <div class="exercise-item"><div class="question">3. According to John Walvoord, what is the true dividing line between Amillennialism and Premillennialism?</div><div class="options"><label><input type="radio" name="q3" value="a"> The method of biblical interpretation—applying the same literal, historical-grammatical rule to prophecy as to the rest of Scripture</label><label><input type="radio" name="q3" value="b"> Disagreement over whether Jesus is divine</label><label><input type="radio" name="q3" value="c"> Disagreement over whether Christ will ever return</label></div><span class="feedback" id="fb3"></span></div>
+            <div class="exercise-item"><div class="question">4. Which verse challenges the Amillennial claim that Satan is already "bound in the abyss" today?</div><div class="options"><label><input type="radio" name="q4" value="a"> 1 Peter 5:8—warning that the devil "prowls around like a roaring lion, seeking someone to devour"</label><label><input type="radio" name="q4" value="b"> Genesis 1:1</label><label><input type="radio" name="q4" value="c"> Psalm 23:1</label></div><span class="feedback" id="fb4"></span></div>
+            <div class="exercise-item"><div class="question">5. How did Paul correct Thessalonians who quit their jobs while waiting for Christ's return (2 Thess 3:10–13)?</div><div class="options"><label><input type="radio" name="q5" value="a"> He commanded them to work quietly, honor commitments, and never grow weary of doing good</label><label><input type="radio" name="q5" value="b"> He praised them for quitting work</label><label><input type="radio" name="q5" value="c"> He told them Christ was not returning</label></div><span class="feedback" id="fb5"></span></div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec1()">Check Exercise 1</button></div>
+            <div class="section-result" id="res1"></div>
+        </section>
+
+        <section class="lesson-section" id="sec2">
+            <h2><span class="sec-badge bg-blue"><i class="fa-solid fa-pen-to-square"></i></span> Exercise 2: Match Concepts, Analogies &amp; Scripture</h2>
+            <p>Select the correct term or concept to complete each statement:</p>
+            
+            <div class="exercise-item"><div class="question">6. In ______, Gabriel told Mary that God will give Jesus "the throne of his father David."</div><div class="answer-line"><select id="q6"><option value="">Select...</option><option value="Luke 1:32–33">Luke 1:32–33</option><option value="1 Cor 15:51">1 Cor 15:51</option><option value="Amos 5:21">Amos 5:21</option></select><span class="feedback" id="fb6"></span></div></div>
+            <div class="exercise-item"><div class="question">7. In ______, Paul affirms that God's gifts and calling to Israel are irrevocable.</div><div class="answer-line"><select id="q7"><option value="">Select...</option><option value="Romans 11:29">Romans 11:29</option><option value="Luke 23:43">Luke 23:43</option><option value="2 Cor 5:20">2 Cor 5:20</option></select><span class="feedback" id="fb7"></span></div></div>
+            <div class="exercise-item"><div class="question">8. In ______, Isaiah describes Millennial longevity where dying at 100 is considered still a youth.</div><div class="answer-line"><select id="q8"><option value="">Select...</option><option value="Isaiah 65:20–25">Isaiah 65:20–25</option><option value="Jeremiah 30:7">Jeremiah 30:7</option><option value="Titus 2:13">Titus 2:13</option></select><span class="feedback" id="fb8"></span></div></div>
+            <div class="exercise-item"><div class="question">9. The view that the Gospel will bring a golden age of peace BEFORE Christ returns is ______.</div><div class="answer-line"><select id="q9"><option value="">Select...</option><option value="Postmillennialism">Postmillennialism</option><option value="Premillennialism">Premillennialism</option><option value="Amillennialism">Amillennialism</option></select><span class="feedback" id="fb9"></span></div></div>
+            <div class="exercise-item"><div class="question">10. In ______, Christ separates Tribulation survivors among the nations like "sheep and goats."</div><div class="answer-line"><select id="q10"><option value="">Select...</option><option value="Matthew 25:31–46">Matthew 25:31–46</option><option value="Acts 1:6">Acts 1:6</option><option value="1 Thess 4:17">1 Thess 4:17</option></select><span class="feedback" id="fb10"></span></div></div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec2()">Check Exercise 2</button></div>
+            <div class="section-result" id="res2"></div>
+        </section>
+
+        <section class="lesson-section" id="sec3">
+            <h2><span class="sec-badge bg-purple"><i class="fa-solid fa-keyboard"></i></span> Exercise 3: Key Term &amp; Verse Recall</h2>
+            <p>Type the exact theological term or concept described below:</p>
+            
+            <div class="exercise-item"><div class="context">11. What mountain in Jerusalem will Christ's feet stand on at His Glorious Return (Zech 14:4)? (Mount of ______)</div><div class="answer-line"><input type="text" class="q11 wide" placeholder="Type one word..."><span class="feedback" id="fb11"></span></div></div>
+            <div class="exercise-item"><div class="context">12. What word (from Latin <em>mille</em> + <em>annus</em>) refers to Christ's 1,000-year earthly reign?</div><div class="answer-line"><input type="text" class="q12 wide" placeholder="Type one word..."><span class="feedback" id="fb12"></span></div></div>
+            <div class="exercise-item"><div class="context">13. Which millennial view teaches Christ returns bodily BEFORE the literal 1,000-year reign?</div><div class="answer-line"><input type="text" class="q13 wide" placeholder="Type one word..."><span class="feedback" id="fb13"></span></div></div>
+            <div class="exercise-item"><div class="context">14. Complete 2 Thessalonians 2:8: Jesus will kill the lawless one "with the ______ of his mouth."</div><div class="answer-line"><input type="text" class="q14 wide" placeholder="Type one word..."><span class="feedback" id="fb14"></span></div></div>
+            <div class="exercise-item"><div class="context">15. Complete the title for the Millennial Kingdom: "The ______ of History."</div><div class="answer-line"><input type="text" class="q15 wide" placeholder="Type one word..."><span class="feedback" id="fb15"></span></div></div>
+    
+            <div class="button-group"><button class="btn btn-success" onclick="checkSec3()">Check Exercise 3</button></div>
+            <div class="section-result" id="res3"></div>
+        </section>
+
+        <div class="button-group center">
+            <button class="btn btn-danger" onclick="checkAllExercises()"><i class="fa-solid fa-check-double"></i> Check All Exercises</button>
+            <button class="btn btn-secondary" onclick="resetAllExercises()"><i class="fa-solid fa-rotate-left"></i> Reset All</button>
+        </div>
+
+        <div class="score-display" id="globalScore">Total: <span id="scoreCount">0</span> / <span id="totalCount">15</span> correct</div>
+        <div class="result-box" id="globalResult"></div>
+
+        <section class="lesson-section">
+            <h2><span class="sec-badge bg-pink"><i class="fa-solid fa-heart"></i></span> For Weekly Reflection</h2>
+            <div class="info-card c-orange">
+                <ul class="clean-list">
+                    
+                    <li>Facing injustices that never seem to be corrected in this world, how does the certainty of Christ's Glorious Return (2 Thessalonians 1:6–10) help you release bitterness and trust the King's perfect judgment?</li>
+                    <li>Thinking of Paul's warning to the Thessalonians (2 Thessalonians 3:10–13), has your hope in Christ's return made you more faithful and diligent in your daily work and service today?</li>
+                    <li>How does the promise that God will literally fulfill every covenant made with Israel and the Church (Luke 1:32–33; Romans 11:29) strengthen your trust in His personal promises to you?</li>
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vinicius Piratelli &copy; 2026 · All rights reserved
+    </footer>
+
+    <script>
+        const ans1 = ['a', 'a', 'a', 'a', 'a'];
+        const ans1Labels = ['On the Mount of Olives in Jerusalem', 'He is bound in the abyss for 1,000 years so he cannot deceive the nations', 'The method of biblical interpretation—applying the same literal rule to prophecy', '1 Peter 5:8—the devil prowls around like a roaring lion', 'Work quietly, honor commitments, and never grow weary of doing good'];
+        const ans2 = ['Luke 1:32–33', 'Romans 11:29', 'Isaiah 65:20–25', 'Postmillennialism', 'Matthew 25:31–46'];
+        const ans3 = [['olives', 'mount of olives'], ['millennium', 'the millennium'], ['premillennialism'], ['breath'], ['sabbath']];
+        function normalize(text) {
+            return text.toLowerCase().trim().replace(/[?.!,"'\-]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+        function checkSec1() {
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const fb = document.getElementById(`fb${i}`);
+                if (selected) {
+                    const ok = selected.value === ans1[i - 1];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans1Labels[i - 1]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                } else {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                }
+            }
+            showSectionResult('res1', correct, 5);
+        }
+        function checkSec2() {
+            let correct = 0;
+            for (let i = 6; i <= 10; i++) {
+                const val = document.getElementById(`q${i}`).value;
+                const fb = document.getElementById(`fb${i}`);
+                if (val === '') {
+                    fb.textContent = '⚠️ Select an option';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = val === ans2[i - 6];
+                    fb.textContent = ok ? '✓ Correct' : `✗ Correct answer: ${ans2[i - 6]}`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res2', correct, 5);
+        }
+        function checkSec3() {
+            let correct = 0;
+            for (let i = 11; i <= 15; i++) {
+                const input = document.querySelector(`.q${i}`);
+                const fb = document.getElementById(`fb${i}`);
+                const val = normalize(input.value);
+                if (val === '') {
+                    fb.textContent = '⚠️ Type your answer';
+                    fb.className = 'feedback waiting';
+                } else {
+                    const ok = ans3[i - 11].some(acc => val === normalize(acc));
+                    fb.textContent = ok ? '✓ Correct' : `✗ Expected: "${ans3[i - 11][0]}"`;
+                    fb.className = `feedback ${ok ? 'correct' : 'incorrect'}`;
+                    if (ok) correct++;
+                }
+            }
+            showSectionResult('res3', correct, 5);
+        }
+        function showSectionResult(id, correct, total) {
+            const el = document.getElementById(id);
+            el.textContent = `You got ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            el.className = `section-result ${correct === total ? 'correct' : (correct > 0 ? 'partial' : 'incorrect')}`;
+            updateGlobalScore();
+        }
+        function updateGlobalScore() {
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const total = document.querySelectorAll('.feedback').length;
+            document.getElementById('scoreCount').textContent = correct;
+            document.getElementById('totalCount').textContent = total;
+        }
+        function checkAllExercises() {
+            checkSec1(); checkSec2(); checkSec3();
+            const total = document.querySelectorAll('.feedback').length;
+            const correct = document.querySelectorAll('.feedback.correct').length;
+            const res = document.getElementById('globalResult');
+            res.textContent = `🎯 Final Score: ${correct} out of ${total} (${Math.round(correct / total * 100)}%)`;
+            res.className = `result-box ${correct === total ? 'correct' : (correct >= total / 2 ? 'partial' : 'incorrect')}`;
+        }
+        function resetAllExercises() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            document.querySelectorAll('main select').forEach(el => el.selectedIndex = 0);
+            document.querySelectorAll('.feedback').forEach(el => { el.textContent = ''; el.className = 'feedback'; });
+            document.querySelectorAll('.section-result').forEach(el => { el.textContent = ''; el.className = 'section-result'; });
+            const res = document.getElementById('globalResult');
+            res.textContent = ''; res.className = 'result-box';
+            updateGlobalScore();
+        }
+        function changeTheme(theme) {
+            document.body.classList.remove('dark-mode', 'reading-mode');
+            if (theme !== 'light') document.body.classList.add(theme + '-mode');
+            localStorage.setItem('preferredEnglishTheme', theme);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('preferredEnglishTheme') || 'light';
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+            if (typeof updateGlobalScore === 'function') updateGlobalScore();
+        });
+    </script>
+    <script src="../theology-translator.js"></script>
+</body>
+</html>
