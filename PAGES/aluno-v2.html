@@ -1130,6 +1130,30 @@
         </div>
     </div>
 
+
+    <!-- AVISO PARA MEMBROS DO PORTAL (ÁREA EXCLUSIVA DE ALUNOS PARTICULARES) -->
+    <div id="memberNoticeScreen" class="login-screen hidden" style="z-index: 1020;">
+        <div class="login-card" style="max-width: 440px;">
+            <div class="login-icon" style="background-color: var(--blue-bg);"><i class="fa-solid fa-compass"></i></div>
+            <h2>Você está como Membro</h2>
+            <p style="margin-bottom: 16px;">
+                A <strong>Área do Aluno</strong> (lousa individual, histórico mensal e plano semanal) é exclusiva para quem faz <strong>aulas particulares ao vivo</strong>.
+                Todos os materiais de Inglês, Inglês Bíblico e Teologia em 6 idiomas continuam liberados para você no Portal!
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <a href="../index.html" class="btn-add" style="width:100%; justify-content:center; padding:12px; text-decoration:none;">
+                    <i class="fa-solid fa-house"></i> Voltar ao Portal de Conteúdos
+                </a>
+                <a href="./AGENDA.html?modo=teste" class="btn-primary" style="width:100%; justify-content:center; padding:12px; background-color:var(--coral); color:#FFFFFF;">
+                    <i class="fa-solid fa-calendar-check"></i> Agendar Aula Teste Particular
+                </a>
+                <button type="button" onclick="studentLogout(); document.getElementById('memberNoticeScreen').classList.add('hidden');" style="margin-top:4px; background:none; border:none; cursor:pointer; font-family:inherit; font-size:13px; font-weight:700; color:var(--muted);">
+                    Entrar com outra conta de aluno
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL DE LOGIN DO PROFESSOR -->
     <div id="profLoginModal" class="login-screen hidden" style="background-color: rgba(18, 18, 18, 0.55); z-index: 1050;">
         <div class="login-card">
@@ -1734,7 +1758,28 @@
                 const result = await res.json();
 
                 if (result && result.ok) {
+                    if (!isProfessorMode && result.role === "member") {
+                        hideLoginScreen();
+                        const resolvedName = (result.data && result.data.studentName)
+                            ? result.data.studentName
+                            : formatSlugToName(STUDENT_SLUG);
+                        const memberAuth = {
+                            slug: STUDENT_SLUG,
+                            pass: currentPass,
+                            studentName: resolvedName,
+                            role: "member",
+                            loginAt: Date.now()
+                        };
+                        const rememberEl = document.getElementById("loginRememberCheck");
+                        const remember = rememberEl ? rememberEl.checked : Boolean(localStorage.getItem("studentAuthPersistent"));
+                        sessionStorage.setItem("studentAuth", JSON.stringify(memberAuth));
+                        if (remember) localStorage.setItem("studentAuthPersistent", JSON.stringify(memberAuth));
+                        document.getElementById("memberNoticeScreen").classList.remove("hidden");
+                        setSyncStatus("ok", "Membro do Portal");
+                        return;
+                    }
                     hideLoginScreen();
+                    document.getElementById("memberNoticeScreen").classList.add("hidden");
                     if (!isProfessorMode) {
                         const resolvedName = (result.data && result.data.studentName)
                             ? result.data.studentName
@@ -2621,6 +2666,11 @@
                 STUDENT_SLUG = savedAuth.slug;
                 currentPass = savedAuth.pass;
                 sessionStorage.setItem("studentAuth", JSON.stringify(savedAuth));
+                if (savedAuth.role === "member") {
+                    document.getElementById("memberNoticeScreen").classList.remove("hidden");
+                    setSyncStatus("ok", "Membro do Portal");
+                    return;
+                }
                 loadFromCloud(false);
                 return;
             }
