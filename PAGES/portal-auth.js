@@ -84,7 +84,7 @@
     }
 
     window.PortalAuth = {
-        role: teacher ? "teacher" : "student",
+        role: teacher ? "teacher" : (student && student.role === "member" ? "member" : "student"),
         student: student,
         logout: logoutAll
     };
