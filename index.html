@@ -250,6 +250,46 @@
             opacity: 0.2;
         }
 
+        .showcase-box {
+            background-color: var(--blue-bg);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .showcase-box p {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--ink);
+        }
+
+        .btn-showcase {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            background-color: var(--blue-strong);
+            color: #FFFFFF;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-showcase:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
         .trial-box {
             background-color: var(--green-bg);
             border: 2.5px solid var(--ink);
@@ -360,6 +400,10 @@
 
         .user-pill.is-teacher {
             background-color: var(--purple-bg);
+        }
+
+        .user-pill.is-member {
+            background-color: var(--blue-bg);
         }
 
         .btn-top, .theme-select {
@@ -727,6 +771,7 @@
         body.dark-mode .login-card,
         body.dark-mode .login-tab,
         body.dark-mode .login-input,
+        body.dark-mode .showcase-box,
         body.dark-mode .trial-box,
         body.dark-mode .user-pill,
         body.dark-mode .btn-top,
@@ -778,7 +823,7 @@
 
             <div class="login-tabs" role="tablist">
                 <button type="button" id="tabStudent" class="login-tab active" onclick="switchLoginTab('student')">
-                    <i class="fa-solid fa-graduation-cap"></i> Sou Aluno
+                    <i class="fa-solid fa-graduation-cap"></i> Aluno / Membro
                 </button>
                 <button type="button" id="tabTeacher" class="login-tab" onclick="switchLoginTab('teacher')">
                     <i class="fa-solid fa-chalkboard-user"></i> Professor
@@ -830,8 +875,15 @@
 
             <div class="login-divider">ou</div>
 
+            <div class="showcase-box">
+                <p>Não é aluno e quer conhecer todo o conteúdo (Inglês, Bíblico e Teologia em 6 idiomas)?</p>
+                <a href="./PAGES/conheca.html" class="btn-showcase">
+                    <i class="fa-solid fa-compass"></i> Conhecer o Conteúdo e Criar Conta
+                </a>
+            </div>
+
             <div class="trial-box">
-                <p>Ainda não é aluno e quer conhecer as aulas?</p>
+                <p>Quer aulas particulares ao vivo com acompanhamento individual?</p>
                 <a href="./PAGES/AGENDA.html?modo=teste" class="btn-trial">
                     <i class="fa-solid fa-calendar-check"></i> Agendar Aula Teste
                 </a>
@@ -858,6 +910,11 @@
                         <a id="teacherPanelBtn" href="./PAGES/painel.html" class="btn-top hidden">
                             <i class="fa-solid fa-users-gear"></i>
                             Painel
+                        </a>
+
+                        <a id="memberPixBtn" href="./PAGES/conheca.html#pix" class="btn-top hidden">
+                            <i class="fa-solid fa-heart"></i>
+                            Apoiar (Pix)
                         </a>
 
                         <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="Escolher tema">
@@ -1783,6 +1840,7 @@
             document.getElementById("portalLoginScreen").classList.remove("hidden");
             document.getElementById("userPill").classList.add("hidden");
             document.getElementById("teacherPanelBtn").classList.add("hidden");
+            document.getElementById("memberPixBtn").classList.add("hidden");
             document.getElementById("portalLogoutBtn").classList.add("hidden");
             switchLoginTab(tab);
             if (errorMsg) {
@@ -1801,28 +1859,42 @@
             const userPill = document.getElementById("userPill");
             const userPillName = document.getElementById("userPillName");
             const teacherPanelBtn = document.getElementById("teacherPanelBtn");
+            const memberPixBtn = document.getElementById("memberPixBtn");
             const logoutBtn = document.getElementById("portalLogoutBtn");
             const btnAreaAluno = document.getElementById("btnAreaAluno");
             const btnAgenda = document.getElementById("btnAgenda");
 
             logoutBtn.classList.remove("hidden");
-            userPill.classList.remove("hidden");
+            userPill.classList.remove("hidden", "is-teacher", "is-member");
 
             if (role === "teacher") {
                 userPill.classList.add("is-teacher");
                 userPillName.textContent = "Professor Vinícius";
                 teacherPanelBtn.classList.remove("hidden");
+                memberPixBtn.classList.add("hidden");
                 btnAreaAluno.href = "./PAGES/painel.html";
                 btnAreaAluno.innerHTML = '<i class="fa-solid fa-users-gear"></i> Painel de Alunos';
                 btnAgenda.href = "./PAGES/AGENDA.html";
+                btnAgenda.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Agendar Aula';
+            } else if (role === "member") {
+                userPill.classList.add("is-member");
+                const displayName = (auth && auth.studentName) ? auth.studentName : formatSlugToName(auth ? auth.slug : "");
+                userPillName.textContent = `Olá, ${displayName} · Membro`;
+                teacherPanelBtn.classList.add("hidden");
+                memberPixBtn.classList.remove("hidden");
+                btnAreaAluno.href = "./PAGES/teologia-em-ingles.html";
+                btnAreaAluno.innerHTML = '<i class="fa-solid fa-compass"></i> Teologia (6 Idiomas)';
+                btnAgenda.href = "./PAGES/AGENDA.html?modo=teste";
+                btnAgenda.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Agendar Aula Teste';
             } else {
-                userPill.classList.remove("is-teacher");
                 const displayName = (auth && auth.studentName) ? auth.studentName : formatSlugToName(auth ? auth.slug : "");
                 userPillName.textContent = `Olá, ${displayName}`;
                 teacherPanelBtn.classList.add("hidden");
+                memberPixBtn.classList.add("hidden");
                 btnAreaAluno.href = `./PAGES/aluno-v2.html?aluno=${encodeURIComponent(auth.slug)}`;
                 btnAreaAluno.innerHTML = '<i class="fa-solid fa-graduation-cap"></i> Área do Aluno';
                 btnAgenda.href = "./PAGES/AGENDA.html?modo=reposicao";
+                btnAgenda.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Agendar Aula';
             }
         }
 
@@ -1854,17 +1926,18 @@
                         ? result.data.studentName
                         : formatSlugToName(slug);
 
+                    const resolvedRole = (result.role === "member") ? "member" : "student";
                     const authObj = {
                         slug,
                         pass: rawPass,
                         studentName,
-                        role: "student",
+                        role: resolvedRole,
                         loginAt: Date.now()
                     };
 
                     saveStudentSession(authObj, remember);
 
-                    if (result.data) {
+                    if (resolvedRole === "student" && result.data) {
                         try {
                             localStorage.setItem(`studentCloudCache_${slug}`, JSON.stringify(result.data));
                         } catch (e) {}
@@ -1876,7 +1949,7 @@
                         return;
                     }
 
-                    unlockPortalUI("student", authObj);
+                    unlockPortalUI(resolvedRole, authObj);
                 } else {
                     errEl.textContent = (result && result.error) ? result.error : "Usuário ou senha incorretos.";
                 }
@@ -1963,12 +2036,17 @@
                 const result = await res.json();
                 if (result && result.authError) {
                     clearAllSessions();
-                    showLoginOverlay("Sua sessão expirou ou a senha foi alterada. Entre novamente.", "student");
-                } else if (result && result.ok && result.data && result.data.studentName && result.data.studentName !== auth.studentName) {
-                    auth.studentName = result.data.studentName;
-                    const remember = Boolean(localStorage.getItem("studentAuthPersistent"));
-                    saveStudentSession(auth, remember);
-                    document.getElementById("userPillName").textContent = `Olá, ${auth.studentName}`;
+                    showLoginOverlay(result.error || "Sua sessão expirou ou a senha foi alterada. Entre novamente.", "student");
+                } else if (result && result.ok) {
+                    const resolvedRole = (result.role === "member") ? "member" : "student";
+                    const newName = (result.data && result.data.studentName) ? result.data.studentName : auth.studentName;
+                    if (newName !== auth.studentName || resolvedRole !== auth.role) {
+                        auth.studentName = newName;
+                        auth.role = resolvedRole;
+                        const remember = Boolean(localStorage.getItem("studentAuthPersistent"));
+                        saveStudentSession(auth, remember);
+                        unlockPortalUI(resolvedRole, auth);
+                    }
                 }
             } catch (e) {}
         }
@@ -2061,7 +2139,8 @@
             const savedStudent = getSavedStudentAuth();
             if (savedStudent) {
                 sessionStorage.setItem("studentAuth", JSON.stringify(savedStudent));
-                unlockPortalUI("student", savedStudent);
+                const savedRole = (savedStudent.role === "member") ? "member" : "student";
+                unlockPortalUI(savedRole, savedStudent);
                 revalidateStudentInBackground(savedStudent);
                 return;
             }
