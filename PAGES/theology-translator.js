@@ -1,17 +1,30 @@
 /**
- * The Compass of Faith — Theology Translator (EN | PT | ES)
+ * The Compass of Faith — Theology Translator (EN | PT | ES | FR | IT | DE)
  * Lightweight drop-in script for GitHub Pages (all 41 lessons + hub).
  *
  * Features:
- * 1. Neo-brutalist EN | PT | ES switcher matching Light, Reading, and Dark modes.
+ * 1. Neo-brutalist language selector matching Light, Reading, and Dark modes.
  * 2. Protects Greek, Hebrew, Latin, and Bible-version terms with class="notranslate".
- * 3. Post-translation theological glossary fixer for Portuguese and Spanish.
+ * 3. Post-translation theological glossary fixer for PT, ES, FR, IT, and DE.
  * 4. Persists chosen language across all 41 lessons via cookie + localStorage.
+ * 5. Easy to extend: add new languages in the LANGUAGES array below.
  */
 (function () {
     'use strict';
 
     const STORAGE_KEY = 'preferredTheologyLang';
+
+    // To add more languages in the future, just add an entry here (and optional rules in GLOSSARY_FIXES)
+    const LANGUAGES = [
+        { code: 'en', short: 'EN', label: '🌐 EN · English' },
+        { code: 'pt', short: 'PT', label: '🇧🇷 PT · Português' },
+        { code: 'es', short: 'ES', label: '🇪🇸 ES · Español' },
+        { code: 'fr', short: 'FR', label: '🇫🇷 FR · Français' },
+        { code: 'it', short: 'IT', label: '🇮🇹 IT · Italiano' },
+        { code: 'de', short: 'DE', label: '🇩🇪 DE · Deutsch' }
+    ];
+
+    const SUPPORTED_CODES = new Set(LANGUAGES.map(l => l.code));
 
     // Terms preserved untouched in their original Greek, Hebrew, Latin, or proper form
     const PROTECTED_TERMS = [
@@ -113,13 +126,11 @@
             [/\bpluralidade de mais velhos\b/gi, 'pluralidade de presbíteros'],
             [/\bmais velhos e diáconos\b/gi, 'presbíteros e diáconos'],
             [/\bdesigrejas\b/gi, 'desigrejados'],
-            [/\bdesigrejada\b/gi, 'desigrejada'],
             [/\bo êxtase\b/g, 'o Arrebatamento'],
             [/\bdo êxtase\b/g, 'do Arrebatamento'],
             [/\bÊxtase\b/g, 'Arrebatamento'],
             [/\bInerrabilidade\b/g, 'Inerrância'],
             [/\binerrabilidade\b/g, 'inerrância'],
-            [/\bA Bússola da Fé\b/g, 'A Bússola da Fé'],
             [/\bBússola de Fé\b/g, 'A Bússola da Fé'],
             [/\bCredobatismo\b/gi, 'Credobatismo'],
             [/\bPedobatismo\b/gi, 'Pedobatismo']
@@ -128,7 +139,6 @@
             [/\bAlmuerzo del Señor\b/gi, 'Cena del Señor'],
             [/\bComida del Señor\b/gi, 'Cena del Señor'],
             [/\bSustitución de penalti\b/gi, 'Sustitución Penal'],
-            [/\bsustitución de penalti\b/gi, 'sustitución penal'],
             [/\bpluralidad de mayores\b/gi, 'pluralidad de ancianos'],
             [/\bmayores y diáconos\b/gi, 'ancianos y diáconos'],
             [/\bel éxtasis\b/g, 'el Arrebatamiento'],
@@ -137,6 +147,51 @@
             [/\bInerrabilidad\b/g, 'Inerrancia'],
             [/\binerrabilidad\b/g, 'inerrancia'],
             [/\bLa Brújula de la Fe\b/g, 'La Brújula de la Fe']
+        ],
+        fr: [
+            [/\bDîner du Seigneur\b/gi, 'Cène du Seigneur'],
+            [/\bSouper du Seigneur\b/gi, 'Cène du Seigneur'],
+            [/\bTable du Dîner\b/gi, 'Table du Seigneur'],
+            [/\bSubstitution de pénalité\b/gi, 'Substitution pénale'],
+            [/\bRemplacement de pénalité\b/gi, 'Substitution pénale'],
+            [/\bTête fédérale\b/g, 'Représentant fédéral'],
+            [/\btête fédérale\b/g, 'représentant fédéral'],
+            [/\bpluralité d['’]aînés\b/gi, "pluralité d'anciens"],
+            [/\baînés et diacres\b/gi, 'anciens et diacres'],
+            [/\bpersonnes âgées et diacres\b/gi, 'anciens et diacres'],
+            [/\bl['’]extase\b/gi, "l'Enlèvement"],
+            [/\bInerrabilité\b/g, 'Inerrance'],
+            [/\binerrabilité\b/g, 'inerrance'],
+            [/\bLa Boussole de Foi\b/g, 'La Boussole de la Foi']
+        ],
+        it: [
+            [/\bPranzo del Signore\b/gi, 'Cena del Signore'],
+            [/\bTavola della Cena\b/gi, 'Mensa del Signore'],
+            [/\bSostituzione di rigore\b/gi, 'Sostituzione Penale'],
+            [/\bSostituzione della penalità\b/gi, 'Sostituzione Penale'],
+            [/\bSostituzione di penalità\b/gi, 'Sostituzione Penale'],
+            [/\bTesta federale\b/g, 'Rappresentante federale'],
+            [/\btesta federale\b/g, 'rappresentante federale'],
+            [/\bpluralità di più grandi\b/gi, 'pluralità di anziani'],
+            [/\bpiù grandi e diaconi\b/gi, 'anziani e diaconi'],
+            [/\bl['’]estasi\b/gi, 'il Rapimento'],
+            [/\bInerrabilità\b/g, 'Inerranza'],
+            [/\binerrabilità\b/g, 'inerranza'],
+            [/\bLa Bussola di Fede\b/g, 'La Bussola della Fede']
+        ],
+        de: [
+            [/\bAbendessen des Herrn\b/g, 'Abendmahl des Herrn'],
+            [/\bTisch des Abendessens\b/g, 'Tisch des Herrn'],
+            [/\bElfmeter-Ersatz\b/gi, 'Stellvertretende Strafübernahme'],
+            [/\bStrafstoß-Ersatz\b/gi, 'Stellvertretende Strafübernahme'],
+            [/\bStrafauswechslung\b/gi, 'Stellvertretende Strafübernahme'],
+            [/\bFöderaler Kopf\b/g, 'Bundesrepräsentant'],
+            [/\bföderaler Kopf\b/g, 'Bundesrepräsentant'],
+            [/\bÄltere und Diakone\b/g, 'Älteste und Diakone'],
+            [/\bVielzahl von Älteren\b/gi, 'Vielzahl von Ältesten'],
+            [/\bdie Ekstase\b/g, 'die Entrückung'],
+            [/\bder Ekstase\b/g, 'der Entrückung'],
+            [/\bDer Kompass von Glauben\b/g, 'Der Kompass des Glaubens']
         ]
     };
 
@@ -164,59 +219,43 @@
                 box-shadow: none !important;
             }
 
-            /* Neo-brutalist Language Switcher */
+            /* Neo-brutalist Language Select (matches #themeSelect) */
             .lang-controls-wrap {
                 display: inline-flex;
                 flex-wrap: wrap;
                 align-items: center;
                 gap: 10px;
             }
-            .lang-switcher {
-                display: inline-flex;
-                align-items: center;
-                background-color: var(--surface, #FFFFFF);
-                border: 2.5px solid var(--ink, #121212);
-                border-radius: 10px;
-                box-shadow: 3px 3px 0 var(--ink, #121212);
-                overflow: hidden;
-            }
-            .lang-btn {
+            .lang-select {
                 font-family: inherit;
-                font-size: 12.5px;
-                font-weight: 800;
-                letter-spacing: 0.03em;
-                padding: 8px 11px;
-                border: none;
-                border-right: 2px solid var(--ink, #121212);
-                background: transparent;
+                font-size: 13px;
+                font-weight: 700;
+                background-color: var(--surface, #FFFFFF);
                 color: var(--ink, #121212);
+                padding: 9px 12px;
+                border-radius: 10px;
+                border: 2.5px solid var(--ink, #121212);
+                box-shadow: 3px 3px 0 var(--ink, #121212);
                 cursor: pointer;
-                transition: background-color 0.12s ease, color 0.12s ease;
+                outline: none;
+                transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
             }
-            .lang-btn:last-child {
-                border-right: none;
+            .lang-select:hover {
+                transform: translate(-1px, -1px);
+                box-shadow: 4px 4px 0 var(--ink, #121212);
             }
-            .lang-btn:hover {
+            .lang-select:focus {
                 background-color: var(--yellow, #FFD23F);
             }
-            .lang-btn.active {
-                background-color: var(--ink, #121212);
-                color: var(--yellow, #FFD23F);
-            }
 
-            body.dark-mode .lang-switcher {
+            body.dark-mode .lang-select {
+                background-color: var(--surface, #1C1C22);
+                color: var(--ink, #F3F4F6);
                 border-color: #52525B;
                 box-shadow: 4px 4px 0 #000000;
             }
-            body.dark-mode .lang-btn {
-                border-right-color: #52525B;
-            }
-            body.dark-mode .lang-btn:hover {
+            body.dark-mode .lang-select:focus {
                 background-color: #27272A;
-            }
-            body.dark-mode .lang-btn.active {
-                background-color: #FFD23F;
-                color: #121212;
             }
         `;
         document.head.appendChild(style);
@@ -246,6 +285,7 @@
                         }
                         parent = parent.parentElement;
                     }
+                    pattern.lastIndex = 0;
                     return pattern.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
                 }
             });
@@ -292,12 +332,15 @@
     }
 
     function getCookieLang() {
-        const match = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/(pt|es)/);
+        const codesPattern = LANGUAGES.filter(l => l.code !== 'en').map(l => l.code).join('|');
+        const regex = new RegExp('(?:^|;\\s*)googtrans=\\/en\\/(' + codesPattern + ')(?:;|$)');
+        const match = document.cookie.match(regex);
         return match ? match[1] : null;
     }
 
     function getActiveLang() {
-        return getCookieLang() || localStorage.getItem(STORAGE_KEY) || 'en';
+        const candidate = getCookieLang() || localStorage.getItem(STORAGE_KEY) || 'en';
+        return SUPPORTED_CODES.has(candidate) ? candidate : 'en';
     }
 
     function setGoogleCookie(lang) {
@@ -316,10 +359,11 @@
         }
     }
 
-    function updateButtons(lang) {
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.lang === lang);
-        });
+    function updateSelector(lang) {
+        const select = document.getElementById('theologyLangSelect');
+        if (select) {
+            select.value = SUPPORTED_CODES.has(lang) ? lang : 'en';
+        }
     }
 
     function applyGlossaryFixes(lang) {
@@ -342,8 +386,9 @@
             let val = node.nodeValue;
             let changed = false;
             for (const [regex, replacement] of rules) {
-                if (regex.test(val)) {
-                    val = val.replace(regex, replacement);
+                const updated = val.replace(regex, replacement);
+                if (updated !== val) {
+                    val = updated;
                     changed = true;
                 }
             }
@@ -388,10 +433,11 @@
     }
 
     function switchLanguage(lang) {
+        if (!SUPPORTED_CODES.has(lang)) lang = 'en';
         const current = getActiveLang();
         localStorage.setItem(STORAGE_KEY, lang);
         setGoogleCookie(lang);
-        updateButtons(lang);
+        updateSelector(lang);
 
         if (lang === 'en') {
             if (current !== 'en' || document.documentElement.classList.contains('translated-ltr')) {
@@ -407,41 +453,33 @@
         const themeSelect = document.getElementById('themeSelect');
         if (!themeSelect) return;
 
-        const switcher = document.createElement('div');
-        switcher.className = 'lang-switcher notranslate';
-        switcher.setAttribute('role', 'group');
-        switcher.setAttribute('aria-label', 'Select language');
+        const select = document.createElement('select');
+        select.id = 'theologyLangSelect';
+        select.className = 'lang-select notranslate';
+        select.setAttribute('aria-label', 'Select language');
 
-        const langs = [
-            { code: 'en', label: 'EN', title: 'English (Original)' },
-            { code: 'pt', label: 'PT', title: 'Português' },
-            { code: 'es', label: 'ES', title: 'Español' }
-        ];
-
-        langs.forEach(item => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'lang-btn';
-            btn.dataset.lang = item.code;
-            btn.textContent = item.label;
-            btn.title = item.title;
-            btn.addEventListener('click', () => switchLanguage(item.code));
-            switcher.appendChild(btn);
+        LANGUAGES.forEach(item => {
+            const option = document.createElement('option');
+            option.value = item.code;
+            option.textContent = item.label;
+            select.appendChild(option);
         });
+
+        select.addEventListener('change', () => switchLanguage(select.value));
 
         // Insert right next to themeSelect cleanly
         const parent = themeSelect.parentElement;
         if (parent && parent.classList.contains('topbar-actions')) {
-            parent.insertBefore(switcher, themeSelect);
+            parent.insertBefore(select, themeSelect);
         } else {
             const wrapper = document.createElement('div');
             wrapper.className = 'lang-controls-wrap';
             parent.insertBefore(wrapper, themeSelect);
-            wrapper.appendChild(switcher);
+            wrapper.appendChild(select);
             wrapper.appendChild(themeSelect);
         }
 
-        updateButtons(getActiveLang());
+        updateSelector(getActiveLang());
     }
 
     function loadGoogleTranslateScript() {
@@ -454,7 +492,7 @@
             new window.google.translate.TranslateElement(
                 {
                     pageLanguage: 'en',
-                    includedLanguages: 'en,pt,es',
+                    includedLanguages: LANGUAGES.map(l => l.code).join(','),
                     autoDisplay: false
                 },
                 'google_translate_element'
