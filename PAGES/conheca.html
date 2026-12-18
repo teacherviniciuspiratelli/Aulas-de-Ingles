@@ -6,6 +6,7 @@
     <title>Conheça o Portal · Teacher Vinícius Piratelli</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
     <style>
         :root {
             --ink: #121212;
@@ -518,18 +519,141 @@
             margin-bottom: 12px;
         }
 
-        .pix-qr-wrap {
-            text-align: center;
-            margin: 14px 0;
+        .pix-amounts-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink);
+            margin-bottom: 8px;
         }
 
-        .pix-qr-wrap img {
-            max-width: 190px;
+        .pix-amounts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .amount-btn {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 11px 8px;
+            border-radius: 11px;
+            border: 2.5px solid var(--ink);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+        }
+
+        .amount-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .amount-btn.active {
+            background-color: var(--ink);
+            color: var(--yellow);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .custom-amount-wrap {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .custom-amount-prefix {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .custom-amount-input {
             width: 100%;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--ink);
+            background-color: var(--surface);
+            border: 2.5px solid var(--ink);
+            border-radius: 11px;
+            padding: 10px 12px 10px 42px;
+            box-shadow: 3px 3px 0 var(--ink);
+            outline: none;
+        }
+
+        .custom-amount-input:focus {
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .custom-amount-hint {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+            opacity: 0.8;
+        }
+
+        .pix-qr-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin: 12px 0 14px;
+        }
+
+        .pix-qr-canvas {
+            background: #FFFFFF;
+            padding: 10px;
             border-radius: 12px;
             border: 2.5px solid var(--ink);
-            background: #FFFFFF;
-            padding: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pix-qr-canvas img,
+        .pix-qr-canvas canvas {
+            display: block;
+            max-width: 176px;
+            height: auto;
+        }
+
+        .pix-qr-caption {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--muted);
+        }
+
+        .btn-sub-copy {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            background-color: var(--bg);
+            color: var(--ink);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .btn-sub-copy:hover {
+            transform: translate(-1px, -1px);
         }
 
         .pix-actions {
@@ -717,6 +841,9 @@
         body.dark-mode .plan-card,
         body.dark-mode .plan-badge,
         body.dark-mode .pix-box,
+        body.dark-mode .amount-btn,
+        body.dark-mode .custom-amount-input,
+        body.dark-mode .btn-sub-copy,
         body.dark-mode .pix-key-card,
         body.dark-mode .signup-box,
         body.dark-mode .input-control {
@@ -725,6 +852,7 @@
         }
 
         body.dark-mode .cat-tab.active,
+        body.dark-mode .amount-btn.active,
         body.dark-mode .btn-yellow {
             background-color: #FFD23F;
             color: #121212;
@@ -1220,9 +1348,22 @@
                     Apoie este projeto via Pix
                 </h2>
                 <p>
-                    Todo este conteúdo de Inglês, Inglês Bíblico e Teologia em 6 idiomas é produzido e mantido de forma independente.
-                    Se este material está abençoando seus estudos, considere contribuir com <strong>qualquer valor via Pix</strong>.
+                    Todo este conteúdo de Inglês, Inglês Bíblico e Teologia em 6 idiomas é produzido de forma independente.
+                    Escolha um valor sugerido ou digite o quanto puder contribuir:
                 </p>
+
+                <div class="pix-amounts-label">Escolha ou digite um valor</div>
+                <div class="pix-amounts-grid" role="group" aria-label="Valores sugeridos de contribuição">
+                    <button type="button" class="amount-btn" data-amount="50" onclick="selectPixAmount(50, this)">R$ 50</button>
+                    <button type="button" class="amount-btn" data-amount="100" onclick="selectPixAmount(100, this)">R$ 100</button>
+                    <button type="button" class="amount-btn" data-amount="150" onclick="selectPixAmount(150, this)">R$ 150</button>
+                </div>
+
+                <div class="custom-amount-wrap">
+                    <span class="custom-amount-prefix">R$</span>
+                    <input id="customPixAmount" class="custom-amount-input" type="text" inputmode="decimal" placeholder="Outro valor (ex.: 25,00)" oninput="handleCustomAmountInput(this.value)" aria-label="Digitar outro valor em reais">
+                    <div class="custom-amount-hint">Ou deixe em branco para digitar o valor direto no app do seu banco.</div>
+                </div>
 
                 <div class="pix-key-card">
                     <div class="pix-label">Chave Pix (<span id="pixTypeText">Chave</span>)</div>
@@ -1230,12 +1371,16 @@
                     <div id="pixHolderDisplay" class="pix-meta"></div>
 
                     <div id="pixQrWrap" class="pix-qr-wrap hidden">
-                        <img id="pixQrImg" src="" alt="QR Code Pix">
+                        <div id="pixQrCanvas" class="pix-qr-canvas"></div>
+                        <div id="pixQrCaption" class="pix-qr-caption">Escaneie no app do seu banco</div>
                     </div>
 
                     <div class="pix-actions">
-                        <button type="button" id="copyPixBtn" class="btn btn-yellow" style="width:100%;" onclick="copyPixKey()">
-                            <i class="fa-regular fa-copy"></i> Copiar Chave Pix
+                        <button type="button" id="copyPixCodeBtn" class="btn btn-yellow" style="width:100%;" onclick="copyPixBrCode()">
+                            <i class="fa-solid fa-qrcode"></i> Copiar Pix Copia e Cola
+                        </button>
+                        <button type="button" id="copyPixKeyBtn" class="btn-sub-copy" onclick="copyPixKeyOnly()">
+                            <i class="fa-regular fa-copy"></i> Copiar apenas a chave Pix
                         </button>
                         <a id="whatsPixBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-white" style="width:100%;">
                             <i class="fa-brands fa-whatsapp"></i> Enviar comprovante / falar no WhatsApp
@@ -1316,18 +1461,25 @@
 
     <script>
         // ============================================================
-        // CONFIGURAÇÃO DO PIX E DA PLANILHA (EDITE APENAS OS DADOS DO PIX)
+        // CONFIGURAÇÃO DO PIX E DA PLANILHA (EDITE APENAS PIX_CONFIG)
         // ============================================================
         const API_URL = "https://script.google.com/macros/s/AKfycbwcbwtCsgXrkeUnGDmg-jDXGK9CSeqbb8sguPPYMl0mtrLi6LiylIKaUA1ilvuDe3qJVA/exec";
         const SEU_WHATSAPP = "5511996270172";
 
         const PIX_CONFIG = {
-            tipo: "Aleatória",   // Ex.: "Celular", "E-mail" ou "Chave Aleatória"
+            tipo: "Chave Aleatória",                         // Ex.: "Celular", "E-mail", "CPF" ou "Chave Aleatória"
             chave: "00020126580014BR.GOV.BCB.PIX0136ed80cc6d-3ae0-4d3d-afe8-3bd495980ffb5204000053039865802BR5925Vinicius Piratelli Tome d6009SAO PAULO62140510xtOs6e780L6304C222",    // <-- Troque pela sua chave Pix real!
-            titular: "Vinícius Piratelli",          // Nome que aparece no banco
-            banco: "Nubank",                              // Opcional: Ex.: "Nubank" ou "Inter"
-            qrCodeImg: "./pix-qr.png"                           // Opcional: Ex.: "./pix-qr.png" se quiser exibir QR Code
+                                                    // Dica: se for celular, use +55 + DDD + número (ex.: "+5511996270172")
+                                                    // Se for CPF, use só os 11 números sem pontos/traços.
+            titular: "Vinícius Piratelli",          // Seu nome (máx. 25 caracteres)
+            cidade: "Tremembé/SP",                    // Sua cidade (máx. 15 caracteres)
+            banco: "Nubank",                              // Opcional: Ex.: "Nubank", "Inter", "Itaú"
+            descricao: "Apoio Portal Aulas",        // Descrição curta que aparece no Pix
+            valorPadrao: 50                        // Valor inicial selecionado: 50, 100, 150 ou null
         };
+
+        let selectedPixAmount = null;
+        let currentBrCode = "";
 
         function normalizeSlug(raw) {
             return String(raw || "").trim()
@@ -1353,6 +1505,161 @@
             preview.innerHTML = `Seu usuário de login será: <strong>${clean || "..."}</strong>`;
         }
 
+        // ================= GERADOR OFICIAL DE PIX COPIA E COLA (BACEN / EMV) =================
+        function isPixConfigured() {
+            const k = String(PIX_CONFIG.chave || "").trim();
+            return Boolean(k && k !== "COLOQUE-SUA-CHAVE-PIX-AQUI");
+        }
+
+        function sanitizePixAscii(str, maxLen) {
+            return String(str || "")
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^A-Za-z0-9 .\-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim()
+                .slice(0, maxLen);
+        }
+
+        function emvField(id, value) {
+            const val = String(value);
+            const len = String(val.length).padStart(2, "0");
+            return `${id}${len}${val}`;
+        }
+
+        function crc16CCITT(payload) {
+            const bytes = new TextEncoder().encode(payload);
+            let crc = 0xFFFF;
+            for (let i = 0; i < bytes.length; i++) {
+                crc ^= (bytes[i] << 8);
+                for (let b = 0; b < 8; b++) {
+                    if (crc & 0x8000) {
+                        crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+                    } else {
+                        crc = (crc << 1) & 0xFFFF;
+                    }
+                }
+            }
+            return crc.toString(16).toUpperCase().padStart(4, "0");
+        }
+
+        function buildPixBrCode(amount) {
+            if (!isPixConfigured()) return "";
+
+            const key = String(PIX_CONFIG.chave).trim();
+            const gui = emvField("00", "br.gov.bcb.pix");
+            const keyField = emvField("01", key);
+
+            // Campo 26 tem limite de 99 caracteres no padrão EMV
+            let merchantAccount = gui + keyField;
+            const desc = sanitizePixAscii(PIX_CONFIG.descricao || "", 35);
+            if (desc) {
+                const descField = emvField("02", desc);
+                if ((merchantAccount + descField).length <= 99) {
+                    merchantAccount += descField;
+                }
+            }
+
+            const merchantName = (sanitizePixAscii(PIX_CONFIG.titular || "VINICIUS PIRATELLI", 25) || "VINICIUS PIRATELLI").toUpperCase();
+            const merchantCity = (sanitizePixAscii(PIX_CONFIG.cidade || "SAO PAULO", 15) || "SAO PAULO").toUpperCase();
+
+            let payload = "";
+            payload += emvField("00", "01");                        // Payload Format Indicator
+            payload += emvField("26", merchantAccount);             // Merchant Account Info (Pix)
+            payload += emvField("52", "0000");                      // Merchant Category Code
+            payload += emvField("53", "986");                       // Currency (BRL)
+            if (typeof amount === "number" && isFinite(amount) && amount > 0) {
+                payload += emvField("54", amount.toFixed(2));       // Transaction Amount
+            }
+            payload += emvField("58", "BR");                        // Country Code
+            payload += emvField("59", merchantName);                // Merchant Name
+            payload += emvField("60", merchantCity);                // Merchant City
+            payload += emvField("62", emvField("05", "***"));       // Additional Data (txid estático)
+            payload += "6304";                                      // CRC16 ID + length
+
+            return payload + crc16CCITT(payload);
+        }
+
+        function formatBRL(val) {
+            return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function parseCustomAmount(raw) {
+            let clean = String(raw || "").replace(/[^\d,.]/g, "").trim();
+            if (!clean) return null;
+
+            // Se tiver vírgula, trata vírgula como separador decimal (padrão BR)
+            if (clean.includes(",")) {
+                clean = clean.replace(/\./g, "").replace(",", ".");
+            }
+            const num = parseFloat(clean);
+            if (!isFinite(num) || num <= 0) return null;
+            return Math.min(Math.round(num * 100) / 100, 99999.99);
+        }
+
+        function selectPixAmount(amount, btn) {
+            const customInput = document.getElementById("customPixAmount");
+            const wasActive = btn && btn.classList.contains("active");
+
+            document.querySelectorAll(".amount-btn").forEach(b => b.classList.remove("active"));
+            customInput.value = "";
+
+            if (wasActive) {
+                // Clicar de novo desmarca e deixa valor livre
+                selectedPixAmount = null;
+            } else {
+                selectedPixAmount = amount;
+                if (btn) btn.classList.add("active");
+            }
+
+            refreshPixUI();
+        }
+
+        function handleCustomAmountInput(raw) {
+            document.querySelectorAll(".amount-btn").forEach(b => b.classList.remove("active"));
+            selectedPixAmount = parseCustomAmount(raw);
+            refreshPixUI();
+        }
+
+        function refreshPixUI() {
+            const copyCodeBtn = document.getElementById("copyPixCodeBtn");
+            const qrWrap = document.getElementById("pixQrWrap");
+            const qrCanvas = document.getElementById("pixQrCanvas");
+            const qrCaption = document.getElementById("pixQrCaption");
+            const whatsBtn = document.getElementById("whatsPixBtn");
+
+            const hasAmount = typeof selectedPixAmount === "number" && selectedPixAmount > 0;
+            const amountText = hasAmount ? formatBRL(selectedPixAmount) : "valor livre";
+
+            copyCodeBtn.innerHTML = hasAmount
+                ? `<i class="fa-solid fa-qrcode"></i> Copiar Pix Copia e Cola (${amountText})`
+                : `<i class="fa-solid fa-qrcode"></i> Copiar Pix Copia e Cola (valor livre)`;
+
+            const whatsMsg = hasAmount
+                ? `Olá, Teacher Vinícius! Fiz uma contribuição de ${amountText} via Pix para apoiar o Portal de Aulas e Teologia.`
+                : `Olá, Teacher Vinícius! Fiz uma contribuição via Pix para apoiar o Portal de Aulas e Teologia.`;
+            whatsBtn.href = `https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(whatsMsg)}`;
+
+            currentBrCode = buildPixBrCode(selectedPixAmount);
+
+            if (currentBrCode && typeof QRCode !== "undefined") {
+                qrCanvas.innerHTML = "";
+                new QRCode(qrCanvas, {
+                    text: currentBrCode,
+                    width: 176,
+                    height: 176,
+                    colorDark: "#121212",
+                    colorLight: "#FFFFFF",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+                qrCaption.textContent = hasAmount
+                    ? `QR Code Pix · ${amountText}`
+                    : `QR Code Pix · Valor livre no app do banco`;
+                qrWrap.classList.remove("hidden");
+            } else {
+                qrWrap.classList.add("hidden");
+            }
+        }
+
         function setupPixBox() {
             document.getElementById("pixTypeText").textContent = PIX_CONFIG.tipo || "Pix";
             document.getElementById("pixKeyDisplay").textContent = PIX_CONFIG.chave;
@@ -1362,30 +1669,43 @@
             if (PIX_CONFIG.banco) holderParts.push(`Banco: ${PIX_CONFIG.banco}`);
             document.getElementById("pixHolderDisplay").textContent = holderParts.join(" · ");
 
-            if (PIX_CONFIG.qrCodeImg) {
-                const img = document.getElementById("pixQrImg");
-                img.src = PIX_CONFIG.qrCodeImg;
-                img.onload = () => document.getElementById("pixQrWrap").classList.remove("hidden");
+            if (PIX_CONFIG.valorPadrao) {
+                const defaultBtn = document.querySelector(`.amount-btn[data-amount="${PIX_CONFIG.valorPadrao}"]`);
+                if (defaultBtn) {
+                    selectedPixAmount = PIX_CONFIG.valorPadrao;
+                    defaultBtn.classList.add("active");
+                }
             }
-
-            const whatsMsg = "Olá, Teacher Vinícius! Fiz uma contribuição via Pix para apoiar o Portal de Aulas e Teologia.";
-            document.getElementById("whatsPixBtn").href = `https://wa.me/${SEU_WHATSAPP}?text=${encodeURIComponent(whatsMsg)}`;
+            refreshPixUI();
         }
 
-        function copyPixKey() {
-            const btn = document.getElementById("copyPixBtn");
-            const chave = PIX_CONFIG.chave;
-            if (!chave || chave === "COLOQUE-SUA-CHAVE-PIX-AQUI") {
+        function copyTextWithFeedback(text, btn, successLabel) {
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> ${successLabel}`;
+                setTimeout(() => { btn.innerHTML = orig; }, 2200);
+            }).catch(() => {
+                prompt("Copie o código abaixo:", text);
+            });
+        }
+
+        function copyPixBrCode() {
+            const btn = document.getElementById("copyPixCodeBtn");
+            if (!isPixConfigured()) {
                 alert("A chave Pix ainda não foi configurada pelo professor.");
                 return;
             }
-            navigator.clipboard.writeText(chave).then(() => {
-                const orig = btn.innerHTML;
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> Chave Pix copiada!';
-                setTimeout(() => { btn.innerHTML = orig; }, 2200);
-            }).catch(() => {
-                prompt("Copie a chave Pix abaixo:", chave);
-            });
+            const code = currentBrCode || buildPixBrCode(selectedPixAmount);
+            copyTextWithFeedback(code, btn, "Pix Copia e Cola copiado!");
+        }
+
+        function copyPixKeyOnly() {
+            const btn = document.getElementById("copyPixKeyBtn");
+            if (!isPixConfigured()) {
+                alert("A chave Pix ainda não foi configurada pelo professor.");
+                return;
+            }
+            copyTextWithFeedback(String(PIX_CONFIG.chave).trim(), btn, "Chave Pix copiada!");
         }
 
         function saveMemberSession(authObj, remember) {
@@ -1503,7 +1823,7 @@
             localStorage.setItem("preferredEnglishTheme", theme);
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
+        window.addEventListener("load", () => {
             const savedTheme = localStorage.getItem("preferredEnglishTheme") || "light";
             document.getElementById("themeSelect").value = savedTheme;
             changeTheme(savedTheme);
