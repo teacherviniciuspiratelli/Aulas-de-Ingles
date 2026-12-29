@@ -2,17 +2,82 @@
     const scriptTag = document.currentScript;
     if (!scriptTag) return;
 
-    // Configurações de Áudio
+    const scriptSrc = scriptTag.src || '';
+
+    // Modo Teologia (6 idiomas, SEM HQ)
+    const teologiaCap = scriptTag.getAttribute('data-teologia-cap');
+
+    // Configurações padrão de Áudio (Inglês Regular e Inglês Bíblico)
     const audioSrc = scriptTag.getAttribute('data-audio');
     const audioLabel = scriptTag.getAttribute('data-audio-label') || 'Ouvir Explicação (IA)';
 
-    // Configurações de Quadrinhos (HQ)
-    const comicPrefix = scriptTag.getAttribute('data-comic-prefix');
-    const comicPages = parseInt(scriptTag.getAttribute('data-comic-pages') || '0', 10);
+    // Configurações de Quadrinhos (HQ) — desabilitado em Teologia
+    const comicPrefix = teologiaCap ? null : scriptTag.getAttribute('data-comic-prefix');
+    const comicPages = teologiaCap ? 0 : parseInt(scriptTag.getAttribute('data-comic-pages') || '0', 10);
     const comicExt = scriptTag.getAttribute('data-comic-ext') || 'png';
     const comicLabel = scriptTag.getAttribute('data-comic-label') || 'Ler em Quadrinhos';
 
-    if (!audioSrc && (!comicPrefix || !comicPages)) return;
+    if (!teologiaCap && !audioSrc && (!comicPrefix || !comicPages)) return;
+
+    const LANG_ORDER = ['pt', 'en', 'es', 'fr', 'it', 'de'];
+    const I18N = {
+        pt: {
+            btn: 'Ouvir Explicação (IA)',
+            playing: 'Ouvindo explicação...',
+            badge: 'Áudio',
+            soon: 'Em breve',
+            dockPrefix: '🎧 Áudio IA',
+            fallback: (req, act) => `Áudio em ${req} em breve · reproduzindo em ${act}`
+        },
+        en: {
+            btn: 'Listen to Audio Lesson (AI)',
+            playing: 'Listening to explanation...',
+            badge: 'Audio',
+            soon: 'Coming soon',
+            dockPrefix: '🎧 AI Audio',
+            fallback: (req, act) => `${req} audio coming soon · playing in ${act}`
+        },
+        es: {
+            btn: 'Escuchar Explicación (IA)',
+            playing: 'Escuchando explicación...',
+            badge: 'Audio',
+            soon: 'Próximamente',
+            dockPrefix: '🎧 Audio IA',
+            fallback: (req, act) => `Audio en ${req} próximamente · reproduciendo en ${act}`
+        },
+        fr: {
+            btn: "Écouter l'Explication (IA)",
+            playing: 'Écoute en cours...',
+            badge: 'Audio',
+            soon: 'Bientôt disponible',
+            dockPrefix: '🎧 Audio IA',
+            fallback: (req, act) => `Audio en ${req} bientôt disponible · lecture en ${act}`
+        },
+        it: {
+            btn: 'Ascolta Spiegazione (IA)',
+            playing: 'In ascolto...',
+            badge: 'Audio',
+            soon: 'In arrivo',
+            dockPrefix: '🎧 Audio IA',
+            fallback: (req, act) => `Audio in ${req} in arrivo · riproduzione in ${act}`
+        },
+        de: {
+            btn: 'Audio-Erklärung anhören (KI)',
+            playing: 'Wiedergabe läuft...',
+            badge: 'Audio',
+            soon: 'Demnächst verfügbar',
+            dockPrefix: '🎧 KI-Audio',
+            fallback: (req, act) => `Audio auf ${req} demnächst · Wiedergabe auf ${act}`
+        }
+    };
+
+    function getActiveTheologyLang() {
+        const sel = document.getElementById('theologyLangSelect');
+        if (sel && LANG_ORDER.includes(sel.value)) return sel.value;
+        const m = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/(pt|es|fr|it|de)(?:;|$)/);
+        const candidate = (m && m[1]) || localStorage.getItem('preferredTheologyLang') || 'en';
+        return LANG_ORDER.includes(candidate) ? candidate : 'en';
+    }
 
     function initRecursos() {
         const heroInner = document.querySelector('.hero-inner') || document.querySelector('header');
@@ -44,12 +109,17 @@
                 cursor: pointer;
                 transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
             }
-            .ai-tool-btn:hover {
+            .ai-tool-btn:hover:not(:disabled) {
                 transform: translate(-2px, -2px);
                 box-shadow: 6px 6px 0 var(--ink, #121212);
             }
-            .ai-tool-btn:active {
+            .ai-tool-btn:active:not(:disabled) {
                 transform: translate(2px, 2px);
+                box-shadow: 2px 2px 0 var(--ink, #121212);
+            }
+            .ai-tool-btn:disabled {
+                opacity: 0.65;
+                cursor: not-allowed;
                 box-shadow: 2px 2px 0 var(--ink, #121212);
             }
             .ai-audio-trigger { background-color: var(--purple-bg, #E5D4FF); }
@@ -83,12 +153,18 @@
                 box-shadow: 5px 5px 0 var(--ink, #121212);
                 padding: 12px 16px;
                 display: flex;
-                align-items: center;
-                gap: 14px;
+                flex-direction: column;
+                gap: 8px;
                 z-index: 9998;
                 transition: transform 0.25s ease;
             }
             .ai-audio-dock.open { transform: translateX(-50%) translateY(0); }
+            .ai-dock-main {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                width: 100%;
+            }
             .ai-dock-play {
                 width: 42px;
                 height: 42px;
@@ -128,7 +204,63 @@
                 cursor: pointer;
                 flex-shrink: 0;
             }
-            body.audio-dock-active { padding-bottom: 92px; }
+
+            /* Barra de 6 idiomas (Teologia) */
+            .ai-dock-langs-row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                padding-top: 6px;
+                border-top: 1.5px dashed rgba(18, 18, 18, 0.18);
+            }
+            .ai-dock-lang-pills {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+            }
+            .ai-lang-pill {
+                font-family: inherit;
+                font-size: 11.5px;
+                font-weight: 800;
+                letter-spacing: 0.03em;
+                padding: 4px 9px;
+                border-radius: 7px;
+                border: 2px solid var(--ink, #121212);
+                background-color: var(--bg, #FFF9EB);
+                color: var(--ink, #121212);
+                cursor: pointer;
+                transition: transform 0.1s ease, background-color 0.15s ease;
+            }
+            .ai-lang-pill:hover:not(:disabled) {
+                transform: translateY(-1px);
+                background-color: var(--purple-bg, #E5D4FF);
+            }
+            .ai-lang-pill.is-active {
+                background-color: var(--purple-strong, #7C3AED);
+                color: #FFFFFF;
+                box-shadow: 2px 2px 0 var(--ink, #121212);
+            }
+            .ai-lang-pill:disabled {
+                opacity: 0.38;
+                border-style: dashed;
+                cursor: not-allowed;
+            }
+            .ai-dock-notice {
+                font-size: 11.5px;
+                font-weight: 700;
+                color: var(--purple-strong, #7C3AED);
+                background-color: var(--purple-bg, #E5D4FF);
+                padding: 3px 9px;
+                border-radius: 7px;
+                border: 1.5px solid var(--ink, #121212);
+                display: none;
+            }
+            .ai-dock-notice.visible { display: inline-block; }
+
+            body.audio-dock-active { padding-bottom: 120px; }
 
             /* Modal do Leitor de Quadrinhos */
             .comic-modal {
@@ -246,11 +378,19 @@
             body.dark-mode .ai-audio-dock,
             body.dark-mode .ai-dock-speed,
             body.dark-mode .ai-dock-close,
+            body.dark-mode .ai-lang-pill,
+            body.dark-mode .ai-dock-notice,
             body.dark-mode .comic-dialog,
             body.dark-mode .comic-nav-btn,
             body.dark-mode .comic-close-btn {
                 border-color: #52525B;
                 box-shadow: 4px 4px 0 #000000;
+            }
+            body.dark-mode .ai-lang-pill {
+                box-shadow: none;
+            }
+            body.dark-mode .ai-dock-langs-row {
+                border-top-color: rgba(255, 255, 255, 0.16);
             }
             body.dark-mode .ai-dock-play {
                 background-color: #FFD23F;
@@ -275,7 +415,236 @@
         toolsBar.className = 'ai-tools-bar';
         heroInner.appendChild(toolsBar);
 
-        // 2. MÓDULO DE ÁUDIO
+        const fmt = (sec) => {
+            if (!isFinite(sec)) return '00:00';
+            return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+        };
+
+        // 2A. MÓDULO DE ÁUDIO MULTILÍNGUE (TEOLOGIA — 6 IDIOMAS, SEM HQ)
+        if (teologiaCap) {
+            const capKey = String(teologiaCap).padStart(2, '0');
+            let pageLang = getActiveTheologyLang();
+            let capAudios = {};
+            let currentAudioLang = null;
+            let fallbackFromLang = null;
+
+            const triggerBtn = document.createElement('button');
+            triggerBtn.type = 'button';
+            triggerBtn.className = 'ai-tool-btn ai-audio-trigger notranslate';
+            triggerBtn.innerHTML = `
+                <i class="fa-solid fa-headphones"></i>
+                <span class="ai-trigger-text"></span>
+                <span class="ai-tool-badge badge-audio"></span>
+            `;
+            toolsBar.appendChild(triggerBtn);
+
+            // IMPORTANTE: NÃO definir crossOrigin para streaming direto via GitHub Releases
+            const audio = new Audio();
+            audio.preload = 'metadata';
+
+            const dock = document.createElement('div');
+            dock.className = 'ai-audio-dock notranslate';
+            dock.innerHTML = `
+                <div class="ai-dock-main">
+                    <button type="button" class="ai-dock-play" aria-label="Play / Pause">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                    <div class="ai-dock-middle">
+                        <div class="ai-dock-header">
+                            <span class="ai-dock-title"></span>
+                            <span class="ai-dock-time">00:00 / 00:00</span>
+                        </div>
+                        <input type="range" class="ai-dock-range" min="0" max="100" value="0" step="0.1" aria-label="Progress">
+                    </div>
+                    <button type="button" class="ai-dock-speed" title="Speed">1x</button>
+                    <button type="button" class="ai-dock-close" aria-label="Close player">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="ai-dock-langs-row">
+                    <div class="ai-dock-lang-pills">
+                        ${LANG_ORDER.map(code => `<button type="button" class="ai-lang-pill" data-lang="${code}">${code.toUpperCase()}</button>`).join('')}
+                    </div>
+                    <span class="ai-dock-notice"></span>
+                </div>
+            `;
+            document.body.appendChild(dock);
+
+            const playBtn = dock.querySelector('.ai-dock-play');
+            const playIcon = playBtn.querySelector('i');
+            const titleEl = dock.querySelector('.ai-dock-title');
+            const timeEl = dock.querySelector('.ai-dock-time');
+            const rangeEl = dock.querySelector('.ai-dock-range');
+            const speedBtn = dock.querySelector('.ai-dock-speed');
+            const closeBtn = dock.querySelector('.ai-dock-close');
+            const triggerText = triggerBtn.querySelector('.ai-trigger-text');
+            const triggerBadge = triggerBtn.querySelector('.ai-tool-badge');
+            const triggerIcon = triggerBtn.querySelector('i');
+            const noticeEl = dock.querySelector('.ai-dock-notice');
+            const pillBtns = Array.from(dock.querySelectorAll('.ai-lang-pill'));
+
+            const speeds = [1, 1.25, 1.5, 2];
+            let speedIndex = 0;
+
+            const hasAnyAudio = () => LANG_ORDER.some(c => Boolean(capAudios[c]));
+
+            const resolveAudioForLang = (desiredLang) => {
+                if (capAudios[desiredLang]) {
+                    return { lang: desiredLang, fallbackFrom: null };
+                }
+                const fallbackLang = capAudios.pt
+                    ? 'pt'
+                    : LANG_ORDER.find(c => Boolean(capAudios[c])) || null;
+                return { lang: fallbackLang, fallbackFrom: fallbackLang ? desiredLang : null };
+            };
+
+            const loadTrack = (langCode, { autoplay = false, fallbackFrom = null } = {}) => {
+                if (!langCode || !capAudios[langCode]) return;
+                const url = capAudios[langCode];
+                const changed = currentAudioLang !== langCode || audio.src !== url;
+                currentAudioLang = langCode;
+                fallbackFromLang = fallbackFrom;
+
+                if (changed) {
+                    const savedRate = speeds[speedIndex];
+                    audio.pause();
+                    audio.src = url;
+                    audio.playbackRate = savedRate;
+                    rangeEl.value = 0;
+                    timeEl.textContent = '00:00 / 00:00';
+                }
+                syncUI();
+                if (autoplay) {
+                    audio.play().catch(() => {});
+                }
+            };
+
+            const syncUI = () => {
+                const t = I18N[pageLang] || I18N.en;
+                const available = hasAnyAudio();
+                const playing = !audio.paused && Boolean(audio.src);
+
+                triggerBtn.disabled = !available;
+                playIcon.className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+                triggerIcon.className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-headphones';
+                triggerText.textContent = playing ? t.playing : t.btn;
+                triggerBadge.textContent = available ? t.badge : t.soon;
+                triggerBtn.classList.toggle('is-playing', playing);
+
+                const activeTag = currentAudioLang ? ` (${currentAudioLang.toUpperCase()})` : '';
+                titleEl.textContent = `${t.dockPrefix}${activeTag} · ${lessonTitle}`;
+
+                pillBtns.forEach(btn => {
+                    const code = btn.getAttribute('data-lang');
+                    const exists = Boolean(capAudios[code]);
+                    btn.disabled = !exists;
+                    btn.classList.toggle('is-active', exists && code === currentAudioLang);
+                    btn.title = exists ? code.toUpperCase() : t.soon;
+                });
+
+                if (fallbackFromLang && currentAudioLang && fallbackFromLang !== currentAudioLang) {
+                    noticeEl.textContent = t.fallback(fallbackFromLang.toUpperCase(), currentAudioLang.toUpperCase());
+                    noticeEl.classList.add('visible');
+                } else {
+                    noticeEl.textContent = '';
+                    noticeEl.classList.remove('visible');
+                }
+            };
+
+            const syncWithPageLang = (newLang, { autoSwitchIfOpen = true } = {}) => {
+                pageLang = LANG_ORDER.includes(newLang) ? newLang : 'en';
+                if (hasAnyAudio()) {
+                    const { lang, fallbackFrom } = resolveAudioForLang(pageLang);
+                    if (autoSwitchIfOpen || !currentAudioLang) {
+                        const wasPlaying = !audio.paused && Boolean(audio.src);
+                        loadTrack(lang, { autoplay: wasPlaying, fallbackFrom });
+                        return;
+                    }
+                }
+                syncUI();
+            };
+
+            const togglePlay = () => {
+                if (!hasAnyAudio()) return;
+                if (!currentAudioLang || !audio.src) {
+                    const { lang, fallbackFrom } = resolveAudioForLang(pageLang);
+                    loadTrack(lang, { autoplay: false, fallbackFrom });
+                }
+                dock.classList.add('open');
+                document.body.classList.add('audio-dock-active');
+                if (audio.paused) {
+                    audio.play().catch(() => {});
+                } else {
+                    audio.pause();
+                }
+            };
+
+            triggerBtn.addEventListener('click', togglePlay);
+            playBtn.addEventListener('click', togglePlay);
+
+            pillBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const code = btn.getAttribute('data-lang');
+                    if (!capAudios[code]) return;
+                    dock.classList.add('open');
+                    document.body.classList.add('audio-dock-active');
+                    loadTrack(code, { autoplay: true, fallbackFrom: null });
+                });
+            });
+
+            audio.addEventListener('play', syncUI);
+            audio.addEventListener('pause', syncUI);
+            audio.addEventListener('ended', syncUI);
+            audio.addEventListener('loadedmetadata', () => {
+                timeEl.textContent = `00:00 / ${fmt(audio.duration)}`;
+            });
+            audio.addEventListener('timeupdate', () => {
+                if (!audio.duration) return;
+                rangeEl.value = (audio.currentTime / audio.duration) * 100;
+                timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+            });
+            rangeEl.addEventListener('input', () => {
+                if (audio.duration) audio.currentTime = (rangeEl.value / 100) * audio.duration;
+            });
+            speedBtn.addEventListener('click', () => {
+                speedIndex = (speedIndex + 1) % speeds.length;
+                audio.playbackRate = speeds[speedIndex];
+                speedBtn.textContent = speeds[speedIndex] + 'x';
+            });
+            closeBtn.addEventListener('click', () => {
+                audio.pause();
+                dock.classList.remove('open');
+                document.body.classList.remove('audio-dock-active');
+            });
+
+            // Escuta alterações de idioma no theology-translator.js (#theologyLangSelect)
+            document.addEventListener('change', (e) => {
+                if (e.target && e.target.id === 'theologyLangSelect') {
+                    syncWithPageLang(e.target.value, { autoSwitchIfOpen: true });
+                }
+            });
+
+            // Carrega o manifesto central PAGES/TEOLOGIA/audios-teologia.json
+            syncUI();
+            const manifestUrl = scriptSrc
+                ? new URL('PAGES/TEOLOGIA/audios-teologia.json', scriptSrc).href
+                : './audios-teologia.json';
+
+            fetch(manifestUrl)
+                .then(r => (r.ok ? r.json() : {}))
+                .then(manifest => {
+                    capAudios = (manifest && manifest[capKey]) ? manifest[capKey] : {};
+                    syncWithPageLang(getActiveTheologyLang(), { autoSwitchIfOpen: false });
+                })
+                .catch(() => {
+                    capAudios = {};
+                    syncUI();
+                });
+
+            return;
+        }
+
+        // 2B. MÓDULO DE ÁUDIO PADRÃO (INGLÊS REGULAR E INGLÊS BÍBLICO)
         if (audioSrc) {
             const triggerBtn = document.createElement('button');
             triggerBtn.type = 'button';
@@ -287,26 +656,29 @@
             `;
             toolsBar.appendChild(triggerBtn);
 
+            // IMPORTANTE: NÃO definir crossOrigin para streaming direto via GitHub Releases
             const audio = new Audio(audioSrc);
             audio.preload = 'metadata';
 
             const dock = document.createElement('div');
             dock.className = 'ai-audio-dock';
             dock.innerHTML = `
-                <button type="button" class="ai-dock-play" aria-label="Tocar ou pausar">
-                    <i class="fa-solid fa-play"></i>
-                </button>
-                <div class="ai-dock-middle">
-                    <div class="ai-dock-header">
-                        <span class="ai-dock-title">🎧 Áudio IA · ${lessonTitle}</span>
-                        <span class="ai-dock-time">00:00 / 00:00</span>
+                <div class="ai-dock-main">
+                    <button type="button" class="ai-dock-play" aria-label="Tocar ou pausar">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                    <div class="ai-dock-middle">
+                        <div class="ai-dock-header">
+                            <span class="ai-dock-title">🎧 Áudio IA · ${lessonTitle}</span>
+                            <span class="ai-dock-time">00:00 / 00:00</span>
+                        </div>
+                        <input type="range" class="ai-dock-range" min="0" max="100" value="0" step="0.1" aria-label="Progresso">
                     </div>
-                    <input type="range" class="ai-dock-range" min="0" max="100" value="0" step="0.1" aria-label="Progresso">
+                    <button type="button" class="ai-dock-speed" title="Velocidade">1x</button>
+                    <button type="button" class="ai-dock-close" aria-label="Fechar player">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
                 </div>
-                <button type="button" class="ai-dock-speed" title="Velocidade">1x</button>
-                <button type="button" class="ai-dock-close" aria-label="Fechar player">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
             `;
             document.body.appendChild(dock);
 
@@ -322,11 +694,6 @@
             const speeds = [1, 1.25, 1.5, 2];
             let speedIndex = 0;
 
-            const fmt = (sec) => {
-                if (!isFinite(sec)) return '00:00';
-                return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
-            };
-
             const syncUI = () => {
                 const playing = !audio.paused;
                 playIcon.className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-play';
@@ -338,7 +705,7 @@
             const togglePlay = () => {
                 dock.classList.add('open');
                 document.body.classList.add('audio-dock-active');
-                audio.paused ? audio.play() : audio.pause();
+                audio.paused ? audio.play().catch(() => {}) : audio.pause();
             };
 
             triggerBtn.addEventListener('click', togglePlay);
@@ -435,7 +802,6 @@
                 prevBtn.disabled = currentPage === 1;
                 nextBtn.disabled = currentPage === comicPages;
 
-                // Pré-carrega a próxima página em segundo plano para ficar instantâneo
                 if (currentPage < comicPages) {
                     const preload = new Image();
                     preload.src = getPageUrl(currentPage + 1);
@@ -458,12 +824,10 @@
             prevBtn.addEventListener('click', () => renderPage(currentPage - 1));
             nextBtn.addEventListener('click', () => renderPage(currentPage + 1));
 
-            // Fecha ao clicar fora do card
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) closeComic();
             });
 
-            // Navegação pelo teclado
             document.addEventListener('keydown', (e) => {
                 if (!modal.classList.contains('open')) return;
                 if (e.key === 'Escape') closeComic();
@@ -471,7 +835,6 @@
                 if (e.key === 'ArrowLeft') renderPage(currentPage - 1);
             });
 
-            // Navegação por swipe (arrastar o dedo no celular)
             let touchStartX = 0;
             stageEl.addEventListener('touchstart', (e) => {
                 touchStartX = e.changedTouches[0].screenX;
