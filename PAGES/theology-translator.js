@@ -123,6 +123,8 @@
             [/\bInerrabilidade\b/g, 'Inerrância'],
             [/\binerrabilidade\b/g, 'inerrância'],
             [/\bBússola de Fé\b/g, 'A Bússola da Fé'],
+            [/\bTeologia Sistemática em Inglês\b/gi, 'Curso de Teologia'],
+            [/\bTeologia em Inglês\b/gi, 'Curso de Teologia'],
             [/\bCredobatismo\b/gi, 'Credobatismo'],
             [/\bPedobatismo\b/gi, 'Pedobatismo']
         ],
